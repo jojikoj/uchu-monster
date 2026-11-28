@@ -1,0 +1,60 @@
+name: 収集・生成・公開
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # 3時間おき（UTC）。打ち上げ予定の変更を半日以内に反映する
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["data/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 打ち上げの収集
+        id: launches
+        continue-on-error: true
+        run: python -m gen.collect_launches
+      - name: 入札・公募の収集
+        id: procurement
+        continue-on-error: true
+        run: python -m gen.collect_procurement
+      - name: 集めたデータを保存（延期の記録を残す）
+        run: |
+          git config user.name "uchu-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "データ更新 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+      - name: サイトの生成
+        run: python -m gen.build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: 収集の失敗を知らせる
+        if: steps.launches.outcome == 'failure' || steps.procurement.outcome == 'failure'
+        run: |
+          echo "::warning::収集に失敗した先があります（前回のデータで生成済み）。data/status.json を確認"
