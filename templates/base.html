@@ -30,8 +30,9 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 /* 自分たちのアクセスの印：?internal=1 で付け、?internal=0 で外す（IP ではなくブラウザで判定。memory project_ga4_internal_traffic） */
 (function(){try{var q=new URLSearchParams(location.search).get('internal');if(q==='1')localStorage.setItem('toe-internal','1');if(q==='0')localStorage.removeItem('toe-internal');}catch(e){}})();
 gtag('js',new Date());
-var gaP={};try{if(localStorage.getItem('toe-internal')==='1')gaP.traffic_type='internal';}catch(e){}
-gtag('config','{{ ga_id }}',gaP);
+/* config の引数に入れると送信に乗らない（11/29 mini で確認）。set を config より前に */
+try{if(localStorage.getItem('toe-internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}
+gtag('config','{{ ga_id }}');
 </script>{% endif %}
 </head>
 <body>
