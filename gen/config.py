@@ -30,7 +30,7 @@ SITE_NAME = os.environ.get("SITE_NAME", "UCHU")
 GA_MEASUREMENT_ID = os.environ.get("GA_MEASUREMENT_ID", "")
 # 検索エンジンの所有権確認用（値が来たら入れる。空なら出さない）
 GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "")
-BING_MSVALIDATE = os.environ.get("BING_MSVALIDATE", "")
+BING_MSVALIDATE = os.environ.get("BING_MSVALIDATE", "718C5ECC89904D3E06AE85EA7FBA31D6")
 
 COMPANY_NAME = "株式会社TOE"
 COMPANY_URL = "https://gtoe.info/"
