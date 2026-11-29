@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-11-29T01:03:55+00:00",
+ "generated_at": "2026-11-29T01:11:55+00:00",
  "items": [
   {
    "country": "CHN",
@@ -44,7 +44,7 @@
      "url": "https://www.spacex.com/launches/ussf380"
     }
    ],
-   "last_updated": "2026-11-28T23:47:22Z",
+   "last_updated": "2026-11-29T01:08:10Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-380",
    "mission_description": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
