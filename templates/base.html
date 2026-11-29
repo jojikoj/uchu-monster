@@ -12,7 +12,10 @@
 {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
 {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ base }}/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{{ base }}/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ base }}/static/site.css?v={{ asset_v }}">

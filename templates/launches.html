@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<h1 class="page-h1">{{ h1 }}</h1>
-<p class="lead">世界のロケット打ち上げ予定を、すべて日本時間で並べています。いま日時が出ている予定は{{ dated | length }}件です。日本の打ち上げは色を変えています。</p>
+<h1 class="page-h1">{{ h1 | nobr }}</h1>
+<p class="lead">世界のロケット打ち上げ予定を、日本時間で並べています。The Space Devs が公開している Launch Library 2 の、これからの打ち上げ（近い順に100件）を3時間ごとに取り込んでいます。日時が出ている予定は{{ dated | length }}件です。日本の打ち上げは色を変え、公式発表と照らした日時を出しています。</p>
 
 {% if jnext %}
 <aside class="note-jp">
@@ -31,9 +31,10 @@
 <section class="sec explain">
   <h2 class="h2">「確定・暫定・未定」の意味</h2>
   <dl class="def">
-    <div><dt>{{ m.status('確定', 'go') }}</dt><dd>打ち上げを行う会社や政府機関が、日時を発表しています。</dd></div>
-    <div><dt>{{ m.status('暫定', 'tbc') }}</dt><dd>公式の発表を待っていますが、日付はほぼ分かっています。</dd></div>
-    <div><dt>{{ m.status('未定', 'tbd') }}</dt><dd>確かでない情報からの見込みです。この日より早くは打ち上げない、という意味に近い日付です。</dd></div>
+    <div><dt>{{ m.status('公式発表', 'go') }}</dt><dd>日本の打ち上げで、打ち上げを行う会社・政府機関の発表と照らした日時です。</dd></div>
+    <div><dt>{{ m.status('確定', 'go') }}</dt><dd>公式、または信頼できる情報源で日時が出ています（Launch Library 2 の判定）。</dd></div>
+    <div><dt>{{ m.status('暫定', 'tbc') }}</dt><dd>公式の発表を待っていますが、日付はほぼ分かっています（同）。</dd></div>
+    <div><dt>{{ m.status('未定', 'tbd') }}</dt><dd>確かでない情報からの見込みです。この日より早くは打ち上げない、という意味に近い日付です（同）。</dd></div>
   </dl>
   <p>世界の打ち上げは、The Space Devs が公開している Launch Library 2 のデータを3時間ごとに取り込み、日本時間に直して載せています。日本の打ち上げは、別に公式発表と照らしています（<a href="{{ base }}/launches/japan/">日本の打ち上げ</a>）。</p>
   <p><a href="{{ base }}/calendar/world.ics">世界の打ち上げ予定をカレンダーに入れる（.ics）</a></p>

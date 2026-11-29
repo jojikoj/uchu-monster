@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<h1 class="page-h1">{{ h1 }}</h1>
+<h1 class="page-h1">{{ h1 | nobr }}</h1>
 {% if p.changed %}<p class="warn">{{ p.changed_note }}</p>{% endif %}
+{% if p.launched %}<p class="note-jp">{{ p.name }}は打ち上げられました。結果：{{ m.status(p.result_label, p.result_class) }}（Launch Library 2 の記録。公式の発表は下の出典で確かめてください）</p>{% endif %}
 
 <section class="summary" aria-label="打ち上げの要点">
   <p class="sum-when"><span class="d">{{ p.when_date }}</span> <span class="t">{{ p.when_time }}</span><span class="tz">日本時間</span></p>
   {% if p.ws and not p.past %}<p class="countdown" data-start="{{ p.window_start }}">打ち上げまで あと{{ p.days_left }}日</p>{% endif %}
   <dl class="facts">
-    <div><dt>日時の状態</dt><dd>{{ m.status('確定', 'go') }} {{ p.provider }}が{{ p.announced | replace('-', '/') }}に発表</dd></div>
+    <div><dt>日時</dt><dd>{{ m.status(p.state_label, p.state_class) }} {{ p.provider }}が{{ p.announced | replace('-', '/') }}に発表</dd></div>
     <div><dt>予備期間</dt><dd>{{ p.reserve }}</dd></div>
     <div><dt>場所</dt><dd>{{ p.site_detail }}</dd></div>
     <div><dt>搭載物</dt><dd>{% if p.payload %}{{ p.payload | map(attribute='name') | join('、') }}{% else %}{{ p.payload_note }}{% endif %}</dd></div>
@@ -33,13 +34,10 @@
   <h2 class="h2">見学できる場所</h2>
   <p>{{ site.lead }}</p>
   <ul class="spot-list">
-  {% for s in site.spots %}<li><strong>{{ s.name }}</strong>{% if s.old %}（{{ s.old }}）{% endif %}：{{ s.entry }}。駐車場 {{ s.parking }}。</li>{% endfor %}
+  {% for s in site.spots %}<li><strong>{{ s.name }}</strong>{% if s.old %}（{{ s.old }}）{% endif %}：{{ s.entry }}</li>{% endfor %}
   </ul>
-  {% if site.flight_rules %}
-  <h3 class="h3">{{ site.flight_rules.flight }}の見学の決まり</h3>
-  <ul>{% for t in site.flight_rules['items'] %}<li>{{ t }}</li>{% endfor %}</ul>
-  {% endif %}
-  <p class="more"><a href="{{ base }}/kengaku/{{ site.slug }}/">{{ site.name }}の見学ガイドをくわしく見る</a></p>
+  {% if site.flight_rules %}<p>{{ site.flight_rules['items'][0] }}</p>{% endif %}
+  <p class="more"><a href="{{ base }}/kengaku/{{ site.slug }}/">駐車場・申し込みの決まり・延期のときの扱いは、{{ site.name }}の見学ガイドへ</a></p>
 </section>
 {% endif %}
 
@@ -56,7 +54,7 @@
 
 <section class="sec">
   <h2 class="h2">予定日時の記録</h2>
-  <p>{{ site_name }} は、打ち上げ予定のデータ（Launch Library 2）を毎日取り込み、日時や状態が変わった日を記録しています（2026年7月18日から）。延期があると、ここに行が増えます。</p>
+  <p>{{ site_name }} は、打ち上げ予定のデータ（Launch Library 2）を取り込むたびに、日時や状態が変わったかを見て、変わった日を記録しています（2026年7月18日から。11月28日までは1日1回、いまは3時間ごと）。延期があると、ここに行が増えます。</p>
   {% if p.history %}
   <div class="table-wrap">
   <table class="tbl stack">

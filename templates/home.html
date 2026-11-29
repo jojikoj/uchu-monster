@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<h1 class="page-h1">{{ h1 }}</h1>
+<h1 class="page-h1">{{ h1 | nobr }}</h1>
 <p class="lead">日本と世界のロケット打ち上げ予定を、日本時間でまとめています。日本の打ち上げは、打ち上げを行う会社・政府・地元の町の公式発表と照らしてから載せます。宇宙関連の仕事を探す会社向けに、JAXA などの入札・公募も毎日集めています。</p>
 
 {% if jnext %}

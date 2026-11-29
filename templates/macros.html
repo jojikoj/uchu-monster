@@ -15,7 +15,7 @@
   {% for x in items %}
   <tr{% if x.is_japan %} class="jp"{% endif %}>
     <td class="when" data-label="日時">{{ x.when }}</td>
-    <td data-label="ロケット"><span class="rk">{{ x.rocket_name }}</span><span class="pl">{{ x.mission_ja }}{% if x.mission_type_ja and x.mission_ja != '搭載物は未公表' %}（{{ x.mission_type_ja }}）{% endif %}</span><span class="pv">{{ x.provider_ja }}</span></td>
+    <td data-label="ロケット"><span class="rk">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</span><span class="pl">{{ x.mission_ja }}{% if x.mission_type_ja and '未定' not in x.mission_ja and '未発表' not in x.mission_ja %}（{{ x.mission_type_ja }}）{% endif %}</span><span class="pv">{{ x.provider_ja }}</span></td>
     <td data-label="射場">{{ x.site_ja }}</td>
     <td data-label="状態">{{ status(x.status_label, x.status_class) }}</td>
   </tr>
@@ -35,7 +35,7 @@
     <div><dt>場所</dt><dd>{{ p.site_detail }}</dd></div>
     <div><dt>予備期間</dt><dd>{{ p.reserve }}</dd></div>
     {% if p.payload %}<div><dt>搭載物</dt><dd>{{ p.payload[0].name }}</dd></div>{% endif %}
-    <div><dt>日時の状態</dt><dd>{{ status('確定（公式発表 ' ~ (p.announced | replace('-', '/')) ~ '）', 'go') }}</dd></div>
+    <div><dt>日時</dt><dd>{{ status(p.state_label, p.state_class) }} {{ p.provider }}が{{ p.announced | replace('-', '/') }}に発表</dd></div>
   </dl>
   <p class="card-links"><a href="{{ base }}/launches/{{ p.slug }}/">日時・見学・中継をくわしく</a>　<a href="{{ base }}/kengaku/{{ p.site }}/">見学ガイド</a></p>
 </article>

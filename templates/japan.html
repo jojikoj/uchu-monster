@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<h1 class="page-h1">{{ h1 }}</h1>
-<p class="lead">日本のロケットの打ち上げ予定を、日本時間で載せています。日時は、打ち上げを行う会社と政府機関の発表で確かめたものです。これまでの打ち上げの結果も、ロケットごとに全部並べました。</p>
+<h1 class="page-h1">{{ h1 | nobr }}</h1>
+<p class="lead">日本のロケットの打ち上げ予定を、日本時間で載せています。日時は、打ち上げを行う会社と政府機関の発表で確かめたものです。これまでの打ち上げの結果も、ロケットごとに並べました（H-IIA は最後の5機）。</p>
 
 <section class="sec">
   <h2 class="h2">日時が決まっている打ち上げ</h2>
@@ -11,7 +11,7 @@
     <h3 class="h3"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h3>
     {% if p.changed %}<p class="warn">{{ p.changed_note }}</p>{% endif %}
     <dl class="facts">
-      <div><dt>日時</dt><dd><strong>{{ p.when }}</strong>（日本時間）</dd></div>
+      <div><dt>日時</dt><dd><strong>{{ p.when }}</strong>（日本時間）　{{ m.status(p.state_label, p.state_class) }}</dd></div>
       <div><dt>予備期間</dt><dd>{{ p.reserve }}</dd></div>
       <div><dt>場所</dt><dd>{{ p.site_detail }}</dd></div>
       <div><dt>搭載物</dt><dd>{% if p.payload %}{{ p.payload | map(attribute='name') | join('、') }}{% else %}{{ p.payload_note }}{% endif %}</dd></div>

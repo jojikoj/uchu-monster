@@ -22,7 +22,7 @@
     {
      "name": "情報収集衛星（光学時間軸多様化1号機）",
      "operator": "内閣衛星情報センター",
-     "desc": "政府の情報収集衛星のうち、光学センサーで撮影する衛星です。内閣衛星情報センターは、情報収集衛星の目的を「外交、防衛その他の安全保障政策や、大規模な災害への対応等の危機管理対策に資する情報の収集や分析」と説明しています。「時間軸多様化」の意味と衛星の性能は公表されていません。"
+     "desc": "政府の情報収集衛星のうち、光学センサーで撮影する衛星です。内閣衛星情報センターは、情報収集衛星の目的を「外交、防衛その他の安全保障政策や、大規模な災害への対応等の危機管理対策に資する情報の収集や分析」と説明しています。衛星の性能は公表されていません。"
     }
    ],
    "config_note": "三菱重工業は同じ発表で、LE-9エンジン Type1A を使う H3ロケット22形態の打ち上げを今後は自社が行うと説明しています。",
@@ -92,18 +92,14 @@
      "url": "https://www.space-one.co.jp/news/"
     },
     {
-     "title": "スペースワン公式X（@Kairos_SPACEONE）",
-     "url": "https://x.com/Kairos_SPACEONE"
-    },
-    {
      "title": "カイロスロケット打上げ応援サイト",
      "url": "https://wakayama-rocket.com/"
     }
    ],
-   "announce_note": "3号機では、打ち上げ前日に「天候判断」、当日に「GO/NG判断」の結果がスペースワンのニュース欄に出ました。日付を変えるときは、新しい予定日の2日前までに発表するとしていました。",
+   "announce_note": "スペースワンは4号機の発表で「変更、情報更新があれば都度ホームページ上でご連絡します」としています。",
    "sources": [
     {
-     "title": "スペースワン「カイロスロケット4号機の打上げについて」（2026年11月24日）",
+     "title": "スペースワン「カイロスロケット 4 号機の打上げ予定について」（2026年11月24日）",
      "url": "https://www.space-one.co.jp/news/news_20261124.html"
     },
     {
@@ -126,32 +122,124 @@
    ]
   },
   {
-   "name": "H3ロケット（新型宇宙ステーション補給機 HTV-X2・HTV-X3）",
-   "site": "tanegashima",
-   "official": "JAXA の「打上げ予定」では2026年度以降とだけ書かれています。",
+   "name": "新型宇宙ステーション補給機 HTV-X 2号機",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
    "sources": [
     {
-     "title": "JAXA 打上げ予定",
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
      "url": "https://www.jaxa.jp/projects/in_progress_j.html"
     }
    ]
   },
   {
-   "name": "H3ロケット（技術試験衛星9号機 ETS-9）",
-   "site": "tanegashima",
-   "official": "JAXA の「打上げ予定」では2026年度以降とだけ書かれています。",
+   "name": "HTV-X 3号機",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
    "sources": [
     {
-     "title": "JAXA 技術試験衛星9号機",
-     "url": "https://www.satnavi.jaxa.jp/ja/project/ets-9/"
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
     }
    ]
   },
   {
-   "name": "H3ロケット（月極域探査機 LUPEX）",
-   "site": "tanegashima",
-   "official": "打ち上げは2028年度の予定です（JAXA）。",
+   "name": "HTV-X 4号機",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
    "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "HTV-X 5号機",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
+   "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "降水レーダ衛星（PMM）",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
+   "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "深宇宙探査技術実証機（DESTINY+）",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
+   "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "高感度太陽紫外線分光観測衛星（SOLAR-C）",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
+   "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "赤外線位置天文観測衛星（JASMINE）",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
+   "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "マイクロ波背景放射偏光観測宇宙望遠鏡（LiteBIRD）",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
+   "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "技術試験衛星9号機（ETS-9）",
+   "site": "",
+   "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
+   "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "月極域探査機（LUPEX）",
+   "site": "tanegashima",
+   "official": "JAXA の「打上げ予定」では2026年度以降の枠に入っています。LUPEX のページは、打ち上げを2028年度としています。",
+   "sources": [
+    {
+     "title": "JAXA「打上げ予定」（2026年10月20日現在）",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    },
     {
      "title": "JAXA 月極域探査機（LUPEX）",
      "url": "https://humans-in-space.jaxa.jp/biz-lab/tech/lupex/"

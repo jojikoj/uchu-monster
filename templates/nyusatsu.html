@@ -7,7 +7,7 @@
   <tbody>
   {% for r in rows %}
   <tr>
-    {% if show_deadline %}<td class="when" data-label="締切">{% if r.deadline %}{{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}{% else %}公告で確認{% endif %}</td>{% endif %}
+    {% if show_deadline %}<td class="when" data-label="締切">{% if r.deadline %}{{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}{% elif r.posting_end %}公告で確認<span class="sub">掲載は{{ r.posting_end | replace('-', '/') }}まで</span>{% else %}公告で確認{% endif %}</td>{% endif %}
     <td data-label="件名">{% if r.cancelled %}<span class="st st-failure">取り消し</span> {% endif %}{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td>
     <td data-label="発注">{{ r.org }}{% if r.method %}<span class="sub">{{ r.method }}</span>{% endif %}</td>
     <td data-label="分類" class="nw">{{ r.category }}</td>
@@ -19,7 +19,7 @@
 </div>
 {%- endmacro %}
 {% block main %}
-<h1 class="page-h1">{{ h1 }}</h1>
+<h1 class="page-h1">{{ h1 | nobr }}</h1>
 <p class="lead">JAXA・内閣府・経済産業省・防衛省・大学などが出している、宇宙関連の入札と公募を集めています（いま{{ proc.total }}件）。宇宙の仕事を取りたい会社が、どこが何を発注しているかを一か所で見られるようにするためです。</p>
 
 <section class="sec">
@@ -28,7 +28,7 @@
 </section>
 
 <section class="sec">
-  <h2 class="h2">掲載から30日以内の公告（締切は公告で確認）</h2>
+  <h2 class="h2">締切を公告で確かめる案件（掲載から30日以内・掲載期間中）</h2>
   <p>締切の書き方が公告ごとに違うため、このサイトでは日付を読み取っていません。推測の日付は載せません。件名のリンク先の公告（PDF）で確かめてください。</p>
   {% if proc.check %}{{ proc_rows(proc.check) }}{% else %}<p>いまはありません。</p>{% endif %}
 </section>
@@ -46,8 +46,8 @@
 </section>
 
 <section class="sec">
-  <h2 class="h2">締切を過ぎた入札・公募</h2>
-  <p>新しい順に{{ proc.closed | length }}件を載せています（全部で{{ proc.closed_total }}件）。</p>
+  <h2 class="h2">締切を過ぎた、または掲載から30日を過ぎた入札・公募</h2>
+  <p>締切を読み取れていない案件は、掲載から30日を過ぎるとここに入れています。まだ受け付けている場合もあるので、気になる案件は公告で確かめてください。新しい順に{{ proc.closed | length }}件（全部で{{ proc.closed_total }}件）。</p>
   {{ proc_rows(proc.closed, show_deadline=False) }}
 </section>
 

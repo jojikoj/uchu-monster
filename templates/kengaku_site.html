@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<h1 class="page-h1">{{ h1 }}</h1>
+<h1 class="page-h1">{{ h1 | nobr }}</h1>
 <p class="lead">{{ s.lead }}</p>
 
 {% for p in nexts %}
@@ -36,7 +36,16 @@
   </table>
   </div>
   {% if s.parking_note %}<p>{{ s.parking_note }}</p>{% endif %}
+  {% if s.access %}<p><a href="{{ s.access.map.url }}" rel="noopener">{{ s.access.map.title }}</a>で、見学場の場所を地図で確かめられます。</p>{% endif %}
 </section>
+
+{% if s.access %}
+<section class="sec">
+  <h2 class="h2">南種子町までの行き方（島の中）</h2>
+  <ul>{% for t in s.access['items'] %}<li>{{ t }}</li>{% endfor %}</ul>
+  <p class="small">{{ s.access.note }}</p>
+</section>
+{% endif %}
 
 {% if s.flight_rules %}
 <section class="sec">

@@ -45,6 +45,7 @@ jobs:
           git add data
           if ! git diff --cached --quiet; then
             git commit -m "データ更新 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase -q || true
             git push
           fi
       - name: サイトの生成
@@ -54,6 +55,13 @@ jobs:
           path: dist
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: 変わったページを検索エンジンに知らせる（IndexNow）
+        continue-on-error: true
+        run: |
+          sleep 60
+          python -m gen.indexnow
+          git add data/indexnow_state.json data/lastmod_state.json || true
+          if ! git diff --cached --quiet; then git commit -m "IndexNow 送信の記録" && git pull --rebase -q && git push; fi
       - name: 収集の失敗を知らせる
         if: steps.launches.outcome == 'failure' || steps.procurement.outcome == 'failure'
         run: |
