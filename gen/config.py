@@ -28,6 +28,9 @@ SITE_NAME = os.environ.get("SITE_NAME", "UCHU")
 
 # GA4 は新サイト専用のプロパティを作ってから入れる。空のあいだはタグを出さない。
 GA_MEASUREMENT_ID = os.environ.get("GA_MEASUREMENT_ID", "")
+# 検索エンジンの所有権確認用（値が来たら入れる。空なら出さない）
+GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "")
+BING_MSVALIDATE = os.environ.get("BING_MSVALIDATE", "")
 
 COMPANY_NAME = "株式会社TOE"
 COMPANY_URL = "https://gtoe.info/"

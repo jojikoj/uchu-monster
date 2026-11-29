@@ -154,6 +154,7 @@ def prepare_launch(it: dict, now: datetime) -> dict:
     else:
         it["when"] = f"{jst_date(dt)} {jst_time(dt)}"
     it["dated"] = bool(dt and not fz)
+    it["is_today"] = bool(dt and not fz and upcoming and dt.astimezone(JST).date() == now.astimezone(JST).date())
     it["provider_ja"] = PROVIDERS_JA.get(it.get("provider") or "", it.get("provider") or "")
     it["site_slug"], it["site_ja"] = site_ja(it.get("location"))
     mission = it.get("mission") or ""
@@ -341,6 +342,7 @@ class Site:
             site_name=config.SITE_NAME, base=config.SITE_BASE_URL, path=path, canonical=canonical,
             title=title, description=description, h1=h1, crumbs=crumbs,
             jsonld=[json.dumps(x, ensure_ascii=False) for x in ld], ga_id=config.GA_MEASUREMENT_ID,
+            gsv=config.GOOGLE_SITE_VERIFICATION if not path else "", bingv=config.BING_MSVALIDATE if not path else "",
             asset_v=self.asset_v, built=jst_date(self.now) + " " + jst_time(self.now),
             company=config.COMPANY_NAME, company_url=config.COMPANY_URL, **ctx)
         out = config.DIST_DIR / path / "index.html" if path else config.DIST_DIR / "index.html"
@@ -407,19 +409,22 @@ class Site:
                     description=self.home_desc(jnext, dated),
                     h1="ロケット打ち上げ予定（日本時間）と、宇宙の入札・公募",
                     jnext=jnext, this_week=this_week[:12], proc=proc, viewing=viewing["sites"],
+                    today=[x for x in dated if x.get("is_today")],
                     jsonld=[self.ld_website(), self.ld_org()], **common)
 
         # 世界の打ち上げ予定
         self.render("launches.html", "launches/",
-                    title="ロケット打ち上げ予定（日本時間）｜世界の次の打ち上げ一覧",
+                    title="ロケット打ち上げ予定（日本時間）｜今日・今週の打ち上げと中継",
                     description=self.launches_desc(dated),
                     h1="ロケット打ち上げ予定（日本時間）",
                     crumbs=[("ホーム", ""), ("ロケット打ち上げ予定", "launches/")],
-                    dated=dated, undated=undated, results=results, jnext=jnext, **common)
+                    dated=dated, undated=undated, results=results, jnext=jnext,
+                    today=[x for x in dated if x.get("is_today")], **common)
 
         # 日本の打ち上げ
         self.render("japan.html", "launches/japan/",
-                    title="日本のロケット打ち上げ予定と実績（H3・カイロス・イプシロンS）",
+                    title=(f"日本のロケット打ち上げ予定{jnext[0]['ws'].astimezone(JST).year}｜種子島・串本・内之浦（H3・カイロス）と実績"
+                           if jnext and jnext[0].get("ws") else "日本のロケット打ち上げ予定｜種子島・串本・内之浦（H3・カイロス）と実績"),
                     description=self.japan_desc(jnext),
                     h1="日本のロケット打ち上げ予定と実績",
                     crumbs=[("ホーム", ""), ("ロケット打ち上げ予定", "launches/"), ("日本の打ち上げ", "launches/japan/")],
@@ -431,7 +436,7 @@ class Site:
             rk = {"h3": "H3", "kairos": "カイロス"}.get(p.get("rocket_page"))
             self.render("launch_detail.html", f"launches/{p['slug']}/",
                         title=(f"{p['name']}の打ち上げ結果と日時" if p.get("launched")
-                               else f"{p['name']}の打ち上げ日時（日本時間）・見学場所・中継"),
+                               else f"{p['name']}の打ち上げはいつ｜日時（日本時間）・見学・中継"),
                         description=self.detail_desc(p),
                         h1=(f"{p['name']} 打ち上げ結果" if p.get("launched") else f"{p['name']} 打ち上げ予定"),
                         crumbs=[("ホーム", ""), ("ロケット打ち上げ予定", "launches/"), ("日本の打ち上げ", "launches/japan/"),
@@ -456,7 +461,7 @@ class Site:
 
         # 入札・公募
         self.render("nyusatsu.html", "nyusatsu/",
-                    title="宇宙関連の入札・公募一覧（JAXAの参加者確認公募・内閣府・経済産業省ほか）",
+                    title="JAXAの入札・公募情報と宇宙関連の入札一覧（参加者確認公募の締切つき）",
                     description=self.proc_desc(proc),
                     h1="宇宙関連の入札・公募",
                     crumbs=[("ホーム", ""), ("宇宙関連の入札・公募", "nyusatsu/")],

@@ -11,6 +11,12 @@
 {% endif %}
 
 <section class="sec">
+  <h2 class="h2">今日の打ち上げ（日本時間）</h2>
+  {% if today %}{{ m.launch_table(today) }}{% else %}<p>今日（日本時間）に日時が決まっている打ち上げはありません。</p>{% endif %}
+  <p class="small">中継のリンクは、Launch Library 2 に登録されている配信先です。公式の配信かどうかは、リンク先で確かめてください。</p>
+</section>
+
+<section class="sec">
   <h2 class="h2">日時が出ている予定</h2>
   {{ m.launch_table(dated) }}
 </section>

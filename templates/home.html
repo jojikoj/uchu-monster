@@ -17,6 +17,13 @@
 </section>
 {% endif %}
 
+{% if today %}
+<section class="sec">
+  <h2 class="h2">今日の打ち上げ（日本時間）</h2>
+  {{ m.launch_table(today) }}
+</section>
+{% endif %}
+
 <section class="sec">
   <h2 class="h2">今週の世界の打ち上げ（日本時間）</h2>
   {% if this_week %}{{ m.launch_table(this_week) }}{% else %}<p>7日以内に日時が決まっている打ち上げはありません。</p>{% endif %}

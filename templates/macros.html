@@ -15,7 +15,7 @@
   {% for x in items %}
   <tr{% if x.is_japan %} class="jp"{% endif %}>
     <td class="when" data-label="日時">{{ x.when }}</td>
-    <td data-label="ロケット"><span class="rk">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</span><span class="pl">{{ x.mission_ja }}{% if x.mission_type_ja and '未定' not in x.mission_ja and '未発表' not in x.mission_ja %}（{{ x.mission_type_ja }}）{% endif %}</span><span class="pv">{{ x.provider_ja }}</span></td>
+    <td data-label="ロケット"><span class="rk">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</span><span class="pl">{{ x.mission_ja }}{% if x.mission_type_ja and '未定' not in x.mission_ja and '未発表' not in x.mission_ja %}（{{ x.mission_type_ja }}）{% endif %}</span><span class="pv">{{ x.provider_ja }}</span>{% if x.upcoming and x.vid_urls %}<span class="live">中継：{% for v in x.vid_urls[:2] %}<a href="{{ v.url }}" rel="noopener nofollow">{{ v.source or '配信' }}</a>{% if not loop.last %}・{% endif %}{% endfor %}</span>{% endif %}</td>
     <td data-label="射場">{{ x.site_ja }}</td>
     <td data-label="状態">{{ status(x.status_label, x.status_class) }}</td>
   </tr>

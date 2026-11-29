@@ -138,3 +138,4 @@ main{padding-bottom:var(--s6)}
 @media (max-width:720px){.tbl.stack td.nw{white-space:normal}}
 .nobr{white-space:nowrap}
 .page-h1,.h2,.h3{word-break:auto-phrase}
+.tbl .live{display:block;font-size:13px;margin-top:2px}
