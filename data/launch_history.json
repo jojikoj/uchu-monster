@@ -489,9 +489,15 @@
     "precision": "Hour",
     "seen": "2026-11-20T21:34:01.373569+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-11-29T03:53:00Z",
+    "precision": "Minute",
+    "seen": "2026-11-29T07:30:23+00:00",
+    "status": "Success"
    }
   ],
-  "name": "Long March 6C | Unknown Payload"
+  "name": "Long March 6C | 4 satellites"
  },
  "135fb199-a39e-48cc-ba27-0aecd96ba9f8": {
   "changes": [

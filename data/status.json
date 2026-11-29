@@ -1,16 +1,24 @@
 {
  "launches": {
-  "checked_at": "2026-11-29T02:11:39+00:00",
+  "checked_at": "2026-11-29T07:30:23+00:00",
   "errors": [],
-  "last_success": "2026-11-29T02:11:39+00:00",
+  "last_success": "2026-11-29T07:30:23+00:00",
   "ok": true
  },
  "procurement": {
   "added": 0,
-  "checked_at": "2026-11-29T02:11:39+00:00",
-  "errors": [],
+  "checked_at": "2026-11-29T07:30:24+00:00",
+  "errors": [
+   "kkj[人工衛星]: ReadTimeout: HTTPSConnectionPool(host='www.kkj.go.jp', port=443): Read timed out. (read timeout=60)",
+   "kkj[ロケット]: ReadTimeout: HTTPSConnectionPool(host='www.kkj.go.jp', port=443): Read timed out. (read timeout=60)",
+   "kkj[宇宙機]: ReadTimeout: HTTPSConnectionPool(host='www.kkj.go.jp', port=443): Read timed out. (read timeout=60)",
+   "kkj[宇宙開発]: ReadTimeout: HTTPSConnectionPool(host='www.kkj.go.jp', port=443): Read timed out. (read timeout=60)",
+   "kkj[宇宙産業]: ReadTimeout: HTTPSConnectionPool(host='www.kkj.go.jp', port=443): Read timed out. (read timeout=60)",
+   "kkj[衛星データ]: ReadTimeout: HTTPSConnectionPool(host='www.kkj.go.jp', port=443): Read timed out. (read timeout=60)",
+   "kkj[宇宙]: ReadTimeout: HTTPSConnectionPool(host='www.kkj.go.jp', port=443): Read timed out. (read timeout=60)"
+  ],
   "jaxa": 30,
-  "kkj": 41,
-  "ok": true
+  "kkj": 0,
+  "ok": false
  }
 }
