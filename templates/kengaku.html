@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<h1 class="page-h1">{{ h1 }}</h1>
+<p class="lead">日本でロケットの打ち上げを見られるのは、いま3か所です。見学場と入り方は射場ごと、打ち上げごとに違います。町と打ち上げ事業者の公式発表で確かめたことだけを載せています。</p>
+
+{% for key in ['tanegashima', 'kii', 'uchinoura'] %}
+{% set s = sites[key] %}
+<section class="sec" id="{{ key }}">
+  <h2 class="h2">{{ s.name }}（{{ s.town }}）　{{ s.rockets }}</h2>
+  <p>{{ s.lead }}</p>
+  {% for p in jnext if p.site == key %}<p>次の打ち上げ：<a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a>　<strong>{{ p.when }}</strong></p>{% endfor %}
+  {% if s.spots %}
+  <ul class="spot-list">{% for x in s.spots %}<li><strong>{{ x.name }}</strong>{% if x.old %}（{{ x.old }}）{% endif %}：{{ x.entry }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if key != 'uchinoura' %}
+  <p class="more"><a href="{{ base }}/kengaku/{{ key }}/">{{ s.h1 }}を見る</a></p>
+  {% else %}
+  <ul class="rules">{% for t in s.rules %}<li>{{ t }}</li>{% endfor %}</ul>
+  <p class="small">問い合わせ先：{{ s.contact }}</p>
+  <p class="small">出典：{% for x in s.sources %}<a href="{{ x.url }}" rel="noopener">{{ x.title }}</a>{% if not loop.last %}、{% endif %}{% endfor %}（{{ checked | replace('-', '/') }} に確認）</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<h1 class="page-h1">{{ h1 }}</h1>
+<p class="lead">{{ s.lead }}</p>
+
+{% for p in nexts %}
+<aside class="note-jp">
+  <p>次の打ち上げ：<a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a>　<strong>{{ p.when }}</strong>（予備期間 {{ p.reserve }}）</p>
+</aside>
+{% endfor %}
+
+{% if s.renames %}
+<section class="sec">
+  <h2 class="h2">見学場の呼び名が変わりました（2026年11月1日から）</h2>
+  <div class="table-wrap">
+  <table class="tbl">
+    <thead><tr><th scope="col">これまでの呼び名</th><th scope="col">新しい呼び名</th></tr></thead>
+    <tbody>{% for a, b in s.renames %}<tr><td>{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% if s.conflict %}<p class="small">{{ s.conflict }}</p>{% endif %}
+</section>
+{% endif %}
+
+<section class="sec">
+  <h2 class="h2">見学できる場所</h2>
+  <div class="table-wrap">
+  <table class="tbl stack">
+    <thead><tr><th scope="col">見学場</th><th scope="col">入り方</th><th scope="col">駐車場</th><th scope="col">ようす</th></tr></thead>
+    <tbody>
+    {% for x in s.spots %}
+    <tr><td data-label="見学場"><strong>{{ x.name }}</strong>{% if x.old %}<span class="sub">{{ x.old }}</span>{% endif %}</td><td data-label="入り方">{{ x.entry }}</td><td data-label="駐車場" class="nw">{{ x.parking }}</td><td data-label="ようす">{{ x.note }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if s.parking_note %}<p>{{ s.parking_note }}</p>{% endif %}
+</section>
+
+{% if s.flight_rules %}
+<section class="sec">
+  <h2 class="h2">{{ s.flight_rules.flight }}の見学の決まり</h2>
+  <ul class="rules">{% for t in s.flight_rules['items'] %}<li>{{ t }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if s.rules %}
+<section class="sec">
+  <h2 class="h2">出かける前に知っておくこと</h2>
+  <ul class="rules">{% for t in s.rules %}<li>{{ t }}</li>{% endfor %}</ul>
+  {% if s.contact %}<p class="small">問い合わせ先：{{ s.contact }}</p>{% endif %}
+</section>
+{% endif %}
+
+<section class="sec">
+  <h2 class="h2">ほかの射場の見学</h2>
+  <p><a href="{{ base }}/kengaku/">ロケット打ち上げの見学ガイド（種子島・串本・内之浦）</a></p>
+</section>
+
+{{ m.sources(s.sources, checked) }}
+<p class="small">見学場や入場の決まりは、打ち上げごとに変わります。出かける前に、上の公式ページで最新の案内を確かめてください。</p>
+{% endblock %}

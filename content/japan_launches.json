@@ -1,0 +1,173 @@
+{
+ "_note": "日本のロケット打ち上げの公式情報。日付・時刻・場所・搭載物は、打ち上げ実施者・政府機関・射場の自治体の公式ページで確かめたものだけを書く。確かめられないことは書かない（null）。LL2（Launch Library 2）の値とは別に持ち、表示はこちらを優先する。ll2_match は LL2 の name に含まれる文字列で、延期の記録を結びつけるのに使う。",
+ "checked": "2026-11-29",
+ "pages": [
+  {
+   "slug": "h3-f11",
+   "name": "H3ロケット11号機",
+   "name_short": "H3 11号機",
+   "rocket": "H3ロケット",
+   "rocket_page": "h3",
+   "site": "tanegashima",
+   "site_detail": "種子島宇宙センター 大型ロケット発射場（鹿児島県南種子町）",
+   "date": "2027-01-11",
+   "window_start": "2027-01-11T08:00:00+09:00",
+   "window_end": "2027-01-11T10:00:00+09:00",
+   "reserve": "2027年1月12日（火）〜2月28日（日）",
+   "state": "date_set",
+   "announced": "2026-11-20",
+   "provider": "三菱重工業",
+   "provider_note": "内閣衛星情報センターが行う打ち上げを、三菱重工業が執行します（三菱重工業の発表）。",
+   "payload": [
+    {
+     "name": "情報収集衛星（光学時間軸多様化1号機）",
+     "operator": "内閣衛星情報センター",
+     "desc": "政府の情報収集衛星のうち、光学センサーで撮影する衛星です。内閣衛星情報センターは、情報収集衛星の目的を「外交、防衛その他の安全保障政策や、大規模な災害への対応等の危機管理対策に資する情報の収集や分析」と説明しています。「時間軸多様化」の意味と衛星の性能は公表されていません。"
+    }
+   ],
+   "config_note": "三菱重工業は同じ発表で、LE-9エンジン Type1A を使う H3ロケット22形態の打ち上げを今後は自社が行うと説明しています。",
+   "ll2_match": "IGS Optical Diversification 1",
+   "broadcast": "中継の有無と配信先は、11月29日時点で公式に発表されていません。発表されしだい、このページに載せます。",
+   "announce_where": [
+    {
+     "title": "三菱重工業 ニュース",
+     "url": "https://www.mhi.com/jp/news/"
+    },
+    {
+     "title": "内閣官房 報道発表",
+     "url": "https://www.cas.go.jp/jp/houdou/"
+    },
+    {
+     "title": "南種子町 H3ロケット11号機 打ち上げ関連情報",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11.html"
+    },
+    {
+     "title": "JAXA 種子島宇宙センター公式X（@tnsc_JAXA）",
+     "url": "https://x.com/tnsc_JAXA"
+    }
+   ],
+   "sources": [
+    {
+     "title": "三菱重工業「H3ロケット11号機の打上げについて」（2026年11月20日）",
+     "url": "https://www.mhi.com/jp/news/261120.html"
+    },
+    {
+     "title": "内閣衛星情報センター「情報収集衛星の打上げについて」（2026年11月20日）",
+     "url": "https://www.cas.go.jp/jp/houdou/261120sate.html"
+    },
+    {
+     "title": "南種子町「各見学場と、コスモテック展望公園『事前抽選』のご案内」",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11/Vieing-Area.html"
+    },
+    {
+     "title": "内閣官房「内閣衛星情報センター」（設立の経緯と任務）",
+     "url": "https://www.cas.go.jp/jp/gaiyou/jimu/csice.html"
+    }
+   ]
+  },
+  {
+   "slug": "kairos-f4",
+   "name": "カイロスロケット4号機",
+   "name_short": "カイロス4号機",
+   "rocket": "カイロスロケット",
+   "rocket_page": "kairos",
+   "site": "kii",
+   "site_detail": "スペースポート紀伊（和歌山県串本町）",
+   "date": "2027-01-22",
+   "window_start": "2027-01-22T15:00:00+09:00",
+   "window_end": "2027-01-22T15:20:00+09:00",
+   "reserve": "2027年1月23日（土）〜3月31日（水）",
+   "state": "date_set",
+   "announced": "2026-11-24",
+   "provider": "スペースワン",
+   "provider_note": "打ち上げ予定時刻は、時間帯の中で設定し直されることがあります（スペースワンの発表）。",
+   "payload": [],
+   "payload_note": "4号機に載せる衛星は、11月29日時点でスペースワンの発表に書かれていません。",
+   "ll2_match": "KAIROS | ",
+   "ll2_after": "2027-01-01",
+   "broadcast": "スペースポート紀伊周辺地域協議会が YouTube で生配信する予定です（カイロスロケット打上げ応援サイト）。配信のURLはまだ出ていません。",
+   "announce_where": [
+    {
+     "title": "スペースワン ニュース",
+     "url": "https://www.space-one.co.jp/news/"
+    },
+    {
+     "title": "スペースワン公式X（@Kairos_SPACEONE）",
+     "url": "https://x.com/Kairos_SPACEONE"
+    },
+    {
+     "title": "カイロスロケット打上げ応援サイト",
+     "url": "https://wakayama-rocket.com/"
+    }
+   ],
+   "announce_note": "3号機では、打ち上げ前日に「天候判断」、当日に「GO/NG判断」の結果がスペースワンのニュース欄に出ました。日付を変えるときは、新しい予定日の2日前までに発表するとしていました。",
+   "sources": [
+    {
+     "title": "スペースワン「カイロスロケット4号機の打上げについて」（2026年11月24日）",
+     "url": "https://www.space-one.co.jp/news/news_20261124.html"
+    },
+    {
+     "title": "カイロスロケット打上げ応援サイト（スペースポート紀伊周辺地域協議会）",
+     "url": "https://wakayama-rocket.com/"
+    }
+   ]
+  }
+ ],
+ "undated": [
+  {
+   "name": "イプシロンSロケット（イプシロンロケット7号機）",
+   "site": "uchinoura",
+   "official": "打ち上げ日は公式に発表されていません。肝付町観光案内所は「令和8年度内予定」と載せています。",
+   "sources": [
+    {
+     "title": "肝付町観光案内所 イプシロン7号機",
+     "url": "https://kankou-kimotsuki.net/archives/introduce/epsilon7"
+    }
+   ]
+  },
+  {
+   "name": "H3ロケット（新型宇宙ステーション補給機 HTV-X2・HTV-X3）",
+   "site": "tanegashima",
+   "official": "JAXA の「打上げ予定」では2026年度以降とだけ書かれています。",
+   "sources": [
+    {
+     "title": "JAXA 打上げ予定",
+     "url": "https://www.jaxa.jp/projects/in_progress_j.html"
+    }
+   ]
+  },
+  {
+   "name": "H3ロケット（技術試験衛星9号機 ETS-9）",
+   "site": "tanegashima",
+   "official": "JAXA の「打上げ予定」では2026年度以降とだけ書かれています。",
+   "sources": [
+    {
+     "title": "JAXA 技術試験衛星9号機",
+     "url": "https://www.satnavi.jaxa.jp/ja/project/ets-9/"
+    }
+   ]
+  },
+  {
+   "name": "H3ロケット（月極域探査機 LUPEX）",
+   "site": "tanegashima",
+   "official": "打ち上げは2028年度の予定です（JAXA）。",
+   "sources": [
+    {
+     "title": "JAXA 月極域探査機（LUPEX）",
+     "url": "https://humans-in-space.jaxa.jp/biz-lab/tech/lupex/"
+    }
+   ]
+  },
+  {
+   "name": "ZERO（インターステラテクノロジズ）",
+   "site": "taiki",
+   "official": "初号機の日程は公式サイトに載っていません。",
+   "sources": [
+    {
+     "title": "インターステラテクノロジズ ZERO",
+     "url": "https://www.istellartech.com/launch/zero/"
+    }
+   ]
+  }
+ ]
+}

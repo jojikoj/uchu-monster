@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block main %}
+<h1 class="page-h1">{{ h1 }}</h1>
+
+<section class="sec">
+  <h2 class="h2">運営者</h2>
+  <dl class="facts">
+    <div><dt>サイト名</dt><dd>{{ site_name }}（uchu.monster）</dd></div>
+    <div><dt>運営</dt><dd><a href="{{ company_url }}">株式会社TOE</a></dd></div>
+    <div><dt>代表取締役</dt><dd>小嶋 譲司</dd></div>
+    <div><dt>所在地</dt><dd>〒812-0012 福岡県福岡市博多区博多駅中央街5-3 2階（HAKATA LAB）</dd></div>
+    <div><dt>事業</dt><dd>Web制作・AI開発</dd></div>
+  </dl>
+</section>
+
+<section class="sec">
+  <h2 class="h2">載せていること</h2>
+  <ul>
+    <li><strong>ロケットの打ち上げ予定：</strong>世界の予定は The Space Devs の Launch Library 2 を3時間ごとに取り込み、日本時間に直しています。日本の打ち上げは、打ち上げを行う会社（三菱重工業・スペースワンなど）と政府機関（JAXA・内閣府など）の発表で日時を確かめてから載せます。</li>
+    <li><strong>打ち上げの見学：</strong>射場のある町（南種子町・肝付町・串本町・那智勝浦町）と打ち上げ事業者の公式ページで確かめたことだけを書いています。確かめられないこと（料金がまだ出ていない、など）は「出ていない」と書きます。</li>
+    <li><strong>入札・公募：</strong>JAXA の契約・調達情報と、中小企業庁の官公需情報ポータルサイトから集めています。</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2 class="h2">確かめ方と更新</h2>
+  <ul>
+    <li>ページごとに、出典と確認した日を載せています。</li>
+    <li>公式の発表と、取り込んでいるデータが食い違うときは、公式の発表を優先し、食い違いがあることを書きます。</li>
+    <li>延期などで日時が変わったときは、ページの「予定日時の記録」に残します。消して書き直すことはしません。</li>
+    <li>文章を AI に大量に書かせることはしていません。</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2 class="h2">誤りを見つけたら</h2>
+  <p>内容の誤りや、新しい公式発表に気づいたら、<a href="{{ company_url }}">株式会社TOE</a> の問い合わせ窓口から知らせてください。確かめて直し、直した日をページに書きます。</p>
+</section>
+{% endblock %}

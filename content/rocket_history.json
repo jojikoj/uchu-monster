@@ -1,0 +1,363 @@
+{
+ "checked": "2026-11-29",
+ "_note": "過去の打ち上げ実績（JAXA・三菱重工業・スペースワンの公式ページで確認）。",
+ "rockets": {
+  "H3": [
+   {
+    "unit": "試験機1号機",
+    "date_jst": "2023-03-07",
+    "time_jst": "10:37:55",
+    "payload": "先進光学衛星「だいち3号」（ALOS-3）",
+    "result": "失敗",
+    "detail": "第2段エンジンが着火せず、指令破壊信号を送りました。搭載していた「だいち3号」は失われました（JAXA）。",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2023/03/20230307-2_j.html"
+    ]
+   },
+   {
+    "unit": "試験機2号機",
+    "date_jst": "2024-02-17",
+    "time_jst": "09:22:55",
+    "payload": "ロケット性能確認用ペイロード（VEP-4）、小型副衛星CE-SAT-IE・TIRSAT",
+    "result": "成功",
+    "detail": "H3として初の打上げ成功。約16分43秒後にCE-SAT-IEを分離",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2024/02/20240217-1_j.html"
+    ]
+   },
+   {
+    "unit": "3号機",
+    "date_jst": "2024-07-01",
+    "time_jst": "12:06:42",
+    "payload": "先進レーダ衛星「だいち4号」（ALOS-4）",
+    "result": "成功",
+    "detail": null,
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2024/07/20240701-1_j.html"
+    ]
+   },
+   {
+    "unit": "4号機",
+    "date_jst": "2024-11-04",
+    "time_jst": "15:48:00",
+    "payload": "Xバンド防衛通信衛星「きらめき3号」",
+    "result": "成功",
+    "detail": null,
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2024/11/20241104-1_j.html"
+    ]
+   },
+   {
+    "unit": "5号機",
+    "date_jst": "2025-02-02",
+    "time_jst": "17:30:00",
+    "payload": "準天頂衛星「みちびき6号機」",
+    "result": "成功",
+    "detail": null,
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2025/02/20250202-1_j.html"
+    ]
+   },
+   {
+    "unit": "7号機",
+    "date_jst": "2025-10-26",
+    "time_jst": "09:00:15",
+    "payload": "新型宇宙ステーション補給機1号機（HTV-X1）",
+    "result": "成功",
+    "detail": "約14分4秒後にHTV-X1を分離",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2025/10/20251026-1_j.html"
+    ]
+   },
+   {
+    "unit": "8号機",
+    "date_jst": "2025-12-22",
+    "time_jst": "10:51:30",
+    "payload": "準天頂衛星「みちびき5号機」",
+    "result": "失敗",
+    "detail": "第2段エンジンの2回目の燃焼が正常に立ち上がらずに早く止まり、予定の軌道に入れられませんでした。原因は2026年7月23日の調査・安全小委員会の報告書にまとめられています（JAXA）。",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2025/12/20251222-2_j.html",
+     "https://www.jaxa.jp/press/2026/07/20260723-1_j.html"
+    ]
+   },
+   {
+    "unit": "6号機（30形態試験機）",
+    "date_jst": "2026-06-12",
+    "time_jst": "09:53:59",
+    "payload": "ロケット性能確認用ペイロード（VEP-5）、小型副衛星6基（PETREL、STARS-X、BRO-22、VERTECS、HORN-L、HORN-R）",
+    "result": "成功",
+    "detail": "LE-9を3基、固体ブースターなしの30形態の初飛行。8号機失敗後の復帰飛行。号機番号は8号機より後の打上げ",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2026/06/20260612-1_j.html"
+    ]
+   },
+   {
+    "unit": "9号機",
+    "date_jst": "2026-08-11",
+    "time_jst": "04:23:31",
+    "payload": "準天頂衛星システム「みちびき7号機」",
+    "result": "成功",
+    "detail": "約29分4秒後に分離。打上げは延期を重ねた（2026-01-07、02-03に延期発表、08-03にも延期発表）",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2026/08/20260811-1_j.html"
+    ]
+   },
+   {
+    "unit": "10号機",
+    "date_jst": "2026-10-20",
+    "time_jst": "04:41:03",
+    "payload": "火星衛星探査機（MMX）",
+    "result": "成功",
+    "detail": "約1時間11分13秒後にMMXを分離し火星遷移軌道へ",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2026/10/20261020-1_j.html"
+    ]
+   }
+  ],
+  "H-IIA": [
+   {
+    "unit": "50号機（最終号機・ラストフライト）",
+    "date_jst": "2025-06-29",
+    "time_jst": "01:33:03",
+    "payload": "温室効果ガス・水循環観測技術衛星「いぶきGW」（GOSAT-GW）",
+    "result": "成功",
+    "detail": "JAXA特設サイトに「H-IIAロケット50号機（ラストフライト）」と表記",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/past-missions",
+     "https://fanfun.jaxa.jp/countdown/gosat-gw_h2af50/index.html"
+    ]
+   },
+   {
+    "unit": "49号機",
+    "date_jst": "2024-09-26",
+    "time_jst": "14:24:20",
+    "payload": "政府関連ミッション",
+    "result": "成功",
+    "detail": null,
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/past-missions"
+    ]
+   },
+   {
+    "unit": "48号機",
+    "date_jst": "2024-01-12",
+    "time_jst": "13:44:26",
+    "payload": "政府関連ミッション",
+    "result": "成功",
+    "detail": null,
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/past-missions"
+    ]
+   },
+   {
+    "unit": "47号機",
+    "date_jst": "2023-09-07",
+    "time_jst": "08:42:11",
+    "payload": "X線分光撮像衛星（XRISM）、小型月着陸実証機（SLIM）",
+    "result": "成功",
+    "detail": null,
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/past-missions"
+    ]
+   },
+   {
+    "unit": "46号機",
+    "date_jst": "2023-01-26",
+    "time_jst": "10:50:21",
+    "payload": "政府関連ミッション",
+    "result": "成功",
+    "detail": null,
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/past-missions"
+    ]
+   }
+  ],
+  "イプシロン": [
+   {
+    "unit": "試験機",
+    "date_jst": "2013-09-14",
+    "time_jst": null,
+    "payload": "惑星分光観測衛星「ひさき」（SPRINT-A）",
+    "result": "成功",
+    "detail": null,
+    "site": "内之浦宇宙空間観測所",
+    "sources": [
+     "https://www.jaxa.jp/projects/result_j.html"
+    ]
+   },
+   {
+    "unit": "2号機",
+    "date_jst": "2016-12-20",
+    "time_jst": null,
+    "payload": "ジオスペース探査衛星「あらせ」（ERG）",
+    "result": "成功",
+    "detail": null,
+    "site": "内之浦宇宙空間観測所",
+    "sources": [
+     "https://www.jaxa.jp/projects/result_j.html"
+    ]
+   },
+   {
+    "unit": "3号機",
+    "date_jst": "2018-01-18",
+    "time_jst": null,
+    "payload": "高性能小型レーダ衛星（ASNARO-2）",
+    "result": "成功",
+    "detail": null,
+    "site": "内之浦宇宙空間観測所",
+    "sources": [
+     "https://www.jaxa.jp/projects/result_j.html"
+    ]
+   },
+   {
+    "unit": "4号機",
+    "date_jst": "2019-01-18",
+    "time_jst": null,
+    "payload": "革新的衛星技術実証1号機",
+    "result": "成功",
+    "detail": null,
+    "site": "内之浦宇宙空間観測所",
+    "sources": [
+     "https://www.jaxa.jp/projects/result_j.html"
+    ]
+   },
+   {
+    "unit": "5号機",
+    "date_jst": "2021-11-09",
+    "time_jst": "09:55:16",
+    "payload": "革新的衛星技術実証2号機（RAISE-2ほか9基）",
+    "result": "成功",
+    "detail": null,
+    "site": "内之浦宇宙空間観測所",
+    "sources": [
+     "https://www.jaxa.jp/press/2021/11/20211109-1_j.html"
+    ]
+   },
+   {
+    "unit": "6号機",
+    "date_jst": "2022-10-12",
+    "time_jst": "09:50:43",
+    "payload": "革新的衛星技術実証3号機、QPS-SAR-3、QPS-SAR-4",
+    "result": "失敗",
+    "detail": "第2段と第3段を切り離す前に機体の姿勢が目標からずれ、予定の軌道に入れられないと判断して指令破壊信号を送りました（JAXA）。",
+    "site": "内之浦宇宙空間観測所",
+    "sources": [
+     "https://www.jaxa.jp/press/2022/10/20221012-2_j.html"
+    ]
+   }
+  ],
+  "イプシロンS_試験の経過": [
+   {
+    "unit": "第3段モータ（E-31）地上燃焼試験",
+    "date_jst": "2023-06",
+    "time_jst": null,
+    "payload": null,
+    "result": "正常終了（試験結果の公表）",
+    "detail": "2023-06-01実施通知・06-06結果",
+    "site": null,
+    "sources": [
+     "https://www.rocket.jaxa.jp/rocket/epsilon/firingtest.html"
+    ]
+   },
+   {
+    "unit": "第2段モータ（E-21）地上燃焼試験 1回目",
+    "date_jst": "2023-07-14",
+    "time_jst": "09:00点火",
+    "payload": null,
+    "result": "失敗（燃焼異常・爆発）",
+    "detail": "点火後約57秒で燃焼圧力約7.5MPaでモータが爆発。点火後20秒ごろから圧力が予測からずれ始めた。人的被害なし。JAXAの真空燃焼試験棟と設備が損壊",
+    "site": "能代ロケット実験場（秋田県）",
+    "sources": [
+     "https://www.jaxa.jp/press/2023/07/20230714-1_j.html",
+     "https://www.jaxa.jp/press/2023/07/20230717-1_j.html",
+     "https://www.rocket.jaxa.jp/rocket/epsilon/test/2023/230707.html"
+    ]
+   },
+   {
+    "unit": "第2段モータ（E-21）再地上燃焼試験",
+    "date_jst": "2024-11-26",
+    "time_jst": "08:30点火",
+    "payload": null,
+    "result": "失敗（燃焼異常・爆発）",
+    "detail": "点火後約49秒で燃焼異常。2023年に続く再度の事象としてJAXAは原因調査チームを11-26付で設置。人的被害・第三者被害なし",
+    "site": "種子島宇宙センター",
+    "sources": [
+     "https://www.jaxa.jp/press/2024/11/20241126-1_j.html",
+     "https://www.jaxa.jp/press/2024/11/20241127-1_j.html"
+    ]
+   },
+   {
+    "unit": "第2段モータ（M-35a）地上燃焼試験",
+    "date_jst": "2026-07-23",
+    "time_jst": "09:00点火",
+    "payload": null,
+    "result": "正常終了（速報値）",
+    "detail": "燃焼時間129.9秒（予測127.9）、最大推力355.3kN（予測358.2）、最大燃焼圧力5.4MPa（予測5.6）。データ分析は今後",
+    "site": "種子島宇宙センター 竹崎地上燃焼試験場",
+    "sources": [
+     "https://www.rocket.jaxa.jp/rocket/epsilon/test/2026/260723.html"
+    ]
+   }
+  ],
+  "カイロス": [
+   {
+    "unit": "初号機",
+    "date_jst": "2024-03-13",
+    "time_jst": "11:01:12（3/11公式発表の打上げ予定時刻。結果リリースに秒の記載なし）",
+    "payload": "内閣衛星情報センターの短期打上型小型衛星（内閣官房の2024-01-26発表）",
+    "result": "失敗（飛行中断）",
+    "detail": "飛行の途中で、飛行中断の措置がとられました（スペースワン）。",
+    "site": "スペースポート紀伊",
+    "sources": [
+     "https://www.space-one.co.jp/news/news_20240313_02.html",
+     "https://www.space-one.co.jp/news/news_20240311.html",
+     "https://www.cas.go.jp/jp/houdou/pdf/241026sate.pdf"
+    ]
+   },
+   {
+    "unit": "2号機",
+    "date_jst": "2024-12-18",
+    "time_jst": "11:00:00",
+    "payload": "スペースキューブ（Space Cubics）、台湾国家宇宙センター（TASA）、テラスペース「TATARA-1」、広尾学園関連の衛星ほか計5基（1基は非公開）",
+    "result": "失敗（飛行中断）",
+    "detail": "飛行の途中で、飛行中断の措置がとられました（スペースワン）。",
+    "site": "スペースポート紀伊",
+    "sources": [
+     "https://www.space-one.co.jp/news/news_20241218_02.html",
+     "https://www.space-one.co.jp/news/news_20241112.html"
+    ]
+   },
+   {
+    "unit": "3号機",
+    "date_jst": "2026-03-05",
+    "time_jst": "11:10:00",
+    "payload": "アークエッジ・スペース「AETS-1」、Space Cubics「SC-Sat1a」、テラスペースの衛星、広尾学園「HErO」の計4基（打上げ輸送サービス契約済みと2025-08-31に発表）",
+    "result": "失敗（飛行中断）",
+    "detail": "延期を重ねたあと3月5日に打ち上げましたが、飛行の途中で飛行中断の措置がとられました（スペースワン）。",
+    "site": "スペースポート紀伊",
+    "sources": [
+     "https://www.space-one.co.jp/news/news_20260305_02.html",
+     "https://www.space-one.co.jp/news/news_20250831.html",
+     "https://www.space-one.co.jp/news/news_20260304_02.html",
+     "https://www.space-one.co.jp/news/news_20251125_02.html"
+    ]
+   }
+  ]
+ }
+}

@@ -1,18 +1,16 @@
 {
  "launches": {
-  "checked_at": "2026-11-29T00:40:31+00:00",
+  "checked_at": "2026-11-28T23:53:28+00:00",
   "errors": [],
-  "last_success": "2026-11-29T00:40:31+00:00",
+  "last_success": "2026-11-28T23:53:28+00:00",
   "ok": true
  },
  "procurement": {
-  "added": 0,
-  "checked_at": "2026-11-29T00:40:31+00:00",
-  "errors": [
-   "jaxa koukai/jouhou.html: 0件（ページの作りが変わったおそれ）"
-  ],
-  "jaxa": 25,
+  "added": 5,
+  "checked_at": "2026-11-29T00:09:21+00:00",
+  "errors": [],
+  "jaxa": 30,
   "kkj": 41,
-  "ok": false
+  "ok": true
  }
 }

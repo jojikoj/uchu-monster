@@ -1,0 +1,42 @@
+{% macro status(label, cls) -%}<span class="st st-{{ cls }}">{{ label }}</span>{%- endmacro %}
+
+{% macro sources(list, checked) -%}
+<section class="sources" aria-labelledby="src-h">
+  <h2 id="src-h" class="h-small">出典（{{ checked | replace('-', '/') }} に確認）</h2>
+  <ul>{% for s in list %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a></li>{% endfor %}</ul>
+</section>
+{%- endmacro %}
+
+{% macro launch_table(items, show_country=True) -%}
+<div class="table-wrap">
+<table class="tbl launches stack">
+  <thead><tr><th scope="col">日時（日本時間）</th><th scope="col">ロケット・搭載物</th><th scope="col">射場</th><th scope="col">状態</th></tr></thead>
+  <tbody>
+  {% for x in items %}
+  <tr{% if x.is_japan %} class="jp"{% endif %}>
+    <td class="when" data-label="日時">{{ x.when }}</td>
+    <td data-label="ロケット"><span class="rk">{{ x.rocket_name }}</span><span class="pl">{{ x.mission_ja }}{% if x.mission_type_ja and x.mission_ja != '搭載物は未公表' %}（{{ x.mission_type_ja }}）{% endif %}</span><span class="pv">{{ x.provider_ja }}</span></td>
+    <td data-label="射場">{{ x.site_ja }}</td>
+    <td data-label="状態">{{ status(x.status_label, x.status_class) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{% macro next_card(p) -%}
+<article class="next-card">
+  <p class="eyebrow">次の日本の打ち上げ</p>
+  <h2 class="next-name"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h2>
+  <p class="next-when"><span class="d">{{ p.when_date }}</span> <span class="t">{{ p.when_time }}</span></p>
+  {% if p.ws %}<p class="countdown" data-start="{{ p.window_start }}">打ち上げまで あと{{ p.days_left }}日</p>{% endif %}
+  <dl class="facts">
+    <div><dt>場所</dt><dd>{{ p.site_detail }}</dd></div>
+    <div><dt>予備期間</dt><dd>{{ p.reserve }}</dd></div>
+    {% if p.payload %}<div><dt>搭載物</dt><dd>{{ p.payload[0].name }}</dd></div>{% endif %}
+    <div><dt>日時の状態</dt><dd>{{ status('確定（公式発表 ' ~ (p.announced | replace('-', '/')) ~ '）', 'go') }}</dd></div>
+  </dl>
+  <p class="card-links"><a href="{{ base }}/launches/{{ p.slug }}/">日時・見学・中継をくわしく</a>　<a href="{{ base }}/kengaku/{{ p.site }}/">見学ガイド</a></p>
+</article>
+{%- endmacro %}

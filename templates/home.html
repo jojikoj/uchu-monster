@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<h1 class="page-h1">{{ h1 }}</h1>
+<p class="lead">日本と世界のロケット打ち上げ予定を、日本時間でまとめています。日本の打ち上げは、打ち上げを行う会社・政府・地元の町の公式発表と照らしてから載せます。宇宙関連の仕事を探す会社向けに、JAXA などの入札・公募も毎日集めています。</p>
+
+{% if jnext %}
+<section class="sec" aria-label="次の日本の打ち上げ">
+  {{ m.next_card(jnext[0]) }}
+  {% if jnext | length > 1 %}
+  <h2 class="h2">そのあとの日本の打ち上げ</h2>
+  <ul class="plain-list">
+  {% for p in jnext[1:] %}<li><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a>　{{ p.when }}　{{ p.site_detail.split('（')[0] }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <p class="more"><a href="{{ base }}/launches/japan/">日本の打ち上げ予定と実績をすべて見る</a></p>
+</section>
+{% endif %}
+
+<section class="sec">
+  <h2 class="h2">今週の世界の打ち上げ（日本時間）</h2>
+  {% if this_week %}{{ m.launch_table(this_week) }}{% else %}<p>7日以内に日時が決まっている打ち上げはありません。</p>{% endif %}
+  <p class="more"><a href="{{ base }}/launches/">世界の打ち上げ予定をすべて見る</a></p>
+</section>
+
+<section class="sec">
+  <h2 class="h2">打ち上げを見に行く</h2>
+  <ul class="cards3">
+    <li><a class="mini-card" href="{{ base }}/kengaku/tanegashima/"><span class="mc-t">種子島（H3ロケット）</span><span class="mc-d">見学場4か所。11号機はコスモテック展望公園だけ抽選</span></a></li>
+    <li><a class="mini-card" href="{{ base }}/kengaku/kii/"><span class="mc-t">串本・那智勝浦（カイロス）</span><span class="mc-d">有料の打上げ応援会。4号機の入場券は12/11発売予定</span></a></li>
+    <li><a class="mini-card" href="{{ base }}/kengaku/#uchinoura"><span class="mc-t">内之浦（イプシロンS）</span><span class="mc-d">打ち上げ日・見学場とも未発表</span></a></li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2 class="h2">受付中の宇宙関連の公募</h2>
+  {% if proc.open %}
+  <ul class="plain-list proc-mini">
+  {% for r in proc.open[:6] %}<li><span class="dl">締切 {{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}</span> <a href="{{ r.url }}" rel="noopener">{{ r.name }}</a> <span class="org">{{ r.org }}・{{ r.method }}</span></li>{% endfor %}
+  </ul>
+  {% else %}
+  <p>いま締切が分かっていて受付中の JAXA の公募はありません。掲載から30日以内で締切を公告で確かめる必要がある案件は{{ proc.check | length }}件あります。</p>
+  {% endif %}
+  <p class="more"><a href="{{ base }}/nyusatsu/">宇宙関連の入札・公募をすべて見る（{{ proc.total }}件）</a></p>
+</section>
+
+<section class="sec">
+  <h2 class="h2">カレンダーに入れる</h2>
+  <p>日本の打ち上げ予定を、スマートフォンやパソコンのカレンダーに入れられます。このサイトの予定が変わると、カレンダーの予定も変わります（カレンダーのアプリが読み直したときに反映されます）。</p>
+  <p><a class="btn" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a>　<a href="{{ base }}/calendar/japan.ics">.ics ファイル</a></p>
+</section>
+
+<p class="updated">打ち上げのデータ：{{ data_label }} 取得（3時間ごとに更新）</p>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/countdown.js?v={{ asset_v }}" defer></script>{% endblock %}

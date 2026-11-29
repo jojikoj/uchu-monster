@@ -123,14 +123,13 @@ def parse_jaxa_list(html: str, page: str, method: str) -> list[dict]:
     # 選定結果の節より前だけを見る
     cut = html.find("選定結果の公告", html.find("<h2") + 1)
     seg = html[:cut] if cut > 0 else html
-    for row in re.findall(r"<tr>(.*?)</tr>", seg, re.S):
+    for row in re.findall(r"<tr>(.*?)(?=<tr>|</table>)", seg, re.S | re.I):
         d = wareki_to_iso(_clean(row))
-        a = re.search(r'href="([^"]+\.pdf)"[^>]*>(.*?)</a>', row, re.S)
-        if not d or not a:
+        links = [(h, _clean(t)) for h, t in re.findall(r'href="([^"]+\.pdf)"[^>]*>(.*?)</a>', row, re.S | re.I)]
+        links = [(h, t) for h, t in links if t and not t.startswith(("様式", "秘密保持"))]
+        if not d or not links:
             continue
-        name = _clean(a.group(2))
-        if not name or name in ("様式", "秘密保持約款", "秘密保持約款の同意書"):
-            continue
+        a_href, name = links[0]
         out.append({
             "source": "jaxa",
             "org": "宇宙航空研究開発機構（JAXA）",
@@ -139,7 +138,7 @@ def parse_jaxa_list(html: str, page: str, method: str) -> list[dict]:
             "method": method,
             "qualification": "",
             "name": name,
-            "url": urllib.parse.urljoin(urllib.parse.urljoin(config.JAXA_COMPE, page), a.group(1)),
+            "url": urllib.parse.urljoin(urllib.parse.urljoin(config.JAXA_COMPE, page), a_href),
         })
     return out
 
@@ -233,7 +232,7 @@ def main() -> int:
             items[iid] = it
         else:
             first = items[iid].get("first_seen")
-            keep = {k: v for k, v in items[iid].items() if k in ("deadline", "deadline_checked", "category")}
+            keep = {k: v for k, v in items[iid].items() if k in ("deadline", "deadline_time", "deadline_checked", "category")}
             items[iid] = {**it, **keep, "first_seen": first}
         items[iid]["id"] = iid
         items[iid]["last_seen"] = now
@@ -248,5 +247,66 @@ def main() -> int:
     return 0 if (got_jaxa or got_kkj) else 1
 
 
+
+# --- 締切の読み取り（JAXA の公告PDF）-------------------------------------
+# 推測で日付を出さない。「期限： 2026 年 11 月 26 日（木） 15 時」のように、
+# 「期限：」の直後に日付が来る書き方のときだけ読む（参加者確認公募の様式）。
+# それ以外は締切を null のままにし、画面では「公告で確認」と出す。
+_DEADLINE_RE = re.compile(
+    r"期限\s*[：:]\s*((?:20\d\d|令和\s*\d+)\s*年\s*\d+\s*月\s*\d+\s*日)\s*(?:[（(][^）)]{1,3}[）)])?\s*(\d{1,2})?\s*(?:時|:)?\s*(\d{1,2})?")
+
+
+def extract_deadline(text: str) -> tuple[str | None, str | None]:
+    t = re.sub(r"[ \t　]+", " ", text.translate(str.maketrans("０１２３４５６７８９：", "0123456789:")))
+    m = _DEADLINE_RE.search(t)
+    if not m:
+        return None, None
+    d = wareki_to_iso(m.group(1).replace(" ", ""))
+    if not d:
+        return None, None
+    hh = m.group(2)
+    tm = f"{int(hh):02d}:{int(m.group(3) or 0):02d}" if hh and int(hh) < 24 else None
+    return d, tm
+
+
+def fill_deadlines(items: dict, limit: int = 30) -> int:
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        print("WARN pypdf が無いので締切を読めません", file=sys.stderr)
+        return 0
+    import io
+    n = 0
+    for it in sorted(items.values(), key=lambda x: x.get("issued") or "", reverse=True):
+        if n >= limit:
+            break
+        if it.get("deadline_checked") or it.get("source") != "jaxa" or not str(it.get("url", "")).endswith(".pdf"):
+            continue
+        n += 1
+        try:
+            r = requests.get(it["url"], timeout=config.HTTP_TIMEOUT, headers={"User-Agent": config.USER_AGENT})
+            r.raise_for_status()
+            text = "".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(r.content)).pages[:6])
+            d, tm = extract_deadline(text)
+            it["deadline"] = d
+            it["deadline_time"] = tm
+            it["deadline_checked"] = True
+        except Exception as e:  # noqa: BLE001
+            print(f"  deadline FAIL {it['url']}: {e}", file=sys.stderr)
+        time.sleep(1)
+    return n
+
+
+def main_with_deadlines() -> int:
+    rc = main()
+    store = _load("procurement.json", {"items": {}})
+    n = fill_deadlines(store["items"])
+    if n:
+        _save("procurement.json", store)
+    found = sum(1 for i in store["items"].values() if i.get("deadline"))
+    print(f"deadlines: checked+={n} with_deadline={found}")
+    return rc
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main_with_deadlines())

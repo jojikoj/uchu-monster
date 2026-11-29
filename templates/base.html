@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta property="og:type" content="{{ 'website' if path == '' else 'article' }}">
+<meta property="og:site_name" content="{{ site_name }}">
+<meta property="og:title" content="{{ title }}">
+{% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{{ base }}/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ base }}/static/site.css?v={{ asset_v }}">
+<link rel="alternate" type="text/calendar" title="日本のロケット打ち上げ（カレンダー）" href="{{ base }}/calendar/japan.ics">
+{% for j in jsonld %}<script type="application/ld+json">{{ j | safe }}</script>
+{% endfor %}
+{% if ga_id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ ga_id }}');</script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ base }}/" aria-label="{{ site_name }} ホーム">{{ site_name }}</a>
+    <nav class="nav" aria-label="サイト内の主な場所">
+      <a href="{{ base }}/launches/"{% if path == 'launches/' %} aria-current="page"{% endif %}>打ち上げ予定</a>
+      <a href="{{ base }}/launches/japan/"{% if path.startswith('launches/') and path != 'launches/' %} aria-current="page"{% endif %}>日本の打ち上げ</a>
+      <a href="{{ base }}/kengaku/"{% if path.startswith('kengaku') %} aria-current="page"{% endif %}>見学</a>
+      <a href="{{ base }}/nyusatsu/"{% if path.startswith('nyusatsu') %} aria-current="page"{% endif %}>入札・公募</a>
+    </nav>
+  </div>
+</header>
+{% if crumbs %}
+<nav class="wrap crumbs" aria-label="現在地">
+  <ol>{% for n, u in crumbs %}<li>{% if not loop.last %}<a href="{{ base }}/{{ u }}">{{ n }}</a>{% else %}<span aria-current="page">{{ n }}</span>{% endif %}</li>{% endfor %}</ol>
+</nav>
+{% endif %}
+<main id="main" class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-name">{{ site_name }}</p>
+    <p>ロケットの打ち上げ予定（日本時間）と、宇宙関連の入札・公募をまとめるサイトです。</p>
+    <ul class="foot-links">
+      <li><a href="{{ base }}/launches/">ロケット打ち上げ予定</a></li>
+      <li><a href="{{ base }}/launches/japan/">日本の打ち上げ</a></li>
+      <li><a href="{{ base }}/kengaku/">打ち上げの見学</a></li>
+      <li><a href="{{ base }}/nyusatsu/">宇宙関連の入札・公募</a></li>
+      <li><a href="{{ base }}/about/">運営者と編集方針</a></li>
+    </ul>
+    <p class="foot-op">運営：<a href="{{ company_url }}">{{ company }}</a>（福岡市）</p>
+  </div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

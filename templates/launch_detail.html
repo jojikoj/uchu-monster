@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<h1 class="page-h1">{{ h1 }}</h1>
+{% if p.changed %}<p class="warn">{{ p.changed_note }}</p>{% endif %}
+
+<section class="summary" aria-label="打ち上げの要点">
+  <p class="sum-when"><span class="d">{{ p.when_date }}</span> <span class="t">{{ p.when_time }}</span><span class="tz">日本時間</span></p>
+  {% if p.ws and not p.past %}<p class="countdown" data-start="{{ p.window_start }}">打ち上げまで あと{{ p.days_left }}日</p>{% endif %}
+  <dl class="facts">
+    <div><dt>日時の状態</dt><dd>{{ m.status('確定', 'go') }} {{ p.provider }}が{{ p.announced | replace('-', '/') }}に発表</dd></div>
+    <div><dt>予備期間</dt><dd>{{ p.reserve }}</dd></div>
+    <div><dt>場所</dt><dd>{{ p.site_detail }}</dd></div>
+    <div><dt>搭載物</dt><dd>{% if p.payload %}{{ p.payload | map(attribute='name') | join('、') }}{% else %}{{ p.payload_note }}{% endif %}</dd></div>
+    <div><dt>打ち上げ</dt><dd>{{ p.provider }}</dd></div>
+  </dl>
+  {% if p.provider_note %}<p class="small">{{ p.provider_note }}</p>{% endif %}
+</section>
+
+{% if p.payload %}
+<section class="sec">
+  <h2 class="h2">載せるもの</h2>
+  {% for x in p.payload %}
+  <h3 class="h3">{{ x.name }}</h3>
+  <p>{{ x.desc }}{% if x.operator %}（運用：{{ x.operator }}）{% endif %}</p>
+  {% endfor %}
+  {% if p.config_note %}<p>{{ p.config_note }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if site %}
+<section class="sec">
+  <h2 class="h2">見学できる場所</h2>
+  <p>{{ site.lead }}</p>
+  <ul class="spot-list">
+  {% for s in site.spots %}<li><strong>{{ s.name }}</strong>{% if s.old %}（{{ s.old }}）{% endif %}：{{ s.entry }}。駐車場 {{ s.parking }}。</li>{% endfor %}
+  </ul>
+  {% if site.flight_rules %}
+  <h3 class="h3">{{ site.flight_rules.flight }}の見学の決まり</h3>
+  <ul>{% for t in site.flight_rules['items'] %}<li>{{ t }}</li>{% endfor %}</ul>
+  {% endif %}
+  <p class="more"><a href="{{ base }}/kengaku/{{ site.slug }}/">{{ site.name }}の見学ガイドをくわしく見る</a></p>
+</section>
+{% endif %}
+
+<section class="sec">
+  <h2 class="h2">中継</h2>
+  <p>{{ p.broadcast }}</p>
+</section>
+
+<section class="sec">
+  <h2 class="h2">延期・変更の知らせはどこに出るか</h2>
+  {% if p.announce_note %}<p>{{ p.announce_note }}</p>{% endif %}
+  <ul>{% for a in p.announce_where %}<li><a href="{{ a.url }}" rel="noopener">{{ a.title }}</a></li>{% endfor %}</ul>
+</section>
+
+<section class="sec">
+  <h2 class="h2">予定日時の記録</h2>
+  <p>{{ site_name }} は、打ち上げ予定のデータ（Launch Library 2）を毎日取り込み、日時や状態が変わった日を記録しています（2026年7月18日から）。延期があると、ここに行が増えます。</p>
+  {% if p.history %}
+  <div class="table-wrap">
+  <table class="tbl stack">
+    <thead><tr><th scope="col">記録した日</th><th scope="col">その時点の予定日時（日本時間）</th><th scope="col">状態</th></tr></thead>
+    <tbody>{% for h in p.history %}<tr><td data-label="記録した日">{{ h.seen }}</td><td data-label="予定日時">{{ h.when }}</td><td data-label="状態">{{ h.status }}</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>まだ記録がありません。</p>
+  {% endif %}
+</section>
+
+{% if rocket_hist %}
+<section class="sec">
+  <h2 class="h2">{{ p.rocket }}のこれまでの打ち上げ</h2>
+  <div class="table-wrap">
+  <table class="tbl hist stack">
+    <thead><tr><th scope="col">号機</th><th scope="col">日（日本時間）</th><th scope="col">搭載物</th><th scope="col">結果</th></tr></thead>
+    <tbody>
+    {% for r in rocket_hist | sort(attribute='date_jst', reverse=True) %}
+    <tr><td data-label="号機" class="unit">{{ r.unit }}</td><td data-label="日">{{ r.date_jst | replace('-', '/') }}</td><td data-label="搭載物">{{ r.payload }}</td><td data-label="結果">{% if '成功' in r.result %}{{ m.status(r.result, 'success') }}{% else %}{{ m.status(r.result, 'failure') }}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="more"><a href="{{ base }}/launches/japan/">日本のロケットの打ち上げ予定と実績</a></p>
+</section>
+{% endif %}
+
+{{ m.sources(p.sources, checked) }}
+<p><a class="btn" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a></p>
+<p class="updated">公式情報の確認：{{ checked | replace('-', '/') }}　／　データ取得：{{ data_label }}</p>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/countdown.js?v={{ asset_v }}" defer></script>{% endblock %}
