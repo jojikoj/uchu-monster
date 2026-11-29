@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2026-11-29",
-  "hash": "e1790833ee07edb44d8725c4928597094bd9dc7c"
+  "hash": "7a1b7ab29badeb62b9347c69376a7eb20e472ede"
  },
  "https://uchu.monster/about/": {
   "date": "2026-11-29",
@@ -21,7 +21,7 @@
  },
  "https://uchu.monster/launches/": {
   "date": "2026-11-29",
-  "hash": "bbe9888e8c3a4225708ae6d0eb283fe6a424bc3c"
+  "hash": "524e6307a22e00d37a8050a55bdf630bbeeb2c8a"
  },
  "https://uchu.monster/launches/h3-f11/": {
   "date": "2026-11-29",
@@ -37,6 +37,6 @@
  },
  "https://uchu.monster/nyusatsu/": {
   "date": "2026-11-29",
-  "hash": "9f90a5c9694d43f39c8d7aad123b1c18215504d2"
+  "hash": "4c217bc721ee09bd2e0a3687f558e393bb9bac56"
  }
 }
