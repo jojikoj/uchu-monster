@@ -27,7 +27,7 @@ SITE_DOMAIN = os.environ.get("SITE_DOMAIN", "uchu.monster")
 SITE_NAME = os.environ.get("SITE_NAME", "UCHU")
 
 # GA4 は新サイト専用のプロパティを作ってから入れる。空のあいだはタグを出さない。
-GA_MEASUREMENT_ID = os.environ.get("GA_MEASUREMENT_ID", "")
+GA_MEASUREMENT_ID = os.environ.get("GA_MEASUREMENT_ID", "G-9DVNJ6BMFE")  # 2026-11-29 mini で作成（プロパティ「UCHU（uchu.monster）」）
 # 検索エンジンの所有権確認用（値が来たら入れる。空なら出さない）
 GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "")
 BING_MSVALIDATE = os.environ.get("BING_MSVALIDATE", "718C5ECC89904D3E06AE85EA7FBA31D6")

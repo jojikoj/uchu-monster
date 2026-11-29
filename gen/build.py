@@ -341,7 +341,7 @@ class Site:
         html = self.env.get_template(tpl).render(
             site_name=config.SITE_NAME, base=config.SITE_BASE_URL, path=path, canonical=canonical,
             title=title, description=description, h1=h1, crumbs=crumbs,
-            jsonld=[json.dumps(x, ensure_ascii=False) for x in ld], ga_id=config.GA_MEASUREMENT_ID,
+            jsonld=[json.dumps(x, ensure_ascii=False) for x in ld], ga_id=(config.GA_MEASUREMENT_ID if config.SITE_BASE_URL == "https://" + config.SITE_DOMAIN else ""),
             gsv=config.GOOGLE_SITE_VERIFICATION if not path else "", bingv=config.BING_MSVALIDATE if not path else "",
             asset_v=self.asset_v, built=jst_date(self.now) + " " + jst_time(self.now),
             company=config.COMPANY_NAME, company_url=config.COMPANY_URL, **ctx)
