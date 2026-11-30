@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-11-29T17:53:47+00:00",
+ "generated_at": "2026-11-30T00:20:01+00:00",
  "items": [
   {
    "country": "CHN",
@@ -8,7 +8,7 @@
    "id": "13270554-4bdb-42ae-916f-1bb54492204f",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-6c_on_the_la_image_20240507065151.jpg",
    "info_urls": [],
-   "last_updated": "2026-11-29T04:42:13Z",
+   "last_updated": "2026-11-29T23:15:28Z",
    "location": "Taiyuan Satellite Launch Center, People's Republic of China",
    "mission": "4 satellites",
    "mission_description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD.",
@@ -44,7 +44,7 @@
      "url": "https://www.spacex.com/launches/ng25"
     }
    ],
-   "last_updated": "2026-11-29T16:53:21Z",
+   "last_updated": "2026-11-29T23:15:29Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
    "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -60,8 +60,8 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "In Flight",
-   "status_name": "Launch in Flight",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": true,
    "vid_urls": [
     {
@@ -111,7 +111,7 @@
      "url": "https://www.spacex.com/launches/ussf380"
     }
    ],
-   "last_updated": "2026-11-29T17:24:31Z",
+   "last_updated": "2026-11-29T23:41:26Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-380",
    "mission_description": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
@@ -3054,7 +3054,7 @@
      "url": "https://www.spacex.com/launches/ng25"
     }
    ],
-   "last_updated": "2026-11-29T16:53:21Z",
+   "last_updated": "2026-11-29T23:15:29Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
    "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -3070,8 +3070,8 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "In Flight",
-   "status_name": "Launch in Flight",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": false,
    "vid_urls": [
     {
@@ -3114,7 +3114,7 @@
    "id": "13270554-4bdb-42ae-916f-1bb54492204f",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-6c_on_the_la_image_20240507065151.jpg",
    "info_urls": [],
-   "last_updated": "2026-11-29T04:42:13Z",
+   "last_updated": "2026-11-29T23:15:28Z",
    "location": "Taiyuan Satellite Launch Center, People's Republic of China",
    "mission": "4 satellites",
    "mission_description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD.",
