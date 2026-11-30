@@ -1,36 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-11-30T00:20:01+00:00",
+ "generated_at": "2026-11-30T13:44:24+00:00",
  "items": [
-  {
-   "country": "CHN",
-   "fail_reason": "",
-   "id": "13270554-4bdb-42ae-916f-1bb54492204f",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-6c_on_the_la_image_20240507065151.jpg",
-   "info_urls": [],
-   "last_updated": "2026-11-29T23:15:28Z",
-   "location": "Taiyuan Satellite Launch Center, People's Republic of China",
-   "mission": "4 satellites",
-   "mission_description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD.",
-   "mission_type": "Earth Science",
-   "name": "Long March 6C | 4 satellites",
-   "net": "2026-11-29T03:53:00Z",
-   "net_precision": "Minute",
-   "orbit": "Sun-Synchronous Orbit",
-   "pad": "Launch Complex 16 CZ-6C Pad",
-   "pad_lat": "38.86913",
-   "pad_lon": "111.57956",
-   "provider": "China Aerospace Science and Technology Corporation",
-   "provider_country": "CHN",
-   "rocket": "Long March 6C",
-   "rocket_family": "Long March",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": true,
-   "vid_urls": [],
-   "window_end": "2026-11-29T04:15:00Z",
-   "window_start": "2026-11-29T03:46:00Z"
-  },
   {
    "country": "USA",
    "fail_reason": "",
@@ -111,7 +82,7 @@
      "url": "https://www.spacex.com/launches/ussf380"
     }
    ],
-   "last_updated": "2026-11-29T23:41:26Z",
+   "last_updated": "2026-11-30T06:50:16Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-380",
    "mission_description": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
@@ -127,27 +98,21 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": true,
    "vid_urls": [
     {
      "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - USSF-380 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+     "title": "SpaceX USSF-380",
      "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=xpfmP-4EGIw"
+     "url": "https://www.youtube.com/watch?v=6l2g2CgK1nM"
     },
     {
      "source": "youtube.com",
      "title": "SpaceX Falcon 9 rocket launches U.S. Space Force satellites from Vandenberg, California",
      "type": "Unofficial Webcast",
      "url": "https://www.youtube.com/watch?v=IwYSJ4ne7GM"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Launches Falcon 9 with USSF-380",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=CLULlErcxF4"
     },
     {
      "source": "x.com",
@@ -3040,6 +3005,90 @@
    "vid_urls": [],
    "window_end": "2027-06-30T00:00:00Z",
    "window_start": "2027-06-30T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "6ef4751b-ac96-450c-8072-ac1ef368d2ec",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/vulcan_image_20240107162928.jpeg",
+   "info_urls": [],
+   "last_updated": "2026-02-24T17:17:08Z",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "mission": "USSF-95",
+   "mission_description": "First satellite of a medium Earth orbit missile-warning and missile-tracking constellation.",
+   "mission_type": "Government/Top Secret",
+   "name": "Vulcan | USSF-95",
+   "net": "2027-06-30T00:00:00Z",
+   "net_precision": "Quarter 2",
+   "orbit": "Medium Earth Orbit",
+   "pad": "Space Launch Complex 41",
+   "pad_lat": "28.58341025",
+   "pad_lon": "-80.58303644",
+   "provider": "United Launch Alliance",
+   "provider_country": "USA",
+   "rocket": "Vulcan",
+   "rocket_family": "Vulcan",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2027-06-30T00:00:00Z",
+   "window_start": "2027-06-30T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/ussf380"
+    }
+   ],
+   "last_updated": "2026-11-30T06:50:16Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "USSF-380",
+   "mission_description": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
+   "mission_type": "Government/Top Secret",
+   "name": "Falcon 9 Block 5 | USSF-380",
+   "net": "2026-11-30T04:22:05Z",
+   "net_precision": "Second",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Success",
+   "status_name": "Launch Successful",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX USSF-380",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=6l2g2CgK1nM"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Falcon 9 rocket launches U.S. Space Force satellites from Vandenberg, California",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=IwYSJ4ne7GM"
+    },
+    {
+     "source": "x.com",
+     "title": "USSF-380 Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2ybQqgpAAEJmBB"
+    }
+   ],
+   "window_end": "2026-11-30T06:26:00Z",
+   "window_start": "2026-11-30T02:26:00Z"
   },
   {
    "country": "USA",
@@ -7599,61 +7648,6 @@
    ],
    "window_end": "2026-08-04T09:09:00Z",
    "window_start": "2026-08-04T08:44:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "e7e55b53-6f69-4c22-9fc5-df00df653a3f",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-17-52"
-    }
-   ],
-   "last_updated": "2026-09-12T22:12:16Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 17-52",
-   "mission_description": "A batch of 24 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 17-52",
-   "net": "2026-08-01T03:08:43Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Starlink Group 17-52",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=Z-d74RyN6rw"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket launches Starlink satellites from Vandenberg, California",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=PbmXfq39SJk"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/1AxRnnrObgzxl"
-    }
-   ],
-   "window_end": "2026-08-01T06:00:00Z",
-   "window_start": "2026-08-01T02:00:00Z"
   }
  ]
 }
