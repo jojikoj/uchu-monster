@@ -3,3 +3,4 @@ requests>=2.31
 markdown>=3.5
 pypdf>=4.0
 cryptography>=42
+pillow>=10.0

@@ -378,6 +378,29 @@ a.viewing-card:hover { border-color: rgba(47,95,224,.42); box-shadow: var(--sh-2
   color: var(--text-3); font-size: .78rem; font-family: var(--mono);
 }
 
+/* --- 写真 ------------------------------------------------------ */
+/* 比率は元のまま。枠に合わせるのは object-fit: cover のトリミングだけ（平体・長体にしない） */
+.card-media { position: relative; display: block; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-3); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
+.card:hover .card-media img, .viewing-card:hover .card-media img { transform: scale(1.04); }
+.credit {
+  position: absolute; right: 6px; bottom: 6px; max-width: calc(100% - 12px);
+  font-size: .62rem; line-height: 1.5; color: #fff; background: rgba(13,21,38,.58);
+  padding: 1px 7px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.credit a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.jp-card .card-media { aspect-ratio: 16 / 9; }
+/* 縦長の写真はロケット全体が入るように。左右の余りは写真の端の色（生成時に計算）で埋める */
+.card-media.is-tall img { object-fit: contain; }
+.viewing-card.has-media { padding: 0; overflow: hidden; }
+.viewing-body { padding: 18px 24px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.viewing-name a:hover { color: var(--accent); }
+.summary.has-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; max-width: 1100px; align-items: start; }
+.summary.has-media .card-media { border-radius: var(--r-md); aspect-ratio: 4 / 3; }
+.page-photo { position: relative; margin: 18px 0 0; max-width: 1100px; aspect-ratio: 21 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-3); box-shadow: var(--sh-1); }
+.page-photo img { width: 100%; height: 100%; object-fit: cover; }
+.page-photo .credit { font-size: .7rem; }
+
 /* --- レスポンシブ -------------------------------------------- */
 @media (max-width: 1000px) {
   .sidebar { transform: translateX(-100%); transition: transform .28s cubic-bezier(.2,.7,.3,1); box-shadow: var(--sh-3); width: 260px; }
@@ -413,6 +436,8 @@ a.viewing-card:hover { border-color: rgba(47,95,224,.42); box-shadow: var(--sh-2
   .facts > div { grid-template-columns: 6em 1fr; gap: 8px; }
   .def > div { grid-template-columns: 1fr; gap: 2px; }
   .summary { padding: 18px 18px; }
+  .summary.has-media { grid-template-columns: 1fr; gap: 16px; }
+  .page-photo { aspect-ratio: 16 / 10; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-brand { grid-column: auto; }
   /* 表の1行を縦に並べる（列が細くなって文字が縦に割れるのを防ぐ） */

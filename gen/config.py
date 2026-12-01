@@ -42,6 +42,9 @@ USER_AGENT = "Mozilla/5.0 (compatible; UchUchU-collector/2.0; +https://gtoe.info
 LL2_BASE = "https://ll.thespacedevs.com/2.2.0"
 LL2_UPCOMING = LL2_BASE + "/launch/upcoming/?limit=100&mode=detailed"
 LL2_PREVIOUS = LL2_BASE + "/launch/previous/?limit=100&mode=detailed"
+# 写真の撮影者・許諾（2.2.0 には無い）。2.3.0 の軽い一覧から id で突き合わせる
+LL2_IMG_UPCOMING = "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=100&mode=list"
+LL2_IMG_PREVIOUS = "https://ll.thespacedevs.com/2.3.0/launches/previous/?limit=100&mode=list"
 
 # 官公需情報ポータル（中小企業庁）。中間証明書を正しく送らないため、正しい鎖を同梱して検証する。
 KKJ_API = "https://www.kkj.go.jp/api/"

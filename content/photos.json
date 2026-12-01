@@ -1,0 +1,42 @@
+{
+ "checked": "2026-12-01",
+ "note": "Wikimedia Commons の写真。表示のたびに撮影者と許諾を出す（CC BY / CC BY-SA の条件）。",
+ "sites": {
+  "tanegashima": {
+   "src": "/static/img/sites/tanegashima.webp",
+   "w": 1200,
+   "h": 800,
+   "credit": "ウニウニ",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Osaki_Range.jpg",
+   "alt": "種子島宇宙センター。海沿いに発射場の建物と射点が並ぶ",
+   "pos": "50% 60%",
+   "caption": "種子島宇宙センター"
+  },
+  "uchinoura": {
+   "src": "/static/img/sites/uchinoura.webp",
+   "w": 1200,
+   "h": 900,
+   "credit": "Ippukucho",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:UchinouraSpaceCenterFromHoshigaoka.JPG",
+   "alt": "内之浦宇宙空間観測所。山の斜面に発射場とアンテナが並ぶ",
+   "pos": "50% 75%",
+   "caption": "内之浦宇宙空間観測所"
+  },
+  "kii": {
+   "src": "/static/img/sites/kii.webp",
+   "w": 1200,
+   "h": 675,
+   "credit": "NAKAJI",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wakayama-hashiguiiwa-xl.jpg",
+   "alt": "串本町の橋杭岩と海。スペースポート紀伊は同じ串本町の北東の山あいにある",
+   "pos": "50% 55%",
+   "caption": "串本町の橋杭岩"
+  }
+ }
+}

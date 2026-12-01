@@ -26,6 +26,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import config
+from .images import Images
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
 
 JST = config.JST
@@ -400,10 +401,20 @@ class Site:
             if p.get("ws") and not p["changed"] and x.get("upcoming"):
                 x["dt"], x["when"] = p["ws"], p["when"]
                 x["status_label"], x["status_class"] = "公式発表", "go"
+        # 写真（Launch Library 2 に登録されている、そのロケットの写真）。軽い WebP にして載せる
+        imgs = Images(d)
+        for x in launches:
+            x["img"] = imgs.get(x.get("image"))
+            x["img_credit"] = x.get("image_credit") or ""
+        for p in jpages:
+            x = p.get("ll2") or {}
+            p["img"], p["img_credit"] = x.get("img"), x.get("img_credit", "")
+        print(f"写真：新しく取り込んだ {imgs.new} 枚")
         jnext = [p for p in jpages if not p["past"]]
         jnext.sort(key=lambda p: p["ws"])
 
-        common = dict(data_label=data_label, checked=jp["checked"])
+        photos = load(config.CONTENT_DIR / "photos.json", {"sites": {}})["sites"]
+        common = dict(data_label=data_label, checked=jp["checked"], photos=photos)
 
         # トップ
         week_end = self.now + timedelta(days=7)

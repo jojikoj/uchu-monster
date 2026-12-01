@@ -97,6 +97,26 @@ def normalize(l: dict, upcoming: bool) -> dict:
     }
 
 
+def image_credits(prev_items: list[dict]) -> dict:
+    """写真の撮影者・許諾を launch id ごとに返す。取れなかった分は前回の値を使う。"""
+    out = {i["id"]: {k: i.get(k, "") for k in ("image_credit", "image_license", "image_license_url")}
+           for i in prev_items if i.get("id") and "image_credit" in i}
+    for url in (config.LL2_IMG_UPCOMING, config.LL2_IMG_PREVIOUS):
+        try:
+            data = _get(url)
+        except Exception as e:  # noqa: BLE001  写真の表記が取れなくても予定の収集は止めない
+            print(f"WARN image credits {e}", file=sys.stderr)
+            continue
+        for r in data.get("results", []):
+            im = r.get("image")
+            if r.get("id") and isinstance(im, dict):
+                lic = im.get("license") or {}
+                out[r["id"]] = {"image_credit": (im.get("credit") or "").strip(),
+                                "image_license": (lic.get("name") or "").strip(),
+                                "image_license_url": (lic.get("link") or "").strip()}
+    return out
+
+
 def record_history(history: dict, items: list[dict], seen_at: str) -> int:
     """予定日時・確度・状態が前回の記録から変わったものだけ追記する。追記した件数を返す。"""
     added = 0
@@ -139,6 +159,9 @@ def main() -> int:
     if fetched:
         items = sorted(up, key=lambda x: x.get("net") or "") + \
             sorted(past, key=lambda x: x.get("net") or "", reverse=True)
+        credits = image_credits(prev.get("items", []))
+        for it in items:
+            it.update(credits.get(it.get("id"), {}))
         _save("launches.json", {"generated_at": now, "count": len(items), "items": items})
 
         archive = _load("launch_archive.json", {})

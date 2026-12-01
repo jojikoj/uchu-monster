@@ -50,7 +50,7 @@
 <section class="block">
   {{ m.sec_head('JAPAN', '次の日本の打ち上げ', base ~ '/launches/japan/', '日本の打ち上げ予定と実績') }}
   <div class="grid grid-jp">
-  {% for p in jnext %}{{ m.jp_card(p, viewing) }}
+  {% for p in jnext %}{{ m.jp_card(p, viewing, eager=loop.first) }}
   {% endfor %}
   </div>
 </section>
@@ -71,9 +71,9 @@
 <section class="block{% if today %} block-tint{% endif %}">
   {{ m.sec_head('VIEWING', '打ち上げを見に行く', base ~ '/kengaku/', '見学ガイド') }}
   <div class="viewing-grid">
-    <a class="viewing-card" href="{{ base }}/kengaku/tanegashima/"><h3 class="viewing-name">種子島<span class="viewing-rocket">H3ロケット・鹿児島県南種子町</span></h3><p class="viewing-desc">見学場4か所。11号機はコスモテック展望公園だけ抽選</p><span class="viewing-links">種子島の見学ガイド →</span></a>
-    <a class="viewing-card" href="{{ base }}/kengaku/kii/"><h3 class="viewing-name">串本・那智勝浦<span class="viewing-rocket">カイロスロケット・和歌山県</span></h3><p class="viewing-desc">有料の打上げ応援会。4号機の入場券は12/11発売予定</p><span class="viewing-links">串本・那智勝浦の見学ガイド →</span></a>
-    <a class="viewing-card" href="{{ base }}/kengaku/#uchinoura"><h3 class="viewing-name">内之浦<span class="viewing-rocket">イプシロンSロケット・鹿児島県肝付町</span></h3><p class="viewing-desc">打ち上げ日・見学場とも未発表</p><span class="viewing-links">内之浦の見学の決まり →</span></a>
+    {% call m.site_card('tanegashima', viewing['tanegashima'], photos['tanegashima'], base ~ '/kengaku/tanegashima/', '種子島の見学ガイド') %}<p class="viewing-desc">見学場4か所。11号機はコスモテック展望公園だけ抽選</p>{% endcall %}
+    {% call m.site_card('kii', viewing['kii'], photos['kii'], base ~ '/kengaku/kii/', '串本・那智勝浦の見学ガイド') %}<p class="viewing-desc">有料の打上げ応援会。4号機の入場券は12/11発売予定</p>{% endcall %}
+    {% call m.site_card('uchinoura', viewing['uchinoura'], photos['uchinoura'], base ~ '/kengaku/#uchinoura', '内之浦の見学の決まり') %}<p class="viewing-desc">打ち上げ日・見学場とも未発表</p>{% endcall %}
   </div>
 </section>
 

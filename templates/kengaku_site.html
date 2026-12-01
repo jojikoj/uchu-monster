@@ -4,6 +4,7 @@
 {{ m.page_head(h1, s.lead) }}
 
 <div class="section">
+{{ m.site_photo(photos[s.slug], 'page-photo', eager=True) }}
 {% if nexts %}
 <div class="grid grid-jp" style="margin-top:18px">
 {% for p in nexts %}{{ m.jp_card(p, guide=False) }}

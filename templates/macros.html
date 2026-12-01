@@ -24,15 +24,26 @@
 </section>
 {%- endmacro %}
 
+{# 打ち上げの写真（Launch Library 2 に登録されている、同じ型のロケットの写真） #}
+{% macro launch_photo(img, credit, name, eager=False) -%}
+{% if img %}<div class="card-media{% if img.bg %} is-tall" style="background:{{ img.bg }}{% endif %}"><img src="{{ base }}{{ img.src }}" width="{{ img.w }}" height="{{ img.h }}" alt="{{ name }}（同じ型のロケットの写真）"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"><span class="credit">写真：{{ credit or 'Launch Library 2' }}</span></div>{% endif %}
+{%- endmacro %}
+
+{# 射場・見学の写真（Wikimedia Commons・撮影者と許諾を必ず出す） #}
+{% macro site_photo(ph, cls='card-media', eager=False) -%}
+{% if ph %}<figure class="{{ cls }}"><img src="{{ base }}{{ ph.src }}" width="{{ ph.w }}" height="{{ ph.h }}" alt="{{ ph.alt }}" style="object-position:{{ ph.pos }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"><figcaption class="credit">{{ ph.caption }}　写真：<a href="{{ ph.source_url }}" rel="noopener">{{ ph.credit }}</a>／<a href="{{ ph.license_url }}" rel="noopener license">{{ ph.license }}</a></figcaption></figure>{% endif %}
+{%- endmacro %}
+
 {# 世界の打ち上げ1件（旧サイトの打ち上げカード） #}
 {% macro launch_card(x) -%}
 <article class="card launch-card{% if x.is_japan %} is-jp{% endif %}">
+  {{ launch_photo(x.img, x.img_credit, x.rocket_name) }}
   <div class="card-body">
     <div class="card-meta">{{ status(x.status_label, x.status_class) }}{% if x.is_japan %}<span class="pill">日本</span>{% endif %}</div>
     <h3 class="card-title">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</h3>
     <div class="launch-net">
       <span class="net-abs">{{ x.when }}</span>
-      {% if x.upcoming and x.dated and not x.time_tbd and x.dt %}<span class="net-countdown" data-start="{{ x.dt.isoformat() }}" data-fmt="short"></span>{% endif %}
+      {% if x.upcoming and x.dated and not x.time_tbd and x.dt and x.status_class not in ('success', 'failure') %}<span class="net-countdown" data-start="{{ x.dt.isoformat() }}" data-fmt="short"></span>{% endif %}
     </div>
     <dl class="launch-specs">
       <dt>搭載物</dt><dd>{{ x.mission_ja }}{% if x.mission_type_ja and '未定' not in x.mission_ja and '未発表' not in x.mission_ja %} <span class="dim">（{{ x.mission_type_ja }}）</span>{% endif %}</dd>
@@ -52,8 +63,9 @@
 {%- endmacro %}
 
 {# 日本の号機1件（公式発表と照らした日時） #}
-{% macro jp_card(p, viewing=None, guide=True) -%}
+{% macro jp_card(p, viewing=None, guide=True, eager=False) -%}
 <article class="card jp-card is-jp">
+  {{ launch_photo(p.img, p.img_credit, p.name, eager) }}
   <div class="card-body">
     <div class="card-meta">{{ status(p.state_label, p.state_class) }}<span class="pill ghost">{{ p.site_detail.split('（')[0].split(' ')[0] }}</span></div>
     <h3 class="card-title"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h3>
@@ -113,4 +125,16 @@
 {% for r in rows %}{{ proc_row(r, show_deadline) }}
 {% endfor %}
 </div>
+{%- endmacro %}
+
+{# 見学の射場1か所（写真つきのカード） #}
+{% macro site_card(key, s, ph, href, link_label, hx='h3') -%}
+<article class="viewing-card has-media" id="{{ key }}">
+  {{ site_photo(ph) }}
+  <div class="viewing-body">
+    <{{ hx }} class="viewing-name">{% if href %}<a href="{{ href }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}<span class="viewing-rocket">{{ s.rockets }}・{{ s.town }}</span></{{ hx }}>
+    {{ caller() }}
+    {% if href %}<p class="viewing-links"><a href="{{ href }}">{{ link_label }} →</a></p>{% endif %}
+  </div>
+</article>
 {%- endmacro %}

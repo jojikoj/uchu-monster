@@ -7,7 +7,9 @@
 {% if p.changed %}<p class="warn" style="margin-top:18px">{{ p.changed_note }}</p>{% endif %}
 {% if p.launched %}<p class="note" style="margin-top:18px">{{ p.name }}は打ち上げられました。結果：{{ m.status(p.result_label, p.result_class) }}（Launch Library 2 の記録。公式の発表は下の出典で確かめてください）</p>{% endif %}
 
-<section class="summary" aria-label="打ち上げの要点">
+<section class="summary{% if p.img %} has-media{% endif %}" aria-label="打ち上げの要点">
+  {% if p.img %}{{ m.launch_photo(p.img, p.img_credit, p.rocket or p.name, eager=True) }}{% endif %}
+  <div class="sum-body">
   <div class="card-meta">{{ m.status(p.state_label, p.state_class) }}<span class="pill ghost">{{ p.site_detail.split('（')[0].split(' ')[0] }}</span></div>
   <p class="sum-when"><span class="d">{{ p.when_date }}</span> <span class="t nobr">{{ p.when_time }}</span><span class="tz">日本時間</span></p>
   {% if p.ws and not p.past %}<p class="countdown cd-pill" data-start="{{ p.window_start }}">打ち上げまで あと{{ p.days_left }}日</p>{% endif %}
@@ -19,6 +21,7 @@
     <dt>打ち上げ</dt><dd>{{ p.provider }}</dd>
   </dl>
   {% if p.provider_note %}<p class="small">{{ p.provider_note }}</p>{% endif %}
+  </div>
 </section>
 
 {% if p.payload %}
