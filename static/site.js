@@ -1,4 +1,4 @@
-/* UCHU — メニューの開閉と、打ち上げまでの残り時間（依存なし） */
+/* UCHU — メニュー、トップの写真、打ち上げまでの残り時間（依存なし） */
 (function () {
   "use strict";
 
@@ -17,6 +17,104 @@
       toggle.setAttribute("aria-expanded", "false");
     });
   }
+
+  // トップの写真。手動で送った後は、再生ボタンを押すまで止めておく。
+  function initPortalGallery(gallery) {
+    const slides = Array.from(gallery.querySelectorAll(".portal-hero-photo"));
+    const controls = gallery.querySelector("[data-slide-controls]");
+    const playButton = controls.querySelector("[data-slide-toggle]");
+    const status = gallery.querySelector("[data-slide-status]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const delay = 8000;
+    let current = 0;
+    let playing = !reducedMotion.matches;
+    let hovered = false;
+    let focused = false;
+    let timer;
+    let swipe;
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (playing && !hovered && !focused && !document.hidden) {
+        timer = window.setTimeout(function () { move(1, false); }, delay);
+      }
+    }
+
+    function setPlaying(value) {
+      playing = value;
+      playButton.setAttribute("aria-label", playing ? "写真の自動切り替えを止める" : "写真の自動切り替えを再開する");
+      playButton.firstElementChild.textContent = playing ? "Ⅱ" : "▶";
+      schedule();
+    }
+
+    function move(direction, manual) {
+      const previous = slides[current];
+      current = (current + direction + slides.length) % slides.length;
+      const next = slides[current];
+      previous.classList.remove("is-current");
+      previous.setAttribute("aria-hidden", "true");
+      previous.inert = true;
+      next.classList.add("is-current");
+      next.removeAttribute("aria-hidden");
+      next.inert = false;
+      if (manual) {
+        status.textContent = (current + 1) + " / " + slides.length + "　" + next.querySelector("img").alt;
+        setPlaying(false);
+      } else {
+        schedule();
+      }
+    }
+
+    playButton.addEventListener("click", function () {
+      if (!playing) focused = false;
+      setPlaying(!playing);
+    });
+    controls.querySelector("[data-slide-prev]").addEventListener("click", function () { move(-1, true); });
+    controls.querySelector("[data-slide-next]").addEventListener("click", function () { move(1, true); });
+    gallery.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
+        hovered = true;
+        schedule();
+      }
+    });
+    gallery.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "mouse") {
+        hovered = false;
+        schedule();
+      }
+    });
+    gallery.addEventListener("focusin", function () {
+      focused = true;
+      schedule();
+    });
+    gallery.addEventListener("focusout", function (event) {
+      focused = gallery.contains(event.relatedTarget);
+      schedule();
+    });
+    gallery.addEventListener("pointerdown", function (event) {
+      if (event.isPrimary && event.pointerType === "touch" && !event.target.closest("a, button")) {
+        swipe = { x: event.clientX, y: event.clientY };
+      }
+    });
+    gallery.addEventListener("pointercancel", function () { swipe = null; });
+    gallery.addEventListener("pointerup", function (event) {
+      if (!swipe || !event.isPrimary || event.pointerType !== "touch") return;
+      const dx = event.clientX - swipe.x;
+      const dy = event.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1, true);
+    });
+    document.addEventListener("visibilitychange", schedule);
+    reducedMotion.addEventListener("change", function () {
+      if (reducedMotion.matches) setPlaying(false);
+    });
+
+    controls.hidden = false;
+    setPlaying(playing);
+  }
+
+  const gallery = document.querySelector("[data-portal-gallery]");
+  if (gallery) initPortalGallery(gallery);
 
   // 企業データベースの絞り込み（JavaScript が無くても一覧はそのまま出る）
   var cf = document.querySelector("[data-company-filter]");

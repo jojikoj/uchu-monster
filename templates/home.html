@@ -2,14 +2,38 @@
 {% import "macros.html" as m with context %}
 {% block main %}
 <section class="portal-hero" aria-labelledby="portal-title">
-  <figure class="portal-hero-photo">
-    <img src="{{ base }}/static/img/home-h3-1440.webp"
-         srcset="{{ base }}/static/img/home-h3-720.webp 720w, {{ base }}/static/img/home-h3-1440.webp 1440w"
-         sizes="(max-width: 640px) 100vw, (max-width: 1000px) 75vw, 65vw"
-         width="1440" height="810" alt="種子島宇宙センターから打ち上がるH3ロケット4号機"
-         fetchpriority="high" decoding="async">
-    <figcaption class="portal-hero-credit">H3 4号機／撮影：<a href="https://commons.wikimedia.org/wiki/File:2024.11.04_H3ロケット4号機きらめき３号打上げ.jpg">nvs-live.com</a>・<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span class="nobr">（トリミング）</span></figcaption>
-  </figure>
+  <div class="portal-gallery" data-portal-gallery role="group" aria-label="トップの写真">
+    <div class="portal-slide-controls" data-slide-controls hidden>
+      <button type="button" data-slide-toggle aria-label="写真の自動切り替えを止める"><span aria-hidden="true">Ⅱ</span></button>
+      <button type="button" data-slide-prev aria-label="前の写真"><span aria-hidden="true">‹</span></button>
+      <button type="button" data-slide-next aria-label="次の写真"><span aria-hidden="true">›</span></button>
+    </div>
+    <figure class="portal-hero-photo is-current">
+      <img src="{{ base }}/static/img/home-h3-1440.webp"
+           srcset="{{ base }}/static/img/home-h3-720.webp 720w, {{ base }}/static/img/home-h3-1440.webp 1440w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1000px) 75vw, 65vw"
+           width="1440" height="810" alt="種子島宇宙センターから打ち上がるH3ロケット4号機"
+           fetchpriority="high" decoding="async">
+      <figcaption class="portal-hero-credit">H3 4号機／撮影：<a href="https://commons.wikimedia.org/wiki/File:2024.11.04_H3ロケット4号機きらめき３号打上げ.jpg">nvs-live.com</a>・<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span class="nobr">（トリミング）</span></figcaption>
+    </figure>
+    <figure class="portal-hero-photo" aria-hidden="true" inert>
+      <img src="{{ base }}/static/img/home-h2a-1440.webp"
+           srcset="{{ base }}/static/img/home-h2a-720.webp 720w, {{ base }}/static/img/home-h2a-1440.webp 1440w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1000px) 75vw, 65vw"
+           width="1440" height="960" alt="青空の下で打ち上がるH-IIAロケット47号機"
+           fetchpriority="low" decoding="async">
+      <figcaption class="portal-hero-credit">H-IIA 47号機／撮影：<a href="https://commons.wikimedia.org/wiki/File:H-IIAロケット47号機打ち上げ.jpg">G4qg</a>・<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> <span class="nobr">（トリミング）</span></figcaption>
+    </figure>
+    <figure class="portal-hero-photo" aria-hidden="true" inert>
+      <img src="{{ base }}/static/img/sites/tanegashima.webp"
+           srcset="{{ base }}/static/img/home-tanegashima-720.webp 720w, {{ base }}/static/img/sites/tanegashima.webp 1200w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1000px) 75vw, 65vw"
+           width="1200" height="800" alt="海と緑に囲まれた種子島宇宙センターの大崎射場"
+           fetchpriority="low" decoding="async">
+      <figcaption class="portal-hero-credit">種子島宇宙センター／撮影：<a href="https://commons.wikimedia.org/wiki/File:Osaki_Range.jpg">ウニウニ</a>・<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> <span class="nobr">（トリミング）</span></figcaption>
+    </figure>
+    <span class="portal-slide-status" data-slide-status role="status"></span>
+  </div>
   <h1 class="portal-hero-title" id="portal-title">{{ h1 }}</h1>
   <nav class="portal-links" aria-label="UCHUの主要コンテンツ">
     <a href="{{ base }}/nyusatsu/">入札・公募 <span aria-hidden="true">→</span></a>
