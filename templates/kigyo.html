@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.page_head(h1 ~ '（' ~ comps | length ~ '社）', '日本の宇宙産業に関わる会社を、打ち上げ・衛星・部品と素材・地上設備・衛星データ・探査の6つの分野に分けて紹介しています。宇宙の仕事を取りたい会社と、取引先を探す会社のための一覧です。各社が宇宙で何をしているかは、各社の公式サイト・発表で確かめて書いています。') }}
+
+<div class="section">
+<section class="sec">
+  <h2 class="grp">分野から探す</h2>
+  <div class="cat-cards">
+  {% for c in cats if c.members %}{{ m.cat_card(c, c.members | length) }}
+  {% endfor %}
+  </div>
+</section>
+
+<section class="sec" data-company-filter>
+  <h2 class="grp">すべての会社（{{ comps | length }}社）</h2>
+  <div class="company-filter">
+    <input class="cf-input" type="search" placeholder="社名・製品・地域で探す（例：衛星、エンジン、福岡）" aria-label="会社を探す" data-cf-q>
+    <div class="cf-areas">
+      <button type="button" class="chip on" data-cf-cat="">すべて<span class="cf-n">{{ comps | length }}</span></button>
+      {% for c in cats if c.members %}<button type="button" class="chip" data-cf-cat="{{ c.id }}">{{ c.name }}<span class="cf-n">{{ c.members | length }}</span></button>{% endfor %}
+    </div>
+    <p class="cf-result" data-cf-result hidden data-hit="{n}社が見つかりました" data-none="見つかりませんでした。言葉を変えて探してください。"></p>
+  </div>
+  <div class="company-grid">
+  {% for x in comps %}{{ m.company_card(x, cat_name) }}
+  {% endfor %}
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="grp">この一覧について</h2>
+  <ul>
+    <li>各社の公式サイト・ニュースリリース・IR で確かめたことだけを書いています（{{ kchecked | replace('-', '/') }} に確認）。売上や社員数などの数字は載せていません。</li>
+    <li>事業の中身は変わることがあります。取引の前には、各社の公式サイトで最新の情報を確かめてください。</li>
+    <li>載っていない会社・内容の誤りは、<a href="https://gtoe.info/contact/">株式会社TOE の問い合わせ窓口</a>から知らせてください。確かめて載せます（掲載は無料です）。</li>
+    <li>分野の画像はイメージです（実在の会社・現場の写真ではありません）。</li>
+  </ul>
+</section>
+</div>
+{% endblock %}

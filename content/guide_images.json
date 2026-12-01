@@ -1,0 +1,52 @@
+{
+ "note": "参入ガイドの画像。kind=ai は 2026-07 に Flux で作ったイメージ（実在の人・会社ではない）。photo は実写（撮影者と許諾を表示）。none は文字の表紙（画像を作り直すまで）。",
+ "guides": {
+  "jaxa-nyusatsu": {
+   "kind": "ai"
+  },
+  "uchu-shien": {
+   "kind": "ai"
+  },
+  "uchu-buhin-hinshitsu": {
+   "kind": "ai"
+  },
+  "manufacturing-entry-guide": {
+   "kind": "ai"
+  },
+  "space-parts-materials": {
+   "kind": "ai"
+  },
+  "satellite-mass-production": {
+   "kind": "ai"
+  },
+  "space-market-structure": {
+   "kind": "ai"
+  },
+  "space-2026-overview": {
+   "kind": "ai"
+  },
+  "how-rockets-reach-orbit": {
+   "kind": "ai"
+  },
+  "orbital-services-debris": {
+   "kind": "photo",
+   "caption": "ハッブル宇宙望遠鏡を軌道上で修理する宇宙飛行士（2009年）",
+   "credit": "NASA Goddard Photo and Video",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hubble_Servicing_Mission_4-08_-_46170579672.jpg"
+  },
+  "space-entry-cost": {
+   "kind": "none"
+  },
+  "space-startup-approach": {
+   "kind": "none"
+  },
+  "space-order-cycle-cashflow": {
+   "kind": "none"
+  },
+  "japan-manufacturing-strengths": {
+   "kind": "none"
+  }
+ }
+}

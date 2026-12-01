@@ -346,7 +346,8 @@ class Site:
             jsonld=[json.dumps(x, ensure_ascii=False) for x in ld], ga_id=(config.GA_MEASUREMENT_ID if config.SITE_BASE_URL == "https://" + config.SITE_DOMAIN else ""),
             gsv=config.GOOGLE_SITE_VERIFICATION if not path else "", bingv=config.BING_MSVALIDATE if not path else "",
             asset_v=self.asset_v, built=jst_date(self.now) + " " + jst_time(self.now),
-            company=config.COMPANY_NAME, company_url=config.COMPANY_URL, **ctx)
+            company=config.COMPANY_NAME, company_url=config.COMPANY_URL,
+            has_kigyo=getattr(self, "has_kigyo", False), has_guides=getattr(self, "has_guides", False), **ctx)
         out = config.DIST_DIR / path / "index.html" if path else config.DIST_DIR / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -365,6 +366,8 @@ class Site:
     # ------------------------------------------------------------------
     def build(self) -> None:
         d = config.DIST_DIR
+        self.has_kigyo = bool(load(config.CONTENT_DIR / "companies.json", {"companies": []})["companies"])
+        self.has_guides = bool(list((config.CONTENT_DIR / "guides").glob("*.md")))
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True)
@@ -419,10 +422,10 @@ class Site:
         # トップ
         week_end = self.now + timedelta(days=7)
         this_week = [x for x in dated if x["dt"] <= week_end]
-        self.render("home.html", "", title=f"{config.SITE_NAME}｜ロケット打ち上げ予定（日本時間）と宇宙の入札・公募",
+        self.render("home.html", "", title=f"{config.SITE_NAME}｜宇宙産業ポータル（宇宙の入札・公募、宇宙企業データベース、ロケット打ち上げ予定）",
                     description=self.home_desc(jnext, dated),
-                    h1="ロケット打ち上げ予定（日本時間）と、宇宙の入札・公募",
-                    jnext=jnext, this_week=this_week[:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"],
+                    h1="宇宙関連の入札・公募、宇宙企業データベース、ロケット打ち上げ予定（日本時間）",
+                    jnext=jnext, this_week=this_week[:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"], kigyo=self._kigyo_home(), guides=self._guides(),
                     today=[x for x in dated if x.get("is_today")], results=results[:4],
                     today_date=jst_date(self.now),
                     jsonld=[self.ld_website(), self.ld_org()], **common)
@@ -487,10 +490,88 @@ class Site:
                     description=f"{config.SITE_NAME}（{config.SITE_DOMAIN}）は株式会社TOE（福岡市）が運営しています。載せている情報の出どころ、確かめ方、更新のしかた、誤りを見つけたときの連絡先。",
                     h1="運営者と編集方針", crumbs=[("ホーム", ""), ("運営者と編集方針", "about/")], **common)
 
+        # 宇宙企業データベース（各社の公式サイトで確かめた内容。content/companies.json）
+        kc = load(config.CONTENT_DIR / "kigyo_categories.json")["categories"]
+        kd = load(config.CONTENT_DIR / "companies.json", {"companies": [], "checked": ""})
+        comps = sorted(kd["companies"], key=lambda c: (c.get("name_en") or c["name"]).lower())
+        cat_name = {c["id"]: c["name"] for c in kc}
+        for c in kc:
+            c["members"] = [x for x in comps if c["id"] in x["categories"]]
+        if comps:
+            self.render("kigyo.html", "kigyo/",
+                        title=f"宇宙企業データベース｜日本の宇宙関連企業{len(comps)}社（ロケット・衛星・部品・データ）",
+                        description=(f"日本の宇宙産業に関わる{len(comps)}社を、打ち上げ・衛星・部品と素材・地上設備・衛星データ・探査の6分野に分けて紹介。"
+                                     "各社が宇宙で何をしているかを、公式サイトで確かめて書いています。取引先探しに。"),
+                        h1="宇宙企業データベース", crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/")],
+                        comps=comps, cats=kc, cat_name=cat_name, kchecked=kd.get("checked", ""), **common)
+            for c in kc:
+                if not c["members"]:
+                    continue
+                names = "・".join(x["name"] for x in c["members"][:4])
+                self.render("kigyo_cat.html", f"kigyo/{c['id']}/",
+                            title=f"宇宙の{c['name']}の企業一覧（{len(c['members'])}社）｜宇宙企業データベース",
+                            description=f"宇宙の{c['name']}に関わる日本の企業{len(c['members'])}社（{names}など）。各社が宇宙で何をしているか、主な製品と公式サイトを、公式の発表で確かめて載せています。",
+                            h1=f"{c['name']}の宇宙企業", crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/"), (c["name"], f"kigyo/{c['id']}/")],
+                            cat=c, cats=kc, cat_name=cat_name, kchecked=kd.get("checked", ""), **common)
+
+        # 参入ガイド（content/guides/*.md・公式の資料で確かめて書いたもの）
+        guides = self._guides()
+        if guides:
+            self.render("guide_index.html", "guide/",
+                        title="宇宙産業への参入ガイド｜JAXAの入札・国の支援制度・宇宙部品の品質",
+                        description="宇宙の仕事を取りたい会社のための手引き。JAXAの入札・公募への参加のしかた、宇宙の事業で使える国の支援制度、宇宙で使う部品に求められる品質と試験を、公式の資料で確かめてまとめています。",
+                        h1="宇宙産業への参入ガイド", crumbs=[("ホーム", ""), ("参入ガイド", "guide/")],
+                        guides=guides, **common)
+            for g in guides:
+                self.render("guide.html", f"guide/{g['slug']}/", title=g["title"], description=g["description"],
+                            h1=g["h1"], crumbs=[("ホーム", ""), ("参入ガイド", "guide/"), (g["h1"], f"guide/{g['slug']}/")],
+                            g=g, guides=guides,
+                            jsonld=[{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"],
+                                     "description": g["description"], "dateModified": g["checked"],
+                                     "author": {"@type": "Organization", "name": config.COMPANY_NAME, "url": config.COMPANY_URL},
+                                     "publisher": {"@type": "Organization", "name": config.SITE_NAME},
+                                     **({"image": f"{config.SITE_BASE_URL}/static/img/guides/{g['slug']}.webp"} if g["img"]["kind"] != "none" else {}),
+                                     "mainEntityOfPage": self.url(f"guide/{g['slug']}/")}],
+                            **common)
+
         self.write_ics(dated, jnext)
         self.write_extras()
         if not config.SITE_BASE_URL.startswith("http://localhost"):
             self.lm_path.write_text(json.dumps(self.lm, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+
+    def _guides(self) -> list[dict]:
+        import markdown as md_lib
+        out = []
+        for f in sorted((config.CONTENT_DIR / "guides").glob("*.md")):
+            text = f.read_text(encoding="utf-8")
+            m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, flags=re.S)
+            if not m:
+                continue
+            meta = {}
+            for line in m.group(1).splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+            body = m.group(2)
+            html = md_lib.markdown(body, extensions=["tables", "sane_lists", "toc"],
+                                   extension_configs={"toc": {"slugify": lambda v, sep: "s-" + hashlib.sha1(v.encode()).hexdigest()[:8]}})
+            heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html)
+            # 本文の外部リンクは別窓にしない・nofollow を付けない（出典は公式のため）
+            meta.update(body_html=html, heads=heads, order=int(meta.get("order", 50)),
+                        chars=len(re.sub(r"<[^>]+>|\s", "", html)))
+            out.append(meta)
+        imgs = load(config.CONTENT_DIR / "guide_images.json", {"guides": {}})["guides"]
+        for g in out:
+            g["img"] = imgs.get(g["slug"], {"kind": "none"})
+        out.sort(key=lambda g: (g["order"], g["slug"]))
+        return out
+
+    def _kigyo_home(self) -> dict:
+        kc = load(config.CONTENT_DIR / "kigyo_categories.json")["categories"]
+        kd = load(config.CONTENT_DIR / "companies.json", {"companies": []})
+        comps = sorted(kd["companies"], key=lambda c: (c.get("name_en") or c["name"]).lower())
+        cats = [dict(c, n=len([x for x in comps if c["id"] in x["categories"]])) for c in kc]
+        return {"total": len(comps), "cats": cats, "names": [x["name"] for x in comps]}
 
     # --- 説明文（検索結果に出る文。実データから作る） -----------------------
     def home_desc(self, jnext, dated) -> str:
@@ -498,7 +579,7 @@ class Site:
         if jnext:
             p = jnext[0]
             parts.append(f"次の日本の打ち上げは{p['name']}（{p['when']}、{p['site_detail'].split('（')[0]}）。")
-        parts.append(f"世界のロケット打ち上げ予定{len(dated)}件を日本時間で掲載。種子島・串本の見学ガイド、JAXAなどの宇宙関連の入札・公募も毎日更新。")
+        parts.append(f"JAXAなどの宇宙関連の入札・公募、日本の宇宙企業データベース、宇宙産業への参入ガイド、世界のロケット打ち上げ予定{len(dated)}件（日本時間）をまとめた宇宙産業ポータル。")
         return "".join(parts)
 
     def launches_desc(self, dated) -> str:

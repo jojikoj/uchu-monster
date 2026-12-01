@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.page_head(h1, '宇宙の仕事を取りたい会社のための手引きです。JAXA の入札・公募への参加のしかた、使える国の支援制度、宇宙で使う部品に求められる品質と試験を、公式の資料で確かめてまとめています。') }}
+<div class="section">
+<div class="guide-grid" style="margin-top:18px">
+{% for g in guides %}{{ m.guide_card(g, loop.index) }}
+{% endfor %}
+</div>
+</div>
+{% endblock %}

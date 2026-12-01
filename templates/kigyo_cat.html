@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.page_head(h1 ~ '（' ~ cat.members | length ~ '社）', cat.desc) }}
+
+<div class="section">
+<figure class="page-photo cat-photo"><img src="{{ base }}/static/img/cats/{{ cat.id }}.webp" width="800" height="450" alt="" fetchpriority="high" decoding="async"><figcaption class="credit">イメージ（実在の会社・現場の写真ではありません）</figcaption></figure>
+
+<section class="sec">
+  <h2 class="grp">{{ cat.name }}の会社</h2>
+  <div class="company-grid">
+  {% for x in cat.members %}{{ m.company_card(x, cat_name) }}
+  {% endfor %}
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="grp">ほかの分野</h2>
+  <div class="cat-cards">
+  {% for c in cats if c.members and c.id != cat.id %}{{ m.cat_card(c, c.members | length) }}
+  {% endfor %}
+  </div>
+  <p class="small" style="margin-top:16px">各社の公式サイト・発表で確かめた内容です（{{ kchecked | replace('-', '/') }} に確認）。取引の前には、各社の公式サイトで最新の情報を確かめてください。</p>
+</section>
+</div>
+{% endblock %}

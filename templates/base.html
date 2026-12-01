@@ -46,15 +46,17 @@ gtag('config','{{ ga_id }}');
     <a class="side-brand" href="{{ base }}/" aria-label="{{ site_name }} ホーム">
       <span class="side-mark">{{ mark }}</span>
       <span class="side-name">{{ site_name }}</span>
-      <span class="side-tag">ロケット打ち上げ予定と宇宙の入札</span>
+      <span class="side-tag">宇宙産業ポータル</span>
     </a>
     <a class="side-tagbtn" href="webcal://{{ base | replace('https://', '') | replace('http://', '') }}/calendar/japan.ics" title="日本の打ち上げ予定をカレンダーのアプリに追加">カレンダーに追加</a>
     <nav class="side-nav" aria-label="サイト内の主な場所">
       <a href="{{ base }}/" class="{{ 'on' if path == '' }}">ホーム</a>
+      {% if has_kigyo %}<a href="{{ base }}/kigyo/" class="{{ 'on' if path.startswith('kigyo') }}">企業データベース</a>{% endif %}
+      <a href="{{ base }}/nyusatsu/" class="{{ 'on' if path.startswith('nyusatsu') }}">入札・公募</a>
+      {% if has_guides %}<a href="{{ base }}/guide/" class="{{ 'on' if path.startswith('guide') }}">参入ガイド</a>{% endif %}
       <a href="{{ base }}/launches/" class="{{ 'on' if path == 'launches/' }}">打ち上げ予定</a>
       <a href="{{ base }}/launches/japan/" class="{{ 'on' if path.startswith('launches/') and path != 'launches/' }}">日本の打ち上げ</a>
-      <a href="{{ base }}/kengaku/" class="{{ 'on' if path.startswith('kengaku') }}">見学</a>
-      <a href="{{ base }}/nyusatsu/" class="{{ 'on' if path.startswith('nyusatsu') }}">入札・公募</a>
+      <a href="{{ base }}/kengaku/" class="{{ 'on' if path.startswith('kengaku') }}">打ち上げの見学</a>
       <a href="{{ base }}/about/" class="{{ 'on' if path.startswith('about') }}">運営者と編集方針</a>
     </nav>
     <p class="side-foot">運営：<a href="{{ company_url }}">{{ company }}</a>（福岡市）</p>
@@ -78,8 +80,8 @@ gtag('config','{{ ga_id }}');
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="side-name">{{ site_name }}</div>
-          <p class="footer-tagline">ロケットの打ち上げ予定（日本時間）と、宇宙関連の入札・公募</p>
-          <p class="footer-desc">日本の打ち上げは、打ち上げを行う会社・政府・地元の町の公式発表と照らしてから載せています。世界の予定と入札・公募は、公開データを3時間ごとに取り込んでいます。</p>
+          <p class="footer-tagline">宇宙産業ポータル</p>
+          <p class="footer-desc">宇宙関連の入札・公募、日本の宇宙企業、参入の手引き、ロケットの打ち上げ予定（日本時間）を一か所にまとめています。会社と制度は公式の発表で確かめ、打ち上げと入札は公開データを3時間ごとに取り込んでいます。</p>
         </div>
         <div class="footer-col">
           <h2>サイト内</h2>
@@ -87,6 +89,8 @@ gtag('config','{{ ga_id }}');
           <a href="{{ base }}/launches/japan/">日本の打ち上げ</a>
           <a href="{{ base }}/kengaku/">打ち上げの見学</a>
           <a href="{{ base }}/nyusatsu/">宇宙関連の入札・公募</a>
+          {% if has_kigyo %}<a href="{{ base }}/kigyo/">宇宙企業データベース</a>{% endif %}
+          {% if has_guides %}<a href="{{ base }}/guide/">宇宙産業への参入ガイド</a>{% endif %}
           <a href="{{ base }}/about/">運営者と編集方針</a>
         </div>
         <div class="footer-col">

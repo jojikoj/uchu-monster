@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.page_head(h1, g.lead) }}
+<div class="section">
+{% if g.img.kind != 'none' %}<figure class="page-photo guide-photo"><img src="{{ base }}/static/img/guides/{{ g.slug }}.webp" width="1024" height="576" alt="{{ g.img.caption or '' }}" fetchpriority="high" decoding="async"><figcaption class="credit">{% if g.img.kind == 'photo' %}{{ g.img.caption }}　写真：<a href="{{ g.img.source_url }}" rel="noopener">{{ g.img.credit }}</a>／<a href="{{ g.img.license_url }}" rel="noopener license">{{ g.img.license }}</a>{% else %}イメージ（AIで作った画像です）{% endif %}</figcaption></figure>{% endif %}
+<p class="guide-meta">公式の資料で確認：{{ g.checked | replace('-', '/') }}</p>
+{% if g.heads | length > 2 %}
+<nav class="toc" aria-label="このページの内容">
+  <p class="toc-h">このページの内容</p>
+  <ol>{% for id, t in g.heads if t != '出典' %}<li><a href="#{{ id }}">{{ t | safe }}</a></li>{% endfor %}</ol>
+</nav>
+{% endif %}
+<article class="prose">
+{{ g.body_html | safe }}
+</article>
+<section class="sec">
+  <h2 class="grp">ほかのガイド</h2>
+  <div class="guide-grid">
+  {% for x in guides if x.slug != g.slug %}{{ m.guide_card(x, loop.index) }}
+  {% endfor %}
+  </div>
+</section>
+</div>
+{% endblock %}

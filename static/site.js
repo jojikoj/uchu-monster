@@ -18,6 +18,39 @@
     });
   }
 
+  // 企業データベースの絞り込み（JavaScript が無くても一覧はそのまま出る）
+  var cf = document.querySelector("[data-company-filter]");
+  if (cf) {
+    var cards = Array.prototype.slice.call(cf.querySelectorAll(".company-card[data-text]"));
+    var qEl = cf.querySelector("[data-cf-q]");
+    var resEl = cf.querySelector("[data-cf-result]");
+    var btns = Array.prototype.slice.call(cf.querySelectorAll("[data-cf-cat]"));
+    var cat = "";
+    var apply = function () {
+      var q = (qEl && qEl.value || "").trim().toLowerCase();
+      var hit = 0;
+      cards.forEach(function (el) {
+        var okCat = !cat || (" " + el.getAttribute("data-cat") + " ").indexOf(" " + cat + " ") !== -1;
+        var okText = !q || (el.getAttribute("data-text") || "").indexOf(q) !== -1;
+        el.hidden = !(okCat && okText);
+        if (!el.hidden) hit++;
+      });
+      if (!resEl) return;
+      if (!q && !cat) { resEl.hidden = true; return; }
+      resEl.hidden = false;
+      resEl.textContent = hit ? resEl.getAttribute("data-hit").replace("{n}", hit) : resEl.getAttribute("data-none");
+    };
+    if (qEl) qEl.addEventListener("input", apply);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        cat = b.getAttribute("data-cf-cat") || "";
+        btns.forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        apply();
+      });
+    });
+  }
+
   // 残り時間。JavaScript が動かないときは、生成時の「あと○日」がそのまま出る（カードの小さい表示は出ない）。
   //   data-fmt="long"  … 打ち上げまで あと40日18時間
   //   data-fmt="short" … あと40日 18時間 03分（1日を切ったら あと 05:12:33）

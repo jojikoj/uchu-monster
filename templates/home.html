@@ -3,7 +3,7 @@
 {% block main %}
 <section class="home-intro">
   <h1 class="home-intro-title">{{ h1 | nobr }}</h1>
-  <p class="home-intro-lead">日本と世界のロケット打ち上げ予定を、日本時間でまとめています。日本の打ち上げは、打ち上げを行う会社・政府・地元の町の公式発表と照らしてから載せます。宇宙関連の仕事を探す会社向けに、JAXA などの入札・公募も毎日集めています。</p>
+  <p class="home-intro-lead">JAXA・省庁が出す宇宙関連の入札と公募を毎日集め、宇宙産業に関わる日本の企業を分野ごとに整理し、世界のロケット打ち上げ予定を日本時間で載せています。宇宙の仕事を取りたい会社と、取引先を探す会社のためのサイトです。</p>
 </section>
 
 {# 今日の宇宙：次の日本の打ち上げ・今日と今週の本数・最近の結果を1画面に（旧サイトの盤面と同じ形） #}
@@ -46,6 +46,40 @@
   </div>
 </section>
 
+<section class="block">
+  {{ m.sec_head('TENDERS', '受付中の宇宙関連の公募', base ~ '/nyusatsu/', '入札・公募をすべて見る（' ~ proc.total ~ '件）') }}
+  {% if proc.open %}
+  <p class="block-lead">締切が分かっていて、いま受け付けている JAXA などの公募です。</p>
+  {{ m.proc_rows(proc.open[:6], show_deadline=True) }}
+  {% else %}
+  <p class="block-lead">いま締切が分かっていて受付中の JAXA の公募はありません。掲載から30日以内で、締切を公告で確かめる必要がある案件は{{ proc.check | length }}件あります（新しい順）。</p>
+  {{ m.proc_rows(proc.check[:5]) }}
+  {% endif %}
+</section>
+
+{% if kigyo.total %}
+<section class="block">
+  {{ m.sec_head('DATABASE', '宇宙産業 企業データベース', base ~ '/kigyo/', 'すべての企業を見る') }}
+  <p class="block-lead">日本の宇宙産業に関わる{{ kigyo.total }}社を、事業の分野ごとに整理しています。各社が宇宙で何をしているかを、公式サイトで確かめて書いています。取引先探しにお使いください。</p>
+  <div class="cat-cards">
+  {% for c in kigyo.cats if c.n %}{{ m.cat_card(c, c.n) }}
+  {% endfor %}
+  </div>
+  <p class="name-chips">{% for n in kigyo.names[:18] %}<span class="chip">{{ n }}</span>{% endfor %}<a class="chip more" href="{{ base }}/kigyo/">すべての企業を見る →</a></p>
+</section>
+{% endif %}
+
+{% if guides %}
+<section class="block">
+  {{ m.sec_head('GUIDE', '宇宙産業 参入ガイド', base ~ '/guide/', 'すべて見る') }}
+  <p class="block-lead">「うちの技術は宇宙で使えるのか」「何から始めればいいのか」に、公式の資料で確かめて答える手引きです。</p>
+  <div class="guide-grid">
+  {% for g in guides[:6] %}{{ m.guide_card(g, loop.index) }}
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {% if jnext %}
 <section class="block">
   {{ m.sec_head('JAPAN', '次の日本の打ち上げ', base ~ '/launches/japan/', '日本の打ち上げ予定と実績') }}
@@ -57,18 +91,18 @@
 {% endif %}
 
 {% if today %}
-<section class="block block-tint">
+<section class="block">
   {{ m.sec_head('TODAY', '今日の打ち上げ（日本時間）', base ~ '/launches/', 'すべて見る') }}
   {{ m.launch_grid(today) }}
 </section>
 {% endif %}
 
-<section class="block{% if not today %} block-tint{% endif %}">
+<section class="block">
   {{ m.sec_head('LAUNCHES', '今週の世界の打ち上げ（日本時間）', base ~ '/launches/', '世界の打ち上げ予定をすべて見る') }}
   {% if this_week %}{{ m.launch_grid(this_week) }}{% else %}<p class="block-lead">7日以内に日時が決まっている打ち上げはありません。</p>{% endif %}
 </section>
 
-<section class="block{% if today %} block-tint{% endif %}">
+<section class="block">
   {{ m.sec_head('VIEWING', '打ち上げを見に行く', base ~ '/kengaku/', '見学ガイド') }}
   <div class="viewing-grid">
     {% call m.site_card('tanegashima', viewing['tanegashima'], photos['tanegashima'], base ~ '/kengaku/tanegashima/', '種子島の見学ガイド') %}<p class="viewing-desc">見学場4か所。11号機はコスモテック展望公園だけ抽選</p>{% endcall %}
@@ -77,18 +111,7 @@
   </div>
 </section>
 
-<section class="block{% if not today %} block-tint{% endif %}">
-  {{ m.sec_head('TENDERS', '受付中の宇宙関連の公募', base ~ '/nyusatsu/', '入札・公募をすべて見る（' ~ proc.total ~ '件）') }}
-  {% if proc.open %}
-  <p class="block-lead">締切が分かっていて、いま受け付けている JAXA などの公募です。</p>
-  {{ m.proc_rows(proc.open[:6], show_deadline=True) }}
-  {% else %}
-  <p class="block-lead">いま締切が分かっていて受付中の JAXA の公募はありません。掲載から30日以内で、締切を公告で確かめる必要がある案件は{{ proc.check | length }}件あります（新しい順）。</p>
-  {{ m.proc_rows(proc.check[:5]) }}
-  {% endif %}
-</section>
-
-<section class="block{% if today %} block-tint{% endif %}">
+<section class="block">
   {{ m.sec_head('CALENDAR', 'カレンダーに入れる') }}
   <p class="block-lead">日本の打ち上げ予定を、スマートフォンやパソコンのカレンダーに入れられます。このサイトの予定が変わると、カレンダーの予定も変わります（カレンダーのアプリが読み直したときに反映されます）。</p>
   <p class="ics-line"><a class="btn btn-primary" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a><a class="plain" href="{{ base }}/calendar/japan.ics">.ics ファイル</a></p>

@@ -138,3 +138,48 @@
   </div>
 </article>
 {%- endmacro %}
+
+{# 企業データベース：分野のカード（旧サイトの DATABASE と同じ形・画像はイメージ） #}
+{% macro cat_card(c, n) -%}
+<a class="cat-card" href="{{ base }}/kigyo/{{ c.id }}/">
+  <span class="cat-media"><img src="{{ base }}/static/img/cats/{{ c.id }}.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><span class="cat-n">{{ n }}</span><span class="credit">イメージ</span></span>
+  <span class="cat-name">{{ c.name }}</span>
+</a>
+{%- endmacro %}
+
+{# 企業データベース：1社のカード #}
+{% macro company_card(x, cat_name, hx='h3') -%}
+<article class="company-card" id="{{ x.id }}" data-cat="{{ x.categories | join(' ') }}" data-text="{{ (x.name ~ ' ' ~ (x.name_en or '') ~ ' ' ~ (x.hq or '') ~ ' ' ~ x.what ~ ' ' ~ (x.products | join(' '))) | lower }}">
+  <div class="company-head">
+    <{{ hx }} class="company-name">{{ x.name }}</{{ hx }}>
+    {% if x.name_en %}<span class="company-en">{{ x.name_en }}</span>{% endif %}
+  </div>
+  <div class="card-meta">
+    {% for c in x.categories %}<a class="pill{% if not loop.first %} ghost{% endif %}" href="{{ base }}/kigyo/{{ c }}/">{{ cat_name[c] }}</a>{% endfor %}
+  </div>
+  <p class="company-what">{{ x.what }}</p>
+  {% if x.products %}<ul class="company-products">{% for p in x.products %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+  <dl class="launch-specs company-facts">
+    {% if x.hq %}<dt>本社</dt><dd>{{ x.hq }}</dd>{% endif %}
+    {% if x.listed %}<dt>上場</dt><dd>{{ x.listed }}</dd>{% endif %}
+  </dl>
+  <p class="company-links"><a class="card-link" href="{{ x.url }}" rel="noopener">公式サイト →</a></p>
+</article>
+{%- endmacro %}
+
+{# 参入ガイドのカード（旧サイトの GUIDE と同じ形） #}
+{% macro guide_media(g, n, cls='guide-media', eager=False) -%}
+{% if g.img.kind == 'none' %}<span class="{{ cls }} type-cover"><span class="type-en">GUIDE</span><span class="type-t">{{ g.h1 }}</span><span class="guide-num">{{ '%02d' % n }}</span></span>
+{%- else %}<span class="{{ cls }}"><img src="{{ base }}/static/img/guides/{{ g.slug }}.webp" width="1024" height="576" alt="{{ g.img.caption or '' }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">{% if n %}<span class="guide-num">{{ '%02d' % n }}</span>{% endif %}<span class="credit">{% if g.img.kind == 'photo' %}写真：{{ g.img.credit }}／{{ g.img.license }}{% else %}イメージ{% endif %}</span></span>{% endif %}
+{%- endmacro %}
+
+{% macro guide_card(g, n) -%}
+<a class="card guide-card" href="{{ base }}/guide/{{ g.slug }}/">
+  {{ guide_media(g, n) }}
+  <span class="card-body">
+    <span class="card-title">{{ g.h1 }}</span>
+    <span class="guide-ex">{{ g.lead }}</span>
+    <span class="card-link">続きを読む →</span>
+  </span>
+</a>
+{%- endmacro %}
