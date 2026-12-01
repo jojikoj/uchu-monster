@@ -453,6 +453,17 @@
   ],
   "name": "Falcon 9 Block 5 | BlueBird 14-16 (Block 2 #9-11)"
  },
+ "11e5e716-ba29-4472-815b-0ebf4a126c6e": {
+  "changes": [
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Fiscal Year",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon Heavy | NROL-86"
+ },
  "12b9454b-d48b-4fd5-9c11-17c18f45dafe": {
   "changes": [
    {
@@ -1151,6 +1162,17 @@
    }
   ],
   "name": "Falcon 9 Block 5 | GPS III SV10"
+ },
+ "2cbdca30-7ede-47c3-bc09-61edc815dfb8": {
+  "changes": [
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "H3-22 | JSDF SDA satellite"
  },
  "2d0472b9-463d-49c8-afb1-7925e49a3368": {
   "changes": [
@@ -2146,6 +2168,12 @@
     "precision": "Minute",
     "seen": "2026-11-24T09:33:53.732582+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-03T20:16:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | NROL-132"
@@ -2613,6 +2641,17 @@
    }
   ],
   "name": "Falcon 9 Block 5 | Starlink Group 10-58"
+ },
+ "63b7d43c-2711-4191-aa1e-344f9339ff34": {
+  "changes": [
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Minotaur IV | EWS OD-1"
  },
  "649bf8ed-f2a6-4923-aaf0-6086ad0227f5": {
   "changes": [
@@ -3294,6 +3333,12 @@
     "precision": null,
     "seen": "2026-07-23T08:54:51.564335+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
    }
   ],
   "name": "HANBIT-Nano | InnoSat-0"
@@ -3418,6 +3463,17 @@
   ],
   "name": "SLS Block 1 | Artemis III"
  },
+ "846775f9-6a84-4a63-9077-660feffa4dab": {
+  "changes": [
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Vega-C | CSG-4"
+ },
  "84f8dd64-8146-45e1-b34c-7df662a59c65": {
   "changes": [
    {
@@ -3532,9 +3588,15 @@
     "precision": "Hour",
     "seen": "2026-11-24T09:33:53.732582+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-01T01:49:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "Success"
    }
   ],
-  "name": "Kinetica 1 | Unknown Payload"
+  "name": "Kinetica 1 | Tiangang Group 01"
  },
  "8b7e748c-6ed5-4681-a898-827b4a23b8d7": {
   "changes": [
@@ -4490,6 +4552,12 @@
     "precision": null,
     "seen": "2026-07-18T05:56:21.418868+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Quarter 2",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Vulcan VC4L | Dream Chaser CRS 2 Flight 1"
@@ -4533,6 +4601,12 @@
     "net": "2026-12-31T00:00:00Z",
     "precision": null,
     "seen": "2026-09-21T09:33:35.715360+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-01T05:15:15+00:00",
     "status": "TBD"
    }
   ],
@@ -4945,6 +5019,12 @@
     "precision": "Month",
     "seen": "2026-11-20T21:34:01.373569+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-06T15:44:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBC"
    }
   ],
   "name": "Falcon 9 Block 5 | OneWeb 21"
@@ -5566,6 +5646,17 @@
   ],
   "name": "Ariane 62 | Galileo L16 (FOC FM29 & FM30)"
  },
+ "c75c006e-43f7-4abd-9c48-2252c2284586": {
+  "changes": [
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Fiscal Year",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | USSF-149"
+ },
  "c7b7e18f-1b42-467e-a8ed-181fb58080e8": {
   "changes": [
    {
@@ -5641,6 +5732,12 @@
     "precision": "Year",
     "seen": "2026-11-27T21:35:00.774830+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-02-01T03:30:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "Go"
    }
   ],
   "name": "Epsilon S | Demo Flight"
@@ -6625,6 +6722,17 @@
   ],
   "name": "Falcon 9 Block 5 | Starlink Group 15-16"
  },
+ "e30e5e42-5612-4352-a99c-3168b75160e0": {
+  "changes": [
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | Dragon CRS-2 SpX-36"
+ },
  "e4316d4c-9eb8-4a18-9b0d-4307c3970ef6": {
   "changes": [
    {
@@ -7172,6 +7280,12 @@
     "net": "2026-12-31T00:00:00Z",
     "precision": "Year",
     "seen": "2026-08-15T09:33:05.971506+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-01T05:15:15+00:00",
     "status": "TBD"
    }
   ],
