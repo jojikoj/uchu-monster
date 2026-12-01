@@ -1,9 +1,22 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<section class="home-intro">
-  <h1 class="home-intro-title">{{ h1 | nobr }}</h1>
-  <p class="home-intro-lead">JAXA・省庁が出す宇宙関連の入札と公募を毎日集め、宇宙産業に関わる日本の企業を分野ごとに整理し、世界のロケット打ち上げ予定を日本時間で載せています。宇宙の仕事を取りたい会社と、取引先を探す会社のためのサイトです。</p>
+<section class="portal-hero" aria-labelledby="portal-title">
+  <figure class="portal-hero-photo">
+    <img src="{{ base }}/static/img/home-h3-1440.webp"
+         srcset="{{ base }}/static/img/home-h3-720.webp 720w, {{ base }}/static/img/home-h3-1440.webp 1440w"
+         sizes="(max-width: 640px) 100vw, (max-width: 1000px) 75vw, 65vw"
+         width="1440" height="810" alt="種子島宇宙センターから打ち上がるH3ロケット4号機"
+         fetchpriority="high" decoding="async">
+    <figcaption class="portal-hero-credit">H3 4号機／撮影：<a href="https://commons.wikimedia.org/wiki/File:2024.11.04_H3ロケット4号機きらめき３号打上げ.jpg">nvs-live.com</a>・<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span class="nobr">（トリミング）</span></figcaption>
+  </figure>
+  <h1 class="portal-hero-title" id="portal-title">{{ h1 }}</h1>
+  <nav class="portal-links" aria-label="UCHUの主要コンテンツ">
+    <a href="{{ base }}/nyusatsu/">入札・公募 <span aria-hidden="true">→</span></a>
+    {% if kigyo.total %}<a href="{{ base }}/kigyo/">企業データベース <span aria-hidden="true">→</span></a>{% endif %}
+    {% if guides %}<a href="{{ base }}/guide/">参入ガイド <span aria-hidden="true">→</span></a>{% endif %}
+    <a href="{{ base }}/launches/">打ち上げ予定 <span aria-hidden="true">→</span></a>
+  </nav>
 </section>
 
 {# 今日の宇宙：次の日本の打ち上げ・今日と今週の本数・最近の結果を1画面に（旧サイトの盤面と同じ形） #}

@@ -424,7 +424,7 @@ class Site:
         this_week = [x for x in dated if x["dt"] <= week_end]
         self.render("home.html", "", title=f"{config.SITE_NAME}｜宇宙産業ポータル（宇宙の入札・公募、宇宙企業データベース、ロケット打ち上げ予定）",
                     description=self.home_desc(jnext, dated),
-                    h1="宇宙関連の入札・公募、宇宙企業データベース、ロケット打ち上げ予定（日本時間）",
+                    h1="宇宙産業ポータル",
                     jnext=jnext, this_week=this_week[:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"], kigyo=self._kigyo_home(), guides=self._guides(),
                     today=[x for x in dated if x.get("is_today")], results=results[:4],
                     today_date=jst_date(self.now),

@@ -6,14 +6,33 @@
    "name": "三菱重工業",
    "name_en": "Mitsubishi Heavy Industries",
    "categories": [
-    "launch"
+    "launch",
+    "exploration",
+    "satellite"
    ],
-   "what": "打ち上げサービスでは、機体の製造から人工衛星との接続条件の調整、打ち上げまでを担当します。",
+   "what": "JAXAと共同で開発する日本の基幹ロケット「H3」を手がけ、衛星の打上げを契約から実施まで請け負っています。発射台などの射点設備やロケットエンジンのほか、ISSへ物資を運ぶ補給機HTV-Xも開発しています。",
    "products": [
     "H3ロケット",
-    "ロケットの打ち上げ輸送サービス"
+    "H-IIA/H-IIBロケット（2025年6月のH-IIA 50号機で退役）",
+    "新型宇宙ステーション補給機（HTV-X）",
+    "日本実験モジュール「きぼう」"
    ],
-   "url": "https://www.mhi.com/jp/business/products-services/space-defense#11006"
+   "url": "https://www.mhi.com/jp/business/products-services/space-defense",
+   "sources": [
+    {
+     "title": "三菱重工 打上げ製品ラインアップ（H3）",
+     "url": "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/launch-vehicles"
+    },
+    {
+     "title": "三菱重工 H-IIA/Bロケット 記念誌",
+     "url": "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/h-iia-b-rocket-commemorative-publication"
+    },
+    {
+     "title": "三菱重工 有人探査・宇宙ステーション関連",
+     "url": "https://www.mhi.com/jp/business/products-services/space-defense/manned-space-exploration-iss-equipment"
+    }
+   ],
+   "procurement_url": "https://www.mhi.com/jp/company/procurement"
   },
   {
    "id": "ihi-aerospace",
@@ -23,40 +42,79 @@
     "launch",
     "component"
    ],
-   "what": "国産ロケットの開発に携わり、宇宙輸送用の固体ロケットモーターや宇宙機用の推進系を開発・製造しています。",
+   "what": "固体燃料ロケットの開発・製造を担い、イプシロンロケットの機体システムを担当しています。H3ロケットの固体ブースタ開発にも参画しています。カイロスロケットの固体モータのケース・ノズルや、衛星の姿勢や軌道を保つ小型エンジン（スラスタ）も作っています。",
    "products": [
-    "イプシロンロケット",
-    "固体ロケットモーター"
+    "イプシロンロケット／イプシロンSロケット（実証機の7号機は2027年2月1日打上げ予定と発表）",
+    "H3ロケットの新型固体ブースタ（開発に参画）",
+    "カイロスロケットの固体モータケース・ノズル・キックステージ",
+    "衛星用姿勢制御スラスタ"
    ],
-   "url": "https://www.ihi.co.jp/ia/products/space/index.html"
+   "url": "https://www.ihi.co.jp/ia/products/space/index.html",
+   "sources": [
+    {
+     "title": "IHIエアロスペース 会社概要",
+     "url": "https://www.ihi.co.jp/ia/company/outline/index.html"
+    },
+    {
+     "title": "IHIエアロスペース ニュース（イプシロン7号機・カイロス4号機）",
+     "url": "https://www.ihi.co.jp/ia/news/index.html"
+    }
+   ]
   },
   {
    "id": "nec",
-   "name": "NEC",
+   "name": "NEC（日本電気）",
    "name_en": "NEC Corporation",
    "categories": [
     "satellite",
     "ground"
    ],
-   "what": "人工衛星の機体・搭載機器に加え、衛星を地上から運用するシステムを開発しています。地球観測衛星や宇宙科学ミッションに実績があります。",
+   "what": "人工衛星や探査機の開発と、衛星を動かす地上システムを手がけています。自社の標準衛星バス（衛星の共通の土台）「NEXTAR」で、地球観測衛星ASNARO-1・2を開発しました。小惑星探査機「はやぶさ」「はやぶさ2」の開発にも携わりました。",
    "products": [
-    "衛星システム",
-    "衛星の地上システム"
+    "標準衛星バス NEXTAR",
+    "地球観測衛星 ASNARO-1・ASNARO-2",
+    "ベトナム向け地球観測衛星 LOTUSat-1",
+    "地上システム GroundNEXTAR"
    ],
-   "url": "https://jpn.nec.com/solution/space/"
+   "url": "https://jpn.nec.com/solution/space/",
+   "sources": [
+    {
+     "title": "NEC 衛星システム（NEXTAR・ASNARO）",
+     "url": "https://jpn.nec.com/solution/space/system/index.html"
+    },
+    {
+     "title": "NEC 衛星・探査機等システム実績一覧",
+     "url": "https://jpn.nec.com/solution/space/system/heritage.html"
+    }
+   ]
   },
   {
    "id": "canon-electronics",
    "name": "キヤノン電子",
    "name_en": "Canon Electronics",
    "categories": [
-    "satellite"
+    "satellite",
+    "component",
+    "service"
    ],
-   "what": "カメラを搭載する超小型人工衛星を自社で開発しています。CE-SATシリーズで地球観測技術を実証してきました。",
+   "what": "自社で開発・製造した超小型衛星と、衛星用の望遠鏡やスタートラッカー（星を見て向きを測る装置）などの部品を販売しています。衛星で撮った画像データも扱っています。2024年2月には自社衛星CE-SAT-IEをH3ロケット試験機2号機で打ち上げました。",
    "products": [
-    "CE-SATシリーズ"
+    "超小型衛星 CE-SAT-IE",
+    "超小型衛星 CE-SAT-IIB（2026年7月に運用終了）",
+    "衛星搭載用望遠鏡",
+    "スタートラッカー・リアクションホイールなどの衛星部品"
    ],
-   "url": "https://www.canon-elec.co.jp/space/"
+   "url": "https://www.canon-elec.co.jp/space/",
+   "sources": [
+    {
+     "title": "キヤノン電子 超小型人工衛星CE-SAT-IIBの運用終了について（2026年9月10日）",
+     "url": "https://www.canon-elec.co.jp/news/post-7797/"
+    },
+    {
+     "title": "JPX 上場廃止等の決定（キヤノン電子、2026年3月19日）",
+     "url": "https://www.jpx.co.jp/listing/market-alerts/supervision/t13vrt000000pn34-att/t13vrt000000pn4j.pdf"
+    }
+   ]
   },
   {
    "id": "skyperfect-jsat",
@@ -66,40 +124,83 @@
     "ground",
     "service"
    ],
-   "what": "通信衛星を運用し、放送やデータ通信に対応する衛星回線を提供します。宇宙事業では衛星データを使うサービスも担います。",
+   "what": "静止軌道の通信衛星を持ち、災害対策や船・航空機向けの衛星通信回線を提供しています。北海道・茨城・沖縄の地上局で、他社の衛星を追跡・管制するサービスも始めました。地球観測衛星のデータを使う事業も進めています。",
    "products": [
-    "衛星通信",
-    "衛星回線を使う放送"
+    "JSAT Space Line（近地球追跡ネットワークサービス）",
+    "NASA「アルテミスⅡ」の宇宙船「Orion」からの信号受信・測定（2026年4月）",
+    "防衛省「衛星コンステレーションの整備・運営等事業」（2025年12月に6社とともに落札）"
    ],
-   "url": "https://www.skyperfectjsat.space/business/satellite"
+   "url": "https://www.skyperfectjsat.space/business/satellite",
+   "sources": [
+    {
+     "title": "スカパーＪＳＡＴ、NASA月探査計画「アルテミスⅡ」にて宇宙船「Orion」からの信号受信・測定に成功（2026年4月3日）",
+     "url": "https://www.skyperfectjsat.space/jp/news/20260403_1"
+    },
+    {
+     "title": "SKY Perfect JSAT Launches \"JSAT Space Line\"（2025年10月29日）",
+     "url": "https://www.skyperfectjsat.space/en/news/oFkJjWfp"
+    }
+   ]
   },
   {
    "id": "astroscale",
-   "name": "アストロスケール",
-   "name_en": "Astroscale",
+   "name": "アストロスケールホールディングス",
+   "name_en": "Astroscale Holdings",
    "categories": [
-    "exploration"
+    "exploration",
+    "satellite"
    ],
-   "what": "軌道上の人工衛星に近づく技術を開発し、衛星の点検や運用終了後の軌道離脱に取り組んでいます。",
+   "what": "宇宙ごみ（デブリ）の観測・除去や衛星の寿命延長など、軌道上で別の宇宙機に近づいて行うサービスを開発しています。2024年2月打ち上げの「ADRAS-J」で、JAXAの事業として使用済みロケットの上段に近づき撮影しました。",
    "products": [
-    "軌道上での点検",
-    "軌道離脱サービス"
+    "ADRAS-J（2024年2月打ち上げ・JAXA商業デブリ除去実証フェーズI）",
+    "ELSA-d（2021年3月打ち上げ）",
+    "ドッキングプレート（打ち上げ前に衛星へ付け、後で軌道上サービスを受けるための部品）"
    ],
-   "url": "https://www.astroscale.com/ja/solutions/remove"
+   "url": "https://www.astroscale.com/ja",
+   "sources": [
+    {
+     "title": "アストロスケール 会社概要",
+     "url": "https://www.astroscale.com/ja/company-overview"
+    },
+    {
+     "title": "アストロスケールについて（沿革）",
+     "url": "https://www.astroscale.com/ja/about"
+    },
+    {
+     "title": "ADRAS-J",
+     "url": "https://www.astroscale.com/ja/missions/adras-j"
+    }
+   ]
   },
   {
    "id": "interstellar",
    "name": "インターステラテクノロジズ",
    "name_en": "Interstellar Technologies",
    "categories": [
-    "launch"
+    "launch",
+    "satellite"
    ],
-   "what": "小型人工衛星の打ち上げに向けたZEROを開発しています。観測ロケットMOMOの開発・打ち上げにも取り組んできました。",
+   "what": "北海道大樹町を拠点に、小型衛星を打ち上げる2段式ロケット「ZERO」を開発しています。観測ロケット「MOMO」では宇宙空間に届いた実績があり、ロケットと組み合わせた通信衛星の事業にも取り組んでいます。",
    "products": [
-    "ZERO",
-    "MOMO"
+    "小型衛星打上げロケット ZERO（開発中）",
+    "観測ロケット MOMO（2019年に3号機が宇宙空間に到達）",
+    "通信衛星事業（宇宙戦略基金「高精度衛星編隊飛行技術」）"
    ],
-   "url": "https://www.istellartech.com/"
+   "url": "https://www.istellartech.com/",
+   "sources": [
+    {
+     "title": "インターステラテクノロジズ ABOUT（会社概要・打上げ実績）",
+     "url": "https://www.istellartech.com/about/"
+    },
+    {
+     "title": "インターステラテクノロジズ ZERO",
+     "url": "https://www.istellartech.com/launch/zero/"
+    },
+    {
+     "title": "人工衛星事業が宇宙戦略基金のステージゲート審査を通過（2026-03-17）",
+     "url": "https://www.istellartech.com/news/releases/11141"
+    }
+   ]
   },
   {
    "id": "axelspace",
@@ -109,12 +210,23 @@
     "satellite",
     "service"
    ],
-   "what": "地球を撮影する小型衛星を開発・運用し、AxelGlobeを通じて観測画像を提供します。",
+   "what": "小型衛星の設計・製造から打ち上げ、運用までをまとめて請け負う「AxelLiner」を提供しています。自社の地球観測衛星GRUSで撮った画像は「AxelGlobe」で販売しています。2026年11月には次世代衛星GRUS-3Aの検証画像を公開しました。",
    "products": [
-    "GRUSシリーズ",
-    "AxelGlobe"
+    "小型衛星ワンストップサービス AxelLiner",
+    "地球観測プラットフォーム AxelGlobe",
+    "地球観測衛星 GRUS・GRUS-3"
    ],
-   "url": "https://www.axelspace.com/ja/"
+   "url": "https://www.axelspace.com/ja/",
+   "sources": [
+    {
+     "title": "アクセルスペース GRUS-3Aの検証画像を公開（2026年11月27日）",
+     "url": "https://www.axelspace.com/ja/news/grus3a_image/"
+    },
+    {
+     "title": "アクセルスペースホールディングス 株式情報",
+     "url": "https://www.axelspacehd.com/ja/ir/stock/overview/"
+    }
+   ]
   },
   {
    "id": "qps",
@@ -124,12 +236,23 @@
     "satellite",
     "service"
    ],
-   "what": "小型の合成開口レーダー衛星QPS-SARを開発・運用しています。複数の衛星を用いる地球観測網の構築を進めています。",
+   "what": "小型SAR（電波で地表を撮る）衛星「QPS-SAR」を開発・運用し、夜や悪天候でも撮れる画像を提供しています。九州大学の小型衛星の技術をもとに、北部九州を中心とする企業と開発しています。2026年11月にQPS-SAR19号機・20号機の初画像を公開しました。",
    "products": [
-    "QPS-SAR",
-    "レーダー衛星画像"
+    "小型SAR衛星 QPS-SAR",
+    "QPS-SAR19号機「ヤマツミ-Ⅱ」",
+    "QPS-SAR20号機「ワダツミ-Ⅱ」"
    ],
-   "url": "https://i-qps.net/project#about"
+   "url": "https://i-qps.net/",
+   "sources": [
+    {
+     "title": "QPS研究所 会社概要",
+     "url": "https://i-qps.net/company/"
+    },
+    {
+     "title": "JPX 新規上場会社概要 QPSホールディングス",
+     "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt00000039nr-att/12QPSHoldings-Outline.pdf"
+    }
+   ]
   },
   {
    "id": "space-one",
@@ -138,54 +261,107 @@
    "categories": [
     "launch"
    ],
-   "what": "小型衛星の打ち上げサービスを提供するため、カイロスを開発し、和歌山県串本町のスペースポート紀伊を運用しています。",
+   "what": "固体燃料の小型ロケット「カイロス」を開発し、小型衛星の打上げサービスの事業化を進めています。和歌山県串本町に自社専用の射場「スペースポート紀伊」を建設しました。",
    "products": [
-    "カイロスロケット",
-    "スペースポート紀伊"
+    "カイロスロケット（4号機の打上げを2027年1月22日に予定と発表）",
+    "専用射場 スペースポート紀伊（和歌山県串本町）"
    ],
-   "url": "https://www.space-one.co.jp/vehicle/"
+   "url": "https://www.space-one.co.jp/",
+   "sources": [
+    {
+     "title": "スペースワン 会社概要",
+     "url": "https://www.space-one.co.jp/about/"
+    },
+    {
+     "title": "カイロスロケット4号機の打上げ予定について（2026-11-24）",
+     "url": "https://www.space-one.co.jp/news/news_20261124.html"
+    },
+    {
+     "title": "カイロスロケット3号機の打上げ結果について（2026-03-05）",
+     "url": "https://www.space-one.co.jp/news/news_20260305_02.html"
+    }
+   ]
   },
   {
    "id": "meisei",
    "name": "明星電気",
    "name_en": "Meisei Electric",
    "categories": [
-    "component",
-    "satellite"
+    "satellite",
+    "component"
    ],
-   "what": "観測した値を測る機器と送る機器を開発しています。衛星に搭載する観測機器や宇宙ミッション向けの製品を扱います。",
+   "what": "気象・防災の観測機器メーカーで、人工衛星や探査機に載せる観測機器・通信機器も作っています。火星衛星探査計画「MMX」では、望遠カメラや放射線モニタなど複数の観測機器の開発に加わりました。衛星のデータを地上へ送るXバンド送信機なども出しています。",
    "products": [
-    "衛星搭載機器",
-    "観測センサー"
+    "衛星搭載用Xバンド送信機 MTX-540X",
+    "小型衛星搭載用磁気トルカ（磁力で姿勢を変える装置）",
+    "衛星搭載用粒子エネルギスペクトロメータ",
+    "火星衛星探査計画「MMX」の観測機器（TENGOO・OROCHIなど）"
    ],
-   "url": "https://www.meisei.co.jp/products/products_category/space/satellite"
+   "url": "https://www.meisei.co.jp/products/products_category/space/satellite",
+   "sources": [
+    {
+     "title": "明星トピックス Vol.231（2026年11月）明星電気の技術が支える火星衛星探査計画「MMX」",
+     "url": "https://www.meisei.co.jp/wp-content/uploads/2026/11/MeiseiTopics_v231_20261103.pdf"
+    },
+    {
+     "title": "明星電気 会社概要",
+     "url": "https://www.meisei.co.jp/aboutus/outline/"
+    }
+   ]
   },
   {
    "id": "tamagawa-seiki",
    "name": "多摩川精機",
    "name_en": "Tamagawa Seiki",
    "categories": [
-    "component"
+    "component",
+    "satellite"
    ],
-   "what": "宇宙機の姿勢や可動部分を扱う機器を供給しています。火星衛星探査計画MMXの探査機には同社のアクチュエーターが搭載されました。",
+   "what": "モーターや角度センサの会社で、人工衛星や探査機に載せる駆動装置・センサを作っています。JAXAと共同開発した高精度角度検出器が国内の衛星に使われ、火星衛星探査機「MMX」には同社のアクチュエータ（動きを生む装置）が搭載されています。",
    "products": [
-    "宇宙向けアクチュエーター",
-    "姿勢制御関連機器"
+    "高精度角度検出器（JAXAと共同開発）",
+    "超小型衛星用リアクションホイール（姿勢を変える装置）",
+    "「きぼう」日本実験棟の結合機構用駆動装置",
+    "火星衛星探査機「MMX」のアクチュエータ"
    ],
-   "url": "https://www.tamagawa-seiki.co.jp/products/space/"
+   "url": "https://www.tamagawa-seiki.co.jp/products/space/",
+   "sources": [
+    {
+     "title": "多摩川精機 ニュース 2026年11月24日 火星衛星探査計画「MMX」の探査機に多摩川精機のアクチュエータ8台が搭載",
+     "url": "https://www.tamagawa-seiki.co.jp/news/2026/1482/"
+    },
+    {
+     "title": "多摩川精機 会社概要",
+     "url": "https://www.tamagawa-seiki.co.jp/company/about/"
+    }
+   ]
   },
   {
    "id": "furukawa",
    "name": "古河電気工業",
    "name_en": "Furukawa Electric",
    "categories": [
-    "component"
+    "component",
+    "satellite"
    ],
-   "what": "電線・光通信部品で培った技術を生かし、衛星向けのコンポーネントを扱っています。",
+   "what": "電線や光ファイバの会社で、小型衛星向けの部品を開発しています。ヒートパイプモジュール（熱を運んで逃がす部品）や通信機、搭載コンピュータをそろえています。東京大学と共同開発した実証衛星「ふなで」で宇宙での動作を確かめる計画で、打ち上げは2027年度上期に変更されました。",
    "products": [
-    "衛星向けコンポーネント"
+    "ヒートパイプモジュール",
+    "Sバンド送受信機",
+    "On-Board Computer（衛星の頭脳となる計算機）",
+    "実証実験衛星「ふなで」（東京大学と共同開発）"
    ],
-   "url": "https://www.furukawaelectric.com/product/aerospace/"
+   "url": "https://www.furukawa.co.jp/product/aerospace/",
+   "sources": [
+    {
+     "title": "古河電工 ニュースリリース 2025年11月5日 2026年に実証実験衛星「ふなで」打ち上げ",
+     "url": "https://www.furukawa.co.jp/release/2025/dev_20251105.html"
+    },
+    {
+     "title": "古河電工 お知らせ 2026年10月29日 実証実験衛星「ふなで」の打ち上げ時期変更について",
+     "url": "https://www.furukawaelectric.com/news/2026/update_20261029.html"
+    }
+   ]
   },
   {
    "id": "takasago",
@@ -194,24 +370,49 @@
    "categories": [
     "exploration"
    ],
-   "what": "月面で水から水素と酸素を作る実証を目指し、宇宙環境に対応する水電解装置の開発を進めています。",
+   "what": "空調設備の会社で、月で水を電気分解し水素と酸素をつくる「月面用水電解装置」を開発しました。ispaceの着陸船で2025年に月へ向かいましたが、着陸に至らず月面での実証はかないませんでした。",
    "products": [
-    "月面向け水電解装置"
+    "月面用水電解装置（HAKUTO-R ミッション2に搭載）",
+    "小型自律分散型環境センサー（TEAM SPACE LIFE・ISS「きぼう」で実証）"
    ],
-   "url": "https://www.tte-net.com/index.html"
+   "url": "https://www.tte-net.com/lab/activity/space/",
+   "sources": [
+    {
+     "title": "会社概要 | 高砂熱学工業",
+     "url": "https://www.tte-net.com/corporate/profile/"
+    },
+    {
+     "title": "よくある質問（証券コード）| 高砂熱学工業",
+     "url": "https://www.tte-net.com/ir/faq/"
+    }
+   ]
   },
   {
    "id": "pale-blue",
    "name": "Pale Blue",
    "name_en": "Pale Blue",
    "categories": [
+    "satellite",
     "component"
    ],
-   "what": "小型衛星が軌道上で移動するための推進系を開発・製造します。推進剤に水を用いる製品を展開しています。",
+   "what": "水を推進剤に使う、小型衛星用の推進機（エンジン）を開発・製造しています。JAXAの小型実証衛星4号機に載せた水イオンエンジンなどが、軌道上で推力を出したと2026年4月に発表しました。茨城県つくば市に量産に向けた拠点があります。",
    "products": [
-    "水を使う小型衛星用推進機"
+    "水イオンエンジン PBI",
+    "水蒸気式推進機 PBR-10／PBR-20／PBR-50",
+    "水ホールスラスタ",
+    "KIR-X（小型実証衛星4号機に搭載）"
    ],
-   "url": "https://pale-blue.co.jp/"
+   "url": "https://pale-blue.co.jp/jpn/",
+   "sources": [
+    {
+     "title": "Pale Blue、水イオンエンジン・水レジストジェットスラスタの軌道上作動に成功 JAXA小型実証衛星4号機に搭載（2026年4月21日）",
+     "url": "https://pale-blue.co.jp/jpn_news/1377/"
+    },
+    {
+     "title": "Pale Blue 会社概要",
+     "url": "https://pale-blue.co.jp/jpn/about"
+    }
+   ]
   },
   {
    "id": "tenchijin",
@@ -220,39 +421,78 @@
    "categories": [
     "service"
    ],
-   "what": "衛星データとAIを使い、土地を分析するサービスを提供します。水道管の漏水リスクの絞り込みにも衛星データを活用しています。",
+   "what": "衛星データとAIで土地や水道管の状態を評価するサービスを提供するJAXAベンチャーです。水道管の漏水リスクを地区ごとに示す「宇宙水道局」を水道事業者に提供しています。",
    "products": [
     "天地人コンパス",
-    "宇宙水道局"
+    "宇宙水道局",
+    "Tenchijin EO Market"
    ],
-   "url": "https://tenchijin.co.jp/"
+   "url": "https://tenchijin.co.jp/",
+   "sources": [
+    {
+     "title": "天地人 製品／サービス",
+     "url": "https://tenchijin.co.jp/ja/service/"
+    },
+    {
+     "title": "天地人 会社情報・会社概要",
+     "url": "https://tenchijin.co.jp/ja/about/"
+    }
+   ]
   },
   {
    "id": "arkedge",
-   "name": "ArkEdge Space",
+   "name": "アークエッジ・スペース",
    "name_en": "ArkEdge Space",
    "categories": [
-    "satellite"
+    "satellite",
+    "ground"
    ],
-   "what": "超小型衛星を開発し、衛星の用途として地球観測や通信、測位などのプロジェクトを進めています。",
+   "what": "6U（10×20×30cmほど）の超小型衛星を中心に、衛星の開発・製造と運用をしています。姿勢制御ユニットなどの衛星部品や、静岡県牧之原市の自社地上局も持っています。2026年9月に自社開発の衛星用コンピューターの軌道上実証に成功したと発表しました。",
    "products": [
-    "超小型衛星",
-    "衛星リモートセンシング"
+    "6U衛星シリーズ",
+    "6U級地球観測衛星 ONGLAISAT（共同開発）",
+    "ホステッドペイロード（相乗り搭載）サービス",
+    "牧之原地上局"
    ],
-   "url": "https://arkedgespace.com/our-satellites"
+   "url": "https://arkedgespace.com/",
+   "sources": [
+    {
+     "title": "アークエッジ・スペース 当社について",
+     "url": "https://arkedgespace.com/about-us"
+    },
+    {
+     "title": "アークエッジ・スペース 製品・サービス",
+     "url": "https://arkedgespace.com/products-services"
+    },
+    {
+     "title": "アークエッジ・スペース 自社開発オンボードコンピューターの軌道上実証に成功",
+     "url": "https://arkedgespace.com/news/2026-09-07_obc"
+    }
+   ]
   },
   {
    "id": "takaratomy",
    "name": "タカラトミー",
-   "name_en": "Takara Tomy",
+   "name_en": "TOMY Company",
    "categories": [
     "exploration"
    ],
-   "what": "玩具の小型・軽量な機構を作る知見を生かし、JAXA、ソニーグループ、同志社大学と変形型月面ロボットを共同開発しました。",
+   "what": "おもちゃメーカーで、JAXA・ソニーグループ・同志社大学と共同で超小型の変形型月面ロボット「SORA-Q」を開発しました。SORA-QはJAXAの月着陸実証機SLIMとともに月へ行き、2024年1月に月面でSLIMを撮影しました。",
    "products": [
-    "SORA-Q（LEV-2）"
+    "変形型月面ロボット「SORA-Q」（LEV-2）",
+    "SORA-Q Flagship Model"
    ],
-   "url": "https://www.takaratomy.co.jp/products/sora-q/"
+   "url": "https://www.takaratomy.co.jp/products/sora-q/",
+   "sources": [
+    {
+     "title": "会社概要｜タカラトミー",
+     "url": "https://www.takaratomy.co.jp/company/about.html"
+    },
+    {
+     "title": "タカラトミーの紹介（個人投資家向け）",
+     "url": "https://www.takaratomy.co.jp/ir/personal/overview.html"
+    }
+   ]
   },
   {
    "id": "shimizu",
@@ -260,14 +500,27 @@
    "name_en": "Shimizu Corporation",
    "categories": [
     "ground",
-    "exploration"
+    "exploration",
+    "service"
    ],
-   "what": "宇宙輸送の地上設備、衛星データ活用、月面開発などに取り組みます。出資先と協力して宇宙事業向けのインフラを開発しています。",
+   "what": "スペースワンの民間ロケット射場「スペースポート紀伊」の建設と運用に携わっています。金属3D積層でロケット用の大型タンクを作る技術開発も行っています。衛星測位を使った観測サービスや、月面開発の研究も進めています。",
    "products": [
-    "宇宙輸送インフラ",
-    "月面開発"
+    "スペースポート紀伊（建設・運用に参画）",
+    "QuartetS（衛星測位を使う高精度な動態観測サービス）",
+    "宇宙戦略基金「ロケット用大型構造物部品を対象とした金属3D積層に係る基盤技術開発」",
+    "月面インフレータブル居住モジュールの研究"
    ],
-   "url": "https://www.shimz.co.jp/space/"
+   "url": "https://www.shimz.co.jp/space/",
+   "sources": [
+    {
+     "title": "清水建設 IR よくあるご質問（上場・証券コード）",
+     "url": "https://www.shimz.co.jp/company/ir/faq/"
+    },
+    {
+     "title": "清水建設 コーポレート・ガバナンス報告書（JPX掲載・市場区分）",
+     "url": "https://www2.jpx.co.jp/disc/18030/100920260622576207.html"
+    }
+   ]
   },
   {
    "id": "yokogawa",
@@ -277,12 +530,19 @@
     "component",
     "ground"
    ],
-   "what": "ロケットの地上設備で使う計測・制御技術に加え、国際宇宙ステーションでの生命科学実験に使う機器などを扱います。",
+   "what": "工場向けの計測・制御技術を、宇宙分野にも広げています。ロケット推進薬の製造や打上げ設備向けにセンサーと制御システムを、開発向けに測定器を提供しています。ISSでは同社の共焦点スキャナ（細胞などを観察する装置）が稼働しています。",
    "products": [
-    "打ち上げ設備向け計測機器",
-    "共焦点スキャナー"
+    "共焦点スキャナ（ISSで稼働）",
+    "オシロスコープ・データロガーなどの測定器",
+    "推進薬製造・打上げ設備向けのセンサーと制御システム"
    ],
-   "url": "https://www.yokogawa.co.jp/industries/space/"
+   "url": "https://www.yokogawa.co.jp/industries/space/",
+   "sources": [
+    {
+     "title": "横河電機 基本情報・事業概要",
+     "url": "https://www.yokogawa.co.jp/about/yokogawa/company-overview/general-information/"
+    }
+   ]
   },
   {
    "id": "yukiseimitsu",
@@ -291,26 +551,52 @@
    "categories": [
     "component"
    ],
-   "what": "精密加工と機構設計を手がけ、宇宙用途で機器の向きを変えるジンバルの設計・製造事例を公開しています。",
+   "what": "精密な切削加工を得意とする部品メーカーで、宇宙機の機構の設計・製造も手がけています。宇宙ごみ除去の実証衛星ELSA-dでは、捕獲機構の設計・製造を担いました。「こうのとり」の小型回収カプセル用ノズルの加工も手がけています。",
    "products": [
-    "宇宙向けジンバル機構",
-    "精密切削加工"
+    "ELSA-d 捕獲機構（設計・製造）",
+    "こうのとり小型回収カプセル用ノズル（切削加工）",
+    "宇宙向け2軸ジンバル機構"
    ],
-   "url": "https://www.yukiseimitsu.co.jp/business/rd/case/gimbal-mechanism/"
+   "url": "https://www.yukiseimitsu.co.jp/business/rd/case/",
+   "sources": [
+    {
+     "title": "由紀精密 開発事例：ELSA-d 捕獲機構",
+     "url": "https://www.yukiseimitsu.co.jp/business/rd/case/elsa-d/"
+    },
+    {
+     "title": "由紀精密 加工事例：こうのとり小型回収カプセルノズル",
+     "url": "https://www.yukiseimitsu.co.jp/business/precision/case/kounotori-nozzle/"
+    },
+    {
+     "title": "由紀精密 会社概要",
+     "url": "https://www.yukiseimitsu.co.jp/company/"
+    }
+   ]
   },
   {
    "id": "cosmotec",
    "name": "コスモテック",
-   "name_en": "Cosmotec",
+   "name_en": "COSMOTEC",
    "categories": [
     "ground"
    ],
-   "what": "種子島宇宙センターなどで打ち上げ関連の設備や電力・給水設備を保全・運用し、射場での作業を支えます。",
+   "what": "種子島宇宙センターなどJAXAの施設で、ロケット打ち上げ設備や電力・空調などの保守と運用を担っています。ロケットに使う高圧ガス設備の管理や、射場での発射準備作業の支援も行います。エンジン燃焼試験や風洞試験の支援も手がけます。",
    "products": [
-    "宇宙センターの設備運用・保全",
-    "ロケット打ち上げ支援"
+    "JAXAの宇宙センター施設設備の保全・運用（種子島・筑波・角田ほか）",
+    "ロケット打ち上げ・燃焼試験用の高圧ガス設備の保守・運用",
+    "H3ロケットのLE-9エンジン燃焼試験などの試験支援"
    ],
-   "url": "https://www.cosmotec-hp.jp/service/space/"
+   "url": "https://www.cosmotec-hp.jp/service/space/",
+   "sources": [
+    {
+     "title": "コスモテック 会社概要",
+     "url": "https://www.cosmotec-hp.jp/company/outline/"
+    },
+    {
+     "title": "コスモテック 拠点情報（本社所在地）",
+     "url": "https://www.cosmotec-hp.jp/company/point/"
+    }
+   ]
   },
   {
    "id": "mitsubishi-electric",
@@ -320,13 +606,24 @@
     "satellite",
     "ground"
    ],
-   "what": "通信・放送、気象観測、測位に使う人工衛星や搭載機器を製造し、地上から衛星を追跡・管制する設備も手がけます。",
+   "what": "通信・放送、気象、地球観測、測位など多くの種類の人工衛星を開発・製造しています。商用通信衛星向けの標準衛星プラットフォーム「DS2000」を持ち、衛星を追う地上の管制局も手がけています。",
    "products": [
-    "気象衛星",
-    "衛星搭載機器",
-    "地上管制設備"
+    "準天頂衛星システム「みちびき」",
+    "静止気象衛星 ひまわり8号・9号",
+    "標準衛星プラットフォーム DS2000",
+    "火星衛星探査計画（MMX）探査機システム"
    ],
-   "url": "https://www.mitsubishielectric.co.jp/society/space/overview/index.html"
+   "url": "https://www.mitsubishielectric.co.jp/society/space/",
+   "sources": [
+    {
+     "title": "三菱電機 人工衛星",
+     "url": "https://www.mitsubishielectric.co.jp/society/space/satellite/"
+    },
+    {
+     "title": "三菱電機 株式情報",
+     "url": "https://www.mitsubishielectric.co.jp/investors/stock/info/"
+    }
+   ]
   },
   {
    "id": "kawasaki",
@@ -334,13 +631,27 @@
    "name_en": "Kawasaki Heavy Industries",
    "categories": [
     "launch",
-    "component"
+    "ground",
+    "exploration"
    ],
-   "what": "打ち上げ中に人工衛星を覆って守る衛星フェアリングを開発・製造しています。H-IIA、H-IIB、イプシロン向けの実績を公開しています。",
+   "what": "H3ロケットやイプシロンSロケットなどで、衛星を包んで守る先端部（フェアリング）を設計・製造しています。種子島宇宙センターの射点設備の開発・施工も手がけ、火星衛星探査計画MMXの機器も開発しています。",
    "products": [
-    "衛星フェアリング"
+    "H3ロケット 衛星フェアリング",
+    "H-IIA/H-IIB・イプシロンロケット 衛星フェアリング",
+    "種子島宇宙センターの射点設備（大型ロケット整備組立棟など）",
+    "火星衛星探査計画（MMX）のロボットアーム・サンプルリターンカプセル"
    ],
-   "url": "https://www.khi.co.jp/mobility/aero/space/h_2.html"
+   "url": "https://www.khi.co.jp/mobility/aero/space/",
+   "sources": [
+    {
+     "title": "川崎重工 ロケット射点設備",
+     "url": "https://www.khi.co.jp/mobility/aero/space/rocket.html"
+    },
+    {
+     "title": "川崎重工 会社概要",
+     "url": "https://www.khi.co.jp/corporate/outline.html"
+    }
+   ]
   },
   {
    "id": "ispace",
@@ -349,13 +660,27 @@
    "categories": [
     "exploration"
    ],
-   "what": "顧客の機器を月に運ぶ事業に向けて、月着陸船・ローバーの開発や、民間月面探査プログラムの運用に取り組んでいます。",
+   "what": "月面へ荷物を運ぶ着陸船（ランダー）を開発し、月への輸送サービスを手がけています。2022年と2025年に打ち上げた着陸船で月面着陸に挑みました。大型の着陸船「ULTRA」を使うミッション3は、2028年の打ち上げを予定しています。",
    "products": [
-    "月着陸船",
-    "月面輸送",
-    "HAKUTO-R"
+    "HAKUTO-R ミッション1（2022年12月打ち上げ）",
+    "HAKUTO-R ミッション2「RESILIENCE」ランダー（2025年1月打ち上げ）",
+    "ULTRAランダー（ミッション3で使用予定）"
    ],
-   "url": "https://www.ispace-inc.com/ja/hakuto-r-jp/"
+   "url": "https://www.ispace-inc.com/ja/home-jp/",
+   "sources": [
+    {
+     "title": "ispace 会社情報",
+     "url": "https://www.ispace-inc.com/ja/company-jp/"
+    },
+    {
+     "title": "ispace ミッション概要",
+     "url": "https://www.ispace-inc.com/ja/mission-overview-jp/"
+    },
+    {
+     "title": "ispace Mission 3（ULTRA lander・2028年予定）",
+     "url": "https://www.ispace-inc.com/mission-3/"
+    }
+   ]
   },
   {
    "id": "synspective",
@@ -370,21 +695,38 @@
     "小型SAR衛星StriX",
     "SAR画像"
    ],
-   "url": "https://www.synspective.com/jp/data/"
+   "url": "https://www.synspective.com/jp/data/synspective-sar-data/"
   },
   {
    "id": "shimadzu",
    "name": "島津製作所",
-   "name_en": "Shimadzu Corporation",
+   "name_en": "Shimadzu",
    "categories": [
-    "component"
+    "component",
+    "exploration"
    ],
-   "what": "航空機器に加えて、宇宙向け機器として推薬弁や注排弁を扱い、製品・技術の問い合わせ窓口を公開しています。",
+   "what": "分析機器のメーカーで、宇宙では観測機器の部品と探査用の測定装置を手がけています。惑星分光観測衛星「ひさき」の分光器には、光を波長ごとに分ける同社の回折格子が使われました。JAXAの宇宙戦略基金の研究で、月・火星探査向けの装置を開発しています。",
    "products": [
-    "宇宙向け推薬弁",
-    "注排弁"
+    "惑星分光観測衛星「ひさき」の回折格子",
+    "量子スピン磁力計（火星着陸探査機向けに開発中）",
+    "レゴリスTG-DTA（月面の水資源を調べる装置・開発中）"
    ],
-   "url": "https://www.shimadzu.co.jp/contact/products.html"
+   "url": "https://www.shimadzu.co.jp/",
+   "sources": [
+    {
+     "title": "島津製作所 Operation of Hisaki Spectroscopic Planet Observatory Satellite Ends（SHIMADZU TODAY 2025年6月5日）",
+     "url": "https://www.shimadzu.com/today/20250605-1.html"
+    },
+    {
+     "title": "島津製作所 プレスリリース 2026年7月21日 量子スピン磁力計の開発",
+     "url": "https://www.shimadzu.co.jp/news/2026/uyvpc7iv_ww24b31.html"
+    },
+    {
+     "title": "島津製作所 プレスリリース 2025年2月20日 レゴリスTG-DTAの開発",
+     "url": "https://www.shimadzu.co.jp/news/2025/h_td3a4k-6-6kx0k.html"
+    }
+   ],
+   "procurement_url": "https://www.shimadzu.co.jp/procurement/"
   },
   {
    "id": "toshiba",
@@ -393,37 +735,77 @@
    "categories": [
     "satellite"
    ],
-   "what": "衛星に搭載する通信機器を研究開発しています。小型の量子鍵配送用送受信システムを開発し、地上の光回線との連携を検討しています。",
+   "what": "衛星を使う量子暗号通信（QKD：盗み見できない暗号鍵の受け渡し）の研究開発をしています。2026年1月、衛星に載せるための小型で高速な送受信装置を開発したと発表しました。2027年度に低軌道衛星と地上局の間で実証する計画です。",
    "products": [
-    "衛星搭載用量子鍵配送システム"
+    "衛星搭載用QKD送受信システム（研究開発）"
    ],
-   "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2601-02.html"
+   "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2601-02.html",
+   "sources": [
+    {
+     "title": "東芝 基本データ",
+     "url": "https://www.global.toshiba/jp/outline/corporate/profile.html"
+    },
+    {
+     "title": "東芝 財務情報（上場廃止のお知らせ）",
+     "url": "https://www.global.toshiba/jp/ir/corporate.html"
+    }
+   ],
+   "procurement_url": "https://www.global.toshiba/jp/procurement/corporate/contact.html"
   },
   {
    "id": "nippon-avionics",
    "name": "日本アビオニクス",
    "name_en": "Nippon Avionics",
    "categories": [
-    "component"
+    "component",
+    "satellite"
    ],
-   "what": "耐環境性や信頼性が求められる電子機器を手がけ、宇宙空間で使う電子デバイスを開発・製造しています。",
+   "what": "電子部品の実装技術を持つ会社で、宇宙機器向けのハイブリッドIC（複数の部品を一つにまとめた電子回路）を作っています。JAXAの認定を受け、人工衛星やロケットの信頼性向上に役立ててきたとしています。宇宙用の小型電源部品も出しています。",
    "products": [
-    "宇宙用電子デバイス"
+    "ハイブリッドIC（JAXA認定）",
+    "宇宙用POL DC/DCコンバータ（電圧を変える電源部品・JAXA認定品）"
    ],
-   "url": "https://www.avio.co.jp/company/business/"
+   "url": "https://www.avio.co.jp/products/device/me/products.html",
+   "sources": [
+    {
+     "title": "日本アビオニクス ハイブリッドICへの取り組み",
+     "url": "https://www.avio.co.jp/products/device/me/hybrid-ic.html"
+    },
+    {
+     "title": "日本アビオニクス 本社案内図",
+     "url": "https://www.avio.co.jp/company/outline/office/head-office.html"
+    }
+   ]
   },
   {
    "id": "nikon",
    "name": "ニコン",
    "name_en": "Nikon",
    "categories": [
-    "component"
+    "component",
+    "satellite"
    ],
-   "what": "衛星間などの光通信に使う光学系を開発しています。人工衛星に搭載する光アンテナの設計・製造事例を公開しています。",
+   "what": "カメラや光学機器の会社で、宇宙では衛星用の望遠鏡やロケット部品の製造技術に取り組んでいます。アクセルスペースの地球観測衛星「GRUS-3」に、同社の望遠鏡が搭載されると発表しています。大型の金属3Dプリンターで、ロケット部品を早く安く作る技術も開発しています。",
    "products": [
-    "衛星搭載用光アンテナ"
+    "地球観測衛星「GRUS-3」向け望遠鏡",
+    "大型金属3Dプリンター（宇宙戦略基金でロケット部品の造形技術を開発）",
+    "国際宇宙ステーション向け生細胞観察装置（NEMO）"
    ],
-   "url": "https://www.nikon.com/company/technology/nrr/pdf/nrr_vol7_2025_e.pdf#page=35"
+   "url": "https://www.jp.nikon.com/company/",
+   "sources": [
+    {
+     "title": "ニコン ニュース 2026年5月19日 アクセルスペースの次世代地球観測衛星「GRUS-3」にニコンの望遠鏡が搭載",
+     "url": "https://www.jp.nikon.com/company/news/2026/0519_01/"
+    },
+    {
+     "title": "ニコン ニュース 2026年9月1日 宇宙戦略基金 共通環境整備費を活用した追加支援対象に選定",
+     "url": "https://www.jp.nikon.com/company/news/2026/0902_01/"
+    },
+    {
+     "title": "ニコン ニュース 2026年4月7日 生細胞観察装置が国際宇宙ステーションへ",
+     "url": "https://www.jp.nikon.com/company/news/2026/0407_02/"
+    }
+   ]
   },
   {
    "id": "hamamatsu",
@@ -432,11 +814,19 @@
    "categories": [
     "component"
    ],
-   "what": "光の検出に使う半導体センサーなどを製造します。天体観測用の広視野カメラに高感度CCDイメージセンサーが採用されています。",
+   "what": "光センサのメーカーで、探査機の観測装置に使うイメージセンサ（光を電気信号に変える部品）を作っています。小惑星探査機「はやぶさ」の近赤外線分光器と蛍光X線スペクトロメータ、「はやぶさ2」の近赤外線分光計に同社のセンサが採用されました。",
    "products": [
-    "天体観測向けCCDイメージセンサー"
+    "InGaAsイメージセンサ（はやぶさの近赤外線分光器）",
+    "CCDイメージセンサ（はやぶさの蛍光X線スペクトロメータ）",
+    "InAsイメージセンサ（はやぶさ2の近赤外線分光計）"
    ],
-   "url": "https://www.hamamatsu.com/jp/ja/why-hamamatsu.html"
+   "url": "https://www.hamamatsu.com/jp/ja/why-hamamatsu/exploring-asteroids.html",
+   "sources": [
+    {
+     "title": "浜松ホトニクス 会社概要",
+     "url": "https://www.hamamatsu.com/jp/ja/our-company/corporate-profile.html"
+    }
+   ]
   },
   {
    "id": "toray",
@@ -445,12 +835,22 @@
    "categories": [
     "component"
    ],
-   "what": "航空宇宙向けの炭素繊維材料を供給しており、ロケットの構造体や燃料タンクを宇宙分野での用途として示しています。",
+   "what": "炭素繊維「トレカ」のメーカーで、ロケットや人工衛星の構造に使う複合材料（繊維と樹脂を組み合わせた材料）を提供しています。ロケットの構造部品や極低温タンク、熱シールド、衛星の構造に使える材料をそろえています。",
    "products": [
-    "炭素繊維",
-    "ロケット向け複合材料"
+    "炭素繊維「トレカ」T1000G・T1100G",
+    "衛星・ロケット向け熱硬化性複合材料・熱可塑性プリプレグ"
    ],
-   "url": "https://www.toray.co.jp/ir/pdf/lib/lib_a666.pdf#page=13"
+   "url": "https://www.cf-composites.toray/ja/markets/mobility/space/launcher.html",
+   "sources": [
+    {
+     "title": "東レ 炭素繊維複合材料 マーケット 宇宙 衛星",
+     "url": "https://www.cf-composites.toray/ja/markets/mobility/space/satellite.html"
+    },
+    {
+     "title": "東レ TORAY IR Day 2026年6月9日 複合材料事業説明会資料",
+     "url": "https://www.toray.co.jp/ir/pdf/lib/lib_a666.pdf"
+    }
+   ]
   },
   {
    "id": "mitsubishi-materials",
@@ -496,13 +896,26 @@
    "name": "大林組",
    "name_en": "Obayashi Corporation",
    "categories": [
-    "exploration"
+    "exploration",
+    "ground"
    ],
-   "what": "建設技術の応用先として宇宙開発を研究しています。宇宙エレベーターの構想や、実現に向けた技術課題を研究資料で公開しています。",
+   "what": "建設の技術を宇宙で生かす研究を続けています。宇宙エレベーターの建設構想を発表し、ケーブル材料の耐久実験を国際宇宙ステーションで行いました。月の砂を建設材料にする研究や、小型ロケットの洋上発射実験にも取り組んでいます。",
    "products": [
-    "宇宙エレベーターの技術研究"
+    "宇宙エレベーター建設構想（2012年発表）",
+    "宇宙エレベーター用ケーブル材料の宇宙曝露実験（ISS「きぼう」）",
+    "小型ロケットの洋上発射実験（2019年・千葉工業大学、ASTROCEANと共同）"
    ],
-   "url": "https://www.obayashi.co.jp/thinking/detail/case01.html"
+   "url": "https://www.obayashi.co.jp/thinking/detail/case01.html",
+   "sources": [
+    {
+     "title": "大林組 株式の状況",
+     "url": "https://ir.obayashi.co.jp/ja/ir/stock/status.html"
+    },
+    {
+     "title": "大林組 会社概要",
+     "url": "https://www.obayashi.co.jp/company/profile.html"
+    }
+   ]
   },
   {
    "id": "kajima",
@@ -511,26 +924,58 @@
    "categories": [
     "exploration"
    ],
-   "what": "月面拠点の建設を想定し、離れた場所から運用できる建設機械や自動施工の技術をJAXAと共同で研究しています。",
+   "what": "建設機械の自動運転技術を月面での建設に生かす研究を、JAXAなどと進めています。月の水を含む砂を掘って運ぶ作業を想定した実験を地上で行いました。京都大学とは月・火星の人工重力居住施設を共同研究しています。",
    "products": [
-    "自動・遠隔施工",
-    "月面拠点建設の共同研究"
+    "A4CSEL（クワッドアクセル）を応用した月面の自律遠隔施工",
+    "国土交通省「宇宙無人建設革新技術開発推進事業」（代表者として参画）",
+    "ルナグラス・マーズグラス（京都大学との人工重力居住施設構想）"
    ],
-   "url": "https://www.kajima.co.jp/tech/katri/technology/open_innovation/topics_001/index.html"
+   "url": "https://www.kajima.co.jp/",
+   "sources": [
+    {
+     "title": "JAXA・鹿島建設 共同発表「月面環境を想定した自律遠隔施工の実証実験」（2023年11月8日）",
+     "url": "https://www.jaxa.jp/press/2023/11/20231108-1_j.html"
+    },
+    {
+     "title": "京都大学と鹿島建設株式会社は、月や火星に住むための人工重力施設の共同研究を開始します（2022年7月）",
+     "url": "https://www.kyoto-u.ac.jp/ja/news/2022-07-11"
+    },
+    {
+     "title": "鹿島建設 IR よくあるご質問（上場市場）",
+     "url": "https://www.kajima.co.jp/ir/faq/"
+    }
+   ]
   },
   {
    "id": "warpspace",
-   "name": "WARPSPACE",
+   "name": "ワープスペース",
    "name_en": "WARPSPACE",
    "categories": [
-    "ground"
+    "ground",
+    "satellite"
    ],
-   "what": "衛星と地上を結ぶ光通信技術に取り組んでいます。月面活動を支える光通信中継システムの概念検討をJAXAから受託しました。",
+   "what": "衛星どうしを光でつなぐ通信網「WarpHub InterSat」を開発しています。光通信用のモデムや、衛星の揺れや温度の影響を模擬するソフトも手がけます。JAXAから月と地球の間の光通信の検討業務を受託しました。",
    "products": [
-    "宇宙光通信",
-    "月面光通信システムの概念検討"
+    "WarpHub InterSat（衛星間光通信ネットワーク）",
+    "光通信用マルチプロトコルモデム「HOCSAI」",
+    "デジタルツインシステム「DTS」",
+    "宇宙戦略基金「衛星光通信の導入・活用拡大に向けた端末間相互接続技術等の開発」に採択（2026年1月）"
    ],
-   "url": "https://warpspace.jp/posts/20J32ASO"
+   "url": "https://warpspace.jp/",
+   "sources": [
+    {
+     "title": "ワープスペース、宇宙戦略基金「衛星光通信の導入・活用拡大に向けた端末間相互接続技術等の開発」事業者として採択",
+     "url": "https://warpspace.jp/posts/wAFzFjRv"
+    },
+    {
+     "title": "ワープスペース、月面活動に向けた光通信システム概念検討業務をJAXAより受託",
+     "url": "https://warpspace.jp/posts/20J32ASO"
+    },
+    {
+     "title": "ワープスペース COMPANY",
+     "url": "https://warpspace.jp/company-1"
+    }
+   ]
   },
   {
    "id": "infostellar",
@@ -539,25 +984,54 @@
    "categories": [
     "ground"
    ],
-   "what": "クラウド経由で衛星運用者と複数の地上局をつなぎ、衛星との通信を手配できるサービスを展開しています。",
+   "what": "周回衛星向けに、地上局を共有して使えるサービス「StellarStation」を開発・運用しています。北海道大樹町には地上局の拠点を開きました。2026年7月に三菱電機の完全子会社になりました。",
    "products": [
-    "StellarStation",
-    "衛星地上局サービス"
+    "StellarStation（地上局共有プラットフォーム）",
+    "GS Network Service（地上局ネットワークサービス）",
+    "防衛省「衛星周波数解析技術の実証」（2025年5月契約）"
    ],
-   "url": "https://www.infostellar.net/"
+   "url": "https://www.infostellar.net/jp",
+   "sources": [
+    {
+     "title": "インフォステラ About us（会社概要・沿革）",
+     "url": "https://www.infostellar.net/jp/aboutus"
+    },
+    {
+     "title": "インフォステラ 本社移転のお知らせ（2026年11月17日）",
+     "url": "https://www.infostellar.net/jp/news/office-relocation-2026"
+    },
+    {
+     "title": "インフォステラ、三菱電機グループへの参画に関するお知らせ",
+     "url": "https://www.infostellar.net/jp/news/melco-acquires-infostellar"
+    }
+   ]
   },
   {
    "id": "elevationspace",
    "name": "ElevationSpace",
-   "name_en": "ElevationSpace",
+   "name_en": "ElevationSpace Inc.",
    "categories": [
-    "exploration"
+    "exploration",
+    "satellite"
    ],
-   "what": "軌道上の微小重力環境で研究や製造を行い、成果物を地球に回収する無人プラットフォームを開発しています。",
+   "what": "宇宙で実験や製造をした物を、小型の衛星で地球へ持ち帰るサービスを開発しています。初号機「あおば」は、大気圏に戻るカプセルを積んだ衛星です。2027年以降に打ち上げる予定です。",
    "products": [
-    "宇宙環境利用・回収プラットフォームELS-R"
+    "宇宙環境利用・回収プラットフォーム「ELS-R」",
+    "ELS-R初号機「あおば」（2027年以降に打ち上げ予定）",
+    "ELS-R 2号機（三菱重工とH3ロケット相乗り打ち上げ契約・2027年予定）",
+    "有人拠点からの物資回収サービス「ELS-RS」"
    ],
-   "url": "https://elevation-space.com/els-r"
+   "url": "https://elevation-space.com/",
+   "sources": [
+    {
+     "title": "ElevationSpace 会社情報",
+     "url": "https://elevation-space.com/company"
+    },
+    {
+     "title": "ElevationSpace、三菱重工とライドシェア打上げ契約を締結（2026/9/14）",
+     "url": "https://elevation-space.com/posts/news_20260914"
+    }
+   ]
   },
   {
    "id": "space-walker",
@@ -576,17 +1050,27 @@
   {
    "id": "nakashimada",
    "name": "中島田鉄工所",
-   "name_en": "Nakashimada Engineering",
+   "name_en": "Nakashimada Engineering Works",
    "categories": [
     "component",
     "exploration"
    ],
-   "what": "人工衛星の運用終了後に軌道離脱を助ける装置DOMを開発しました。東北大学との共同開発や搭載実績を公開しています。",
+   "what": "ねじなどを作る圧造機のメーカーで、宇宙ごみ対策の装置も手がけています。東北大学と共同で、役目を終えた衛星が膜を広げて軌道から離れる装置「DOM」を開発しました。実証衛星FREEDOMは2017年1月に軌道に入り、約22日後に大気圏へ再突入しました。",
    "products": [
-    "軌道離脱装置DOM",
-    "実証衛星FREEDOM"
+    "膜展開式軌道離脱装置 DOM（DOM500／DOM1500／DOM2500）",
+    "DOM実証衛星 FREEDOM（2017年1月軌道投入）"
    ],
-   "url": "https://www.nakashimada.co.jp/space/"
+   "url": "https://www.nakashimada.co.jp/space/",
+   "sources": [
+    {
+     "title": "中島田鉄工所 FREEDOM",
+     "url": "https://www.nakashimada.co.jp/space/freedom/"
+    },
+    {
+     "title": "中島田鉄工所 会社概要",
+     "url": "https://www.nakashimada.co.jp/about/"
+    }
+   ]
   },
   {
    "id": "kyocera",
@@ -595,25 +1079,49 @@
    "categories": [
     "component"
    ],
-   "what": "耐熱性や絶縁性が必要な宇宙・天文向けのファインセラミックスを扱います。材料の選定から部品設計まで対応しています。",
+   "what": "ファインセラミックス（精密に作るセラミックス）の部品を、衛星や探査機、天体望遠鏡向けに供給しています。温度で形が変わりにくいファインコージライト製ミラーが、ISSと地上の光通信実験装置に採用されました（2024年6月発表）。",
    "products": [
-    "宇宙・天文向けファインセラミックス"
+    "ファインコージライト製 低熱膨張ミラー",
+    "小惑星探査機「はやぶさ」の電池用シール部品",
+    "気密端子"
    ],
-   "url": "https://www.kyocera.co.jp/prdct/fc/industries/space/index.html"
+   "url": "https://www.kyocera.co.jp/prdct/fc/industries/space/index.html",
+   "sources": [
+    {
+     "title": "京セラ ニュースリリース：ファインコージライトミラーが国際宇宙ステーションと地上間の小型光通信実験装置に採用（2024年6月5日）",
+     "url": "https://www.kyocera.co.jp/newsroom/news/2024/002462.html"
+    },
+    {
+     "title": "KYOCERA Fine Ceramics: Space & Astronomy（はやぶさの電池用シール）",
+     "url": "https://global.kyocera.com/prdct/fc/lp/space-astronomy/"
+    }
+   ]
   },
   {
    "id": "sony",
    "name": "ソニーグループ",
    "name_en": "Sony Group",
    "categories": [
-    "satellite"
+    "satellite",
+    "component"
    ],
-   "what": "超小型衛星に搭載したカメラで宇宙や地球を撮影するプロジェクト「STAR SPHERE」を主導しました。",
+   "what": "米国子会社のソニー・スペース・コミュニケーションズが、小型衛星をレーザー光でつなぐ通信装置を開発しています。もとはJAXAと共同でISS（国際宇宙ステーション）に載せた光通信装置SOLISSです。東京大学と共同開発した超小型衛星「EYE」も2023年1月に打ち上げました。",
    "products": [
-    "Sony製カメラを用いた衛星撮影",
-    "STAR SPHERE"
+    "衛星向けレーザー光通信装置（ソニー・スペース・コミュニケーションズ）",
+    "小型光通信実験装置 SOLISS（JAXAと共同）",
+    "超小型衛星 EYE（STAR SPHERE）"
    ],
-   "url": "https://www.sony.com/en/SonyInfo/design/gallery/STARSPHERE/"
+   "url": "https://www.sonycsl.co.jp/en/projects/small-optical-link-sol-project-3/",
+   "sources": [
+    {
+     "title": "Sony Space Communications Corporation and Astro Digital Announce Agreement（2024年11月12日）",
+     "url": "https://sony.mediaroom.com/2024-11-12-Sony-Space-Communications-Corporation-and-Astro-Digital-Announce-Agreement-to-Design,-Manufacture-and-Launch-Two-Satellites"
+    },
+    {
+     "title": "ソニー 人工衛星『EYE』STAR SPHERE イベントレポート",
+     "url": "https://www.sony.jp/feature/details/id-event-owner-20241104/"
+    }
+   ]
   },
   {
    "id": "minebea",
@@ -622,25 +1130,27 @@
    "categories": [
     "component"
    ],
-   "what": "精密機械部品とセンサーを製造します。統合報告書では人工衛星やロケット向けの用途として、ベアリングや圧力センサーなどを紹介しています。",
+   "what": "ベアリング（軸受）など、航空機や宇宙機向けの精密部品を作っています。航空宇宙向けの7ブランドを「MinebeaMitsumi Aerospace」にまとめています。2026年5月には宇宙ビジネス展に初出展し、宇宙向けの特殊ベアリングを紹介しました。",
    "products": [
-    "精密ベアリング",
-    "圧力センサー"
+    "宇宙向け特殊ベアリング（セラミックベアリングなど）",
+    "ロッドエンドベアリング・スフェリカルベアリング",
+    "MinebeaMitsumi Aerospace（CEROBEARなど7ブランド）"
    ],
-   "url": "https://www.minebeamitsumi.com/corp/investors/disclosure/integrated_report/a2026/__icsFiles/afieldfile/2026/10/02/2026_integrated_report.pdf#page=43"
-  },
-  {
-   "id": "kanadevia",
-   "name": "Kanadevia（旧・日立造船）",
-   "name_en": "Kanadevia",
-   "categories": [
-    "component"
-   ],
-   "what": "全固体リチウムイオン電池をJAXAと共同開発し、国際宇宙ステーションでの実証装置を用いて宇宙環境での充放電を確認しました。",
-   "products": [
-    "宇宙向け全固体リチウムイオン電池"
-   ],
-   "url": "https://www.kanadevia.com/business/field/functional/as-lib.html"
+   "url": "https://www.minebeamitsumi.com/",
+   "sources": [
+    {
+     "title": "ミネベアミツミ、『SPEXA-【国際】宇宙ビジネス展-』出展のお知らせ（2026年5月20日）",
+     "url": "https://www.minebeamitsumi.com/news/press/2026/1210766_20480.html"
+    },
+    {
+     "title": "ミネベアミツミ 会社概要",
+     "url": "https://www.minebeamitsumi.com/corp/company/aboutus/profile/"
+    },
+    {
+     "title": "ミネベアミツミ 株式基本情報",
+     "url": "https://www.minebeamitsumi.com/corp/investors/share/stockinfo/"
+    }
+   ]
   },
   {
    "id": "ale",
@@ -650,12 +1160,24 @@
     "satellite",
     "service"
    ],
-   "what": "人工流れ星や小型衛星の技術を使い、取得が難しかった高度の大気データを観測する手法を研究しています。",
+   "what": "人工の流れ星を宇宙から流すための小型衛星を開発しています。2019年1月にALE-1をイプシロン4号機で、同年12月にALE-2を米国のエレクトロンで打ち上げました。流れ星の技術を使う大気データの取得や、使い終えた衛星を軌道から下ろす装置の開発も進めています。",
    "products": [
-    "人工流れ星",
-    "大気データ観測の研究"
+    "人工流れ星 SKY CANVAS",
+    "人工流れ星衛星 ALE-1・ALE-2",
+    "大気データ事業（AETHER PROJECT）",
+    "導電性テザーによる軌道離脱装置"
    ],
-   "url": "https://star-ale.com/project/atmosphericdata.html"
+   "url": "https://star-ale.com/",
+   "sources": [
+    {
+     "title": "ALE 会社概要",
+     "url": "https://star-ale.com/company/"
+    },
+    {
+     "title": "ALE Technology",
+     "url": "https://star-ale.com/technology/"
+    }
+   ]
   },
   {
    "id": "sumitomo-precision",
@@ -664,16 +1186,23 @@
    "categories": [
     "component"
    ],
-   "what": "航空宇宙分野向けの熱制御システムなどを開発・製造しています。製品の技術資料と問い合わせ窓口を公開しています。",
+   "what": "航空機の脚や熱交換器を作る会社で、宇宙分野では熱交換器（熱を移して温度を整える装置）を提供しています。H-IIAロケットと、国際宇宙ステーションの日本実験棟「きぼう」向けの熱交換器を手がけています。",
    "products": [
-    "航空宇宙向け熱制御システム"
+    "H-IIAロケット向け熱交換器",
+    "国際宇宙ステーション日本実験棟「きぼう」向け熱交換器"
    ],
-   "url": "https://www.spp.co.jp/category/aerospace/products/heat_control/index.html"
+   "url": "https://www.sumitomo-precision.com/business/aerospace/",
+   "sources": [
+    {
+     "title": "住友精密工業 会社概要",
+     "url": "https://www.sumitomo-precision.com/company/profile/"
+    }
+   ]
   },
   {
    "id": "space-data",
    "name": "スペースデータ",
-   "name_en": "Space Data",
+   "name_en": "SpaceData",
    "categories": [
     "service",
     "exploration"
@@ -682,49 +1211,102 @@
    "products": [
     "国際宇宙ステーションのデジタルツイン"
    ],
-   "url": "https://aerospacebiz.jaxa.jp/solution/j-sparc/projects/spacedata/"
+   "url": "https://aerospacebiz.jaxa.jp/solution/j-sparc/projects/spacedata/",
+   "sources": [
+    {
+     "title": "スペースデータ 宇宙ソリューション",
+     "url": "https://spacedata.jp/business/space-apps"
+    },
+    {
+     "title": "スペースデータ 産業ソリューション（地球のデジタルツイン）",
+     "url": "https://spacedata.jp/business/earth-digitaltwin"
+    },
+    {
+     "title": "スペースデータ 会社概要",
+     "url": "https://spacedata.jp/company"
+    }
+   ],
+   "website_label": "JAXAの事業紹介"
   },
   {
    "id": "pasco",
    "name": "パスコ",
    "name_en": "PASCO",
    "categories": [
-    "service"
+    "service",
+    "ground"
    ],
-   "what": "光学衛星の撮影画像を整備し、日本全域を収録した衛星画像データを年単位で提供しています。",
+   "what": "測量と地理空間情報の会社で、2005年から地球観測衛星のデータを扱う事業に取り組んでいます。国内外の光学・SAR衛星の画像を販売し、地盤の変動や森林の変化を衛星で見るサービスも提供しています。",
    "products": [
-    "PASCO Satellite Image（PSI）"
+    "衛星データ販売（ALOS-4・StriX・QPS-SARなど）",
+    "地盤変動モニタリングサービス",
+    "衛星を活用した森林変化情報提供サービス",
+    "ASNARO-1の地上システム"
    ],
-   "url": "https://www.pasco.co.jp/biz/data-sales/psi/"
+   "url": "https://www.pasco.co.jp/pickup/satellite/",
+   "sources": [
+    {
+     "title": "パスコ 会社概要",
+     "url": "https://www.pasco.co.jp/corporate/about/"
+    }
+   ]
   },
   {
    "id": "space-compass",
    "name": "Space Compass",
-   "name_en": "",
+   "name_en": "Space Compass",
    "categories": [
-    "ground"
+    "ground",
+    "service"
    ],
-   "what": "観測衛星のデータを静止軌道衛星で中継し、光通信で地上へ送る仕組みの事業化に取り組みます。",
+   "what": "NTTとスカパーJSATが設立で合意した会社です。静止軌道の衛星を中継して、観測衛星のデータを光通信で地上へ速く届けるサービスを目指しています。成層圏を飛ぶ無人機（HAPS）を使う通信事業も進めています。",
    "products": [
-    "光データリレー",
-    "宇宙データセンタ事業"
+    "光データリレーサービス（GEO光データリレー衛星1号機をSWISSto12と調達契約・2026年3月）",
+    "宇宙戦略基金「衛星光通信を活用したデータ中継サービスの実現に向けた研究開発・実証」に採択（2026年4月）",
+    "HAPS事業"
    ],
-   "url": "https://space-compass.com/"
+   "url": "https://space-compass.com/",
+   "sources": [
+    {
+     "title": "GEO光データリレー衛星（1号機）の調達契約の締結について（2026年3月23日）",
+     "url": "https://space-compass.com/news/000083.html"
+    },
+    {
+     "title": "NTTとスカパーJSAT、株式会社 Space Compassの設立で合意",
+     "url": "https://space-compass.com/news/000050.html"
+    }
+   ]
   },
   {
    "id": "space-bd",
    "name": "Space BD",
-   "name_en": "",
+   "name_en": "Space BD Inc.",
    "categories": [
-    "launch",
-    "exploration"
+    "exploration",
+    "launch"
    ],
-   "what": "小型衛星の相乗り打ち上げや、国際宇宙ステーション「きぼう」からの衛星放出に向けた調整・搭載を支援します。",
+   "what": "衛星の打ち上げや宇宙での実験を、手続きから輸送まで請け負う会社です。2018年にJAXAから、ISS「きぼう」で小型衛星を放出する事業者に選ばれました。2019年にはH-IIA/H3ロケットへの相乗り打ち上げの事業者にも選ばれています。",
    "products": [
-    "衛星打ち上げ支援",
-    "「きぼう」からの衛星放出"
+    "ISS「きぼう」からの超小型衛星放出サービス",
+    "H-IIA/H3ロケット相乗り打ち上げサービス",
+    "微小重力利用プラットフォーム（「きぼう」での実験支援）",
+    "小型衛星向け分離機構「Simple PAF」"
    ],
-   "url": "https://www.space-bd.com/ja/business/infrastructure/launch.html"
+   "url": "https://www.space-bd.com/ja/index.html",
+   "sources": [
+    {
+     "title": "会社概要 | Space BD",
+     "url": "https://www.space-bd.com/ja/aboutus/overview.html"
+    },
+    {
+     "title": "衛星打上げ支援サービス | Space BD",
+     "url": "https://www.space-bd.com/ja/business/infrastructure/launch.html"
+    },
+    {
+     "title": "微小重力利用プラットフォーム | Space BD",
+     "url": "https://www.space-bd.com/ja/business/utilization/service.html"
+    }
+   ]
   },
   {
    "id": "marble-visions",
@@ -743,15 +1325,23 @@
   {
    "id": "ridge-i",
    "name": "Ridge-i",
-   "name_en": "",
+   "name_en": "Ridge-i",
    "categories": [
     "service"
    ],
-   "what": "衛星画像の変化をAIで解析します。海上の油流出を把握する報道向けに解析技術を提供した実績を公開しています。",
+   "what": "AIの開発会社で、光学衛星とSAR衛星のデータをAIで解析するサービスを提供しています。JAXAの委託で、土砂崩れの場所を衛星画像から自動で見つけるシステムを開発しました。",
    "products": [
-    "衛星データのAI解析"
+    "Zeus（衛星画像解析のAIエージェント）",
+    "Ridge SAT Image Analyzer（RSIA）",
+    "RIDGE DUAL AI"
    ],
-   "url": "https://ridge-i.com/news/4824/"
+   "url": "https://ridge-i.com/business/satellite/",
+   "sources": [
+    {
+     "title": "Ridge-i 公式サイト（会社概要）",
+     "url": "https://ridge-i.com/"
+    }
+   ]
   },
   {
    "id": "space-shift",
@@ -765,20 +1355,721 @@
     "合成開口レーダー画像の解析",
     "地表の変化検知"
    ],
-   "url": "https://www.spcsft.com/technology/"
+   "url": "https://www.spcsft.com/technology/",
+   "sources": [
+    {
+     "title": "スペースシフト 会社概要",
+     "url": "https://www.spcsft.com/company/"
+    },
+    {
+     "title": "SateAIs 衛星×AI解析（スペースシフト）",
+     "url": "https://sateais.com/"
+    },
+    {
+     "title": "スペースシフトとフジヤマ、衛星・MMSを活用した街路樹の健全度評価の実証を開始（2026年11月30日）",
+     "url": "https://www.spcsft.com/news/5727/"
+    }
+   ]
   },
   {
    "id": "digitalblast",
    "name": "DigitalBlast",
-   "name_en": "",
+   "name_en": "DigitalBlast, Inc.",
    "categories": [
     "exploration"
    ],
-   "what": "国際宇宙ステーションの実験装置の活用を支援し、軌道上の生命科学実験向けの小型装置も開発しています。",
+   "what": "宇宙で植物や細胞を育てる小型の実験装置「AMAZ」などを開発し、宇宙での実験を支援しています。埼玉県加須市との事業では、米の種もみをISS「きぼう」で約8か月保管しました。種もみは2026年6月に地球へ戻りました。",
    "products": [
-    "小型ライフサイエンス実験装置AMAZ"
+    "小型ライフサイエンス実験装置「AMAZ」",
+    "加須宇宙米プロジェクト（ISS「きぼう」で保管・2026年6月帰還）",
+    "月面の生態循環システム構築プロジェクト「NOAH」向け実験装置"
    ],
-   "url": "https://digitalblast.co.jp/platform/"
+   "url": "https://digitalblast.co.jp/platform/",
+   "sources": [
+    {
+     "title": "ABOUT | DigitalBlast",
+     "url": "https://digitalblast.co.jp/about/"
+    },
+    {
+     "title": "「加須宇宙米」、約8か月の宇宙滞在を経て地球へ帰還（2026/11/11）",
+     "url": "https://digitalblast.co.jp/news/2026111101/"
+    }
+   ]
+  },
+  {
+   "id": "innovative-space-carrier",
+   "name": "将来宇宙輸送システム",
+   "name_en": "Innovative Space Carrier",
+   "categories": [
+    "launch"
+   ],
+   "what": "繰り返し使える再使用型ロケット「ASCA（アスカ）」を開発しています。2026年8〜9月には、電動ポンプを組み込んだエンジンの地上燃焼試験を行ったと発表しました。ロケットを発着させる宇宙港の構想づくりも進めています。",
+   "products": [
+    "再使用型ロケット ASCA",
+    "次世代型宇宙港（NSP）構想",
+    "JAXAとの共創「再使用型ロケットによる宇宙輸送サービス事業」（2026年9月開始）"
+   ],
+   "url": "https://innovative-space-carrier.co.jp/",
+   "sources": [
+    {
+     "title": "将来宇宙輸送システム 会社概要",
+     "url": "https://innovative-space-carrier.co.jp/company/"
+    },
+    {
+     "title": "再使用型ロケットエンジンの地上燃焼試験（2026-09-30）",
+     "url": "https://innovative-space-carrier.co.jp/news/20260930"
+    },
+    {
+     "title": "JAXAと共創活動を開始（2026-10-14）",
+     "url": "https://innovative-space-carrier.co.jp/news/20261014"
+    }
+   ]
+  },
+  {
+   "id": "honda",
+   "name": "本田技研工業",
+   "name_en": "Honda Motor",
+   "categories": [
+    "launch"
+   ],
+   "what": "研究開発子会社の本田技術研究所が、再使用型の小型ロケットを研究しています。2025年6月に北海道大樹町で実験機の離着陸実験に成功したと発表しました。いまは要素研究の段階で、2029年に準軌道（宇宙に届いて戻る飛行）への到達能力を目指しています。",
+   "products": [
+    "再使用型ロケット実験機（全長6.3m）",
+    "サステナブルロケット（再使用型小型ロケットの研究開発）"
+   ],
+   "url": "https://global.honda/jp/RandD/field/hgrx/",
+   "sources": [
+    {
+     "title": "Honda 再使用型ロケット実験機の離着陸実験に成功（2025-06-17）",
+     "url": "https://global.honda/jp/topics/2025/c_2025-06-17c.html"
+    },
+    {
+     "title": "Honda 会社概要",
+     "url": "https://global.honda/jp/guide/corporate-profile/"
+    }
+   ]
+  },
+  {
+   "id": "pd-aerospace",
+   "name": "PDエアロスペース",
+   "name_en": "PD AeroSpace",
+   "categories": [
+    "launch"
+   ],
+   "what": "何度も使えるサブオービタル宇宙機（宇宙に届いて戻る機体）を開発しています。ジェット燃焼とロケット燃焼を切り替えるエンジンを開発中で、無人飛行実証機PDAS-X06は2023年6月に初飛行しました。沖縄県の下地島で宇宙港の事業も進めています。",
+   "products": [
+    "燃焼モード切替エンジン（ジェット／ロケット・開発中）",
+    "無人飛行実証機 PDAS-X06（2023年6月初飛行）",
+    "下地島宇宙港事業"
+   ],
+   "url": "https://pdas.co.jp/",
+   "sources": [
+    {
+     "title": "PDエアロスペース 会社概要",
+     "url": "https://pdas.co.jp/company/"
+    },
+    {
+     "title": "PDエアロスペース 開発計画と状況",
+     "url": "https://pdas.co.jp/dev/"
+    }
+   ]
+  },
+  {
+   "id": "astrox",
+   "name": "AstroX",
+   "name_en": "AstroX",
+   "categories": [
+    "launch"
+   ],
+   "what": "気球でロケットを高空まで運んで発射する方式（ロックーン）で、衛星を軌道に投入するロケットを開発しています。2026年9月には、サブオービタルロケット「FOX2」のエンジン領収試験に成功したと発表しました。",
+   "products": [
+    "サブオービタルロケット FOX2",
+    "Rockoon（気球からの空中発射）システム",
+    "1kNハイブリッドロケットエンジン"
+   ],
+   "url": "https://astrox.jp/",
+   "sources": [
+    {
+     "title": "AstroX 会社概要",
+     "url": "https://astrox.jp/about/"
+    },
+    {
+     "title": "FOX2ロケット領収試験に成功（2026-09-30）",
+     "url": "https://astrox.jp/20260930_fox2ryoshushiken/"
+    }
+   ]
+  },
+  {
+   "id": "space-cotan",
+   "name": "SPACE COTAN",
+   "name_en": "SPACE COTAN",
+   "categories": [
+    "ground",
+    "launch"
+   ],
+   "what": "北海道大樹町の民間向け宇宙港「北海道スペースポート（HOSPO）」を運営しています。2026年10月から、町が持つ射場LC1や滑走路などをコンセッション（運営権）方式で運営しています。ロケット打ち上げの支援も事業としています。",
+   "products": [
+    "北海道スペースポート（HOSPO）",
+    "射場「LC1」（2026年10月から運営）",
+    "大樹町宇宙交流センター「SORA」"
+   ],
+   "url": "https://hokkaidospaceport.com/about/",
+   "sources": [
+    {
+     "title": "HOSPOの運営をコンセッション方式へ移行（2026-10-01）",
+     "url": "https://hokkaidospaceport.com/news/2303"
+    },
+    {
+     "title": "HOKKAIDO SPACEPORT（英語版トップ・サービス）",
+     "url": "https://hokkaidospaceport.com/en/"
+    }
+   ]
+  },
+  {
+   "id": "sharp",
+   "name": "シャープ",
+   "name_en": "Sharp Corporation",
+   "categories": [
+    "satellite",
+    "component"
+   ],
+   "what": "人工衛星や探査機に電気を送る宇宙用太陽電池を作っています。1976年の実用衛星「うめ」から使われ、JAXAの認定を受けています。2024年1月に月面に着陸した探査機SLIMにも、薄いシート状の太陽電池が載りました。",
+   "products": [
+    "宇宙用3接合型化合物太陽電池",
+    "フィルムシートタイプ太陽電池（SLIMに搭載）",
+    "ガラス封止セルタイプ太陽電池（MMXに採用）"
+   ],
+   "url": "https://global.sharp/solar/en/space-qualified/",
+   "sources": [
+    {
+     "title": "シャープ 宇宙や砂漠など過酷な環境で稼働する太陽光発電（SUNVISTA）",
+     "url": "https://jp.sharp/sunvista/feature/global/"
+    },
+    {
+     "title": "シャープ LEO衛星市場向け宇宙用太陽電池を展示（2026年8月4日）",
+     "url": "https://corporate.jp.sharp/system/files/2026-08/260804-a.pdf"
+    }
+   ]
+  },
+  {
+   "id": "sumitomo-heavy",
+   "name": "住友重機械工業",
+   "name_en": "Sumitomo Heavy Industries",
+   "categories": [
+    "satellite",
+    "component",
+    "exploration"
+   ],
+   "what": "観測装置のセンサーを宇宙で冷やす冷凍機や冷却装置を作っています。X線天文衛星「ひとみ」や、X線分光撮像衛星XRISMの観測装置に使われました。火星衛星探査機MMXでは、採った砂を収める装置の開発を担当しました。",
+   "products": [
+    "宇宙用スターリング冷凍機",
+    "4K/1K冷凍機",
+    "クライオスタット（冷却装置）",
+    "MMXのサンプル収納・搬送部（SSTM）"
+   ],
+   "url": "https://www.shi.co.jp/industrial/jp/product/science/space/",
+   "sources": [
+    {
+     "title": "住友重機械工業 XRISMの観測装置開発に参画（2023年）",
+     "url": "https://www.shi.co.jp/info/2023/6kgpsq000000mqls.html"
+    },
+    {
+     "title": "住友重機械工業 MMX搭載のサンプリング装置の開発（2026年11月27日）",
+     "url": "https://www.shi.co.jp/info/2026/6kgpsq000000omdf.html"
+    }
+   ]
+  },
+  {
+   "id": "kiyohara-optics",
+   "name": "清原光学",
+   "name_en": "Kiyohara Optics",
+   "categories": [
+    "satellite",
+    "component"
+   ],
+   "what": "衛星に載せる宇宙望遠鏡などの光学機器を作っています。東京大学などが開発し2014年に打ち上げた超小型衛星「ほどよし4号」に、同社の望遠鏡が載りました。NICTなどと組み、衛星向け光通信装置の研究開発にも取り組んでいます。",
+   "products": [
+    "宇宙望遠鏡",
+    "ほどよし4号搭載の反射望遠鏡",
+    "TATARA-1R向けマイコンカメラ用宇宙望遠鏡（5社共同）"
+   ],
+   "url": "https://www.koptic.co.jp/opt/product/kansyoukei/space-telescope.html",
+   "sources": [
+    {
+     "title": "清原光学 会社概要",
+     "url": "https://www.koptic.co.jp/opt/company/index.html"
+    },
+    {
+     "title": "清原光学 公式サイト（最新情報）",
+     "url": "https://www.koptic.co.jp/opt/index.html"
+    }
+   ]
+  },
+  {
+   "id": "genesia",
+   "name": "ジェネシア",
+   "name_en": "GENESIA Corporation",
+   "categories": [
+    "satellite",
+    "component"
+   ],
+   "what": "衛星や観測装置に使う光学系（レンズや望遠鏡の光の通り道）を設計・開発しています。オーロラ観測衛星「れいめい」では、カメラの光学系の開発を担当しました。太陽観測衛星「ひので」では、可視光望遠鏡の部品開発に携わりました。",
+   "products": [
+    "れいめい 多波長オーロラカメラの光学系",
+    "ひので 可視光磁場望遠鏡のコリメータレンズユニット",
+    "耐放射線・超広角レンズ系"
+   ],
+   "url": "https://genesia.co.jp/",
+   "sources": [
+    {
+     "title": "ジェネシア 業務実績 オーロラ観測衛星れいめい",
+     "url": "https://genesia.co.jp/study/performance/reimei.html"
+    },
+    {
+     "title": "ジェネシア 業務実績 太陽観測衛星ひので",
+     "url": "https://genesia.co.jp/study/performance/Solar-B.html"
+    },
+    {
+     "title": "ジェネシア 会社案内",
+     "url": "https://genesia.co.jp/company/index.html"
+    }
+   ]
+  },
+  {
+   "id": "kddi",
+   "name": "KDDI",
+   "name_en": "KDDI",
+   "categories": [
+    "service",
+    "ground"
+   ],
+   "what": "携帯電話の会社で、衛星通信のサービスも提供しています。スマートフォンがStarlink衛星と直接つながる「au Starlink Direct」を2025年4月に始めました。法人向けにはStarlink・イリジウム・インマルサットの衛星通信を扱います。",
+   "products": [
+    "au Starlink Direct（2025年4月提供開始）",
+    "Starlink Business（法人向け衛星通信）",
+    "イリジウム・インマルサットの衛星通信サービス"
+   ],
+   "url": "https://biz.kddi.com/service/satellite/",
+   "sources": [
+    {
+     "title": "au Starlink Direct（サービス・機能）",
+     "url": "https://www.au.com/mobile/service/starlink-direct/"
+    },
+    {
+     "title": "KDDI First to Launch Data Satellite Communication on au Starlink Direct（2025年8月28日）",
+     "url": "https://newsroom.kddi.com/english/news/detail/kddi_nr-702_4082.html"
+    }
+   ]
+  },
+  {
+   "id": "b-sat",
+   "name": "放送衛星システム",
+   "name_en": "Broadcasting Satellite System Corporation (B-SAT)",
+   "categories": [
+    "ground",
+    "service"
+   ],
+   "what": "BS放送に使う放送衛星を持ち、運用している会社です。川口と君津の管制拠点で衛星の状態を見守り、指令を送って制御しています。新4K8K衛星放送を担う衛星「BSAT-4a」なども打ち上げ、運用しています。",
+   "products": [
+    "BSAT-4a・BSAT-4b（新4K8K衛星放送の放送衛星）",
+    "川口衛星管制センター・君津衛星管制所",
+    "アップリンクセンター（BS番組を衛星へ送信）"
+   ],
+   "url": "https://www.b-sat.co.jp/",
+   "sources": [
+    {
+     "title": "B-SAT 会社概要",
+     "url": "https://www.b-sat.co.jp/company-profile/"
+    },
+    {
+     "title": "B-SAT 放送衛星",
+     "url": "https://www.b-sat.co.jp/broadcasting-satellite/"
+    },
+    {
+     "title": "B-SAT 衛星管制センター",
+     "url": "https://www.b-sat.co.jp/control-center/"
+    }
+   ]
+  },
+  {
+   "id": "sed",
+   "name": "宇宙技術開発",
+   "name_en": "Space Engineering Development (SED)",
+   "categories": [
+    "ground"
+   ],
+   "what": "種子島と内之浦からの基幹ロケット打ち上げで、飛行の安全を見張る管制の運用を担っています。気象衛星「ひまわり」の管制運用や、JAXAの衛星・探査機の追跡管制も行います。管制システムや追跡ネットワークの設計・構築も手がけます。",
+   "products": [
+    "基幹ロケット（H3・イプシロンSなど）の飛行安全管制と打ち上げ運用設備",
+    "静止気象衛星「ひまわり8号・9号」の衛星管制運用",
+    "JAXAの衛星・探査機の追跡ネットワーク管制運用"
+   ],
+   "url": "https://www.sed.co.jp/",
+   "sources": [
+    {
+     "title": "宇宙技術開発 会社概要",
+     "url": "https://www.sed.co.jp/company/general_information/"
+    },
+    {
+     "title": "宇宙技術開発 宇宙輸送事業",
+     "url": "https://www.sed.co.jp/jigyo/launch/"
+    },
+    {
+     "title": "宇宙技術開発 衛星管制事業（研究開発衛星）",
+     "url": "https://www.sed.co.jp/jigyo/sat_exp/"
+    }
+   ]
+  },
+  {
+   "id": "toyota",
+   "name": "トヨタ自動車",
+   "name_en": "Toyota Motor Corporation",
+   "categories": [
+    "exploration"
+   ],
+   "what": "JAXAと共同で、車内を空気で満たした（与圧した）月面用の車「有人与圧ローバ」を2019年から研究しています。愛称はルナクルーザーです。クルマづくりで培った耐久性や走破性、燃料電池の技術を生かしています。",
+   "products": [
+    "有人与圧ローバ「ルナクルーザー」（JAXAと共同研究）"
+   ],
+   "url": "https://global.toyota/jp/mobility/technology/lunarcruiser/",
+   "sources": [
+    {
+     "title": "「有人与圧ローバ」および「LUPEXローバ」の開発状況に係る概要資料について（2023/7/21）",
+     "url": "https://global.toyota/jp/newsroom/corporate/39537608.html"
+    },
+    {
+     "title": "株式の状況 | トヨタ自動車",
+     "url": "https://global.toyota/jp/ir/stock/outline/"
+    }
+   ]
+  },
+  {
+   "id": "dymon",
+   "name": "ダイモン",
+   "name_en": "Dymon Co., Ltd.",
+   "categories": [
+    "exploration"
+   ],
+   "what": "重さ498gの小型月面探査車「YAOKI」を開発しています。YAOKIは米Intuitive Machines社の着陸船に載り、2025年3月に月面に届きました。JALUXから、ispaceの着陸船に載せる月面輸送ボックスの開発も請け負っています。",
+   "products": [
+    "月面探査車「YAOKI」",
+    "Project YAOKI-1（2025年3月に月面到達）",
+    "月面輸送ボックス「Möbius Ark」（JALUXから受託・開発中）"
+   ],
+   "url": "https://dymon.co.jp/",
+   "sources": [
+    {
+     "title": "企業情報 | ダイモン",
+     "url": "https://dymon.co.jp/company/"
+    },
+    {
+     "title": "Project YAOKI-1 成果報告会（ダイモン）",
+     "url": "https://dymon.co.jp/event-report/250321_py1/"
+    },
+    {
+     "title": "ダイモン、JALUXとの月面輸送ボックス開発に係る業務委託契約を締結",
+     "url": "https://dymon.co.jp/news/%e3%83%80%e3%82%a4%e3%83%a2%e3%83%b3%e3%80%81jalux%e3%81%a8%e3%81%ae%e6%9c%88%e9%9d%a2%e8%bc%b8%e9%80%81%e3%83%9c%e3%83%83%e3%82%af%e3%82%b9%e9%96%8b%e7%99%ba%e3%81%ab%e4%bf%82%e3%82%8b%e6%a5%ad/"
+    }
+   ]
+  },
+  {
+   "id": "bull",
+   "name": "BULL",
+   "name_en": "BULL Co., Ltd.",
+   "categories": [
+    "exploration",
+    "component"
+   ],
+   "what": "役目を終えた衛星などに膜を広げさせ、空気の抵抗で早く落として宇宙ごみを防ぐ装置「HORN」を開発しています。2026年6月にH3ロケット6号機で打ち上げた実証機2基で、膜の展開と高度の低下を確かめたと発表しています。",
+   "products": [
+    "宇宙ごみ低減装置「HORN」（運用を終えた機体を落とすPMD装置）",
+    "実証機 HORN-L・HORN-R（2026年6月、H3ロケット6号機で打ち上げ）"
+   ],
+   "url": "https://bull-space.com/ja",
+   "sources": [
+    {
+     "title": "ABOUT｜BULL",
+     "url": "https://bull-space.com/ja/about"
+    },
+    {
+     "title": "BULL Successfully Achieves In-Orbit Demonstration Full Success for HORN（2026/7/3）",
+     "url": "https://bull-space.com/pr/pr_20260703"
+    }
+   ]
+  },
+  {
+   "id": "gs-yuasa-technology",
+   "name": "ジーエス・ユアサ テクノロジー",
+   "name_en": "GS Yuasa Technology",
+   "categories": [
+    "component"
+   ],
+   "what": "GSユアサグループの特殊電池メーカーで、人工衛星やロケット、宇宙ステーション補給機向けの電池を作っています。同社の宇宙用リチウムイオン電池は、新型補給機「HTV-X」1号機や火星衛星探査機「MMX」に搭載されています。",
+   "products": [
+    "宇宙用リチウムイオン電池",
+    "ロケット用電池",
+    "新型宇宙ステーション補給機「HTV-X」1号機の電池",
+    "火星衛星探査機「MMX」の電池"
+   ],
+   "url": "https://www.gs-yuasa.com/gyt/jp/",
+   "sources": [
+    {
+     "title": "GSユアサ ニュースリリース ＧＳユアサの宇宙用リチウムイオン電池が火星衛星探査機（MMX）に搭載",
+     "url": "https://newsroom.gs-yuasa.com/news-release/439"
+    },
+    {
+     "title": "GSユアサ ニュースリリース ＧＳユアサの宇宙用リチウムイオン電池が新型宇宙ステーション補給機1号機（HTV-X 1）に搭載",
+     "url": "https://newsroom.gs-yuasa.com/news-release/357"
+    },
+    {
+     "title": "ジーエス・ユアサ テクノロジー 会社概要",
+     "url": "https://www.gs-yuasa.com/gyt/jp/corporate/outline.php"
+    }
+   ]
+  },
+  {
+   "id": "ohara",
+   "name": "オハラ",
+   "name_en": "OHARA",
+   "categories": [
+    "component"
+   ],
+   "what": "光学ガラスの専業メーカーで、宇宙機器のレンズや鏡に使うガラス材料を作っています。火星衛星探査機「MMX」では、広角分光カメラ「OROCHI」と探査車に載るラマン分光器「RAX」に同社のガラスが採用されました。放射線で黒ずみにくい耐放射線ガラスも作っています。",
+   "products": [
+    "研磨レンズ用光学ガラス（MMXの広角分光カメラOROCHI）",
+    "耐放射線光学ガラス（MMXのラマン分光器RAX）",
+    "小型月着陸実証機「SLIM」の航法カメラ・分光カメラへの搭載"
+   ],
+   "url": "https://www.ohara-inc.co.jp/",
+   "sources": [
+    {
+     "title": "オハラ ニュース オハラの光学ガラス、火星衛星探査機「MMX」に採用",
+     "url": "https://www.ohara-inc.co.jp/news/2026/1016/17121/"
+    },
+    {
+     "title": "オハラ 会社概要",
+     "url": "https://www.ohara-inc.co.jp/company/profile/"
+    },
+    {
+     "title": "オハラ 株式情報",
+     "url": "https://www.ohara-inc.co.jp/ir/stock/"
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-precision",
+   "name": "三菱プレシジョン",
+   "name_en": "Mitsubishi Precision",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "シミュレータや慣性センサの会社で、ロケットや人工衛星に載せる計測・制御機器を作っています。衛星の姿勢を整えるリアクションホイールや慣性基準装置、ロケットの回転の速さを測るレートジャイロパッケージなどがあり、H-IIAやイプシロンなどへの搭載実績を公表しています。",
+   "products": [
+    "リアクションホイール",
+    "慣性基準装置 タイプ-ⅢC",
+    "レートジャイロパッケージ（ロケット用）",
+    "「きぼう」「こうのとり」の搭載機器"
+   ],
+   "url": "https://www.mpcnet.co.jp/product/aviation/space/",
+   "sources": [
+    {
+     "title": "三菱プレシジョン 宇宙機器 搭載実績一覧",
+     "url": "https://www.mpcnet.co.jp/product/aviation/space/flight.html"
+    },
+    {
+     "title": "三菱プレシジョン 会社概要",
+     "url": "https://www.mpcnet.co.jp/corporate/"
+    }
+   ]
+  },
+  {
+   "id": "murata",
+   "name": "村田製作所",
+   "name_en": "Murata Manufacturing",
+   "categories": [
+    "component"
+   ],
+   "what": "積層セラミックコンデンサ（電気を一時的にためる小さな部品）を、宇宙向けにも供給しています。H3ロケットや小惑星探査機「はやぶさ」、気象衛星「ひまわり」、補給機「こうのとり」などに採用されていると紹介しています。",
+   "products": [
+    "積層セラミックコンデンサ（MLCC）",
+    "H3ロケットへの採用",
+    "「はやぶさ」「ひまわり」「こうのとり」への採用"
+   ],
+   "url": "https://www.murata.com/ja-jp/products/capacitor/ceramiccapacitor/overview/strength",
+   "sources": [
+    {
+     "title": "村田製作所 会社概要",
+     "url": "https://corporate.murata.com/ja-jp/company/factsandfigures"
+    }
+   ]
+  },
+  {
+   "id": "tokaibane",
+   "name": "東海バネ工業",
+   "name_en": "Tokai Spring Industries",
+   "categories": [
+    "component"
+   ],
+   "what": "注文ごとに金属ばねを設計・製造するメーカーで、ロケット用のばねも手がけています。三菱重工業の依頼で、H3ロケットのエンジンのバルブ用ばねと、1段・2段を切り離すためのばねの開発・製造に携わっています。宇宙機の伸展機構向け製品も開発しています。",
+   "products": [
+    "H3ロケット LE9・LE5Bエンジンのバルブ用スプリング",
+    "H3ロケット 1・2段機体分離用スプリング",
+    "H-IIA／H-IIBロケット用バルブスプリング（納入実績）",
+    "伸展機構用製品 STEM・SSR"
+   ],
+   "url": "https://www.tokaibane.com/case/h3-rocket",
+   "sources": [
+    {
+     "title": "東海バネ工業 公式サイト（Space Tech Expo Europe 2026出展のお知らせ・STEM／SSR）",
+     "url": "https://www.tokaibane.com/"
+    },
+    {
+     "title": "東海バネ工業 アクセスマップ（本社所在地）",
+     "url": "https://www.tokaibane.com/com/com_maps.html"
+    }
+   ]
+  },
+  {
+   "id": "mitakakohki",
+   "name": "三鷹光器",
+   "name_en": "Mitaka Kohki",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "天体望遠鏡づくりから始まった精密機器メーカーで、宇宙観測機器の製作にも携わってきました。1998年打ち上げの惑星探査機「のぞみ」では4個の観測機器を担当しました。月探査機「かぐや」でも、搭載装置の組立や調整を手がけています。",
+   "products": [
+    "「のぞみ」搭載の観測機器（極端紫外光観測器など4個）",
+    "「かぐや」搭載装置 UPI・PACE の調整・組立",
+    "スペースシャトル搭載実験SEPACの観測機器"
+   ],
+   "url": "https://www.mitakakohki.co.jp/space/",
+   "sources": [
+    {
+     "title": "三鷹光器 会社情報",
+     "url": "https://www.mitakakohki.co.jp/company/"
+    }
+   ]
+  },
+  {
+   "id": "krosaki",
+   "name": "黒崎播磨",
+   "name_en": "Krosaki Harima",
+   "categories": [
+    "component"
+   ],
+   "what": "耐火物（熱に強い材料）を主力とするメーカーで、宇宙向けのセラミックスも作っています。超低熱膨張のセラミックス「NEXCERA」が、衛星の望遠鏡用ミラーに採用されました。搭載先はテラスペースの超小型衛星TATARA-1Rです（2025年12月発表）。",
+   "products": [
+    "超低熱膨張セラミックス NEXCERA（TATARA-1Rの宇宙望遠鏡用 主鏡・副鏡）",
+    "窒化ケイ素系セラミックス サイアロン（衛星の構造部材）"
+   ],
+   "url": "https://www.krosaki.co.jp/kgx/nexcera",
+   "sources": [
+    {
+     "title": "黒崎播磨 新着情報：NEXCERA®が人工衛星の宇宙望遠鏡用ミラーとして搭載されます（2025年12月1日）",
+     "url": "https://www.krosaki.co.jp/posts/2063"
+    },
+    {
+     "title": "黒崎播磨 当社株式の上場廃止のお知らせ（2026年3月27日・PDF）",
+     "url": "https://www.krosaki.co.jp/wp-content/uploads/2026/05/140120260206550176.pdf"
+    }
+   ]
+  },
+  {
+   "id": "weathernews",
+   "name": "ウェザーニューズ",
+   "name_en": "Weathernews",
+   "categories": [
+    "service"
+   ],
+   "what": "気象情報の会社で、独自の超小型衛星を打ち上げてきました。2013年にWNISAT-1、2017年にWNISAT-1Rを打ち上げています。1Rはアクセルスペースと共同開発し、北極海の海氷観測などを目的としています。",
+   "products": [
+    "WNISAT-1（2013年打ち上げ）",
+    "WNISAT-1R（2017年打ち上げ）"
+   ],
+   "url": "https://jp.weathernews.com/innovation/wnisat-1/",
+   "sources": [
+    {
+     "title": "ニュースリリース『WNISAT-1R』打ち上げ成功（2017年7月18日）",
+     "url": "https://jp.weathernews.com/wp-content/uploads/2017/07/20170718_2.pdf"
+    },
+    {
+     "title": "ウェザーニューズ 会社概要",
+     "url": "https://jp.weathernews.com/corporate-outline/"
+    }
+   ]
+  },
+  {
+   "id": "tellus-global",
+   "name": "Tellus Global",
+   "name_en": "Tellus Global",
+   "categories": [
+    "service"
+   ],
+   "what": "日本発の衛星データプラットフォーム「Tellus」を運営している会社です。法人向けの「Tellus Pro」では、複数の衛星の新規撮影の照会・注文から解析までをクラウド上で行えます。",
+   "products": [
+    "Tellus",
+    "Tellus Pro",
+    "Tellus AI Playground"
+   ],
+   "url": "https://global.tellusxdp.com/",
+   "sources": [
+    {
+     "title": "Tellus Global 会社概要",
+     "url": "https://global.tellusxdp.com/company/"
+    },
+    {
+     "title": "Tellus Pro にてSynspective、QPS研究所の衛星が新規撮影可能に（2026年11月24日）",
+     "url": "https://global.tellusxdp.com/news/972/"
+    }
+   ]
+  },
+  {
+   "id": "new-space-intelligence",
+   "name": "New Space Intelligence",
+   "name_en": "New Space Intelligence",
+   "categories": [
+    "service"
+   ],
+   "what": "複数の衛星データを選び、組み合わせ、解析して届ける「衛星データパイプライン」を提供しています。地盤沈下や鉄道周辺、不法投棄の監視などのサービスがあります。地上に置く鏡で衛星画像を校正する技術も持っています。",
+   "products": [
+    "衛星データパイプライン",
+    "ミラーリフレクターを用いたキャリブレーション",
+    "衛星画像のハーモナイゼーション（複数衛星データの統合）"
+   ],
+   "url": "https://www.newspaceint.com/ja",
+   "sources": [
+    {
+     "title": "New Space Intelligence, Raises 430 Million Yen in Series A Funding（2026年4月7日）",
+     "url": "https://www.newspaceint.com/post/new-space-intelligence-developer-of-satellite-data-platforms-raises-430-million-yen-in-series-a-fu"
+    }
+   ]
+  },
+  {
+   "id": "japan-space-imaging",
+   "name": "日本スペースイメージング",
+   "name_en": "Japan Space Imaging",
+   "categories": [
+    "service"
+   ],
+   "what": "地球観測衛星の画像の撮影・販売と、配信や解析を行う会社です。Vantor（旧Maxar）の高解像度の光学画像を扱っています。ICEYEやUmbraのSAR（電波で地表を撮る）画像も販売しています。",
+   "products": [
+    "Vantor（旧Maxar）衛星画像（WorldView Legion など）",
+    "Vantor Hub（画像配信サービス）",
+    "ICEYE・Umbra のSAR衛星画像"
+   ],
+   "url": "https://www.jsicorp.jp/",
+   "sources": [
+    {
+     "title": "日本スペースイメージング 会社概要・沿革",
+     "url": "https://www.jsicorp.jp/about/profile.html"
+    },
+    {
+     "title": "日本スペースイメージング 衛星画像の撮影・販売",
+     "url": "https://www.jsicorp.jp/product/satellite.html"
+    }
+   ]
   }
  ]
 }

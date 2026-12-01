@@ -163,7 +163,18 @@
     {% if x.hq %}<dt>本社</dt><dd>{{ x.hq }}</dd>{% endif %}
     {% if x.listed %}<dt>上場</dt><dd>{{ x.listed }}</dd>{% endif %}
   </dl>
-  <p class="company-links"><a class="card-link" href="{{ x.url }}" rel="noopener">公式サイト →</a></p>
+  <p class="company-links">
+    <a class="card-link" href="{{ x.url }}" rel="noopener">{{ x.website_label or '公式サイト' }} →</a>
+    {% if x.procurement_url %}<a class="card-link" href="{{ x.procurement_url }}" rel="noopener">資材調達 →</a>{% endif %}
+  </p>
+  {% if x.sources %}
+  <details class="company-sources">
+    <summary>出典</summary>
+    <ul>{% for source in x.sources %}
+      <li><a href="{{ source.url }}">{{ source.title }}</a></li>
+    {% endfor %}</ul>
+  </details>
+  {% endif %}
 </article>
 {%- endmacro %}
 
