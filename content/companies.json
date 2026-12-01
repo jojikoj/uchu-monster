@@ -1,4 +1,784 @@
 {
- "checked": "",
- "companies": []
+ "checked": "2026-12-01",
+ "companies": [
+  {
+   "id": "mhi",
+   "name": "三菱重工業",
+   "name_en": "Mitsubishi Heavy Industries",
+   "categories": [
+    "launch"
+   ],
+   "what": "打ち上げサービスでは、機体の製造から人工衛星との接続条件の調整、打ち上げまでを担当します。",
+   "products": [
+    "H3ロケット",
+    "ロケットの打ち上げ輸送サービス"
+   ],
+   "url": "https://www.mhi.com/jp/business/products-services/space-defense#11006"
+  },
+  {
+   "id": "ihi-aerospace",
+   "name": "IHIエアロスペース",
+   "name_en": "IHI Aerospace",
+   "categories": [
+    "launch",
+    "component"
+   ],
+   "what": "国産ロケットの開発に携わり、宇宙輸送用の固体ロケットモーターや宇宙機用の推進系を開発・製造しています。",
+   "products": [
+    "イプシロンロケット",
+    "固体ロケットモーター"
+   ],
+   "url": "https://www.ihi.co.jp/ia/products/space/index.html"
+  },
+  {
+   "id": "nec",
+   "name": "NEC",
+   "name_en": "NEC Corporation",
+   "categories": [
+    "satellite",
+    "ground"
+   ],
+   "what": "人工衛星の機体・搭載機器に加え、衛星を地上から運用するシステムを開発しています。地球観測衛星や宇宙科学ミッションに実績があります。",
+   "products": [
+    "衛星システム",
+    "衛星の地上システム"
+   ],
+   "url": "https://jpn.nec.com/solution/space/"
+  },
+  {
+   "id": "canon-electronics",
+   "name": "キヤノン電子",
+   "name_en": "Canon Electronics",
+   "categories": [
+    "satellite"
+   ],
+   "what": "カメラを搭載する超小型人工衛星を自社で開発しています。CE-SATシリーズで地球観測技術を実証してきました。",
+   "products": [
+    "CE-SATシリーズ"
+   ],
+   "url": "https://www.canon-elec.co.jp/space/"
+  },
+  {
+   "id": "skyperfect-jsat",
+   "name": "スカパーJSAT",
+   "name_en": "SKY Perfect JSAT",
+   "categories": [
+    "ground",
+    "service"
+   ],
+   "what": "通信衛星を運用し、放送やデータ通信に対応する衛星回線を提供します。宇宙事業では衛星データを使うサービスも担います。",
+   "products": [
+    "衛星通信",
+    "衛星回線を使う放送"
+   ],
+   "url": "https://www.skyperfectjsat.space/business/satellite"
+  },
+  {
+   "id": "astroscale",
+   "name": "アストロスケール",
+   "name_en": "Astroscale",
+   "categories": [
+    "exploration"
+   ],
+   "what": "軌道上の人工衛星に近づく技術を開発し、衛星の点検や運用終了後の軌道離脱に取り組んでいます。",
+   "products": [
+    "軌道上での点検",
+    "軌道離脱サービス"
+   ],
+   "url": "https://www.astroscale.com/ja/solutions/remove"
+  },
+  {
+   "id": "interstellar",
+   "name": "インターステラテクノロジズ",
+   "name_en": "Interstellar Technologies",
+   "categories": [
+    "launch"
+   ],
+   "what": "小型人工衛星の打ち上げに向けたZEROを開発しています。観測ロケットMOMOの開発・打ち上げにも取り組んできました。",
+   "products": [
+    "ZERO",
+    "MOMO"
+   ],
+   "url": "https://www.istellartech.com/"
+  },
+  {
+   "id": "axelspace",
+   "name": "アクセルスペース",
+   "name_en": "Axelspace",
+   "categories": [
+    "satellite",
+    "service"
+   ],
+   "what": "地球を撮影する小型衛星を開発・運用し、AxelGlobeを通じて観測画像を提供します。",
+   "products": [
+    "GRUSシリーズ",
+    "AxelGlobe"
+   ],
+   "url": "https://www.axelspace.com/ja/"
+  },
+  {
+   "id": "qps",
+   "name": "QPS研究所",
+   "name_en": "iQPS",
+   "categories": [
+    "satellite",
+    "service"
+   ],
+   "what": "小型の合成開口レーダー衛星QPS-SARを開発・運用しています。複数の衛星を用いる地球観測網の構築を進めています。",
+   "products": [
+    "QPS-SAR",
+    "レーダー衛星画像"
+   ],
+   "url": "https://i-qps.net/project#about"
+  },
+  {
+   "id": "space-one",
+   "name": "スペースワン",
+   "name_en": "Space One",
+   "categories": [
+    "launch"
+   ],
+   "what": "小型衛星の打ち上げサービスを提供するため、カイロスを開発し、和歌山県串本町のスペースポート紀伊を運用しています。",
+   "products": [
+    "カイロスロケット",
+    "スペースポート紀伊"
+   ],
+   "url": "https://www.space-one.co.jp/vehicle/"
+  },
+  {
+   "id": "meisei",
+   "name": "明星電気",
+   "name_en": "Meisei Electric",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "観測した値を測る機器と送る機器を開発しています。衛星に搭載する観測機器や宇宙ミッション向けの製品を扱います。",
+   "products": [
+    "衛星搭載機器",
+    "観測センサー"
+   ],
+   "url": "https://www.meisei.co.jp/products/products_category/space/satellite"
+  },
+  {
+   "id": "tamagawa-seiki",
+   "name": "多摩川精機",
+   "name_en": "Tamagawa Seiki",
+   "categories": [
+    "component"
+   ],
+   "what": "宇宙機の姿勢や可動部分を扱う機器を供給しています。火星衛星探査計画MMXの探査機には同社のアクチュエーターが搭載されました。",
+   "products": [
+    "宇宙向けアクチュエーター",
+    "姿勢制御関連機器"
+   ],
+   "url": "https://www.tamagawa-seiki.co.jp/products/space/"
+  },
+  {
+   "id": "furukawa",
+   "name": "古河電気工業",
+   "name_en": "Furukawa Electric",
+   "categories": [
+    "component"
+   ],
+   "what": "電線・光通信部品で培った技術を生かし、衛星向けのコンポーネントを扱っています。",
+   "products": [
+    "衛星向けコンポーネント"
+   ],
+   "url": "https://www.furukawaelectric.com/product/aerospace/"
+  },
+  {
+   "id": "takasago",
+   "name": "高砂熱学工業",
+   "name_en": "Takasago Thermal Engineering",
+   "categories": [
+    "exploration"
+   ],
+   "what": "月面で水から水素と酸素を作る実証を目指し、宇宙環境に対応する水電解装置の開発を進めています。",
+   "products": [
+    "月面向け水電解装置"
+   ],
+   "url": "https://www.tte-net.com/index.html"
+  },
+  {
+   "id": "pale-blue",
+   "name": "Pale Blue",
+   "name_en": "Pale Blue",
+   "categories": [
+    "component"
+   ],
+   "what": "小型衛星が軌道上で移動するための推進系を開発・製造します。推進剤に水を用いる製品を展開しています。",
+   "products": [
+    "水を使う小型衛星用推進機"
+   ],
+   "url": "https://pale-blue.co.jp/"
+  },
+  {
+   "id": "tenchijin",
+   "name": "天地人",
+   "name_en": "Tenchijin",
+   "categories": [
+    "service"
+   ],
+   "what": "衛星データとAIを使い、土地を分析するサービスを提供します。水道管の漏水リスクの絞り込みにも衛星データを活用しています。",
+   "products": [
+    "天地人コンパス",
+    "宇宙水道局"
+   ],
+   "url": "https://tenchijin.co.jp/"
+  },
+  {
+   "id": "arkedge",
+   "name": "ArkEdge Space",
+   "name_en": "ArkEdge Space",
+   "categories": [
+    "satellite"
+   ],
+   "what": "超小型衛星を開発し、衛星の用途として地球観測や通信、測位などのプロジェクトを進めています。",
+   "products": [
+    "超小型衛星",
+    "衛星リモートセンシング"
+   ],
+   "url": "https://arkedgespace.com/our-satellites"
+  },
+  {
+   "id": "takaratomy",
+   "name": "タカラトミー",
+   "name_en": "Takara Tomy",
+   "categories": [
+    "exploration"
+   ],
+   "what": "玩具の小型・軽量な機構を作る知見を生かし、JAXA、ソニーグループ、同志社大学と変形型月面ロボットを共同開発しました。",
+   "products": [
+    "SORA-Q（LEV-2）"
+   ],
+   "url": "https://www.takaratomy.co.jp/products/sora-q/"
+  },
+  {
+   "id": "shimizu",
+   "name": "清水建設",
+   "name_en": "Shimizu Corporation",
+   "categories": [
+    "ground",
+    "exploration"
+   ],
+   "what": "宇宙輸送の地上設備、衛星データ活用、月面開発などに取り組みます。出資先と協力して宇宙事業向けのインフラを開発しています。",
+   "products": [
+    "宇宙輸送インフラ",
+    "月面開発"
+   ],
+   "url": "https://www.shimz.co.jp/space/"
+  },
+  {
+   "id": "yokogawa",
+   "name": "横河電機",
+   "name_en": "Yokogawa Electric",
+   "categories": [
+    "component",
+    "ground"
+   ],
+   "what": "ロケットの地上設備で使う計測・制御技術に加え、国際宇宙ステーションでの生命科学実験に使う機器などを扱います。",
+   "products": [
+    "打ち上げ設備向け計測機器",
+    "共焦点スキャナー"
+   ],
+   "url": "https://www.yokogawa.co.jp/industries/space/"
+  },
+  {
+   "id": "yukiseimitsu",
+   "name": "由紀精密",
+   "name_en": "Yuki Precision",
+   "categories": [
+    "component"
+   ],
+   "what": "精密加工と機構設計を手がけ、宇宙用途で機器の向きを変えるジンバルの設計・製造事例を公開しています。",
+   "products": [
+    "宇宙向けジンバル機構",
+    "精密切削加工"
+   ],
+   "url": "https://www.yukiseimitsu.co.jp/business/rd/case/gimbal-mechanism/"
+  },
+  {
+   "id": "cosmotec",
+   "name": "コスモテック",
+   "name_en": "Cosmotec",
+   "categories": [
+    "ground"
+   ],
+   "what": "種子島宇宙センターなどで打ち上げ関連の設備や電力・給水設備を保全・運用し、射場での作業を支えます。",
+   "products": [
+    "宇宙センターの設備運用・保全",
+    "ロケット打ち上げ支援"
+   ],
+   "url": "https://www.cosmotec-hp.jp/service/space/"
+  },
+  {
+   "id": "mitsubishi-electric",
+   "name": "三菱電機",
+   "name_en": "Mitsubishi Electric",
+   "categories": [
+    "satellite",
+    "ground"
+   ],
+   "what": "通信・放送、気象観測、測位に使う人工衛星や搭載機器を製造し、地上から衛星を追跡・管制する設備も手がけます。",
+   "products": [
+    "気象衛星",
+    "衛星搭載機器",
+    "地上管制設備"
+   ],
+   "url": "https://www.mitsubishielectric.co.jp/society/space/overview/index.html"
+  },
+  {
+   "id": "kawasaki",
+   "name": "川崎重工業",
+   "name_en": "Kawasaki Heavy Industries",
+   "categories": [
+    "launch",
+    "component"
+   ],
+   "what": "打ち上げ中に人工衛星を覆って守る衛星フェアリングを開発・製造しています。H-IIA、H-IIB、イプシロン向けの実績を公開しています。",
+   "products": [
+    "衛星フェアリング"
+   ],
+   "url": "https://www.khi.co.jp/mobility/aero/space/h_2.html"
+  },
+  {
+   "id": "ispace",
+   "name": "ispace",
+   "name_en": "ispace, inc.",
+   "categories": [
+    "exploration"
+   ],
+   "what": "顧客の機器を月に運ぶ事業に向けて、月着陸船・ローバーの開発や、民間月面探査プログラムの運用に取り組んでいます。",
+   "products": [
+    "月着陸船",
+    "月面輸送",
+    "HAKUTO-R"
+   ],
+   "url": "https://www.ispace-inc.com/ja/hakuto-r-jp/"
+  },
+  {
+   "id": "synspective",
+   "name": "Synspective",
+   "name_en": "Synspective",
+   "categories": [
+    "satellite",
+    "service"
+   ],
+   "what": "自社開発の小型レーダー衛星StriXで取得した画像を提供し、観測データを使った地表変化の分析にも取り組みます。",
+   "products": [
+    "小型SAR衛星StriX",
+    "SAR画像"
+   ],
+   "url": "https://www.synspective.com/jp/data/"
+  },
+  {
+   "id": "shimadzu",
+   "name": "島津製作所",
+   "name_en": "Shimadzu Corporation",
+   "categories": [
+    "component"
+   ],
+   "what": "航空機器に加えて、宇宙向け機器として推薬弁や注排弁を扱い、製品・技術の問い合わせ窓口を公開しています。",
+   "products": [
+    "宇宙向け推薬弁",
+    "注排弁"
+   ],
+   "url": "https://www.shimadzu.co.jp/contact/products.html"
+  },
+  {
+   "id": "toshiba",
+   "name": "東芝",
+   "name_en": "Toshiba",
+   "categories": [
+    "satellite"
+   ],
+   "what": "衛星に搭載する通信機器を研究開発しています。小型の量子鍵配送用送受信システムを開発し、地上の光回線との連携を検討しています。",
+   "products": [
+    "衛星搭載用量子鍵配送システム"
+   ],
+   "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2601-02.html"
+  },
+  {
+   "id": "nippon-avionics",
+   "name": "日本アビオニクス",
+   "name_en": "Nippon Avionics",
+   "categories": [
+    "component"
+   ],
+   "what": "耐環境性や信頼性が求められる電子機器を手がけ、宇宙空間で使う電子デバイスを開発・製造しています。",
+   "products": [
+    "宇宙用電子デバイス"
+   ],
+   "url": "https://www.avio.co.jp/company/business/"
+  },
+  {
+   "id": "nikon",
+   "name": "ニコン",
+   "name_en": "Nikon",
+   "categories": [
+    "component"
+   ],
+   "what": "衛星間などの光通信に使う光学系を開発しています。人工衛星に搭載する光アンテナの設計・製造事例を公開しています。",
+   "products": [
+    "衛星搭載用光アンテナ"
+   ],
+   "url": "https://www.nikon.com/company/technology/nrr/pdf/nrr_vol7_2025_e.pdf#page=35"
+  },
+  {
+   "id": "hamamatsu",
+   "name": "浜松ホトニクス",
+   "name_en": "Hamamatsu Photonics",
+   "categories": [
+    "component"
+   ],
+   "what": "光の検出に使う半導体センサーなどを製造します。天体観測用の広視野カメラに高感度CCDイメージセンサーが採用されています。",
+   "products": [
+    "天体観測向けCCDイメージセンサー"
+   ],
+   "url": "https://www.hamamatsu.com/jp/ja/why-hamamatsu.html"
+  },
+  {
+   "id": "toray",
+   "name": "東レ",
+   "name_en": "Toray Industries",
+   "categories": [
+    "component"
+   ],
+   "what": "航空宇宙向けの炭素繊維材料を供給しており、ロケットの構造体や燃料タンクを宇宙分野での用途として示しています。",
+   "products": [
+    "炭素繊維",
+    "ロケット向け複合材料"
+   ],
+   "url": "https://www.toray.co.jp/ir/pdf/lib/lib_a666.pdf#page=13"
+  },
+  {
+   "id": "mitsubishi-materials",
+   "name": "三菱マテリアル",
+   "name_en": "Mitsubishi Materials",
+   "categories": [
+    "component"
+   ],
+   "what": "航空宇宙を切削工具事業の対象分野と位置付け、高付加価値の工具や加工技術を提供する方針を公表しています。",
+   "products": [
+    "航空宇宙分野向け切削工具"
+   ],
+   "url": "https://ir.mmc.co.jp/ja/ir/news/COPY-news2624926994039742087/main/0/link/J_20251126QA.pdf#page=16"
+  },
+  {
+   "id": "shinmaywa",
+   "name": "新明和工業",
+   "name_en": "ShinMaywa Industries",
+   "categories": [
+    "component"
+   ],
+   "what": "H3ロケットの第1段エンジンで燃料流量を調整する弁に、同社の組み込み型ダイレクトドライブモーターが採用されました。",
+   "products": [
+    "燃料制御弁用ダイレクトドライブモーター"
+   ],
+   "url": "https://www.shinmaywa.co.jp/company/advertisement/maymay_smooth01/"
+  },
+  {
+   "id": "nikkiso",
+   "name": "日機装",
+   "name_en": "Nikkiso",
+   "categories": [
+    "component"
+   ],
+   "what": "航空宇宙機の軽量化に使う炭素繊維強化プラスチック（CFRP）製品を扱い、航空宇宙製品の営業窓口を公開しています。",
+   "products": [
+    "航空宇宙向けCFRP製品"
+   ],
+   "url": "https://www.nikkiso.co.jp/company/location/sales.html?c=3"
+  },
+  {
+   "id": "obayashi",
+   "name": "大林組",
+   "name_en": "Obayashi Corporation",
+   "categories": [
+    "exploration"
+   ],
+   "what": "建設技術の応用先として宇宙開発を研究しています。宇宙エレベーターの構想や、実現に向けた技術課題を研究資料で公開しています。",
+   "products": [
+    "宇宙エレベーターの技術研究"
+   ],
+   "url": "https://www.obayashi.co.jp/thinking/detail/case01.html"
+  },
+  {
+   "id": "kajima",
+   "name": "鹿島建設",
+   "name_en": "Kajima Corporation",
+   "categories": [
+    "exploration"
+   ],
+   "what": "月面拠点の建設を想定し、離れた場所から運用できる建設機械や自動施工の技術をJAXAと共同で研究しています。",
+   "products": [
+    "自動・遠隔施工",
+    "月面拠点建設の共同研究"
+   ],
+   "url": "https://www.kajima.co.jp/tech/katri/technology/open_innovation/topics_001/index.html"
+  },
+  {
+   "id": "warpspace",
+   "name": "WARPSPACE",
+   "name_en": "WARPSPACE",
+   "categories": [
+    "ground"
+   ],
+   "what": "衛星と地上を結ぶ光通信技術に取り組んでいます。月面活動を支える光通信中継システムの概念検討をJAXAから受託しました。",
+   "products": [
+    "宇宙光通信",
+    "月面光通信システムの概念検討"
+   ],
+   "url": "https://warpspace.jp/posts/20J32ASO"
+  },
+  {
+   "id": "infostellar",
+   "name": "インフォステラ",
+   "name_en": "Infostellar",
+   "categories": [
+    "ground"
+   ],
+   "what": "クラウド経由で衛星運用者と複数の地上局をつなぎ、衛星との通信を手配できるサービスを展開しています。",
+   "products": [
+    "StellarStation",
+    "衛星地上局サービス"
+   ],
+   "url": "https://www.infostellar.net/"
+  },
+  {
+   "id": "elevationspace",
+   "name": "ElevationSpace",
+   "name_en": "ElevationSpace",
+   "categories": [
+    "exploration"
+   ],
+   "what": "軌道上の微小重力環境で研究や製造を行い、成果物を地球に回収する無人プラットフォームを開発しています。",
+   "products": [
+    "宇宙環境利用・回収プラットフォームELS-R"
+   ],
+   "url": "https://elevation-space.com/els-r"
+  },
+  {
+   "id": "space-walker",
+   "name": "Space Walker",
+   "name_en": "SPACE WALKER",
+   "categories": [
+    "launch"
+   ],
+   "what": "有翼式再使用型のサブオービタル機を開発しています。宇宙輸送機向けの軽量な複合材タンクにも取り組んでいます。",
+   "products": [
+    "再使用型スペースプレーン",
+    "複合材タンク"
+   ],
+   "url": "https://space-walker.co.jp/"
+  },
+  {
+   "id": "nakashimada",
+   "name": "中島田鉄工所",
+   "name_en": "Nakashimada Engineering",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "人工衛星の運用終了後に軌道離脱を助ける装置DOMを開発しました。東北大学との共同開発や搭載実績を公開しています。",
+   "products": [
+    "軌道離脱装置DOM",
+    "実証衛星FREEDOM"
+   ],
+   "url": "https://www.nakashimada.co.jp/space/"
+  },
+  {
+   "id": "kyocera",
+   "name": "京セラ",
+   "name_en": "Kyocera",
+   "categories": [
+    "component"
+   ],
+   "what": "耐熱性や絶縁性が必要な宇宙・天文向けのファインセラミックスを扱います。材料の選定から部品設計まで対応しています。",
+   "products": [
+    "宇宙・天文向けファインセラミックス"
+   ],
+   "url": "https://www.kyocera.co.jp/prdct/fc/industries/space/index.html"
+  },
+  {
+   "id": "sony",
+   "name": "ソニーグループ",
+   "name_en": "Sony Group",
+   "categories": [
+    "satellite"
+   ],
+   "what": "超小型衛星に搭載したカメラで宇宙や地球を撮影するプロジェクト「STAR SPHERE」を主導しました。",
+   "products": [
+    "Sony製カメラを用いた衛星撮影",
+    "STAR SPHERE"
+   ],
+   "url": "https://www.sony.com/en/SonyInfo/design/gallery/STARSPHERE/"
+  },
+  {
+   "id": "minebea",
+   "name": "ミネベアミツミ",
+   "name_en": "MinebeaMitsumi",
+   "categories": [
+    "component"
+   ],
+   "what": "精密機械部品とセンサーを製造します。統合報告書では人工衛星やロケット向けの用途として、ベアリングや圧力センサーなどを紹介しています。",
+   "products": [
+    "精密ベアリング",
+    "圧力センサー"
+   ],
+   "url": "https://www.minebeamitsumi.com/corp/investors/disclosure/integrated_report/a2026/__icsFiles/afieldfile/2026/10/02/2026_integrated_report.pdf#page=43"
+  },
+  {
+   "id": "kanadevia",
+   "name": "Kanadevia（旧・日立造船）",
+   "name_en": "Kanadevia",
+   "categories": [
+    "component"
+   ],
+   "what": "全固体リチウムイオン電池をJAXAと共同開発し、国際宇宙ステーションでの実証装置を用いて宇宙環境での充放電を確認しました。",
+   "products": [
+    "宇宙向け全固体リチウムイオン電池"
+   ],
+   "url": "https://www.kanadevia.com/business/field/functional/as-lib.html"
+  },
+  {
+   "id": "ale",
+   "name": "ALE",
+   "name_en": "ALE Co., Ltd.",
+   "categories": [
+    "satellite",
+    "service"
+   ],
+   "what": "人工流れ星や小型衛星の技術を使い、取得が難しかった高度の大気データを観測する手法を研究しています。",
+   "products": [
+    "人工流れ星",
+    "大気データ観測の研究"
+   ],
+   "url": "https://star-ale.com/project/atmosphericdata.html"
+  },
+  {
+   "id": "sumitomo-precision",
+   "name": "住友精密工業",
+   "name_en": "Sumitomo Precision Products",
+   "categories": [
+    "component"
+   ],
+   "what": "航空宇宙分野向けの熱制御システムなどを開発・製造しています。製品の技術資料と問い合わせ窓口を公開しています。",
+   "products": [
+    "航空宇宙向け熱制御システム"
+   ],
+   "url": "https://www.spp.co.jp/category/aerospace/products/heat_control/index.html"
+  },
+  {
+   "id": "space-data",
+   "name": "スペースデータ",
+   "name_en": "Space Data",
+   "categories": [
+    "service",
+    "exploration"
+   ],
+   "what": "JAXAと協力して「きぼう」日本実験棟の環境をデジタル上で再現し、地上から宇宙実験や事業の計画を検討できる仕組みを開発しています。",
+   "products": [
+    "国際宇宙ステーションのデジタルツイン"
+   ],
+   "url": "https://aerospacebiz.jaxa.jp/solution/j-sparc/projects/spacedata/"
+  },
+  {
+   "id": "pasco",
+   "name": "パスコ",
+   "name_en": "PASCO",
+   "categories": [
+    "service"
+   ],
+   "what": "光学衛星の撮影画像を整備し、日本全域を収録した衛星画像データを年単位で提供しています。",
+   "products": [
+    "PASCO Satellite Image（PSI）"
+   ],
+   "url": "https://www.pasco.co.jp/biz/data-sales/psi/"
+  },
+  {
+   "id": "space-compass",
+   "name": "Space Compass",
+   "name_en": "",
+   "categories": [
+    "ground"
+   ],
+   "what": "観測衛星のデータを静止軌道衛星で中継し、光通信で地上へ送る仕組みの事業化に取り組みます。",
+   "products": [
+    "光データリレー",
+    "宇宙データセンタ事業"
+   ],
+   "url": "https://space-compass.com/"
+  },
+  {
+   "id": "space-bd",
+   "name": "Space BD",
+   "name_en": "",
+   "categories": [
+    "launch",
+    "exploration"
+   ],
+   "what": "小型衛星の相乗り打ち上げや、国際宇宙ステーション「きぼう」からの衛星放出に向けた調整・搭載を支援します。",
+   "products": [
+    "衛星打ち上げ支援",
+    "「きぼう」からの衛星放出"
+   ],
+   "url": "https://www.space-bd.com/ja/business/infrastructure/launch.html"
+  },
+  {
+   "id": "marble-visions",
+   "name": "MARBLE VISIONS",
+   "name_en": "",
+   "categories": [
+    "satellite",
+    "service"
+   ],
+   "what": "地球観測衛星の開発・運用を事業とし、地表を三次元で観測する衛星システムの開発を進めています。",
+   "products": [
+    "三次元地球観測衛星システム"
+   ],
+   "url": "https://marble-visions.com/about/"
+  },
+  {
+   "id": "ridge-i",
+   "name": "Ridge-i",
+   "name_en": "",
+   "categories": [
+    "service"
+   ],
+   "what": "衛星画像の変化をAIで解析します。海上の油流出を把握する報道向けに解析技術を提供した実績を公開しています。",
+   "products": [
+    "衛星データのAI解析"
+   ],
+   "url": "https://ridge-i.com/news/4824/"
+  },
+  {
+   "id": "space-shift",
+   "name": "スペースシフト",
+   "name_en": "SPACE SHIFT",
+   "categories": [
+    "service"
+   ],
+   "what": "レーダー衛星の画像をAIで解析し、地表面の動きや物体の変化を調べる技術を開発しています。",
+   "products": [
+    "合成開口レーダー画像の解析",
+    "地表の変化検知"
+   ],
+   "url": "https://www.spcsft.com/technology/"
+  },
+  {
+   "id": "digitalblast",
+   "name": "DigitalBlast",
+   "name_en": "",
+   "categories": [
+    "exploration"
+   ],
+   "what": "国際宇宙ステーションの実験装置の活用を支援し、軌道上の生命科学実験向けの小型装置も開発しています。",
+   "products": [
+    "小型ライフサイエンス実験装置AMAZ"
+   ],
+   "url": "https://digitalblast.co.jp/platform/"
+  }
+ ]
 }
