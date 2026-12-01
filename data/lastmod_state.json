@@ -1,42 +1,86 @@
 {
  "https://uchu.monster/": {
   "date": "2026-12-01",
-  "hash": "773d19ad1070de72df11e671a5836f3743313c9b"
+  "hash": "a9616a32429b8cedf2b73795865a5882c1a815c6"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-01",
-  "hash": "7f102c2b5e2bc4f027e5bc016a068733b19a24fb"
+  "hash": "cb47d5a6277b47876e4b746ba3d436c502527ae7"
+ },
+ "https://uchu.monster/guide/": {
+  "date": "2026-12-01",
+  "hash": "61fc901e0c8020d5a3d0a28d02c661339d02166c"
+ },
+ "https://uchu.monster/guide/jaxa-nyusatsu/": {
+  "date": "2026-12-01",
+  "hash": "dfc2c301ff35672f6da1574e90c02ee31364b40e"
+ },
+ "https://uchu.monster/guide/uchu-buhin-hinshitsu/": {
+  "date": "2026-12-01",
+  "hash": "61cd086a8811b4848e1a7a6eb56c7dc89d352e3a"
+ },
+ "https://uchu.monster/guide/uchu-shien/": {
+  "date": "2026-12-01",
+  "hash": "f6e9964abb874ea810d05ffe4ca973c33f6180a9"
  },
  "https://uchu.monster/kengaku/": {
   "date": "2026-12-01",
-  "hash": "230c3a291e9c4f95cd7de9d73e61975195746c29"
+  "hash": "e4a44cbb418267901e89a8e40c55a09045d0f4b1"
  },
  "https://uchu.monster/kengaku/kii/": {
   "date": "2026-12-01",
-  "hash": "864f4aa9a26c89bc85de8c52bb9ff2170ecc3cb6"
+  "hash": "c40bc6f656c23eedf42bc37cbf2e6bc88284aa4a"
  },
  "https://uchu.monster/kengaku/tanegashima/": {
   "date": "2026-12-01",
-  "hash": "843be51913fd638448bcb79d3c532c28f838afc6"
+  "hash": "a14701f7d4c916dde1aec3f18560329c4147e64b"
+ },
+ "https://uchu.monster/kigyo/": {
+  "date": "2026-12-01",
+  "hash": "ef05964983f5e4575189186892a98368fe347fef"
+ },
+ "https://uchu.monster/kigyo/component/": {
+  "date": "2026-12-01",
+  "hash": "7440234faa4b450ce3dddfd8b5959bb72c67bbeb"
+ },
+ "https://uchu.monster/kigyo/exploration/": {
+  "date": "2026-12-01",
+  "hash": "7031adfc739185747aed5e6a2bc5b5cb2dd2e439"
+ },
+ "https://uchu.monster/kigyo/ground/": {
+  "date": "2026-12-01",
+  "hash": "c4cfacf36e0d79219f5fdc181f3b961e449ba0ab"
+ },
+ "https://uchu.monster/kigyo/launch/": {
+  "date": "2026-12-01",
+  "hash": "f00a3d0cb6b49337d47c8117d509e0d4c6b33098"
+ },
+ "https://uchu.monster/kigyo/satellite/": {
+  "date": "2026-12-01",
+  "hash": "6158edc7972b0e14dbee69fd575dc42c113b4fd7"
+ },
+ "https://uchu.monster/kigyo/service/": {
+  "date": "2026-12-01",
+  "hash": "8cfb93eb31147f71abb3ac03497ababb423bf11a"
  },
  "https://uchu.monster/launches/": {
   "date": "2026-12-01",
-  "hash": "396f0a41d0d5f5bd308aec080eb0068d2882b17d"
+  "hash": "bb35ada5bfd551c7a67789250610a36b841a81d1"
  },
  "https://uchu.monster/launches/h3-f11/": {
   "date": "2026-12-01",
-  "hash": "8867f2c658c9d086e5a535830a93d1287df81e50"
+  "hash": "6e0fc9f26c23638a2c352305fbe9a626b5189164"
  },
  "https://uchu.monster/launches/japan/": {
   "date": "2026-12-01",
-  "hash": "9238084997aecbe71e74fe575a4ac51064c2995f"
+  "hash": "855f93770b7d994483a3db52166ab6782ef9a57c"
  },
  "https://uchu.monster/launches/kairos-f4/": {
   "date": "2026-12-01",
-  "hash": "ad4ee0dfa17a9f6ff63a2c83bb40374a1d187a9c"
+  "hash": "22c6764ede910cc7d85b184f99343566d430c608"
  },
  "https://uchu.monster/nyusatsu/": {
   "date": "2026-12-01",
-  "hash": "ca019a14998519be82a860a585aa24c3d5a59be7"
+  "hash": "17557fdb142dea245ad4007f5b828d1259b0a2a1"
  }
 }
