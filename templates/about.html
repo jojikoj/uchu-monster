@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 {% block main %}
-<h1 class="page-h1">{{ h1 | nobr }}</h1>
+{% import "macros.html" as m with context %}
+{{ m.page_head(h1) }}
+<div class="section">
 
 <section class="sec">
-  <h2 class="h2">運営者</h2>
+  <h2 class="grp">運営者</h2>
   <dl class="facts">
     <div><dt>サイト名</dt><dd>{{ site_name }}（uchu.monster）</dd></div>
     <div><dt>運営</dt><dd><a href="{{ company_url }}">株式会社TOE</a></dd></div>
@@ -14,7 +16,7 @@
 </section>
 
 <section class="sec">
-  <h2 class="h2">載せていること</h2>
+  <h2 class="grp">載せていること</h2>
   <ul>
     <li><strong>ロケットの打ち上げ予定：</strong>世界の予定は The Space Devs の Launch Library 2 を3時間ごとに取り込み、日本時間に直しています。日本の打ち上げは、打ち上げを行う会社（三菱重工業・スペースワンなど）と政府機関（JAXA・内閣衛星情報センターなど）の発表で日時を確かめてから載せます。</li>
     <li><strong>打ち上げの見学：</strong>射場のある町（南種子町・肝付町・串本町・那智勝浦町）と打ち上げ事業者の公式ページで確かめたことだけを書いています。確かめられないこと（料金がまだ出ていない、など）は「出ていない」と書きます。</li>
@@ -23,7 +25,7 @@
 </section>
 
 <section class="sec">
-  <h2 class="h2">確かめ方と更新</h2>
+  <h2 class="grp">確かめ方と更新</h2>
   <ul>
     <li>ページごとに、出典と確認した日を載せています。</li>
     <li>公式の発表と、取り込んでいるデータが食い違うときは、公式の発表を優先し、食い違いがあることを書きます。</li>
@@ -33,7 +35,8 @@
 </section>
 
 <section class="sec">
-  <h2 class="h2">誤りを見つけたら</h2>
+  <h2 class="grp">誤りを見つけたら</h2>
   <p>内容の誤りや、新しい公式発表に気づいたら、<a href="https://gtoe.info/contact/">株式会社TOE の問い合わせ窓口</a>から知らせてください。確かめて直し、直した日をページに書きます。</p>
 </section>
+</div>
 {% endblock %}

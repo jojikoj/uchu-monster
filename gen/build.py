@@ -162,6 +162,7 @@ def prepare_launch(it: dict, now: datetime) -> dict:
                                               or "Unknown" in mission) else mission)
     it["mission_type_ja"] = MISSION_TYPE_JA.get(it.get("mission_type") or "", it.get("mission_type") or "")
     it["rocket_name"] = rocket_ja((it.get("name") or "").split(" | ")[0])
+    it["md"] = f"{dt.astimezone(JST).month}/{dt.astimezone(JST).day}" if dt else ""
     it["page"] = None
     it["time_tbd"] = time_tbd
     it["is_japan"] = "JPN" in (it.get("country"), it.get("provider_country"))
@@ -321,7 +322,7 @@ class Site:
         self.pages: list[dict] = []   # sitemap 用
         self.lm_path = config.DATA_DIR / "lastmod_state.json"
         self.lm = json.loads(self.lm_path.read_text()) if self.lm_path.exists() else {}
-        css = (config.STATIC_DIR / "site.css").read_bytes()
+        css = (config.STATIC_DIR / "site.css").read_bytes() + (config.STATIC_DIR / "site.js").read_bytes()
         self.asset_v = hashlib.sha1(css).hexdigest()[:8]
 
     def url(self, path: str) -> str:
@@ -349,7 +350,9 @@ class Site:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         if sitemap:
-            norm = re.sub(r'<p class="updated">.*?</p>|<p class="countdown"[^>]*>.*?</p>|\?v=[0-9a-f]+', "", html, flags=re.S)
+            # 時間で変わるだけの部分（残り時間・今日の日付・取得時刻）は、更新日の判定に入れない
+            norm = re.sub(r'<p class="updated">.*?</p>|<(p|span) class="[^"]*countdown[^"]*"[^>]*>.*?</(?:p|span)>'
+                          r'|<span class="today-date">.*?</span>|\?v=[0-9a-f]+', "", html, flags=re.S)
             h = hashlib.sha1(norm.encode()).hexdigest()
             today = self.now.astimezone(JST).date().isoformat()
             rec = self.lm.get(canonical)
@@ -408,8 +411,9 @@ class Site:
         self.render("home.html", "", title=f"{config.SITE_NAME}｜ロケット打ち上げ予定（日本時間）と宇宙の入札・公募",
                     description=self.home_desc(jnext, dated),
                     h1="ロケット打ち上げ予定（日本時間）と、宇宙の入札・公募",
-                    jnext=jnext, this_week=this_week[:12], proc=proc, viewing=viewing["sites"],
-                    today=[x for x in dated if x.get("is_today")],
+                    jnext=jnext, this_week=this_week[:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"],
+                    today=[x for x in dated if x.get("is_today")], results=results[:4],
+                    today_date=jst_date(self.now),
                     jsonld=[self.ld_website(), self.ld_org()], **common)
 
         # 世界の打ち上げ予定

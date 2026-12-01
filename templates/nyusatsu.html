@@ -1,58 +1,46 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
-{% macro proc_rows(rows, show_deadline=True) -%}
-<div class="table-wrap">
-<table class="tbl proc stack">
-  <thead><tr>{% if show_deadline %}<th scope="col">締切</th>{% endif %}<th scope="col">件名</th><th scope="col">発注機関・方式</th><th scope="col">分類</th><th scope="col">掲載日</th></tr></thead>
-  <tbody>
-  {% for r in rows %}
-  <tr>
-    {% if show_deadline %}<td class="when" data-label="締切">{% if r.deadline %}{{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}{% elif r.posting_end %}公告で確認<span class="sub">掲載は{{ r.posting_end | replace('-', '/') }}まで</span>{% else %}公告で確認{% endif %}</td>{% endif %}
-    <td data-label="件名">{% if r.cancelled %}<span class="st st-failure">取り消し</span> {% endif %}{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td>
-    <td data-label="発注">{{ r.org }}{% if r.method %}<span class="sub">{{ r.method }}</span>{% endif %}</td>
-    <td data-label="分類" class="nw">{{ r.category }}</td>
-    <td data-label="掲載日" class="nw">{{ r.issued | replace('-', '/') }}</td>
-  </tr>
-  {% endfor %}
-  </tbody>
-</table>
-</div>
-{%- endmacro %}
 {% block main %}
-<h1 class="page-h1">{{ h1 | nobr }}</h1>
-<p class="lead">JAXA・内閣府・経済産業省・防衛省・大学などが出している、宇宙関連の入札と公募を集めています（いま{{ proc.total }}件）。宇宙の仕事を取りたい会社が、どこが何を発注しているかを一か所で見られるようにするためです。</p>
+{{ m.page_head(h1, 'JAXA・内閣府・経済産業省・防衛省・大学などが出している、宇宙関連の入札と公募を集めています（いま' ~ proc.total ~ '件）。宇宙の仕事を取りたい会社が、どこが何を発注しているかを一か所で見られるようにするためです。') }}
 
+<div class="section">
 <section class="sec">
-  <h2 class="h2">締切が分かっていて受付中の公募</h2>
-  {% if proc.open %}{{ proc_rows(proc.open) }}{% else %}<p>いまはありません。JAXA の参加者確認公募は、掲載から締切まで2週間前後のものが多いので、こまめに見てください。</p>{% endif %}
+  <h2 class="grp">締切が分かっていて受付中の公募</h2>
+  {% if proc.open %}
+  <div class="proc-list">{% for r in proc.open %}{{ m.proc_card(r) }}
+  {% endfor %}</div>
+  {% else %}<p>いまはありません。JAXA の参加者確認公募は、掲載から締切まで2週間前後のものが多いので、こまめに見てください。</p>{% endif %}
 </section>
 
 <section class="sec">
-  <h2 class="h2">締切を公告で確かめる案件（掲載から30日以内・掲載期間中）</h2>
+  <h2 class="grp">締切を公告で確かめる案件（掲載から30日以内・掲載期間中）</h2>
   <p>締切の書き方が公告ごとに違うため、このサイトでは日付を読み取っていません。推測の日付は載せません。件名のリンク先の公告（PDF）で確かめてください。</p>
-  {% if proc.check %}{{ proc_rows(proc.check) }}{% else %}<p>いまはありません。</p>{% endif %}
+  {% if proc.check %}
+  <div class="proc-list">{% for r in proc.check %}{{ m.proc_card(r) }}
+  {% endfor %}</div>
+  {% else %}<p>いまはありません。</p>{% endif %}
 </section>
 
-<section class="sec explain">
-  <h2 class="h2">JAXAの「参加者確認公募」とは</h2>
+<section class="sec">
+  <h2 class="grp">JAXAの「参加者確認公募」とは</h2>
   <p>JAXA が「この会社と契約する予定だが、ほかにできる会社がいれば名乗り出てほしい」と公に募るしくみです。JAXA は公募の文の中で「契約予定者のほかに契約を実施できる者の有無を確認する制度」と説明しています。期限までにほかの応募がなければ、予定の会社と契約します。</p>
   <p>応募するには、公告に書かれた参加資格と応募の条件を満たしていることを示す書類を、期限までに出します。自社が契約予定者かどうかは、公告の連絡先に問い合わせると教えてもらえます（ほかの会社には契約予定者の名前は明かされません）。</p>
   <p>宇宙の仕事を始めたい会社にとっては、JAXA が何を外に出しているかが具体的に分かる一覧でもあります。これまでに集めた参加者確認公募は{{ proc.sanka | length }}件です。</p>
 </section>
 
 <section class="sec">
-  <h2 class="h2">これまでの参加者確認公募（JAXA）</h2>
-  {{ proc_rows(proc.sanka) }}
+  <h2 class="grp">これまでの参加者確認公募（JAXA）</h2>
+  {{ m.proc_rows(proc.sanka, show_deadline=True) }}
 </section>
 
 <section class="sec">
-  <h2 class="h2">締切を過ぎた、または掲載から30日を過ぎた入札・公募</h2>
+  <h2 class="grp">締切を過ぎた、または掲載から30日を過ぎた入札・公募</h2>
   <p>締切を読み取れていない案件は、掲載から30日を過ぎるとここに入れています。まだ受け付けている場合もあるので、気になる案件は公告で確かめてください。新しい順に{{ proc.closed | length }}件（全部で{{ proc.closed_total }}件）。</p>
-  {{ proc_rows(proc.closed, show_deadline=False) }}
+  {{ m.proc_rows(proc.closed) }}
 </section>
 
-<section class="sec explain">
-  <h2 class="h2">集め方</h2>
+<section class="sec">
+  <h2 class="grp">集め方</h2>
   <ul>
     <li>JAXA：「契約・調達情報」の技術提案方式・企画競争・参加者確認公募、コンピュータ製品・サービスの調達、情報提供要請（RFI）のページを毎日読み込んでいます。一般競争入札の公告は JAXA の「入札情報公開システム」にあり、ここには入っていません。</li>
     <li>JAXA 以外：中小企業庁の「官公需情報ポータルサイト」で、件名に「宇宙」「衛星」「ロケット」などが入る案件を集めています。件名に語が入っていても宇宙と関係ないもの（消火ホースの商品名など）は外しています。</li>
@@ -60,4 +48,5 @@
   </ul>
   <p class="small">出典：<a href="https://stage.tksc.jaxa.jp/compe/index_j.html" rel="noopener">JAXA 契約・調達情報</a>、<a href="https://www.kkj.go.jp/" rel="noopener">官公需情報ポータルサイト（中小企業庁）</a>　最終取得：{{ proc_time }}</p>
 </section>
+</div>
 {% endblock %}

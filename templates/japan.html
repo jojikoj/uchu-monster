@@ -1,38 +1,30 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<h1 class="page-h1">{{ h1 | nobr }}</h1>
-<p class="lead">日本のロケットの打ち上げ予定を、日本時間で載せています。日時は、打ち上げを行う会社と政府機関の発表で確かめたものです。これまでの打ち上げの結果も、ロケットごとに並べました（H-IIA は最後の5機）。</p>
+{{ m.page_head(h1, '日本のロケットの打ち上げ予定を、日本時間で載せています。日時は、打ち上げを行う会社と政府機関の発表で確かめたものです。これまでの打ち上げの結果も、ロケットごとに並べました（H-IIA は最後の5機）。') }}
 
+<div class="section">
 <section class="sec">
-  <h2 class="h2">日時が決まっている打ち上げ</h2>
-  {% for p in jpages %}
-  <article class="jp-item">
-    <h3 class="h3"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h3>
-    {% if p.changed %}<p class="warn">{{ p.changed_note }}</p>{% endif %}
-    <dl class="facts">
-      <div><dt>日時</dt><dd><strong>{{ p.when }}</strong>（日本時間）　{{ m.status(p.state_label, p.state_class) }}</dd></div>
-      <div><dt>予備期間</dt><dd>{{ p.reserve }}</dd></div>
-      <div><dt>場所</dt><dd>{{ p.site_detail }}</dd></div>
-      <div><dt>搭載物</dt><dd>{% if p.payload %}{{ p.payload | map(attribute='name') | join('、') }}{% else %}{{ p.payload_note }}{% endif %}</dd></div>
-      <div><dt>打ち上げ</dt><dd>{{ p.provider }}</dd></div>
-      <div><dt>見学</dt><dd><a href="{{ base }}/kengaku/{{ p.site }}/">{{ viewing[p.site].name }}の見学ガイド</a></dd></div>
-    </dl>
-  </article>
+  <h2 class="grp">日時が決まっている打ち上げ</h2>
+  {% if jpages %}
+  <div class="grid grid-jp">
+  {% for p in jpages %}{{ m.jp_card(p, viewing) }}
+  {% endfor %}
+  </div>
   {% else %}
   <p>いま日時が発表されている日本の打ち上げはありません。</p>
-  {% endfor %}
-  <p><a class="btn" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a></p>
+  {% endif %}
+  <p class="ics-line" style="margin-top:20px"><a class="btn btn-primary" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a></p>
 </section>
 
 <section class="sec">
-  <h2 class="h2">日付がまだ発表されていない打ち上げ</h2>
+  <h2 class="grp">日付がまだ発表されていない打ち上げ</h2>
   <div class="table-wrap">
-  <table class="tbl">
+  <table class="tbl stack">
     <thead><tr><th scope="col">ロケット・搭載物</th><th scope="col">公式に出ていること</th></tr></thead>
     <tbody>
     {% for u in jundated %}
-    <tr><td>{{ u.name }}</td><td>{{ u.official }}{% for s in u.sources %} <a href="{{ s.url }}" rel="noopener">（{{ s.title }}）</a>{% endfor %}</td></tr>
+    <tr><td data-label="ロケット"><strong>{{ u.name }}</strong></td><td data-label="公式の発表">{{ u.official }}{% for s in u.sources %} <a href="{{ s.url }}" rel="noopener">（{{ s.title }}）</a>{% endfor %}</td></tr>
     {% endfor %}
     </tbody>
   </table>
@@ -43,14 +35,14 @@
 {% for key in ['H3', 'カイロス', 'イプシロン', 'H-IIA'] %}
 {% set rows = rhist.rockets[key] %}
 <section class="sec" id="history-{{ loop.index }}">
-  <h2 class="h2">{{ labels[key] }}のこれまでの打ち上げ</h2>
+  <h2 class="grp">{{ labels[key] }}のこれまでの打ち上げ</h2>
   {% if key == 'H3' %}<p>{{ rows | length }}機のうち、成功{{ rows | selectattr('result', 'equalto', '成功') | list | length }}機・失敗{{ rows | selectattr('result', 'equalto', '失敗') | list | length }}機です。号機の番号と打ち上げの順番は一致しません（6号機は8号機のあとに打ち上げ）。</p>{% endif %}
   <div class="table-wrap">
   <table class="tbl hist stack">
     <thead><tr><th scope="col">号機</th><th scope="col">日時（日本時間）</th><th scope="col">搭載物</th><th scope="col">結果</th></tr></thead>
     <tbody>
     {% for r in rows | sort(attribute='date_jst', reverse=True) %}
-    <tr><td data-label="号機" class="unit">{{ r.unit }}</td><td data-label="日時">{{ r.date_jst | replace('-', '/') }}{% if r.time_jst and r.time_jst | length < 12 %} {{ r.time_jst }}{% endif %}</td><td data-label="搭載物">{{ r.payload }}</td>
+    <tr><td data-label="号機" class="unit"><strong>{{ r.unit }}</strong></td><td data-label="日時" class="mono">{{ r.date_jst | replace('-', '/') }}{% if r.time_jst and r.time_jst | length < 12 %} {{ r.time_jst }}{% endif %}</td><td data-label="搭載物">{{ r.payload }}</td>
     <td data-label="結果">{% if '成功' in r.result %}{{ m.status(r.result, 'success') }}{% else %}{{ m.status(r.result, 'failure') }}{% endif %}{% if r.detail and '成功' not in r.result %}<span class="hist-detail">{{ r.detail }}</span>{% endif %}</td></tr>
     {% endfor %}
     </tbody>
@@ -60,15 +52,16 @@
 {% endfor %}
 
 <section class="sec">
-  <h2 class="h2">イプシロンSロケットの開発の経過</h2>
+  <h2 class="grp">イプシロンSロケットの開発の経過</h2>
   <p>イプシロンSは、第2段モータの地上燃焼試験で2023年と2024年に爆発が起き、2026年7月23日の試験で正常に燃焼しました（JAXA の発表）。</p>
   <div class="table-wrap">
-  <table class="tbl">
+  <table class="tbl stack">
     <thead><tr><th scope="col">試験</th><th scope="col">日</th><th scope="col">結果</th></tr></thead>
-    <tbody>{% for r in rhist.rockets['イプシロンS_試験の経過'] %}<tr><td>{{ r.unit }}</td><td>{{ r.date_jst | replace('-', '/') }}</td><td>{{ r.result }}</td></tr>{% endfor %}</tbody>
+    <tbody>{% for r in rhist.rockets['イプシロンS_試験の経過'] %}<tr><td data-label="試験">{{ r.unit }}</td><td data-label="日" class="mono">{{ r.date_jst | replace('-', '/') }}</td><td data-label="結果">{{ r.result }}</td></tr>{% endfor %}</tbody>
   </table>
   </div>
 </section>
+</div>
 
 <p class="updated">日本の打ち上げの公式情報：{{ checked | replace('-', '/') }} に確認　／　データ取得：{{ data_label }}</p>
 {% endblock %}

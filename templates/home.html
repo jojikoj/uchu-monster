@@ -1,62 +1,98 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<h1 class="page-h1">{{ h1 | nobr }}</h1>
-<p class="lead">日本と世界のロケット打ち上げ予定を、日本時間でまとめています。日本の打ち上げは、打ち上げを行う会社・政府・地元の町の公式発表と照らしてから載せます。宇宙関連の仕事を探す会社向けに、JAXA などの入札・公募も毎日集めています。</p>
+<section class="home-intro">
+  <h1 class="home-intro-title">{{ h1 | nobr }}</h1>
+  <p class="home-intro-lead">日本と世界のロケット打ち上げ予定を、日本時間でまとめています。日本の打ち上げは、打ち上げを行う会社・政府・地元の町の公式発表と照らしてから載せます。宇宙関連の仕事を探す会社向けに、JAXA などの入札・公募も毎日集めています。</p>
+</section>
+
+{# 今日の宇宙：次の日本の打ち上げ・今日と今週の本数・最近の結果を1画面に（旧サイトの盤面と同じ形） #}
+<section class="today-board" aria-labelledby="today-h">
+  <div class="today-head">
+    <span class="live-dot" aria-hidden="true"></span>
+    <h2 class="today-title" id="today-h">今日の宇宙</h2>
+    <span class="today-date">{{ today_date }}</span>
+    <a class="today-more" href="{{ base }}/launches/">打ち上げ予定 →</a>
+    <a class="today-more" href="{{ base }}/launches/japan/">日本の打ち上げ →</a>
+  </div>
+  <div class="today-grid">
+    {% if jnext %}{% set p = jnext[0] %}
+    <article class="today-next">
+      <span class="today-label">次の日本の打ち上げ</span>
+      <div class="today-cd">
+        {% if p.ws %}<p class="countdown today-cd-num" data-start="{{ p.window_start }}" data-fmt="short">あと{{ p.days_left }}日</p>{% endif %}
+        {{ m.status(p.state_label, p.state_class) }}
+      </div>
+      <h3 class="today-next-name"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h3>
+      <p class="today-next-meta">{{ p.when }} · {{ p.site_detail.split('（')[0].split(' ')[0] }}</p>
+      <a class="today-watch" href="{{ base }}/launches/{{ p.slug }}/">日時・見学・中継 →</a><a class="today-watch" href="{{ base }}/kengaku/{{ p.site }}/">見学ガイド →</a>
+    </article>
+    {% endif %}
+    <div class="today-stats">
+      <a class="today-stat" href="{{ base }}/launches/"><span class="today-stat-n">{{ today | length }}</span><span class="today-stat-l">今日の打ち上げ</span></a>
+      <a class="today-stat" href="{{ base }}/launches/"><span class="today-stat-n">{{ week_count }}</span><span class="today-stat-l">7日以内の打ち上げ</span></a>
+      <a class="today-stat" href="{{ base }}/nyusatsu/"><span class="today-stat-n">{{ (proc.open | length) + (proc.check | length) }}</span><span class="today-stat-l">掲載中の入札・公募</span></a>
+    </div>
+    <div class="today-results">
+      <span class="today-label">最近の打ち上げの結果</span>
+      {% if results %}
+      <ul class="today-result-list">
+        {% for r in results %}
+        <li>{{ m.status(r.status_label, r.status_class) }}<span class="res-name">{{ r.rocket_name }}｜{{ r.mission_ja }}</span><span class="res-date">{{ r.md }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
 
 {% if jnext %}
-<section class="sec" aria-label="次の日本の打ち上げ">
-  {{ m.next_card(jnext[0]) }}
-  {% if jnext | length > 1 %}
-  <h2 class="h2">そのあとの日本の打ち上げ</h2>
-  <ul class="plain-list">
-  {% for p in jnext[1:] %}<li><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a>　{{ p.when }}　{{ p.site_detail.split('（')[0] }}</li>{% endfor %}
-  </ul>
-  {% endif %}
-  <p class="more"><a href="{{ base }}/launches/japan/">日本の打ち上げ予定と実績をすべて見る</a></p>
+<section class="block">
+  {{ m.sec_head('JAPAN', '次の日本の打ち上げ', base ~ '/launches/japan/', '日本の打ち上げ予定と実績') }}
+  <div class="grid grid-jp">
+  {% for p in jnext %}{{ m.jp_card(p, viewing) }}
+  {% endfor %}
+  </div>
 </section>
 {% endif %}
 
 {% if today %}
-<section class="sec">
-  <h2 class="h2">今日の打ち上げ（日本時間）</h2>
-  {{ m.launch_table(today) }}
+<section class="block block-tint">
+  {{ m.sec_head('TODAY', '今日の打ち上げ（日本時間）', base ~ '/launches/', 'すべて見る') }}
+  {{ m.launch_grid(today) }}
 </section>
 {% endif %}
 
-<section class="sec">
-  <h2 class="h2">今週の世界の打ち上げ（日本時間）</h2>
-  {% if this_week %}{{ m.launch_table(this_week) }}{% else %}<p>7日以内に日時が決まっている打ち上げはありません。</p>{% endif %}
-  <p class="more"><a href="{{ base }}/launches/">世界の打ち上げ予定をすべて見る</a></p>
+<section class="block{% if not today %} block-tint{% endif %}">
+  {{ m.sec_head('LAUNCHES', '今週の世界の打ち上げ（日本時間）', base ~ '/launches/', '世界の打ち上げ予定をすべて見る') }}
+  {% if this_week %}{{ m.launch_grid(this_week) }}{% else %}<p class="block-lead">7日以内に日時が決まっている打ち上げはありません。</p>{% endif %}
 </section>
 
-<section class="sec">
-  <h2 class="h2">打ち上げを見に行く</h2>
-  <ul class="cards3">
-    <li><a class="mini-card" href="{{ base }}/kengaku/tanegashima/"><span class="mc-t">種子島（H3ロケット）</span><span class="mc-d">見学場4か所。11号機はコスモテック展望公園だけ抽選</span></a></li>
-    <li><a class="mini-card" href="{{ base }}/kengaku/kii/"><span class="mc-t">串本・那智勝浦（カイロス）</span><span class="mc-d">有料の打上げ応援会。4号機の入場券は12/11発売予定</span></a></li>
-    <li><a class="mini-card" href="{{ base }}/kengaku/#uchinoura"><span class="mc-t">内之浦（イプシロンS）</span><span class="mc-d">打ち上げ日・見学場とも未発表</span></a></li>
-  </ul>
+<section class="block{% if today %} block-tint{% endif %}">
+  {{ m.sec_head('VIEWING', '打ち上げを見に行く', base ~ '/kengaku/', '見学ガイド') }}
+  <div class="viewing-grid">
+    <a class="viewing-card" href="{{ base }}/kengaku/tanegashima/"><h3 class="viewing-name">種子島<span class="viewing-rocket">H3ロケット・鹿児島県南種子町</span></h3><p class="viewing-desc">見学場4か所。11号機はコスモテック展望公園だけ抽選</p><span class="viewing-links">種子島の見学ガイド →</span></a>
+    <a class="viewing-card" href="{{ base }}/kengaku/kii/"><h3 class="viewing-name">串本・那智勝浦<span class="viewing-rocket">カイロスロケット・和歌山県</span></h3><p class="viewing-desc">有料の打上げ応援会。4号機の入場券は12/11発売予定</p><span class="viewing-links">串本・那智勝浦の見学ガイド →</span></a>
+    <a class="viewing-card" href="{{ base }}/kengaku/#uchinoura"><h3 class="viewing-name">内之浦<span class="viewing-rocket">イプシロンSロケット・鹿児島県肝付町</span></h3><p class="viewing-desc">打ち上げ日・見学場とも未発表</p><span class="viewing-links">内之浦の見学の決まり →</span></a>
+  </div>
 </section>
 
-<section class="sec">
-  <h2 class="h2">受付中の宇宙関連の公募</h2>
+<section class="block{% if not today %} block-tint{% endif %}">
+  {{ m.sec_head('TENDERS', '受付中の宇宙関連の公募', base ~ '/nyusatsu/', '入札・公募をすべて見る（' ~ proc.total ~ '件）') }}
   {% if proc.open %}
-  <ul class="plain-list proc-mini">
-  {% for r in proc.open[:6] %}<li><span class="dl">締切 {{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}</span> <a href="{{ r.url }}" rel="noopener">{{ r.name }}</a> <span class="org">{{ r.org }}・{{ r.method }}</span></li>{% endfor %}
-  </ul>
+  <p class="block-lead">締切が分かっていて、いま受け付けている JAXA などの公募です。</p>
+  {{ m.proc_rows(proc.open[:6], show_deadline=True) }}
   {% else %}
-  <p>いま締切が分かっていて受付中の JAXA の公募はありません。掲載から30日以内で締切を公告で確かめる必要がある案件は{{ proc.check | length }}件あります。</p>
+  <p class="block-lead">いま締切が分かっていて受付中の JAXA の公募はありません。掲載から30日以内で、締切を公告で確かめる必要がある案件は{{ proc.check | length }}件あります（新しい順）。</p>
+  {{ m.proc_rows(proc.check[:5]) }}
   {% endif %}
-  <p class="more"><a href="{{ base }}/nyusatsu/">宇宙関連の入札・公募をすべて見る（{{ proc.total }}件）</a></p>
 </section>
 
-<section class="sec">
-  <h2 class="h2">カレンダーに入れる</h2>
-  <p>日本の打ち上げ予定を、スマートフォンやパソコンのカレンダーに入れられます。このサイトの予定が変わると、カレンダーの予定も変わります（カレンダーのアプリが読み直したときに反映されます）。</p>
-  <p><a class="btn" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a>　<a href="{{ base }}/calendar/japan.ics">.ics ファイル</a></p>
+<section class="block{% if today %} block-tint{% endif %}">
+  {{ m.sec_head('CALENDAR', 'カレンダーに入れる') }}
+  <p class="block-lead">日本の打ち上げ予定を、スマートフォンやパソコンのカレンダーに入れられます。このサイトの予定が変わると、カレンダーの予定も変わります（カレンダーのアプリが読み直したときに反映されます）。</p>
+  <p class="ics-line"><a class="btn btn-primary" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a><a class="plain" href="{{ base }}/calendar/japan.ics">.ics ファイル</a></p>
 </section>
 
 <p class="updated">打ち上げのデータ：{{ data_label }} 取得（3時間ごとに更新）</p>
 {% endblock %}
-{% block scripts %}<script src="{{ base }}/static/countdown.js?v={{ asset_v }}" defer></script>{% endblock %}

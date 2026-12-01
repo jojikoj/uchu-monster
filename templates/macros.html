@@ -1,42 +1,116 @@
-{% macro status(label, cls) -%}<span class="st st-{{ cls }}">{{ label }}</span>{%- endmacro %}
+{% macro status(label, cls) -%}<span class="pill st-{{ cls }}">{{ label }}</span>{%- endmacro %}
+
+{# トップの見出し（旧サイトの型：青い英字＋日本語の見出し＋右に「すべて見る」） #}
+{% macro sec_head(en, ja, more_href='', more_label='') -%}
+<div class="sec-head">
+  <span class="sec-en" aria-hidden="true">{{ en }}</span>
+  <h2 class="sec-ja">{{ ja }}</h2>
+  {% if more_href %}<a class="sec-more" href="{{ more_href }}">{{ more_label }} →</a>{% endif %}
+</div>
+{%- endmacro %}
+
+{# 下層ページの見出し（h1＋説明文） #}
+{% macro page_head(h1, lead='') -%}
+<header class="page-head">
+  <h1>{{ h1 | nobr }}</h1>
+  {% if lead %}<p class="page-sub">{{ lead }}</p>{% endif %}
+</header>
+{%- endmacro %}
 
 {% macro sources(list, checked) -%}
 <section class="sources" aria-labelledby="src-h">
-  <h2 id="src-h" class="h-small">出典（{{ checked | replace('-', '/') }} に確認）</h2>
+  <h2 id="src-h">出典（{{ checked | replace('-', '/') }} に確認）</h2>
   <ul>{% for s in list %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a></li>{% endfor %}</ul>
 </section>
 {%- endmacro %}
 
-{% macro launch_table(items, show_country=True) -%}
-<div class="table-wrap">
-<table class="tbl launches stack">
-  <thead><tr><th scope="col">日時（日本時間）</th><th scope="col">ロケット・搭載物</th><th scope="col">射場</th><th scope="col">状態</th></tr></thead>
-  <tbody>
-  {% for x in items %}
-  <tr{% if x.is_japan %} class="jp"{% endif %}>
-    <td class="when" data-label="日時">{{ x.when }}</td>
-    <td data-label="ロケット"><span class="rk">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</span><span class="pl">{{ x.mission_ja }}{% if x.mission_type_ja and '未定' not in x.mission_ja and '未発表' not in x.mission_ja %}（{{ x.mission_type_ja }}）{% endif %}</span><span class="pv">{{ x.provider_ja }}</span>{% if x.upcoming and x.vid_urls %}<span class="live">中継：{% for v in x.vid_urls[:2] %}<a href="{{ v.url }}" rel="noopener nofollow">{{ v.source or '配信' }}</a>{% if not loop.last %}・{% endif %}{% endfor %}</span>{% endif %}</td>
-    <td data-label="射場">{{ x.site_ja }}</td>
-    <td data-label="状態">{{ status(x.status_label, x.status_class) }}</td>
-  </tr>
-  {% endfor %}
-  </tbody>
-</table>
+{# 世界の打ち上げ1件（旧サイトの打ち上げカード） #}
+{% macro launch_card(x) -%}
+<article class="card launch-card{% if x.is_japan %} is-jp{% endif %}">
+  <div class="card-body">
+    <div class="card-meta">{{ status(x.status_label, x.status_class) }}{% if x.is_japan %}<span class="pill">日本</span>{% endif %}</div>
+    <h3 class="card-title">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</h3>
+    <div class="launch-net">
+      <span class="net-abs">{{ x.when }}</span>
+      {% if x.upcoming and x.dated and not x.time_tbd and x.dt %}<span class="net-countdown" data-start="{{ x.dt.isoformat() }}" data-fmt="short"></span>{% endif %}
+    </div>
+    <dl class="launch-specs">
+      <dt>搭載物</dt><dd>{{ x.mission_ja }}{% if x.mission_type_ja and '未定' not in x.mission_ja and '未発表' not in x.mission_ja %} <span class="dim">（{{ x.mission_type_ja }}）</span>{% endif %}</dd>
+      {% if x.provider_ja %}<dt>事業者</dt><dd>{{ x.provider_ja }}</dd>{% endif %}
+      {% if x.site_ja %}<dt>射場</dt><dd>{{ x.site_ja }}</dd>{% endif %}
+    </dl>
+    {% if x.upcoming and x.vid_urls %}<p class="card-live">▶ 中継：{% for v in x.vid_urls[:2] %}<a href="{{ v.url }}" rel="noopener nofollow">{{ v.source or '配信' }}</a>{% if not loop.last %}・{% endif %}{% endfor %}</p>{% endif %}
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro launch_grid(items) -%}
+<div class="grid grid-launches">
+{% for x in items %}{{ launch_card(x) }}
+{% endfor %}
 </div>
 {%- endmacro %}
 
-{% macro next_card(p) -%}
-<article class="next-card">
-  <p class="eyebrow">次の日本の打ち上げ</p>
-  <h2 class="next-name"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h2>
-  <p class="next-when"><span class="d">{{ p.when_date }}</span> <span class="t">{{ p.when_time }}</span></p>
-  {% if p.ws %}<p class="countdown" data-start="{{ p.window_start }}">打ち上げまで あと{{ p.days_left }}日</p>{% endif %}
-  <dl class="facts">
-    <div><dt>場所</dt><dd>{{ p.site_detail }}</dd></div>
-    <div><dt>予備期間</dt><dd>{{ p.reserve }}</dd></div>
-    {% if p.payload %}<div><dt>搭載物</dt><dd>{{ p.payload[0].name }}</dd></div>{% endif %}
-    <div><dt>日時</dt><dd>{{ status(p.state_label, p.state_class) }} {{ p.provider }}が{{ p.announced | replace('-', '/') }}に発表</dd></div>
-  </dl>
-  <p class="card-links"><a href="{{ base }}/launches/{{ p.slug }}/">日時・見学・中継をくわしく</a>　<a href="{{ base }}/kengaku/{{ p.site }}/">見学ガイド</a></p>
+{# 日本の号機1件（公式発表と照らした日時） #}
+{% macro jp_card(p, viewing=None, guide=True) -%}
+<article class="card jp-card is-jp">
+  <div class="card-body">
+    <div class="card-meta">{{ status(p.state_label, p.state_class) }}<span class="pill ghost">{{ p.site_detail.split('（')[0].split(' ')[0] }}</span></div>
+    <h3 class="card-title"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h3>
+    {% if p.changed %}<p class="warn">{{ p.changed_note }}</p>{% endif %}
+    <div class="launch-net">
+      <span class="net-abs">{{ p.when }}</span>
+      {% if p.ws %}<span class="net-countdown" data-start="{{ p.window_start }}" data-fmt="short"></span>{% endif %}
+    </div>
+    <dl class="launch-specs">
+      <dt>場所</dt><dd>{{ p.site_detail }}</dd>
+      <dt>予備期間</dt><dd>{{ p.reserve }}</dd>
+      <dt>搭載物</dt><dd>{% if p.payload %}{{ p.payload | map(attribute='name') | join('、') }}{% else %}{{ p.payload_note }}{% endif %}</dd>
+      <dt>打ち上げ</dt><dd>{{ p.provider }}（{{ p.announced | replace('-', '/') }}に発表）</dd>
+    </dl>
+    <p class="card-links"><a class="card-link" href="{{ base }}/launches/{{ p.slug }}/">日時・見学・中継をくわしく →</a>{% if guide %}<a class="card-link" href="{{ base }}/kengaku/{{ p.site }}/">{% if viewing %}{{ viewing[p.site].name }}の{% endif %}見学ガイド →</a>{% endif %}</p>
+  </div>
 </article>
+{%- endmacro %}
+
+{# 入札・公募1件（カード） #}
+{% macro proc_card(r) -%}
+<article class="proc-item">
+  <div class="proc-meta">
+    {% if r.source == 'jaxa' or '宇宙航空研究開発機構' in r.org %}<span class="pill accent">JAXA</span>{% endif %}
+    {% if r.method %}<span class="pill st-go">{{ r.method }}</span>{% endif %}
+    <span class="pill ghost">{{ r.category }}</span>
+    <time datetime="{{ r.issued }}">{{ r.issued | replace('-', '/') }} 掲載</time>
+    <span class="proc-org">{{ r.org }}</span>
+  </div>
+  <h3 class="proc-name">{% if r.cancelled %}<span class="pill st-failure">取り消し</span> {% endif %}{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</h3>
+  {% if r.deadline %}
+  <p class="proc-deadline is-open">締切 <strong>{{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}</strong></p>
+  {% else %}
+  <p class="proc-deadline">締切 <strong>公告で確認</strong>{% if r.posting_end %}<span>掲載は{{ r.posting_end | replace('-', '/') }}まで</span>{% endif %}</p>
+  {% endif %}
+</article>
+{%- endmacro %}
+
+{# 入札・公募1件（1行・旧サイトのトップの TENDERS と同じ形） #}
+{% macro proc_row(r, show_deadline=False) -%}
+<a class="proc-row" href="{{ r.url or (base ~ '/nyusatsu/') }}"{% if r.url %} rel="noopener"{% endif %}>
+  <span class="proc-row-meta">
+    {% if r.source == 'jaxa' or '宇宙航空研究開発機構' in r.org %}<span class="pill accent">JAXA</span>{% endif %}
+    {% if r.method %}<span class="pill st-go">{{ r.method }}</span>{% endif %}
+    {% if r.cancelled %}<span class="pill st-failure">取り消し</span>{% endif %}
+    <span class="pill ghost">{{ r.category }}</span>
+    {% if show_deadline and r.deadline %}<span class="pill st-tbc">締切 {{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}</span>{% endif %}
+    <time datetime="{{ r.issued }}">{{ r.issued | replace('-', '/') }}</time>
+    <span class="proc-org">{{ r.org }}</span>
+  </span>
+  <span class="proc-row-name">{{ r.name }}</span>
+</a>
+{%- endmacro %}
+
+{% macro proc_rows(rows, show_deadline=False) -%}
+<div class="proc-list proc-list-rows">
+{% for r in rows %}{{ proc_row(r, show_deadline) }}
+{% endfor %}
+</div>
 {%- endmacro %}
