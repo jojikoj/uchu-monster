@@ -884,6 +884,17 @@
   ],
   "name": "Falcon 9 Block 5 | Starlink Group 17-14"
  },
+ "204d06d4-dc38-4551-9f8b-129db30504c5": {
+  "changes": [
+   {
+    "net": "2026-12-13T00:20:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-03T02:22:42+00:00",
+    "status": "TBC"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")"
+ },
  "2093e4fc-ac8c-4296-a1b5-deececee6a72": {
   "changes": [
    {
@@ -3741,6 +3752,17 @@
   ],
   "name": "Vega-C | Sentinel-3C & FLEX"
  },
+ "8fca9e92-5fe8-405e-8713-a4c9ccff9c95": {
+  "changes": [
+   {
+    "net": "2026-12-10T13:50:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-03T02:22:42+00:00",
+    "status": "TBC"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | NROL-53"
+ },
  "90232cff-15ff-4755-8a56-4ed544767665": {
   "changes": [
    {
@@ -4600,6 +4622,17 @@
    }
   ],
   "name": "Falcon 9 Block 5 | Starlink Group 17-41"
+ },
+ "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef": {
+  "changes": [
+   {
+    "net": "2026-12-02T21:00:00Z",
+    "precision": "Day",
+    "seen": "2026-12-03T02:22:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Soyuz 2.1b | 16 x Rassvet-3"
  },
  "a89636b5-20f0-491a-88a4-0ff26880ae77": {
   "changes": [
@@ -6568,6 +6601,12 @@
     "precision": "Quarter 4",
     "seen": "2026-11-22T21:34:08.660312+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-03-31T00:00:00Z",
+    "precision": "Quarter 1",
+    "seen": "2026-12-03T02:22:42+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Spectrum | AT-Astra and Others (Spectrum Flight 3)"
@@ -6688,9 +6727,15 @@
     "precision": "Hour",
     "seen": "2026-11-27T09:34:40.352714+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-02T11:56:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-03T02:22:42+00:00",
+    "status": "Success"
    }
   ],
-  "name": "Kuaizhou 11 | Unknown Payload"
+  "name": "Kuaizhou 11 | DEAR-6 & DEAR-11"
  },
  "e2886a96-5ce9-4f45-872f-4e25a00be837": {
   "changes": [
