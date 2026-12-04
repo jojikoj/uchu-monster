@@ -3491,6 +3491,17 @@
   ],
   "name": "SLS Block 1 | Artemis III"
  },
+ "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
+  "changes": [
+   {
+    "net": "2026-12-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-04T04:20:28+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Starship | Starlink Group 31-3 (Starship Flight 16)"
+ },
  "846775f9-6a84-4a63-9077-660feffa4dab": {
   "changes": [
    {
@@ -3759,6 +3770,12 @@
     "precision": "Minute",
     "seen": "2026-12-03T02:22:42+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-10T14:01:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-04T04:20:28+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | NROL-53"
@@ -4630,6 +4647,12 @@
     "precision": "Day",
     "seen": "2026-12-03T02:22:42+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-03T04:00:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-04T04:20:28+00:00",
+    "status": "Success"
    }
   ],
   "name": "Soyuz 2.1b | 16 x Rassvet-3"
@@ -5075,6 +5098,12 @@
     "precision": "Minute",
     "seen": "2026-12-01T05:15:15+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-06T15:54:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-04T04:20:28+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | OneWeb 21"
