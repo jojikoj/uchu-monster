@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-04T04:20:28+00:00",
+ "generated_at": "2026-12-04T14:54:24+00:00",
  "items": [
   {
    "country": "USA",
@@ -18,7 +18,7 @@
      "url": "https://www.spacex.com/launches/mdachorus"
     }
    ],
-   "last_updated": "2026-12-02T20:29:33Z",
+   "last_updated": "2026-12-04T13:36:13Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "CHORUS",
    "mission_description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. F",
@@ -34,10 +34,28 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
    "upcoming": true,
    "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "GO! SpaceX - Falcon 9 - MDA-CHORUS - SLC-40 - Cape Canaveral SFS - Space Affairs Live",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=O6nvg7We-Kg"
+    },
+    {
+     "source": "youtube.com",
+     "title": "Watch Live: SpaceX Falcon 9 rocket launches radar-imaging satellite for MDA Space",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=Mn8S3YsgJXU"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Launches Falcon 9 with CHORUS & Others",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=95gIKH_Bk4A"
+    },
     {
      "source": "x.com",
      "title": "MDA Space – MDA CHORUS Mission",
@@ -64,14 +82,14 @@
      "url": "https://www.spacex.com/launches/nrol132"
     }
    ],
-   "last_updated": "2026-12-02T02:57:26Z",
+   "last_updated": "2026-12-04T14:48:31Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "NROL-132",
    "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
    "mission_type": "Government/Top Secret",
    "name": "Falcon 9 Block 5 | NROL-132",
-   "net": "2026-12-04T20:02:00Z",
-   "net_precision": "Minute",
+   "net": "2026-12-04T20:17:56Z",
+   "net_precision": "Second",
    "orbit": "Low Earth Orbit",
    "pad": "Space Launch Complex 4E",
    "pad_lat": "34.632",
@@ -84,6 +102,12 @@
    "status_name": "Go for Launch",
    "upcoming": true,
    "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "GO! - SpaceX - Falcon 9 - NROL-132 - SLC-4E - Vandenberg Space Force Base, CA - Space Affairs Live",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=ojZZHkUU55g"
+    },
     {
      "source": "x.com",
      "title": "NROL-132 Mission",
@@ -143,6 +167,38 @@
   {
    "country": "CHN",
    "fail_reason": "",
+   "id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_20251209044050.jpeg",
+   "image_credit": "CASC",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [],
+   "last_updated": "2026-12-04T13:18:30Z",
+   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "mission": "Unknown Payload",
+   "mission_description": "Details TBD.",
+   "mission_type": "Unknown",
+   "name": "Long March 4B | Unknown Payload",
+   "net": "2026-12-09T23:25:00Z",
+   "net_precision": "Hour",
+   "orbit": "Unknown",
+   "pad": "Launch Area 94 (SLS-2 / 603)",
+   "pad_lat": "40.960482",
+   "pad_lon": "100.298059",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "provider_country": "CHN",
+   "rocket": "Long March 4B",
+   "rocket_family": "Long March",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2026-12-09T23:41:00Z",
+   "window_start": "2026-12-09T23:19:00Z"
+  },
+  {
+   "country": "CHN",
+   "fail_reason": "",
    "id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_20241128132937.jpg",
    "image_credit": "Unknown",
@@ -188,7 +244,7 @@
      "url": "https://www.spacex.com/launches/nrol53"
     }
    ],
-   "last_updated": "2026-12-03T17:23:27Z",
+   "last_updated": "2026-12-04T05:36:02Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "NROL-53",
    "mission_description": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
@@ -3266,34 +3322,66 @@
   {
    "country": "USA",
    "fail_reason": "",
-   "id": "c75c006e-43f7-4abd-9c48-2252c2284586",
+   "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
    "image_credit": "SpaceX",
    "image_license": "CC BY-NC 2.0",
    "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [],
-   "last_updated": "2025-10-04T03:08:35Z",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/mdachorus"
+    }
+   ],
+   "last_updated": "2026-12-04T13:36:13Z",
    "location": "Cape Canaveral SFS, FL, USA",
-   "mission": "USSF-149",
-   "mission_description": "Classified payload for the US Space Force.",
-   "mission_type": "Government/Top Secret",
-   "name": "Falcon 9 Block 5 | USSF-149",
-   "net": "2027-06-30T00:00:00Z",
-   "net_precision": "Fiscal Year",
-   "orbit": "Unknown",
-   "pad": "Unknown Pad",
-   "pad_lat": "28.458",
-   "pad_lon": "-80.528",
+   "mission": "CHORUS",
+   "mission_description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. F",
+   "mission_type": "Earth Science",
+   "name": "Falcon 9 Block 5 | CHORUS",
+   "net": "2026-12-04T12:55:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 40",
+   "pad_lat": "28.56194122",
+   "pad_lon": "-80.57735736",
    "provider": "SpaceX",
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "TBD",
-   "status_name": "To Be Determined",
-   "upcoming": true,
-   "vid_urls": [],
-   "window_end": "2027-06-30T00:00:00Z",
-   "window_start": "2027-06-30T00:00:00Z"
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "GO! SpaceX - Falcon 9 - MDA-CHORUS - SLC-40 - Cape Canaveral SFS - Space Affairs Live",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=O6nvg7We-Kg"
+    },
+    {
+     "source": "youtube.com",
+     "title": "Watch Live: SpaceX Falcon 9 rocket launches radar-imaging satellite for MDA Space",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=Mn8S3YsgJXU"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Launches Falcon 9 with CHORUS & Others",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=95gIKH_Bk4A"
+    },
+    {
+     "source": "x.com",
+     "title": "MDA Space – MDA CHORUS Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM"
+    }
+   ],
+   "window_end": "2026-12-04T13:24:00Z",
+   "window_start": "2026-12-04T12:55:00Z"
   },
   {
    "country": "RUS",
@@ -3304,18 +3392,18 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-04T02:16:24Z",
+   "last_updated": "2026-12-04T05:04:44Z",
    "location": "Plesetsk Cosmodrome, Russian Federation",
    "mission": "16 x Rassvet-3",
    "mission_description": "Note: Payload identities uncertain.\r\n\r\nBatch of 16 Rassvet-3 Low Earth Orbit communication satellites for the Russian Byuro-1440 (Bureau 1440) constellation for broadband high-speed internet access in Russia.",
    "mission_type": "Communications",
    "name": "Soyuz 2.1b | 16 x Rassvet-3",
-   "net": "2026-12-03T04:00:00Z",
+   "net": "2026-12-03T03:30:00Z",
    "net_precision": "Hour",
    "orbit": "Polar Orbit",
-   "pad": "43/3 (43L)",
-   "pad_lat": "62.9273",
-   "pad_lon": "40.45",
+   "pad": "Unknown Pad",
+   "pad_lat": "62.925556",
+   "pad_lon": "40.577778",
    "provider": "Russian Federal Space Agency (ROSCOSMOS)",
    "provider_country": "RUS",
    "rocket": "Soyuz 2.1b",
@@ -3324,8 +3412,8 @@
    "status_name": "Launch Successful",
    "upcoming": false,
    "vid_urls": [],
-   "window_end": "2026-12-03T04:00:00Z",
-   "window_start": "2026-12-03T04:00:00Z"
+   "window_end": "2026-12-03T03:30:00Z",
+   "window_start": "2026-12-03T03:30:00Z"
   },
   {
    "country": "CHN",
@@ -8098,70 +8186,6 @@
    ],
    "window_end": "2026-08-06T09:18:00Z",
    "window_start": "2026-08-06T09:00:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "56a85c82-ea71-449b-828c-b583f6f4a18b",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/f9_on_slc-40_2_image_20240919072420.jpg",
-   "image_credit": "SpaceX",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/bluebird11-13"
-    }
-   ],
-   "last_updated": "2026-09-12T23:02:25Z",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "mission": "BlueBird 11-13 (Block 2 #6-8)",
-   "mission_description": "AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications. The Block 2 BlueBirds, featuring as large as 2400 square foot communications arrays, will be the largest satellites ever commercially deployed in Low Earth orbit once launched.\r\n\r\nThis launch will",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | BlueBird 11-13 (Block 2 #6-8)",
-   "net": "2026-08-05T07:49:00Z",
-   "net_precision": "Minute",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 40",
-   "pad_lat": "28.56194122",
-   "pad_lon": "-80.57735736",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX BlueBird 11-13 (Block 2 #6-8)",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=6un1y7bK0XY"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket launches 3 Bluebird satellites + rocket stage moon impact coverage",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=zp4xFr1grXk"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Launches Falcon 9 with Bluebird 11-13",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=Bw4Ql3WS0y0"
-    },
-    {
-     "source": "x.com",
-     "title": "BlueBird 11-13 Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/1RJjppmjYjgKw"
-    }
-   ],
-   "window_end": "2026-08-05T09:18:00Z",
-   "window_start": "2026-08-05T07:42:00Z"
   }
  ]
 }
