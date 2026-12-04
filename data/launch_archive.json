@@ -1320,7 +1320,7 @@
     "url": "https://www.spacex.com/launches/crew13"
    }
   ],
-  "last_updated": "2026-12-03T15:14:32Z",
+  "last_updated": "2026-12-04T15:14:17Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Crew-13",
   "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -4028,14 +4028,14 @@
     "url": "https://www.spacex.com/launches/nrol132"
    }
   ],
-  "last_updated": "2026-12-04T14:48:31Z",
+  "last_updated": "2026-12-04T18:40:35Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "NROL-132",
   "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
   "mission_type": "Government/Top Secret",
   "name": "Falcon 9 Block 5 | NROL-132",
-  "net": "2026-12-04T20:17:56Z",
-  "net_precision": "Second",
+  "net": "2026-12-05T19:48:00Z",
+  "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
   "pad_lat": "34.632",
@@ -4061,8 +4061,8 @@
     "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk"
    }
   ],
-  "window_end": "2026-12-04T23:02:00Z",
-  "window_start": "2026-12-04T20:02:00Z"
+  "window_end": "2026-12-05T22:48:00Z",
+  "window_start": "2026-12-05T19:48:00Z"
  },
  "55b79515-ddbf-4198-8a59-29a12ed21330": {
   "country": "USA",
@@ -6505,7 +6505,7 @@
     "url": "https://www.spacex.com/launches/mdachorus"
    }
   ],
-  "last_updated": "2026-12-04T13:36:13Z",
+  "last_updated": "2026-12-04T18:58:58Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "CHORUS",
   "mission_description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. F",
@@ -6521,15 +6521,15 @@
   "provider_country": "USA",
   "rocket": "Falcon 9 Block 5",
   "rocket_family": "Falcon",
-  "status": "In Flight",
-  "status_name": "Launch in Flight",
+  "status": "Success",
+  "status_name": "Launch Successful",
   "upcoming": false,
   "vid_urls": [
    {
     "source": "youtube.com",
-    "title": "GO! SpaceX - Falcon 9 - MDA-CHORUS - SLC-40 - Cape Canaveral SFS - Space Affairs Live",
+    "title": "SpaceX CHORUS",
     "type": "Unofficial Re-stream",
-    "url": "https://www.youtube.com/watch?v=O6nvg7We-Kg"
+    "url": "https://www.youtube.com/watch?v=jH1r8hpNY78"
    },
    {
     "source": "youtube.com",
@@ -6623,7 +6623,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-03T15:14:35Z",
+  "last_updated": "2026-12-04T15:14:20Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-36 (97P)",
   "mission_description": "Progress resupply mission to the International Space Station.",
@@ -8807,13 +8807,13 @@
     "url": "https://www.spacex.com/launches/oneweblaunch21"
    }
   ],
-  "last_updated": "2026-12-03T21:07:22Z",
+  "last_updated": "2026-12-04T20:17:36Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "OneWeb 21",
   "mission_description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | OneWeb 21",
-  "net": "2026-12-06T15:54:00Z",
+  "net": "2026-12-07T15:50:00Z",
   "net_precision": "Minute",
   "orbit": "Polar Orbit",
   "pad": "Space Launch Complex 4E",
@@ -8834,8 +8834,8 @@
     "url": "https://x.com/i/broadcasts/2OdEavMdqmBpqy"
    }
   ],
-  "window_end": "2026-12-06T15:54:00Z",
-  "window_start": "2026-12-06T15:54:00Z"
+  "window_end": "2026-12-07T15:50:00Z",
+  "window_start": "2026-12-07T15:50:00Z"
  },
  "b0e7d1cc-24dd-4da4-bb60-b15b6791d08e": {
   "country": "CHN",
@@ -10070,7 +10070,7 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-03T15:14:36Z",
+  "last_updated": "2026-12-04T15:14:21Z",
   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
   "mission": "Shenzhou 24",
   "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -10812,7 +10812,7 @@
     "url": "https://www.spacex.com/launches/ng25"
    }
   ],
-  "last_updated": "2026-12-03T15:14:36Z",
+  "last_updated": "2026-12-04T15:14:21Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
   "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -10875,7 +10875,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-03T15:14:34Z",
+  "last_updated": "2026-12-04T15:14:20Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-35 (96P)",
   "mission_description": "Progress resupply mission to the International Space Station.",

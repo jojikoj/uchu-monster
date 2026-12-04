@@ -2219,6 +2219,12 @@
     "precision": "Second",
     "seen": "2026-12-04T14:54:24+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-05T19:48:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-04T22:31:56+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | NROL-132"
@@ -3702,6 +3708,12 @@
     "precision": "Minute",
     "seen": "2026-12-04T14:54:24+00:00",
     "status": "In Flight"
+   },
+   {
+    "net": "2026-12-04T12:55:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-04T22:31:56+00:00",
+    "status": "Success"
    }
   ],
   "name": "Falcon 9 Block 5 | CHORUS"
@@ -5132,6 +5144,12 @@
     "net": "2026-12-06T15:54:00Z",
     "precision": "Minute",
     "seen": "2026-12-04T04:20:28+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-07T15:50:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-04T22:31:56+00:00",
     "status": "Go"
    }
   ],
