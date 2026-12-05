@@ -1,71 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-05T07:49:51+00:00",
+ "generated_at": "2026-12-05T18:02:26+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/mdachorus"
-    }
-   ],
-   "last_updated": "2026-12-05T02:48:27Z",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "mission": "CHORUS",
-   "mission_description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. F",
-   "mission_type": "Earth Science",
-   "name": "Falcon 9 Block 5 | CHORUS",
-   "net": "2026-12-04T12:55:00Z",
-   "net_precision": "Minute",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 40",
-   "pad_lat": "28.56194122",
-   "pad_lon": "-80.57735736",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX CHORUS",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=jH1r8hpNY78"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Watch Live: SpaceX Falcon 9 rocket launches radar-imaging satellite for MDA Space",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=Mn8S3YsgJXU"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Launches Falcon 9 with CHORUS & Others",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=95gIKH_Bk4A"
-    },
-    {
-     "source": "x.com",
-     "title": "MDA Space – MDA CHORUS Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM"
-    }
-   ],
-   "window_end": "2026-12-04T13:24:00Z",
-   "window_start": "2026-12-04T12:55:00Z"
-  },
   {
    "country": "USA",
    "fail_reason": "",
@@ -82,7 +18,7 @@
      "url": "https://www.spacex.com/launches/nrol132"
     }
    ],
-   "last_updated": "2026-12-04T18:40:35Z",
+   "last_updated": "2026-12-05T16:35:28Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "NROL-132",
    "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
@@ -3322,6 +3258,38 @@
   {
    "country": "USA",
    "fail_reason": "",
+   "id": "c75c006e-43f7-4abd-9c48-2252c2284586",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [],
+   "last_updated": "2025-10-04T03:08:35Z",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "mission": "USSF-149",
+   "mission_description": "Classified payload for the US Space Force.",
+   "mission_type": "Government/Top Secret",
+   "name": "Falcon 9 Block 5 | USSF-149",
+   "net": "2027-06-30T00:00:00Z",
+   "net_precision": "Fiscal Year",
+   "orbit": "Unknown",
+   "pad": "Unknown Pad",
+   "pad_lat": "28.458",
+   "pad_lon": "-80.528",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2027-06-30T00:00:00Z",
+   "window_start": "2027-06-30T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
    "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
    "image_credit": "SpaceX",
@@ -3553,7 +3521,7 @@
      "url": "https://www.spacex.com/launches/ng25"
     }
    ],
-   "last_updated": "2026-12-04T15:14:21Z",
+   "last_updated": "2026-12-05T15:04:17Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
    "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -3758,7 +3726,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-04T15:14:21Z",
+   "last_updated": "2026-12-05T15:04:17Z",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "mission": "Shenzhou 24",
    "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -3925,7 +3893,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-04T15:14:20Z",
+   "last_updated": "2026-12-05T15:04:17Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-36 (97P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
@@ -5798,7 +5766,7 @@
      "url": "https://www.spacex.com/launches/crew13"
     }
    ],
-   "last_updated": "2026-12-04T15:14:17Z",
+   "last_updated": "2026-12-05T15:04:14Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Crew-13",
    "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -6447,7 +6415,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-04T15:14:20Z",
+   "last_updated": "2026-12-05T15:04:16Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-35 (96P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
