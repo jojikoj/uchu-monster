@@ -1,12 +1,12 @@
 {
  "count": 200,
- "generated_at": "2026-12-05T18:02:26+00:00",
+ "generated_at": "2026-12-06T00:08:29+00:00",
  "items": [
   {
    "country": "USA",
    "fail_reason": "",
    "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241024165956.jpg",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg",
    "image_credit": "SpaceX",
    "image_license": "Unknown",
    "image_license_url": "",
@@ -18,13 +18,13 @@
      "url": "https://www.spacex.com/launches/nrol132"
     }
    ],
-   "last_updated": "2026-12-05T16:35:28Z",
+   "last_updated": "2026-12-05T22:57:29Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "NROL-132",
    "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
    "mission_type": "Government/Top Secret",
    "name": "Falcon 9 Block 5 | NROL-132",
-   "net": "2026-12-05T19:48:00Z",
+   "net": "2026-12-05T21:00:00Z",
    "net_precision": "Minute",
    "orbit": "Low Earth Orbit",
    "pad": "Space Launch Complex 4E",
@@ -34,15 +34,21 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": true,
    "vid_urls": [
     {
      "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - NROL-132 - SLC-4E - Vandenberg Space Force Base, CA - Space Affairs Live",
+     "title": "SpaceX NROL-132",
      "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=ojZZHkUU55g"
+     "url": "https://www.youtube.com/watch?v=z-838WHey7A"
+    },
+    {
+     "source": "youtube.com",
+     "title": "Live: SpaceX Falcon 9 rocket launches satellites for U.S. spy satellite agency from Vandenberg",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=616dSPCHYio"
     },
     {
      "source": "x.com",
@@ -51,7 +57,7 @@
      "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk"
     }
    ],
-   "window_end": "2026-12-05T22:48:00Z",
+   "window_end": "2026-12-05T23:48:00Z",
    "window_start": "2026-12-05T19:48:00Z"
   },
   {
@@ -3286,6 +3292,64 @@
    "vid_urls": [],
    "window_end": "2027-06-30T00:00:00Z",
    "window_start": "2027-06-30T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg",
+   "image_credit": "SpaceX",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/nrol132"
+    }
+   ],
+   "last_updated": "2026-12-05T22:57:29Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "NROL-132",
+   "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+   "mission_type": "Government/Top Secret",
+   "name": "Falcon 9 Block 5 | NROL-132",
+   "net": "2026-12-05T21:00:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Success",
+   "status_name": "Launch Successful",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX NROL-132",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=z-838WHey7A"
+    },
+    {
+     "source": "youtube.com",
+     "title": "Live: SpaceX Falcon 9 rocket launches satellites for U.S. spy satellite agency from Vandenberg",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=616dSPCHYio"
+    },
+    {
+     "source": "x.com",
+     "title": "NROL-132 Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk"
+    }
+   ],
+   "window_end": "2026-12-05T23:48:00Z",
+   "window_start": "2026-12-05T19:48:00Z"
   },
   {
    "country": "USA",
@@ -8115,45 +8179,6 @@
    ],
    "window_end": "2026-08-08T18:00:00Z",
    "window_start": "2026-08-08T14:00:00Z"
-  },
-  {
-   "country": "NZL",
-   "fail_reason": "",
-   "id": "8b7e748c-6ed5-4681-a898-827b4a23b8d7",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/electron_image_20190705175640.jpeg",
-   "image_credit": "",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [],
-   "last_updated": "2026-09-12T23:13:35Z",
-   "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mission": "The Grain Goddess Provides (iQPS Launch 7)",
-   "mission_description": "Synthetic aperture radar Earth observation satellite for Japanese Earth imaging company iQPS.",
-   "mission_type": "Earth Science",
-   "name": "Electron | The Grain Goddess Provides (iQPS Launch 7)",
-   "net": "2026-08-06T09:18:00Z",
-   "net_precision": "Minute",
-   "orbit": "Low Earth Orbit",
-   "pad": "Rocket Lab Launch Complex 1A",
-   "pad_lat": "-39.262833",
-   "pad_lon": "177.864469",
-   "provider": "Rocket Lab",
-   "provider_country": "USA",
-   "rocket": "Electron",
-   "rocket_family": "",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "Rocket Lab - 'The Grain Goddess Provides' Launch",
-     "type": "Official Webcast",
-     "url": "https://www.youtube.com/watch?v=TR4bkBCR6VI"
-    }
-   ],
-   "window_end": "2026-08-06T09:18:00Z",
-   "window_start": "2026-08-06T09:00:00Z"
   }
  ]
 }

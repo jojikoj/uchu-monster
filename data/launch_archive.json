@@ -4016,7 +4016,7 @@
   "country": "USA",
   "fail_reason": "",
   "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-  "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241024165956.jpg",
+  "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg",
   "image_credit": "SpaceX",
   "image_license": "Unknown",
   "image_license_url": "",
@@ -4028,13 +4028,13 @@
     "url": "https://www.spacex.com/launches/nrol132"
    }
   ],
-  "last_updated": "2026-12-05T16:35:28Z",
+  "last_updated": "2026-12-05T22:57:29Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "NROL-132",
   "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
   "mission_type": "Government/Top Secret",
   "name": "Falcon 9 Block 5 | NROL-132",
-  "net": "2026-12-05T19:48:00Z",
+  "net": "2026-12-05T21:00:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
@@ -4044,15 +4044,21 @@
   "provider_country": "USA",
   "rocket": "Falcon 9 Block 5",
   "rocket_family": "Falcon",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": true,
+  "status": "Success",
+  "status_name": "Launch Successful",
+  "upcoming": false,
   "vid_urls": [
    {
     "source": "youtube.com",
-    "title": "GO! - SpaceX - Falcon 9 - NROL-132 - SLC-4E - Vandenberg Space Force Base, CA - Space Affairs Live",
+    "title": "SpaceX NROL-132",
     "type": "Unofficial Re-stream",
-    "url": "https://www.youtube.com/watch?v=ojZZHkUU55g"
+    "url": "https://www.youtube.com/watch?v=z-838WHey7A"
+   },
+   {
+    "source": "youtube.com",
+    "title": "Live: SpaceX Falcon 9 rocket launches satellites for U.S. spy satellite agency from Vandenberg",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=616dSPCHYio"
    },
    {
     "source": "x.com",
@@ -4061,7 +4067,7 @@
     "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk"
    }
   ],
-  "window_end": "2026-12-05T22:48:00Z",
+  "window_end": "2026-12-05T23:48:00Z",
   "window_start": "2026-12-05T19:48:00Z"
  },
  "55b79515-ddbf-4198-8a59-29a12ed21330": {
