@@ -116,6 +116,17 @@
   ],
   "name": "Gaganyaan Abort Test Booster | TV-D2"
  },
+ "05ffd064-8ad7-417e-a36c-905f046c602f": {
+  "changes": [
+   {
+    "net": "2026-12-16T02:35:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-07T22:54:44+00:00",
+    "status": "TBC"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")"
+ },
  "06201706-da6b-467e-83b2-ef2ff8596e05": {
   "changes": [
    {
@@ -891,9 +902,15 @@
     "precision": "Minute",
     "seen": "2026-12-03T02:22:42+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-13T00:20:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-07T22:54:44+00:00",
+    "status": "Go"
    }
   ],
-  "name": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")"
+  "name": "Falcon 9 Block 5 | USSF-321"
  },
  "2093e4fc-ac8c-4296-a1b5-deececee6a72": {
   "changes": [
@@ -1014,7 +1031,7 @@
     "status": "Go"
    }
   ],
-  "name": "H3-30 | IGS Optical Diversification 1"
+  "name": "H3-30 | IGS Optical Time Diversification 1"
  },
  "22023c17-c196-4b56-bfd4-7fc5e9db84c0": {
   "changes": [
@@ -1202,6 +1219,12 @@
     "net": "2027-06-30T00:00:00Z",
     "precision": "Year Half 1",
     "seen": "2026-12-01T05:15:15+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-03-31T00:00:00Z",
+    "precision": "Quarter 1",
+    "seen": "2026-12-07T22:54:44+00:00",
     "status": "TBD"
    }
   ],
@@ -1560,6 +1583,12 @@
     "precision": "Month",
     "seen": "2026-11-20T21:34:01.373569+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-18T21:14:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-07T22:54:44+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | Starlink Group 15-21"
@@ -2143,6 +2172,12 @@
     "precision": "Quarter 4",
     "seen": "2026-09-19T09:33:28.017903+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-11T06:00:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-07T22:54:44+00:00",
+    "status": "TBC"
    }
   ],
   "name": "Electron | BlackSky Gen-3 6"
@@ -2524,6 +2559,12 @@
     "precision": "Hour",
     "seen": "2026-11-20T09:33:36.141089+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-14T07:25:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-07T22:54:44+00:00",
+    "status": "Go"
    }
   ],
   "name": "Long March 12 | SatNet LEO Group TBD?"
@@ -4461,6 +4502,12 @@
     "precision": "Year",
     "seen": "2026-11-27T21:35:00.774830+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Quarter 2",
+    "seen": "2026-12-07T22:54:44+00:00",
+    "status": "TBD"
    }
   ],
   "name": "H3-24 | HTV-X2"
@@ -5168,6 +5215,12 @@
     "precision": "Minute",
     "seen": "2026-12-04T22:31:56+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-07T15:50:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-07T22:54:44+00:00",
+    "status": "Success"
    }
   ],
   "name": "Falcon 9 Block 5 | OneWeb 21"
@@ -5918,6 +5971,17 @@
    }
   ],
   "name": "Long March 2C | Satellite for Earth Observation (SEO)"
+ },
+ "cb926da0-0247-4534-845f-76c1d3e093f4": {
+  "changes": [
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Quarter 2",
+    "seen": "2026-12-07T22:54:44+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "H3-30 | IGS Optical 9"
  },
  "ce1317de-ec94-4479-9b28-38ebf11f13ae": {
   "changes": [
