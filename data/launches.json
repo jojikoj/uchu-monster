@@ -1,65 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-06T17:54:54+00:00",
+ "generated_at": "2026-12-07T00:16:29+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg",
-   "image_credit": "SpaceX",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/nrol132"
-    }
-   ],
-   "last_updated": "2026-12-06T00:39:20Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "NROL-132",
-   "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-   "mission_type": "Government/Top Secret",
-   "name": "Falcon 9 Block 5 | NROL-132",
-   "net": "2026-12-05T21:00:00Z",
-   "net_precision": "Minute",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX NROL-132",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=z-838WHey7A"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket launches satellites for U.S. spy satellite agency from Vandenberg",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=616dSPCHYio"
-    },
-    {
-     "source": "x.com",
-     "title": "NROL-132 Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk"
-    }
-   ],
-   "window_end": "2026-12-05T23:48:00Z",
-   "window_start": "2026-12-05T19:48:00Z"
-  },
   {
    "country": "USA",
    "fail_reason": "",
@@ -2357,6 +2299,38 @@
    "provider_country": "DEU",
    "rocket": "Spectrum",
    "rocket_family": "",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2027-03-31T00:00:00Z",
+   "window_start": "2027-03-31T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_20261118092530.jpeg",
+   "image_credit": "SpaceX",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [],
+   "last_updated": "2026-12-06T23:17:33Z",
+   "location": "Kennedy Space Center, FL, USA",
+   "mission": "Starlink Group 30-1 (Starship Flight 17)",
+   "mission_description": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+   "mission_type": "Communications",
+   "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
+   "net": "2027-03-31T00:00:00Z",
+   "net_precision": "Quarter 1",
+   "orbit": "Low Earth Orbit",
+   "pad": "Launch Complex 39A Starship Pad",
+   "pad_lat": "28.60822681",
+   "pad_lon": "-80.60428186",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Starship V3",
+   "rocket_family": "Starship",
    "status": "TBD",
    "status_name": "To Be Determined",
    "upcoming": true,
