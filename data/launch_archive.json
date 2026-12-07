@@ -3651,6 +3651,38 @@
   "webcast": null,
   "window_end": "2026-04-22T05:00:00Z"
  },
+ "4fa7ff46-0475-41a1-ab4b-3eeea7386f54": {
+  "country": "CHN",
+  "fail_reason": "",
+  "id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
+  "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_20251209044050.jpeg",
+  "image_credit": "CASC",
+  "image_license": "Unknown",
+  "image_license_url": "",
+  "info_urls": [],
+  "last_updated": "2026-12-07T07:52:44Z",
+  "location": "Taiyuan Satellite Launch Center, People's Republic of China",
+  "mission": "Unknown Payload",
+  "mission_description": "Details TBD.",
+  "mission_type": "Unknown",
+  "name": "Long March 4B | Unknown Payload",
+  "net": "2026-12-11T03:10:00Z",
+  "net_precision": "Hour",
+  "orbit": "Unknown",
+  "pad": "Launch Complex 9",
+  "pad_lat": "38.863128",
+  "pad_lon": "111.589567",
+  "provider": "China Aerospace Science and Technology Corporation",
+  "provider_country": "CHN",
+  "rocket": "Long March 4B",
+  "rocket_family": "Long March",
+  "status": "Go",
+  "status_name": "Go for Launch",
+  "upcoming": true,
+  "vid_urls": [],
+  "window_end": "2026-12-11T03:31:00Z",
+  "window_start": "2026-12-11T03:03:00Z"
+ },
  "511a3ef8-799e-4723-9293-b954d9d2eb83": {
   "country": "USA",
   "id": "511a3ef8-799e-4723-9293-b954d9d2eb83",
@@ -8813,7 +8845,7 @@
     "url": "https://www.spacex.com/launches/oneweblaunch21"
    }
   ],
-  "last_updated": "2026-12-04T20:17:36Z",
+  "last_updated": "2026-12-07T08:05:43Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "OneWeb 21",
   "mission_description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
@@ -8833,6 +8865,18 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "GO! - SpaceX - Falcon 9 - OneWeb 21 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=oREOOdFlpJ8"
+   },
+   {
+    "source": "youtube.com",
+    "title": "Watch live: SpaceX Falcon 9 rocket launches from California with 32 satellites for OneWeb",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=AR5Vge3Cf48"
+   },
    {
     "source": "x.com",
     "title": "OneWeb Launch 21 Mission",
@@ -10616,14 +10660,14 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-11-09T18:22:21Z",
+  "last_updated": "2026-12-07T06:01:51Z",
   "location": "Kennedy Space Center, FL, USA",
   "mission": "Griffin Mission One",
   "mission_description": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
   "mission_type": "Lunar Exploration",
   "name": "Falcon Heavy | Griffin Mission One",
-  "net": "2027-01-06T00:00:00Z",
-  "net_precision": "Day",
+  "net": "2027-01-31T00:00:00Z",
+  "net_precision": "Month",
   "orbit": "Lunar Orbit",
   "pad": "Launch Complex 39A",
   "pad_lat": "28.60822681",
@@ -10636,8 +10680,8 @@
   "status_name": "To Be Determined",
   "upcoming": true,
   "vid_urls": [],
-  "window_end": "2027-01-06T00:00:00Z",
-  "window_start": "2027-01-06T00:00:00Z"
+  "window_end": "2027-01-31T00:00:00Z",
+  "window_start": "2027-01-31T00:00:00Z"
  },
  "d40b57ec-e294-4aa2-9822-33eb222105cb": {
   "country": "USA",
