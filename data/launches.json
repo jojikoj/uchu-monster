@@ -1,65 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-08T10:57:38+00:00",
+ "generated_at": "2026-12-08T23:35:38+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20241020164113.jpeg",
-   "image_credit": "SpaceX",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/oneweblaunch21"
-    }
-   ],
-   "last_updated": "2026-12-08T02:30:14Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "OneWeb 21",
-   "mission_description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | OneWeb 21",
-   "net": "2026-12-07T15:50:00Z",
-   "net_precision": "Minute",
-   "orbit": "Polar Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX OneWeb 21",
-     "type": "Official Webcast",
-     "url": "https://www.youtube.com/watch?v=-vXedsRcBMI"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Watch live: SpaceX Falcon 9 rocket launches from California with 32 satellites for OneWeb",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=AR5Vge3Cf48"
-    },
-    {
-     "source": "x.com",
-     "title": "OneWeb Launch 21 Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2OdEavMdqmBpqy"
-    }
-   ],
-   "window_end": "2026-12-07T15:50:00Z",
-   "window_start": "2026-12-07T15:50:00Z"
-  },
   {
    "country": "CHN",
    "fail_reason": "",
@@ -108,7 +50,7 @@
      "url": "https://www.spacex.com/launches/nrol53"
     }
    ],
-   "last_updated": "2026-12-04T05:36:02Z",
+   "last_updated": "2026-12-08T19:29:38Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "NROL-53",
    "mission_description": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
@@ -218,7 +160,7 @@
      "url": "https://www.spacex.com/launches/ussf321"
     }
    ],
-   "last_updated": "2026-12-07T20:43:25Z",
+   "last_updated": "2026-12-08T20:17:20Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-321",
    "mission_description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satis",
@@ -396,6 +338,52 @@
    ],
    "window_end": "2026-12-19T01:14:00Z",
    "window_start": "2026-12-18T21:14:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/sl-15-19"
+    }
+   ],
+   "last_updated": "2026-12-08T20:23:26Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "Starlink Group 15-19",
+   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "net": "2026-12-21T20:30:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": true,
+   "vid_urls": [
+    {
+     "source": "x.com",
+     "title": "Starlink Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa"
+    }
+   ],
+   "window_end": "2026-12-22T00:30:00Z",
+   "window_start": "2026-12-21T20:30:00Z"
   },
   {
    "country": "USA",
@@ -3637,7 +3625,7 @@
      "url": "https://www.spacex.com/launches/ng25"
     }
    ],
-   "last_updated": "2026-12-07T15:08:39Z",
+   "last_updated": "2026-12-08T15:05:42Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
    "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -3842,7 +3830,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-07T15:08:39Z",
+   "last_updated": "2026-12-08T15:05:42Z",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "mission": "Shenzhou 24",
    "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -4009,7 +3997,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-07T15:08:39Z",
+   "last_updated": "2026-12-08T15:05:41Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-36 (97P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
@@ -5882,7 +5870,7 @@
      "url": "https://www.spacex.com/launches/crew13"
     }
    ],
-   "last_updated": "2026-12-07T15:08:36Z",
+   "last_updated": "2026-12-08T15:05:38Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Crew-13",
    "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -6531,7 +6519,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-07T15:08:38Z",
+   "last_updated": "2026-12-08T15:05:41Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-35 (96P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
