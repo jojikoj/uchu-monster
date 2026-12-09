@@ -6817,13 +6817,13 @@
     "url": "https://www.spacex.com/launches/nrol53"
    }
   ],
-  "last_updated": "2026-12-08T19:29:38Z",
+  "last_updated": "2026-12-08T23:57:29Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "NROL-53",
   "mission_description": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
   "mission_type": "Government/Top Secret",
   "name": "Falcon 9 Block 5 | NROL-53",
-  "net": "2026-12-10T14:01:00Z",
+  "net": "2026-12-10T14:00:00Z",
   "net_precision": "Minute",
   "orbit": "Unknown",
   "pad": "Space Launch Complex 4E",
@@ -6844,8 +6844,8 @@
     "url": "https://x.com/i/broadcasts/2kEKJMMMkmNnPq"
    }
   ],
-  "window_end": "2026-12-10T15:21:00Z",
-  "window_start": "2026-12-10T14:01:00Z"
+  "window_end": "2026-12-10T15:20:00Z",
+  "window_start": "2026-12-10T14:00:00Z"
  },
  "90232cff-15ff-4755-8a56-4ed544767665": {
   "country": "IND",
