@@ -90,9 +90,15 @@
     "precision": "Year",
     "seen": "2026-09-04T21:36:23.844095+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-14T17:30:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-10T03:05:44+00:00",
+    "status": "Go"
    }
   ],
-  "name": "HASTE | Leidos-3"
+  "name": "HASTE | Blizzard"
  },
  "05530ccb-7184-41e7-b2e5-c090b61e0e3a": {
   "changes": [
@@ -1176,9 +1182,15 @@
     "precision": "Hour",
     "seen": "2026-12-04T14:54:24+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-09T23:27:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-10T03:05:44+00:00",
+    "status": "Success"
    }
   ],
-  "name": "Long March 4B | Unknown Payload"
+  "name": "Long March 4B | Yaogan 56-22 to 27"
  },
  "280fba47-8e6e-4a4f-8bdd-b9687d99a9c5": {
   "changes": [
@@ -2178,6 +2190,12 @@
     "precision": "Hour",
     "seen": "2026-12-07T22:54:44+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-11T13:15:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-10T03:05:44+00:00",
+    "status": "Go"
    }
   ],
   "name": "Electron | BlackSky Gen-3 6"
@@ -3903,6 +3921,12 @@
     "precision": "Month",
     "seen": "2026-10-08T21:36:21.536754+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-23T00:00:00Z",
+    "precision": "Day",
+    "seen": "2026-12-10T03:05:44+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Vega-C | IRIDE 1"
@@ -4183,6 +4207,17 @@
   ],
   "name": "Tianlong-3 | Demo Flight"
  },
+ "987c220c-0e1f-41ed-95b4-5980efa8e907": {
+  "changes": [
+   {
+    "net": "2026-12-17T02:00:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-10T03:05:44+00:00",
+    "status": "TBC"
+   }
+  ],
+  "name": "Smart Dragon 3 | Unknown Payload"
+ },
  "98b905bb-4060-40a2-b299-2773b6883203": {
   "changes": [
    {
@@ -4223,6 +4258,12 @@
     "precision": "Month",
     "seen": "2026-11-24T21:35:00.155819+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-19T08:53:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-10T03:05:44+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)"
@@ -5370,6 +5411,17 @@
    }
   ],
   "name": "PSLV-XL | TDS-01"
+ },
+ "b6d8c3ba-e676-4366-b3fe-5769486a91ce": {
+  "changes": [
+   {
+    "net": "2026-12-20T23:00:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-10T03:05:44+00:00",
+    "status": "TBC"
+   }
+  ],
+  "name": "Long March 8A | SatNet LEO Group TBD?"
  },
  "b78857c4-3b8d-4462-929e-bc76f39c0e6d": {
   "changes": [
