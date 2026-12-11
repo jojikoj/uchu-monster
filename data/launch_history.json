@@ -129,6 +129,12 @@
     "precision": "Minute",
     "seen": "2026-12-07T22:54:44+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-17T02:21:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "TBC"
    }
   ],
   "name": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")"
@@ -914,6 +920,12 @@
     "precision": "Minute",
     "seen": "2026-12-07T22:54:44+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-14T00:11:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | USSF-321"
@@ -1601,6 +1613,12 @@
     "precision": "Minute",
     "seen": "2026-12-07T22:54:44+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-19T16:35:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | Starlink Group 15-21"
@@ -2043,9 +2061,15 @@
     "precision": "Hour",
     "seen": "2026-12-07T08:33:36+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-11T03:11:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "Success"
    }
   ],
-  "name": "Long March 4B | Unknown Payload"
+  "name": "Long March 4B | Gaofen 7-02"
  },
  "511a3ef8-799e-4723-9293-b954d9d2eb83": {
   "changes": [
@@ -2195,6 +2219,12 @@
     "net": "2026-12-11T13:15:00Z",
     "precision": "Hour",
     "seen": "2026-12-10T03:05:44+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-12T12:45:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-11T09:18:07+00:00",
     "status": "Go"
    }
   ],
@@ -3893,6 +3923,12 @@
     "precision": "Minute",
     "seen": "2026-12-09T11:27:54+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-11T14:00:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | NROL-53"
@@ -3976,6 +4012,12 @@
     "net": "2026-12-21T20:30:00Z",
     "precision": "Minute",
     "seen": "2026-12-08T23:35:38+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-22T20:16:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-11T09:18:07+00:00",
     "status": "Go"
    }
   ],
@@ -4214,9 +4256,15 @@
     "precision": "Hour",
     "seen": "2026-12-10T03:05:44+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-15T03:15:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "Go"
    }
   ],
-  "name": "Smart Dragon 3 | Unknown Payload"
+  "name": "Kinetica 1 | Unknown Payload"
  },
  "98b905bb-4060-40a2-b299-2773b6883203": {
   "changes": [
@@ -4628,6 +4676,17 @@
   ],
   "name": "Long March 8A | SatNet LEO Group 30"
  },
+ "a2987e9d-6996-4d39-a386-4de61b3f122d": {
+  "changes": [
+   {
+    "net": "2026-12-11T06:00:00Z",
+    "precision": "Day",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "Go"
+   }
+  ],
+  "name": "Angara 1.2 | Kosmos (Unknown Payload)"
+ },
  "a4fb0d1a-2655-4552-b950-f2f6340ef85a": {
   "changes": [
    {
@@ -4815,6 +4874,12 @@
     "net": "2026-12-03T03:30:00Z",
     "precision": "Hour",
     "seen": "2026-12-04T14:54:24+00:00",
+    "status": "Success"
+   },
+   {
+    "net": "2026-12-03T03:22:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-11T09:18:07+00:00",
     "status": "Success"
    }
   ],
@@ -5853,7 +5918,7 @@
     "status": "Success"
    }
   ],
-  "name": "Soyuz 2.1b/Fregat | Glonass-K1? (Kosmos 2621?)"
+  "name": "Soyuz 2.1b/Fregat | Glonass-K1 No. 21 (Kosmos 2621?)"
  },
  "c5783e2b-d458-4b99-9936-4043c236190b": {
   "changes": [
@@ -7063,6 +7128,12 @@
     "precision": "Year",
     "seen": "2026-10-22T21:54:21.612534+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-01-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "TBD"
    }
   ],
   "name": "SSLV | AayulSAT-1A & others"
@@ -7352,9 +7423,15 @@
     "precision": null,
     "seen": "2026-09-25T09:36:23.049762+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-03-31T00:00:00Z",
+    "precision": "Quarter 1",
+    "seen": "2026-12-11T09:18:07+00:00",
+    "status": "TBD"
    }
   ],
-  "name": "New Glenn | BlueBird Block 2"
+  "name": "New Glenn | BlueBird 17-19 (Block 2 #12-14)"
  },
  "f3763818-4d71-403d-a10d-aa549c859b5d": {
   "changes": [
