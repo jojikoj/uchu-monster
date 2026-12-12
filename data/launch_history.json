@@ -135,9 +135,15 @@
     "precision": "Minute",
     "seen": "2026-12-11T09:18:07+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-17T02:21:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-12T05:54:06+00:00",
+    "status": "Go"
    }
   ],
-  "name": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")"
+  "name": "Falcon 9 Block 5 | USSF-491"
  },
  "06201706-da6b-467e-83b2-ef2ff8596e05": {
   "changes": [
@@ -2226,6 +2232,12 @@
     "precision": "Hour",
     "seen": "2026-12-11T09:18:07+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-13T12:15:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-12T05:54:06+00:00",
+    "status": "Go"
    }
   ],
   "name": "Electron | BlackSky Gen-3 6"
@@ -3929,6 +3941,12 @@
     "precision": "Minute",
     "seen": "2026-12-11T09:18:07+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-11T14:00:00Z",
+    "precision": "Second",
+    "seen": "2026-12-12T05:54:06+00:00",
+    "status": "Success"
    }
   ],
   "name": "Falcon 9 Block 5 | NROL-53"
@@ -4683,6 +4701,12 @@
     "precision": "Day",
     "seen": "2026-12-11T09:18:07+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-11T13:30:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-12T05:54:06+00:00",
+    "status": "Success"
    }
   ],
   "name": "Angara 1.2 | Kosmos (Unknown Payload)"
@@ -7312,6 +7336,12 @@
     "net": "2027-03-31T00:00:00Z",
     "precision": "Quarter 1",
     "seen": "2026-12-07T00:16:29+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-01-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-12T05:54:06+00:00",
     "status": "TBD"
    }
   ],
