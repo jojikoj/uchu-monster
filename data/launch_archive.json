@@ -222,13 +222,13 @@
     "url": "https://investors.rocketlabusa.com/news/news-details/2023/Rocket-Lab-Signs-Deal-with-Leidos-to-Launch-Four-HASTE-Missions/default.aspx"
    }
   ],
-  "last_updated": "2026-12-09T15:42:42Z",
+  "last_updated": "2026-12-13T19:21:41Z",
   "location": "Wallops Flight Facility, Virginia, USA",
   "mission": "Blizzard",
   "mission_description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
   "mission_type": "Government/Top Secret",
   "name": "HASTE | Blizzard",
-  "net": "2026-12-14T17:30:00Z",
+  "net": "2026-12-15T17:30:00Z",
   "net_precision": "Hour",
   "orbit": "Suborbital",
   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
@@ -242,8 +242,8 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [],
-  "window_end": "2026-12-14T23:15:00Z",
-  "window_start": "2026-12-14T17:30:00Z"
+  "window_end": "2026-12-15T23:15:00Z",
+  "window_start": "2026-12-15T17:30:00Z"
  },
  "05530ccb-7184-41e7-b2e5-c090b61e0e3a": {
   "country": "USA",
@@ -307,7 +307,7 @@
     "url": "https://www.spacex.com/launches/ussf491"
    }
   ],
-  "last_updated": "2026-12-12T12:29:23Z",
+  "last_updated": "2026-12-13T22:28:44Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "USSF-491",
   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -327,6 +327,12 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "GO! - SpaceX - Falcon 9 - USSF-491 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=-ViTRYm3coQ"
+   },
    {
     "source": "x.com",
     "title": "USSF-491 Mission",
@@ -1366,7 +1372,7 @@
     "url": "https://www.spacex.com/launches/crew13"
    }
   ],
-  "last_updated": "2026-12-12T15:01:19Z",
+  "last_updated": "2026-12-13T14:31:40Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Crew-13",
   "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -1693,7 +1699,7 @@
     "url": "https://www.spacex.com/launches/ussf321"
    }
   ],
-  "last_updated": "2026-12-13T12:32:30Z",
+  "last_updated": "2026-12-14T05:14:29Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "USSF-321",
   "mission_description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satis",
@@ -1709,15 +1715,21 @@
   "provider_country": "USA",
   "rocket": "Falcon 9 Block 5",
   "rocket_family": "Falcon",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": true,
+  "status": "Success",
+  "status_name": "Launch Successful",
+  "upcoming": false,
   "vid_urls": [
    {
     "source": "youtube.com",
-    "title": "GO! - SpaceX - Falcon 9 - USSF-321 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+    "title": "SpaceX USSF-321",
     "type": "Unofficial Re-stream",
-    "url": "https://www.youtube.com/watch?v=UBjU6bTe1iw"
+    "url": "https://www.youtube.com/watch?v=XZOgRpGg8hc"
+   },
+   {
+    "source": "youtube.com",
+    "title": "SpaceX Falcon 9 rocket launches U.S. Space Force satellites from Vandenberg, California",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=7TI9xdmhjt0"
    },
    {
     "source": "youtube.com",
@@ -2939,7 +2951,7 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-10T15:05:12Z",
+  "last_updated": "2026-12-13T22:29:21Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -2959,6 +2971,12 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "GO! - SpaceX - Falcon 9 - Starlink 15-21 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=z9uME3O2xHk"
+   },
    {
     "source": "x.com",
     "title": "Starlink Mission",
@@ -4625,7 +4643,7 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-07T13:29:34Z",
+  "last_updated": "2026-12-14T04:21:58Z",
   "location": "Wenchang Space Launch Site, People's Republic of China",
   "mission": "SatNet LEO Group TBD?",
   "mission_description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
@@ -4644,7 +4662,20 @@
   "status": "Go",
   "status_name": "Go for Launch",
   "upcoming": true,
-  "vid_urls": [],
+  "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "Live: Long March 12 Launches SatNet LEO Group 31 (No Commentary)",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=f_72kKO26wk"
+   },
+   {
+    "source": "youtube.com",
+    "title": "Watch Long March 12 Launch SatNet LEO Group 31 from Wenchang, LIVE!!",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=olmTsPOEWuA"
+   }
+  ],
   "window_end": "2026-12-14T07:48:00Z",
   "window_start": "2026-12-14T07:18:00Z"
  },
@@ -6628,7 +6659,7 @@
     "url": "https://www.spacex.com/launches/mdachorus"
    }
   ],
-  "last_updated": "2026-12-05T02:48:27Z",
+  "last_updated": "2026-12-13T20:23:37Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "CHORUS",
   "mission_description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. F",
@@ -6746,7 +6777,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-12T15:01:23Z",
+  "last_updated": "2026-12-13T14:31:44Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-36 (97P)",
   "mission_description": "Progress resupply mission to the International Space Station.",
@@ -7062,7 +7093,7 @@
     "url": "https://www.spacex.com/launches/sl-15-19"
    }
   ],
-  "last_updated": "2026-12-12T12:29:26Z",
+  "last_updated": "2026-12-13T22:29:37Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-19",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -7082,6 +7113,12 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "GO! - SpaceX - Falcon 9 - Starlink 15-19 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=sS0NXLyR0k4"
+   },
    {
     "source": "x.com",
     "title": "Starlink Mission",
@@ -7419,13 +7456,13 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-10T13:30:23Z",
+  "last_updated": "2026-12-14T02:51:17Z",
   "location": "Haiyang Oriental Spaceport",
   "mission": "Unknown Payload",
   "mission_description": "Details TBD.",
   "mission_type": "Unknown",
   "name": "Kinetica 1 | Unknown Payload",
-  "net": "2026-12-15T03:15:00Z",
+  "net": "2026-12-16T03:15:00Z",
   "net_precision": "Hour",
   "orbit": "Unknown",
   "pad": "Yellow Sea (launch location 6)",
@@ -7439,8 +7476,8 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [],
-  "window_end": "2026-12-15T04:26:00Z",
-  "window_start": "2026-12-15T03:11:00Z"
+  "window_end": "2026-12-16T04:26:00Z",
+  "window_start": "2026-12-16T03:11:00Z"
  },
  "98b905bb-4060-40a2-b299-2773b6883203": {
   "country": "USA",
@@ -7536,7 +7573,7 @@
     "url": "https://www.spacex.com/launches/lf-04"
    }
   ],
-  "last_updated": "2026-12-12T12:29:25Z",
+  "last_updated": "2026-12-13T22:29:04Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Amazon Leo (LF-04)",
   "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
@@ -7556,6 +7593,12 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "GO! - SpaceX - Falcon 9 - Amazon LEO (LF-04) - SLC-40 - Cape Canaveral SFS - Space Affairs Live",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=XjiPXy16CPo"
+   },
    {
     "source": "x.com",
     "title": "LF-04 Mission",
@@ -10381,7 +10424,7 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-12T15:01:23Z",
+  "last_updated": "2026-12-13T14:31:44Z",
   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
   "mission": "Shenzhou 24",
   "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -11155,7 +11198,7 @@
     "url": "https://www.spacex.com/launches/ng25"
    }
   ],
-  "last_updated": "2026-12-12T15:01:24Z",
+  "last_updated": "2026-12-13T14:31:44Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
   "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -11218,7 +11261,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-12T15:01:22Z",
+  "last_updated": "2026-12-13T14:31:43Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-35 (96P)",
   "mission_description": "Progress resupply mission to the International Space Station.",
