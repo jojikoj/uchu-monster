@@ -1,71 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-15T01:49:46+00:00",
+ "generated_at": "2026-12-15T05:31:23+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
-   "image_credit": "SpaceX",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/ussf321"
-    }
-   ],
-   "last_updated": "2026-12-14T22:32:12Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "USSF-321",
-   "mission_description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satis",
-   "mission_type": "Government/Top Secret",
-   "name": "Falcon 9 Block 5 | USSF-321",
-   "net": "2026-12-14T02:10:58Z",
-   "net_precision": "Second",
-   "orbit": "Polar Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX USSF-321",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=XZOgRpGg8hc"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Falcon 9 rocket launches U.S. Space Force satellites from Vandenberg, California",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=7TI9xdmhjt0"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Launches Falcon 9 with USSF-321",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=xLMwPl33QMU"
-    },
-    {
-     "source": "x.com",
-     "title": "USSF-321 Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2OdEeKlkKOygBk"
-    }
-   ],
-   "window_end": "2026-12-14T04:11:00Z",
-   "window_start": "2026-12-14T00:11:00Z"
-  },
   {
    "country": "CHN",
    "fail_reason": "",
@@ -3369,6 +3305,38 @@
    "provider_country": "ITA",
    "rocket": "Vega-C",
    "rocket_family": "Vega",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2027-06-30T00:00:00Z",
+   "window_start": "2027-06-30T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "c75c006e-43f7-4abd-9c48-2252c2284586",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [],
+   "last_updated": "2025-10-04T03:08:35Z",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "mission": "USSF-149",
+   "mission_description": "Classified payload for the US Space Force.",
+   "mission_type": "Government/Top Secret",
+   "name": "Falcon 9 Block 5 | USSF-149",
+   "net": "2027-06-30T00:00:00Z",
+   "net_precision": "Fiscal Year",
+   "orbit": "Unknown",
+   "pad": "Unknown Pad",
+   "pad_lat": "28.458",
+   "pad_lon": "-80.528",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
    "status": "TBD",
    "status_name": "To Be Determined",
    "upcoming": true,
