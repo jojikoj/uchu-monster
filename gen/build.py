@@ -681,7 +681,43 @@ class Site:
             sm.append(f"<url><loc>{html_lib.escape(p['loc'])}</loc><lastmod>{p['lastmod']}</lastmod></url>")
         sm.append("</urlset>")
         (d / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-        (d / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {self.url('sitemap.xml')}\n", encoding="utf-8")
+        robots_lines = [
+            "User-agent: *",
+            "Allow: /",
+            "",
+            "# AI検索・回答参照ボットは許可",
+            "User-agent: GPTBot",
+            "Allow: /",
+            "User-agent: OAI-SearchBot",
+            "Allow: /",
+            "User-agent: ChatGPT-User",
+            "Allow: /",
+            "User-agent: ClaudeBot",
+            "Allow: /",
+            "User-agent: PerplexityBot",
+            "Allow: /",
+            "User-agent: Google-Extended",
+            "Allow: /",
+            "",
+            "# 過剰クロール・スクレイピング系ボットを制限",
+            "User-agent: Bytespider",
+            "Disallow: /",
+            "User-agent: CCBot",
+            "Disallow: /",
+            "User-agent: AhrefsBot",
+            "Disallow: /",
+            "User-agent: SemrushBot",
+            "Disallow: /",
+            "User-agent: MJ12bot",
+            "Disallow: /",
+            "User-agent: DotBot",
+            "Disallow: /",
+            "User-agent: PetalBot",
+            "Disallow: /",
+            "",
+            f"Sitemap: {self.url('sitemap.xml')}",
+        ]
+        (d / "robots.txt").write_text("\n".join(robots_lines) + "\n", encoding="utf-8")
         (d / ".nojekyll").write_text("", encoding="utf-8")
         html404 = self.env.get_template("404.html").render(
             site_name=config.SITE_NAME, base=config.SITE_BASE_URL, asset_v=self.asset_v,
