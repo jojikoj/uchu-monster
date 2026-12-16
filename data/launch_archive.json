@@ -222,14 +222,14 @@
     "url": "https://investors.rocketlabusa.com/news/news-details/2023/Rocket-Lab-Signs-Deal-with-Leidos-to-Launch-Four-HASTE-Missions/default.aspx"
    }
   ],
-  "last_updated": "2026-12-14T19:29:37Z",
+  "last_updated": "2026-12-16T20:47:20Z",
   "location": "Wallops Flight Facility, Virginia, USA",
   "mission": "Blizzard",
   "mission_description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
   "mission_type": "Government/Top Secret",
   "name": "HASTE | Blizzard",
-  "net": "2026-12-16T17:30:00Z",
-  "net_precision": "Hour",
+  "net": "2026-12-16T20:40:00Z",
+  "net_precision": "Minute",
   "orbit": "Suborbital",
   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
   "pad_lat": "37.833262",
@@ -238,10 +238,17 @@
   "provider_country": "USA",
   "rocket": "Electron",
   "rocket_family": "",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": true,
-  "vid_urls": [],
+  "status": "In Flight",
+  "status_name": "Launch in Flight",
+  "upcoming": false,
+  "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "HASTE Blizzard Launch Live!",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=DjVaK7Lg6vU"
+   }
+  ],
   "window_end": "2026-12-16T23:15:00Z",
   "window_start": "2026-12-16T17:30:00Z"
  },
@@ -1404,7 +1411,7 @@
     "url": "https://www.spacex.com/launches/crew13"
    }
   ],
-  "last_updated": "2026-12-15T14:53:50Z",
+  "last_updated": "2026-12-16T14:56:06Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Crew-13",
   "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -6854,7 +6861,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-15T14:53:52Z",
+  "last_updated": "2026-12-16T14:56:09Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-36 (97P)",
   "mission_description": "Progress resupply mission to the International Space Station.",
@@ -7533,10 +7540,10 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-16T03:58:17Z",
+  "last_updated": "2026-12-16T17:42:20Z",
   "location": "Haiyang Oriental Spaceport",
   "mission": "2 satellites",
-  "mission_description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6\r\n\r\n* China Mobile 03",
+  "mission_description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6 SAR Earth observation satellite\r\n* China Mobile 03 prototype LEO communications satellite",
   "mission_type": "Earth Science",
   "name": "Kinetica 1 | 2 satellites",
   "net": "2026-12-16T03:21:00Z",
@@ -10501,7 +10508,7 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-15T14:53:53Z",
+  "last_updated": "2026-12-16T14:56:09Z",
   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
   "mission": "Shenzhou 24",
   "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -11275,7 +11282,7 @@
     "url": "https://www.spacex.com/launches/ng25"
    }
   ],
-  "last_updated": "2026-12-15T14:53:53Z",
+  "last_updated": "2026-12-16T14:56:09Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
   "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -11338,7 +11345,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-15T14:53:52Z",
+  "last_updated": "2026-12-16T14:56:08Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-35 (96P)",
   "mission_description": "Progress resupply mission to the International Space Station.",

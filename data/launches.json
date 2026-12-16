@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-16T11:45:46+00:00",
+ "generated_at": "2026-12-16T21:06:32+00:00",
  "items": [
   {
    "country": "CHN",
@@ -3332,6 +3332,52 @@
    "window_start": "2027-06-30T00:00:00Z"
   },
   {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "04522dea-1450-48f5-bc9d-2d7f1e637f9b",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/electron_image_20190705175640.jpeg",
+   "image_credit": "",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [
+    {
+     "source": "investors.rocketlabusa.com",
+     "title": "Attention Required! | Cloudflare",
+     "type": "Official Page",
+     "url": "https://investors.rocketlabusa.com/news/news-details/2023/Rocket-Lab-Signs-Deal-with-Leidos-to-Launch-Four-HASTE-Missions/default.aspx"
+    }
+   ],
+   "last_updated": "2026-12-16T20:47:20Z",
+   "location": "Wallops Flight Facility, Virginia, USA",
+   "mission": "Blizzard",
+   "mission_description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
+   "mission_type": "Government/Top Secret",
+   "name": "HASTE | Blizzard",
+   "net": "2026-12-16T20:40:00Z",
+   "net_precision": "Minute",
+   "orbit": "Suborbital",
+   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
+   "pad_lat": "37.833262",
+   "pad_lon": "-75.488235",
+   "provider": "Rocket Lab",
+   "provider_country": "USA",
+   "rocket": "Electron",
+   "rocket_family": "",
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "HASTE Blizzard Launch Live!",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=DjVaK7Lg6vU"
+    }
+   ],
+   "window_end": "2026-12-16T23:15:00Z",
+   "window_start": "2026-12-16T17:30:00Z"
+  },
+  {
    "country": "CHN",
    "fail_reason": "",
    "id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
@@ -3340,10 +3386,10 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-16T03:58:17Z",
+   "last_updated": "2026-12-16T17:42:20Z",
    "location": "Haiyang Oriental Spaceport",
    "mission": "2 satellites",
-   "mission_description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6\r\n\r\n* China Mobile 03",
+   "mission_description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6 SAR Earth observation satellite\r\n* China Mobile 03 prototype LEO communications satellite",
    "mission_type": "Earth Science",
    "name": "Kinetica 1 | 2 satellites",
    "net": "2026-12-16T03:21:00Z",
@@ -4008,7 +4054,7 @@
      "url": "https://www.spacex.com/launches/ng25"
     }
    ],
-   "last_updated": "2026-12-15T14:53:53Z",
+   "last_updated": "2026-12-16T14:56:09Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
    "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -4213,7 +4259,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-15T14:53:53Z",
+   "last_updated": "2026-12-16T14:56:09Z",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "mission": "Shenzhou 24",
    "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -4380,7 +4426,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-15T14:53:52Z",
+   "last_updated": "2026-12-16T14:56:09Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-36 (97P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
@@ -6253,7 +6299,7 @@
      "url": "https://www.spacex.com/launches/crew13"
     }
    ],
-   "last_updated": "2026-12-15T14:53:50Z",
+   "last_updated": "2026-12-16T14:56:06Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Crew-13",
    "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -6902,7 +6948,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-15T14:53:52Z",
+   "last_updated": "2026-12-16T14:56:08Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-35 (96P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
@@ -8095,38 +8141,6 @@
    ],
    "window_end": "2026-08-19T06:00:00Z",
    "window_start": "2026-08-19T02:00:00Z"
-  },
-  {
-   "country": "CHN",
-   "fail_reason": "",
-   "id": "ef02e2cf-e617-4b38-a526-951ac9204b0a",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/zq-3_flight_1_l_image_20251203064230.jpg",
-   "image_credit": "LandSpace",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [],
-   "last_updated": "2026-09-13T01:08:33Z",
-   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "mission": "Honghu-03",
-   "mission_description": "Note: Second test launch of LandSpace’s ZQ-3 rocket and first ever successful orbital launch vehicle booster recovery by a Chinese private launch service provider.\r\n\r\nPrototype LEO communication satellite for LandSpace's subsidiary Hongqing Technology.",
-   "mission_type": "Communications",
-   "name": "Zhuque-3 | Honghu-03",
-   "net": "2026-08-18T23:35:20Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Launch Area 96B",
-   "pad_lat": "40.92017",
-   "pad_lon": "100.25129",
-   "provider": "LandSpace",
-   "provider_country": "CHN",
-   "rocket": "Zhuque-3",
-   "rocket_family": "Zhuque",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [],
-   "window_end": "2026-08-19T00:04:00Z",
-   "window_start": "2026-08-18T23:27:00Z"
   }
  ]
 }

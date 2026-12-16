@@ -108,6 +108,12 @@
     "precision": "Hour",
     "seen": "2026-12-15T01:49:46+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-16T20:40:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-16T21:06:32+00:00",
+    "status": "In Flight"
    }
   ],
   "name": "HASTE | Blizzard"
