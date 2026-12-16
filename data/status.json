@@ -1,13 +1,13 @@
 {
  "launches": {
-  "checked_at": "2026-12-15T23:10:53+00:00",
+  "checked_at": "2026-12-16T11:45:46+00:00",
   "errors": [],
-  "last_success": "2026-12-15T23:10:53+00:00",
+  "last_success": "2026-12-16T11:45:46+00:00",
   "ok": true
  },
  "procurement": {
-  "added": 1,
-  "checked_at": "2026-12-15T23:10:55+00:00",
+  "added": 0,
+  "checked_at": "2026-12-16T11:45:47+00:00",
   "errors": [],
   "jaxa": 20,
   "kkj": 44,
