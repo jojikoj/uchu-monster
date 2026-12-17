@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2026-12-17",
-  "hash": "6dea198ea3f2bb1d686da68908eaf9f49ddc0753"
+  "hash": "65559ba8e3a36c0b2111f55e67be370480620060"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-01",
@@ -20,12 +20,12 @@
   "hash": "90620ba11f3052d7f28fdc35887c653daed0fb18"
  },
  "https://uchu.monster/guide/jaxa-nyusatsu/": {
-  "date": "2026-12-01",
-  "hash": "48e8a8c6c7a78e8a5d2b1285ba3e1aaa98a258eb"
+  "date": "2026-12-17",
+  "hash": "b91d1cbf69ac0946f897805c7d848b0541657385"
  },
  "https://uchu.monster/guide/manufacturing-entry-guide/": {
-  "date": "2026-12-01",
-  "hash": "478360d2fa9e09c2f4ca83379c75e9acc5895988"
+  "date": "2026-12-17",
+  "hash": "9cf3653388bb07a2305ecbdf83fb4932655f6fed"
  },
  "https://uchu.monster/guide/orbital-services-debris/": {
   "date": "2026-12-01",
@@ -60,71 +60,71 @@
   "hash": "0560b07c2df9f89b6eb3500c6ff60f9f9a69c630"
  },
  "https://uchu.monster/guide/uchu-buhin-hinshitsu/": {
-  "date": "2026-12-01",
-  "hash": "8a2a192334db6aadbf195f9b762cd0848a085780"
+  "date": "2026-12-17",
+  "hash": "0d6e0f92912fb0eef5e45b7083a72cc24cd0c77a"
  },
  "https://uchu.monster/guide/uchu-shien/": {
-  "date": "2026-12-01",
-  "hash": "795ef64533c5c24b69dd1044a6fca2e2c17a2d58"
+  "date": "2026-12-17",
+  "hash": "443130dcddea9608a425455aa05176905ccb16b7"
  },
  "https://uchu.monster/kengaku/": {
   "date": "2026-12-01",
   "hash": "00947c7c7de4db18fae869812a0253901d2b7ed2"
  },
  "https://uchu.monster/kengaku/kii/": {
-  "date": "2026-12-01",
-  "hash": "2de6fbcad2a7f9e6bf7d54e559231f7d9d45217a"
+  "date": "2026-12-17",
+  "hash": "8f04e2da7ac06bf1a426921ecfc8249c5309bef7"
  },
  "https://uchu.monster/kengaku/tanegashima/": {
-  "date": "2026-12-08",
-  "hash": "67f29afd8031f8e1ccfc84542a12710c1ac24adf"
+  "date": "2026-12-17",
+  "hash": "f80f74efa4ab210c25b953083c4ec993302bbe83"
  },
  "https://uchu.monster/kigyo/": {
   "date": "2026-12-01",
   "hash": "6465a4a403178c047ad4beff85cd1afa0e29fc52"
  },
  "https://uchu.monster/kigyo/component/": {
-  "date": "2026-12-01",
-  "hash": "2ffbaffd2550f677c5199db432d0280c95ea2bdc"
+  "date": "2026-12-17",
+  "hash": "8506e426a613810727c911e8448d685a5ca14ccf"
  },
  "https://uchu.monster/kigyo/exploration/": {
-  "date": "2026-12-01",
-  "hash": "d9abd07f5d91491a3c42768cf7dd88cab3910e75"
+  "date": "2026-12-17",
+  "hash": "88a580401bd2665081db012d859a920449b53b68"
  },
  "https://uchu.monster/kigyo/ground/": {
-  "date": "2026-12-01",
-  "hash": "932cf9846cfeb9de62fbdd70b8a9eb1a4d229ccd"
+  "date": "2026-12-17",
+  "hash": "03db2d9087ad94eae3189cb9d443d3e971a301a6"
  },
  "https://uchu.monster/kigyo/launch/": {
-  "date": "2026-12-01",
-  "hash": "59a9dad4383e5e2a8bbc8687c834ca47b092f40c"
+  "date": "2026-12-17",
+  "hash": "76859a775adb258b45b32be1cba69794f1afaece"
  },
  "https://uchu.monster/kigyo/satellite/": {
-  "date": "2026-12-01",
-  "hash": "5a6fa0f0bf9c9b386457fa1464eb4508994a13b6"
+  "date": "2026-12-17",
+  "hash": "06295510178ad93fd73966d22d94f6f080f9d9d1"
  },
  "https://uchu.monster/kigyo/service/": {
-  "date": "2026-12-01",
-  "hash": "1c0f597ca66bc6acecfe3dbe096ada05ebe060cd"
+  "date": "2026-12-17",
+  "hash": "06e9b35b4393e168cb286101eec9e46b949033a7"
  },
  "https://uchu.monster/launches/": {
   "date": "2026-12-17",
-  "hash": "8e2461b328f7aff18e6d2b43aff0989c30b86f53"
+  "hash": "5528764cda99327d2d801465b7c46a8b9c12554e"
  },
  "https://uchu.monster/launches/h3-f11/": {
-  "date": "2026-12-08",
-  "hash": "60c83fdb2e3fe376051ba0e1eedbb8b6f407129e"
+  "date": "2026-12-17",
+  "hash": "21c9397e61f100bec423f051a2cc9e2e5fa40f64"
  },
  "https://uchu.monster/launches/japan/": {
   "date": "2026-12-08",
   "hash": "32a7913618abba4913209341d68356475e4b7c41"
  },
  "https://uchu.monster/launches/kairos-f4/": {
-  "date": "2026-12-01",
-  "hash": "1d51a6f2bd68c2e995e30849f42dafe940fe6571"
+  "date": "2026-12-17",
+  "hash": "cc508a8f68fbb6a78f349d9f0bc065538d55964d"
  },
  "https://uchu.monster/nyusatsu/": {
   "date": "2026-12-17",
-  "hash": "e735b9ce9de43c5c0b35fded05e9ba5fb22f0fb9"
+  "hash": "9697026d69971e63076032ffd9c2ca4094045e36"
  }
 }
