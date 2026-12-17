@@ -452,11 +452,13 @@ class Site:
         for p in jpages:
             site = viewing["sites"].get(p["site"])
             rk = {"h3": "H3", "kairos": "カイロス"}.get(p.get("rocket_page"))
+            h1 = f"{p['name']} 打ち上げ結果" if p.get("launched") else f"{p['name']} 打ち上げ予定"
             self.render("launch_detail.html", f"launches/{p['slug']}/",
                         title=(f"{p['name']}の打ち上げ結果と日時" if p.get("launched")
                                else f"{p['name']}の打ち上げはいつ｜日時（日本時間）・見学・中継"),
                         description=self.detail_desc(p),
-                        h1=(f"{p['name']} 打ち上げ結果" if p.get("launched") else f"{p['name']} 打ち上げ予定"),
+                        h1=h1,
+                        jsonld=[self.ld_article(h1, self.detail_desc(p), f"launches/{p['slug']}/")],
                         crumbs=[("ホーム", ""), ("ロケット打ち上げ予定", "launches/"), ("日本の打ち上げ", "launches/japan/"),
                                 (p["name"], f"launches/{p['slug']}/")],
                         p=p, site=site, rocket_hist=(rhist["rockets"].get(rk) if rk else None), rk=rk, **common)
@@ -474,6 +476,8 @@ class Site:
             self.render("kengaku_site.html", f"kengaku/{key}/", title=s["title"],
                         description=self.kengaku_desc(s, nexts),
                         h1=s["h1"],
+                        jsonld=[self.ld_article(s["h1"], self.kengaku_desc(s, nexts), f"kengaku/{key}/",
+                                                modified=viewing.get("checked", ""))],
                         crumbs=[("ホーム", ""), ("打ち上げの見学", "kengaku/"), (s["name"], f"kengaku/{key}/")],
                         s=s, nexts=nexts, **common)
 
@@ -508,10 +512,13 @@ class Site:
                 if not c["members"]:
                     continue
                 names = "・".join(x["name"] for x in c["members"][:4])
+                kdesc = f"宇宙の{c['name']}に関わる日本の企業{len(c['members'])}社（{names}など）。各社が宇宙で何をしているか、主な製品と公式サイトを、公式の発表で確かめて載せています。"
                 self.render("kigyo_cat.html", f"kigyo/{c['id']}/",
                             title=f"宇宙の{c['name']}の企業一覧（{len(c['members'])}社）｜宇宙企業データベース",
-                            description=f"宇宙の{c['name']}に関わる日本の企業{len(c['members'])}社（{names}など）。各社が宇宙で何をしているか、主な製品と公式サイトを、公式の発表で確かめて載せています。",
-                            h1=f"{c['name']}の宇宙企業", crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/"), (c["name"], f"kigyo/{c['id']}/")],
+                            description=kdesc,
+                            h1=f"{c['name']}の宇宙企業",
+                            jsonld=[self.ld_article(f"{c['name']}の宇宙企業", kdesc, f"kigyo/{c['id']}/",
+                                                    modified=kd.get("checked", ""))], crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/"), (c["name"], f"kigyo/{c['id']}/")],
                             cat=c, cats=kc, cat_name=cat_name, kchecked=kd.get("checked", ""), **common)
 
         # 参入ガイド（content/guides/*.md・公式の資料で確かめて書いたもの）
@@ -620,6 +627,22 @@ class Site:
     def ld_org(self) -> dict:
         return {"@context": "https://schema.org", "@type": "Organization", "name": config.COMPANY_NAME,
                 "url": config.COMPANY_URL}
+
+    def ld_article(self, headline: str, description: str, path: str, *, modified: str = "",
+                   image: str = "") -> dict:
+        """編集部が書いた個別ページの Article。検索の点検（seo-daily）が個別ページに求める型。
+        一覧（/kigyo/ など）には付けない。dateModified は人が確かめた日だけを入れる
+        （自動収集で毎回変わる値を入れると、更新日の判定が毎回揺れるため）。"""
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
+              "description": description, "inLanguage": "ja",
+              "author": {"@type": "Organization", "name": config.COMPANY_NAME, "url": config.COMPANY_URL},
+              "publisher": {"@type": "Organization", "name": config.SITE_NAME},
+              "mainEntityOfPage": self.url(path)}
+        if modified:
+            ld["dateModified"] = modified
+        if image:
+            ld["image"] = image
+        return ld
 
     def ld_website(self) -> dict:
         return {"@context": "https://schema.org", "@type": "WebSite", "name": config.SITE_NAME,
