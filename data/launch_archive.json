@@ -314,7 +314,7 @@
     "url": "https://www.spacex.com/launches/ussf491"
    }
   ],
-  "last_updated": "2026-12-17T06:05:36Z",
+  "last_updated": "2026-12-17T06:31:19Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "USSF-491",
   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -330,9 +330,9 @@
   "provider_country": "USA",
   "rocket": "Falcon 9 Block 5",
   "rocket_family": "Falcon",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": true,
+  "status": "In Flight",
+  "status_name": "Launch in Flight",
+  "upcoming": false,
   "vid_urls": [
    {
     "source": "youtube.com",

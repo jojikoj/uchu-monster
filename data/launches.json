@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-17T06:06:42+00:00",
+ "generated_at": "2026-12-17T06:34:05+00:00",
  "items": [
   {
    "country": "USA",
@@ -64,7 +64,7 @@
      "url": "https://www.spacex.com/launches/ussf491"
     }
    ],
-   "last_updated": "2026-12-17T06:05:36Z",
+   "last_updated": "2026-12-17T06:31:19Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-491",
    "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -80,8 +80,8 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
    "upcoming": true,
    "vid_urls": [
     {
@@ -3362,6 +3362,64 @@
    "vid_urls": [],
    "window_end": "2027-06-30T00:00:00Z",
    "window_start": "2027-06-30T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
+   "image_credit": "SpaceX",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/ussf491"
+    }
+   ],
+   "last_updated": "2026-12-17T06:31:19Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "USSF-491",
+   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
+   "mission_type": "Government/Top Secret",
+   "name": "Falcon 9 Block 5 | USSF-491",
+   "net": "2026-12-17T06:19:16Z",
+   "net_precision": "Second",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "GO! - SpaceX - Falcon 9 - USSF-491 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=-ViTRYm3coQ"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=ardNhXWfoiM"
+    },
+    {
+     "source": "x.com",
+     "title": "USSF-491 Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2lgXAnpmAebLqr"
+    }
+   ],
+   "window_end": "2026-12-17T06:21:00Z",
+   "window_start": "2026-12-17T02:21:00Z"
   },
   {
    "country": "USA",
@@ -8115,64 +8173,6 @@
    ],
    "window_end": "2026-08-20T13:04:45Z",
    "window_start": "2026-08-20T13:04:45Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "f6958a77-37bb-4559-a108-40ba0ff9e34a",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-17-50"
-    }
-   ],
-   "last_updated": "2026-09-13T01:17:27Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 17-50",
-   "mission_description": "A batch of 24 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 17-50",
-   "net": "2026-08-19T04:01:07Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Starlink Group 17-50",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=3vX-zLAGM38"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket launches from Vandenberg, California, with Starlink satellites",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=XLnziohHvA4"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/1RJjppgNbXwKw"
-    }
-   ],
-   "window_end": "2026-08-19T06:00:00Z",
-   "window_start": "2026-08-19T02:00:00Z"
   }
  ]
 }
