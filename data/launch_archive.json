@@ -222,13 +222,13 @@
     "url": "https://investors.rocketlabusa.com/news/news-details/2023/Rocket-Lab-Signs-Deal-with-Leidos-to-Launch-Four-HASTE-Missions/default.aspx"
    }
   ],
-  "last_updated": "2026-12-16T20:47:20Z",
+  "last_updated": "2026-12-16T21:46:45Z",
   "location": "Wallops Flight Facility, Virginia, USA",
   "mission": "Blizzard",
   "mission_description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
   "mission_type": "Government/Top Secret",
   "name": "HASTE | Blizzard",
-  "net": "2026-12-16T20:40:00Z",
+  "net": "2026-12-16T20:39:00Z",
   "net_precision": "Minute",
   "orbit": "Suborbital",
   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
@@ -314,14 +314,14 @@
     "url": "https://www.spacex.com/launches/ussf491"
    }
   ],
-  "last_updated": "2026-12-13T22:28:44Z",
+  "last_updated": "2026-12-16T22:22:23Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "USSF-491",
   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
   "mission_type": "Government/Top Secret",
   "name": "Falcon 9 Block 5 | USSF-491",
-  "net": "2026-12-17T02:21:00Z",
-  "net_precision": "Minute",
+  "net": "2026-12-17T04:16:56Z",
+  "net_precision": "Second",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
   "pad_lat": "34.632",
@@ -339,6 +339,12 @@
     "title": "GO! - SpaceX - Falcon 9 - USSF-491 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
     "type": "Unofficial Re-stream",
     "url": "https://www.youtube.com/watch?v=-ViTRYm3coQ"
+   },
+   {
+    "source": "youtube.com",
+    "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=ardNhXWfoiM"
    },
    {
     "source": "x.com",
@@ -2996,7 +3002,7 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-13T22:29:21Z",
+  "last_updated": "2026-12-16T16:35:21Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -6413,7 +6419,7 @@
     "url": "https://www.spacex.com/launches/starship-flight-16"
    }
   ],
-  "last_updated": "2026-12-15T18:57:17Z",
+  "last_updated": "2026-12-17T00:17:08Z",
   "location": "SpaceX Starbase, TX, USA",
   "mission": "Starlink Group 31-3 (Starship Flight 16)",
   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
@@ -6432,7 +6438,20 @@
   "status": "Go",
   "status_name": "Go for Launch",
   "upcoming": true,
-  "vid_urls": [],
+  "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI"
+   },
+   {
+    "source": "youtube.com",
+    "title": "SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch & Booster Catch Attempt",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8"
+   }
+  ],
   "window_end": "2026-12-20T22:15:00Z",
   "window_start": "2026-12-20T21:00:00Z"
  },
@@ -7657,7 +7676,7 @@
     "url": "https://www.spacex.com/launches/lf-04"
    }
   ],
-  "last_updated": "2026-12-13T22:29:04Z",
+  "last_updated": "2026-12-17T00:15:16Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Amazon Leo (LF-04)",
   "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
@@ -7682,6 +7701,12 @@
     "title": "GO! - SpaceX - Falcon 9 - Amazon LEO (LF-04) - SLC-40 - Cape Canaveral SFS - Space Affairs Live",
     "type": "Unofficial Re-stream",
     "url": "https://www.youtube.com/watch?v=XjiPXy16CPo"
+   },
+   {
+    "source": "youtube.com",
+    "title": "SpaceX Launches Falcon 9 with Amazon LEO (LF-04)",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=y1ltvm3biZM"
    },
    {
     "source": "x.com",
