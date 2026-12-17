@@ -1,6 +1,6 @@
 {
  "launches": {
-  "checked_at": "2026-12-17T18:31:24+00:00",
+  "checked_at": "2026-12-17T22:08:48+00:00",
   "errors": [
    "upcoming: ReadTimeout: HTTPSConnectionPool(host='ll.thespacedevs.com', port=443): Read timed out. (read timeout=30)",
    "previous: ReadTimeout: HTTPSConnectionPool(host='ll.thespacedevs.com', port=443): Read timed out. (read timeout=30)"
@@ -10,7 +10,7 @@
  },
  "procurement": {
   "added": 0,
-  "checked_at": "2026-12-17T18:31:24+00:00",
+  "checked_at": "2026-12-17T22:08:48+00:00",
   "errors": [],
   "jaxa": 20,
   "kkj": 44,
