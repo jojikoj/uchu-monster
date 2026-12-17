@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-17T06:34:05+00:00",
+ "generated_at": "2026-12-17T09:54:20+00:00",
  "items": [
   {
    "country": "USA",
@@ -64,7 +64,7 @@
      "url": "https://www.spacex.com/launches/ussf491"
     }
    ],
-   "last_updated": "2026-12-17T06:31:19Z",
+   "last_updated": "2026-12-17T07:56:44Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-491",
    "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -80,21 +80,27 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "In Flight",
-   "status_name": "Launch in Flight",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": true,
    "vid_urls": [
     {
      "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - USSF-491 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+     "title": "SpaceX USSF-491",
      "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=-ViTRYm3coQ"
+     "url": "https://www.youtube.com/watch?v=BGvEVoGb7Ck"
     },
     {
      "source": "youtube.com",
      "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
      "type": "Unofficial Webcast",
      "url": "https://www.youtube.com/watch?v=ardNhXWfoiM"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX rolls First Starship Booster to Launch Complex-39A",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=a4ELHye_mP0"
     },
     {
      "source": "x.com",
@@ -3379,7 +3385,7 @@
      "url": "https://www.spacex.com/launches/ussf491"
     }
    ],
-   "last_updated": "2026-12-17T06:31:19Z",
+   "last_updated": "2026-12-17T07:56:44Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-491",
    "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -3395,21 +3401,27 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "In Flight",
-   "status_name": "Launch in Flight",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": false,
    "vid_urls": [
     {
      "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - USSF-491 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+     "title": "SpaceX USSF-491",
      "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=-ViTRYm3coQ"
+     "url": "https://www.youtube.com/watch?v=BGvEVoGb7Ck"
     },
     {
      "source": "youtube.com",
      "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
      "type": "Unofficial Webcast",
      "url": "https://www.youtube.com/watch?v=ardNhXWfoiM"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX rolls First Starship Booster to Launch Complex-39A",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=a4ELHye_mP0"
     },
     {
      "source": "x.com",
