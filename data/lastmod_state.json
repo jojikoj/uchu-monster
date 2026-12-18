@@ -1,75 +1,79 @@
 {
  "https://uchu.monster/": {
-  "date": "2026-12-18",
-  "hash": "e2d7be5cb23a691039da9de6ec54d458d4fd7271"
+  "date": "2026-12-19",
+  "hash": "df14dc9cbed92fef6db7ef7c377c883d170ea659"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-18",
   "hash": "16894d639a40cb4b43f5a4a6a3bc420d55e611c1"
  },
  "https://uchu.monster/guide/": {
-  "date": "2026-12-18",
-  "hash": "207ae5e61e891553085afb27630b9d57bbe0a1bd"
+  "date": "2026-12-19",
+  "hash": "3ce10989cc6723ae05033feff4fdc67768f1b8a7"
  },
  "https://uchu.monster/guide/how-rockets-reach-orbit/": {
-  "date": "2026-12-18",
-  "hash": "ab9cf3abc9b6e4f742dfbb097ae387458348d8c4"
+  "date": "2026-12-19",
+  "hash": "7ce04ddb580ffbd1a36b3d908967a79677359f1a"
  },
  "https://uchu.monster/guide/japan-manufacturing-strengths/": {
-  "date": "2026-12-18",
-  "hash": "fd8ae7c31ebe06bb13a61ea2bf5b649fdc6cfa51"
+  "date": "2026-12-19",
+  "hash": "6e24b28b735444be2b8b6dcc43b31aea44242f25"
  },
  "https://uchu.monster/guide/jaxa-nyusatsu/": {
-  "date": "2026-12-18",
-  "hash": "7990396ded88a101f39e32becb7f8b2ac1df8ea5"
+  "date": "2026-12-19",
+  "hash": "c3a5b8cdad4dd71de6123e91a501468ef08b2a0c"
  },
  "https://uchu.monster/guide/manufacturing-entry-guide/": {
-  "date": "2026-12-18",
-  "hash": "501286cfa852e5bbc1f985ebe9cad20a5b411634"
+  "date": "2026-12-19",
+  "hash": "3694da49f8ab0a3f1b2a5ffb9bb8802e528960e0"
  },
  "https://uchu.monster/guide/mmx-camera-test/": {
-  "date": "2026-12-18",
-  "hash": "084e43d634b02b78d055917ed4f421388978999f"
+  "date": "2026-12-19",
+  "hash": "e3074621180c6d8049ca78ef729a96fbf009f9f6"
  },
  "https://uchu.monster/guide/orbital-services-debris/": {
-  "date": "2026-12-18",
-  "hash": "b0714c4ac34b6e8520a32fd5e7bde750b72bf32a"
+  "date": "2026-12-19",
+  "hash": "da7d8a408a8d22b994403c492a735df6f17b1e53"
  },
  "https://uchu.monster/guide/satellite-mass-production/": {
-  "date": "2026-12-18",
-  "hash": "a158e98ec5fd8db57faaefe4586cedc6b134c28f"
+  "date": "2026-12-19",
+  "hash": "c98ec07aea65e96af3d5391158f5da0fb9ea6637"
  },
  "https://uchu.monster/guide/space-2026-overview/": {
-  "date": "2026-12-18",
-  "hash": "079927f34f20d0fb93375e1c4a1b458a9534a334"
+  "date": "2026-12-19",
+  "hash": "84e00e4c169fe139902df22e1a75c7c7c72dfe73"
  },
  "https://uchu.monster/guide/space-entry-cost/": {
-  "date": "2026-12-18",
-  "hash": "8a5e4667260817b858461e2e7cbcfb5f9fbd5869"
+  "date": "2026-12-19",
+  "hash": "ce85b37756243471aefc177212c358a0336d902a"
  },
  "https://uchu.monster/guide/space-market-structure/": {
-  "date": "2026-12-18",
-  "hash": "3aacfb0d834a219300404aaa4bbe42012e994c53"
+  "date": "2026-12-19",
+  "hash": "21569b9770bd8800ffdc07890104ebf1202953aa"
  },
  "https://uchu.monster/guide/space-order-cycle-cashflow/": {
-  "date": "2026-12-18",
-  "hash": "1fb11ba1fb1b50ce4818453ec7afd5af0a9db421"
+  "date": "2026-12-19",
+  "hash": "bc510c0c604895653d77c699d5dbbfd475d39c18"
  },
  "https://uchu.monster/guide/space-parts-materials/": {
-  "date": "2026-12-18",
-  "hash": "0ab33d859f5825b4ec45b874ffe9c0125d640eb4"
+  "date": "2026-12-19",
+  "hash": "a13323dec3b9bd9286cdf13491c8c3eaa85a6e1d"
  },
  "https://uchu.monster/guide/space-startup-approach/": {
-  "date": "2026-12-18",
-  "hash": "4bbecead8c6d3a4a4dfbafe551cde2c1c5a9db41"
+  "date": "2026-12-19",
+  "hash": "66f2e4f4f162529fe553217007dd9518a249c650"
+ },
+ "https://uchu.monster/guide/terra-image-handover/": {
+  "date": "2026-12-19",
+  "hash": "6123ab31e8f07db1498f8e3cda862aaefbb841b7"
  },
  "https://uchu.monster/guide/uchu-buhin-hinshitsu/": {
-  "date": "2026-12-18",
-  "hash": "396025ad048f7a79645d2c19f00f671dc7537ec8"
+  "date": "2026-12-19",
+  "hash": "4ab0a1059aa74963b41105759aade7e749c60ed0"
  },
  "https://uchu.monster/guide/uchu-shien/": {
-  "date": "2026-12-18",
-  "hash": "2c3acfd8b1d89b49eef23e38f3fbc994214aa7da"
+  "date": "2026-12-19",
+  "hash": "6b4145642aa8cdc3a379ae8e57a7fa3bea104e45"
  },
  "https://uchu.monster/kengaku/": {
   "date": "2026-12-01",
@@ -112,8 +116,8 @@
   "hash": "06e9b35b4393e168cb286101eec9e46b949033a7"
  },
  "https://uchu.monster/launches/": {
-  "date": "2026-12-18",
-  "hash": "a4795f6bb2bcff1cdaad0772f4adfa84aa39f386"
+  "date": "2026-12-19",
+  "hash": "ac8cf2a605959c07ef2a0ff8dafc329737f0ac93"
  },
  "https://uchu.monster/launches/h3-f11/": {
   "date": "2026-12-17",
@@ -128,7 +132,7 @@
   "hash": "cc508a8f68fbb6a78f349d9f0bc065538d55964d"
  },
  "https://uchu.monster/nyusatsu/": {
-  "date": "2026-12-18",
-  "hash": "8190d60a3c303af5d1320a059960bbe3790ae05b"
+  "date": "2026-12-19",
+  "hash": "ddc0f11d3f9913df398ec513dddf1d3dd3b576f4"
  }
 }
