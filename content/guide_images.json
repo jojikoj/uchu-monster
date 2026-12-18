@@ -49,16 +49,31 @@
    "kind": "none"
   },
   "mmx-camera-test": {
-   "kind": "diagram",
-   "caption": "火星の撮影を表す模式図"
+   "kind": "photo",
+   "caption": "参考画像　バイキング周回機の観測画像を合成した火星。MMXの撮影画像は本文のJAXA発表に掲載。",
+   "credit": "NASA/JPL/USGS",
+   "source_url": "https://science.nasa.gov/photojournal/global-color-views-of-mars/",
+   "license": "NASAの利用条件",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "file": "mmx-camera-test-photo.webp"
   },
   "terra-image-handover": {
-   "kind": "diagram",
-   "caption": "観測のたびに雲で見える場所が変わる地球の模式図"
+   "kind": "photo",
+   "caption": "地球観測衛星テラのMODISが2026年11月30日に捉えたメキシコ湾岸の一部。",
+   "credit": "NASA Earth Observatory / Lauren Dauphin",
+   "source_url": "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
+   "license": "NASAの利用条件",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "file": "terra-image-handover-photo.webp"
   },
   "apex-ocean-glint": {
-   "kind": "diagram",
-   "caption": "三日月形の地球と海面に反射する光の模式図"
+   "kind": "photo",
+   "caption": "参考写真　国際宇宙ステーションの第31次長期滞在クルーが2012年5月15日に撮影した南米沖の海面反射と雲。",
+   "credit": "NASA / ISS Expedition 31",
+   "source_url": "https://science.nasa.gov/earth/earth-observatory/sunglint-and-clouds-off-western-south-america-78107/",
+   "license": "NASAの利用条件",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "file": "apex-ocean-glint-photo.webp"
   }
  }
 }

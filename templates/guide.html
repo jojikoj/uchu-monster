@@ -3,7 +3,7 @@
 {% block main %}
 {{ m.page_head(h1, g.lead) }}
 <div class="section">
-{% if g.img.kind != 'none' %}<figure class="page-photo guide-photo{% if g.img.kind == 'diagram' %} guide-diagram{% endif %}"><img src="{{ base }}/static/img/guides/{{ g.slug }}.webp" width="1024" height="576" alt="{{ g.img.caption or '' }}" fetchpriority="high" decoding="async"><figcaption class="credit">{% if g.img.kind == 'photo' %}{{ g.img.caption }}　写真：<a href="{{ g.img.source_url }}" rel="noopener">{{ g.img.credit }}</a>／<a href="{{ g.img.license_url }}" rel="noopener license">{{ g.img.license }}</a>{% elif g.img.kind == 'diagram' %}{{ g.img.caption }}（UCHU編集部）{% else %}イメージ（AIで作った画像です）{% endif %}</figcaption></figure>{% endif %}
+{% if g.img.kind != 'none' %}<figure class="page-photo guide-photo{% if g.img.kind == 'diagram' %} guide-diagram{% endif %}{% if g.img.file %} guide-cover-photo{% endif %}"><img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ '1440' if g.img.file else '1024' }}" height="{{ '810' if g.img.file else '576' }}" alt="{{ g.img.caption or '' }}" fetchpriority="high" decoding="async"><figcaption class="credit">{% if g.img.kind == 'photo' %}{{ g.img.caption }}　写真：<a href="{{ g.img.source_url }}" rel="noopener">{{ g.img.credit }}</a>／<a href="{{ g.img.license_url }}" rel="noopener license">{{ g.img.license }}</a>{% elif g.img.kind == 'diagram' %}{{ g.img.caption }}（UCHU編集部）{% else %}イメージ（AIで作った画像です）{% endif %}</figcaption></figure>{% endif %}
 <p class="guide-meta">{% if g.publish %}UCHU編集部　<time datetime="{{ g.publish }}">{{ g.publish|replace('-', '/') }} 公開</time>　{% endif %}公式の資料で確認：{{ g.checked | replace('-', '/') }}</p>
 {% if g.heads | length > 2 %}
 <nav class="toc" aria-label="このページの内容">

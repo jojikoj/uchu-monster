@@ -181,7 +181,7 @@
 {# 参入ガイドのカード（旧サイトの GUIDE と同じ形） #}
 {% macro guide_media(g, n, cls='guide-media', eager=False) -%}
 {% if g.img.kind == 'none' %}<span class="{{ cls }} type-cover"><span class="type-en">GUIDE</span><span class="type-t">{{ g.h1 }}</span><span class="guide-num">{{ '%02d' % n }}</span></span>
-{%- else %}<span class="{{ cls }}"><img src="{{ base }}/static/img/guides/{{ g.slug }}.webp" width="1024" height="576" alt="{{ g.img.caption or '' }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">{% if n %}<span class="guide-num">{{ '%02d' % n }}</span>{% endif %}<span class="credit">{% if g.img.kind == 'photo' %}写真：{{ g.img.credit }}／{{ g.img.license }}{% elif g.img.kind == 'diagram' %}模式図{% else %}イメージ{% endif %}</span></span>{% endif %}
+{%- else %}<span class="{{ cls }}"><img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ '1440' if g.img.file else '1024' }}" height="{{ '810' if g.img.file else '576' }}" alt="{{ g.img.caption or '' }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">{% if n %}<span class="guide-num">{{ '%02d' % n }}</span>{% endif %}<span class="credit">{% if g.img.kind == 'photo' %}写真：{{ g.img.credit }}／{{ g.img.license }}{% elif g.img.kind == 'diagram' %}模式図{% else %}イメージ{% endif %}</span></span>{% endif %}
 {%- endmacro %}
 
 {% macro guide_card(g, n) -%}

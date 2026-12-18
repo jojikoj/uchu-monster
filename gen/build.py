@@ -553,7 +553,7 @@ class Site:
                                      **({"datePublished": g["publish"]} if g.get("publish") else {}),
                                      "author": {"@type": "Organization", "name": config.COMPANY_NAME, "url": config.COMPANY_URL},
                                      "publisher": {"@type": "Organization", "name": config.SITE_NAME},
-                                     **({"image": f"{config.SITE_BASE_URL}/static/img/guides/{g['slug']}.webp"} if g["img"]["kind"] != "none" else {}),
+                                     **({"image": f"{config.SITE_BASE_URL}/static/img/guides/{g['img'].get('file') or g['slug'] + '.webp'}"} if g["img"]["kind"] != "none" else {}),
                                      "mainEntityOfPage": self.url(f"guide/{g['slug']}/")}],
                             **common)
 
