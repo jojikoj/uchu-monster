@@ -222,7 +222,7 @@
     "url": "https://investors.rocketlabusa.com/news/news-details/2023/Rocket-Lab-Signs-Deal-with-Leidos-to-Launch-Four-HASTE-Missions/default.aspx"
    }
   ],
-  "last_updated": "2026-12-16T21:46:45Z",
+  "last_updated": "2026-12-18T17:20:49Z",
   "location": "Wallops Flight Facility, Virginia, USA",
   "mission": "Blizzard",
   "mission_description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
@@ -238,8 +238,8 @@
   "provider_country": "USA",
   "rocket": "Electron",
   "rocket_family": "",
-  "status": "In Flight",
-  "status_name": "Launch in Flight",
+  "status": "Success",
+  "status_name": "Launch Successful",
   "upcoming": false,
   "vid_urls": [
    {
@@ -3098,7 +3098,7 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-18T12:36:15Z",
+  "last_updated": "2026-12-18T16:54:42Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -5793,15 +5793,15 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-14T07:36:06Z",
+  "last_updated": "2026-12-18T18:11:20Z",
   "location": "Taiyuan Satellite Launch Center, People's Republic of China",
-  "mission": "Unknown Payload",
-  "mission_description": "Details TBD.",
-  "mission_type": "Unknown",
-  "name": "Long March 6A | Unknown Payload",
-  "net": "2026-12-18T17:10:00Z",
-  "net_precision": "Hour",
-  "orbit": "Unknown",
+  "mission": "Yaogan 50-05",
+  "mission_description": "The Yaogan 50-05 is a Chinese military “remote sensing” satellite of unknown purposes.",
+  "mission_type": "Government/Top Secret",
+  "name": "Long March 6A | Yaogan 50-05",
+  "net": "2026-12-18T17:12:00Z",
+  "net_precision": "Minute",
+  "orbit": "Low Earth Orbit",
   "pad": "Launch Complex 9A",
   "pad_lat": "38.8583",
   "pad_lon": "111.5802",
@@ -5809,9 +5809,9 @@
   "provider_country": "CHN",
   "rocket": "Long March 6A",
   "rocket_family": "Long March",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": true,
+  "status": "Success",
+  "status_name": "Launch Successful",
+  "upcoming": false,
   "vid_urls": [],
   "window_end": "2026-12-18T17:25:00Z",
   "window_start": "2026-12-18T17:04:00Z"
@@ -7324,13 +7324,13 @@
     "url": "https://www.spacex.com/launches/sl-15-19"
    }
   ],
-  "last_updated": "2026-12-13T22:29:37Z",
+  "last_updated": "2026-12-18T18:27:28Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-19",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Starlink Group 15-19",
-  "net": "2026-12-22T20:16:00Z",
+  "net": "2026-12-23T20:02:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
@@ -7357,8 +7357,8 @@
     "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa"
    }
   ],
-  "window_end": "2026-12-23T00:16:00Z",
-  "window_start": "2026-12-22T20:16:00Z"
+  "window_end": "2026-12-24T00:02:00Z",
+  "window_start": "2026-12-23T20:02:00Z"
  },
  "93cd9d2d-d8e2-49a1-8a85-a0eb8aef4804": {
   "country": "CHN",
@@ -7836,7 +7836,7 @@
     "url": "https://www.spacex.com/launches/lf-04"
    }
   ],
-  "last_updated": "2026-12-17T00:15:16Z",
+  "last_updated": "2026-12-18T19:44:03Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Amazon Leo (LF-04)",
   "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",

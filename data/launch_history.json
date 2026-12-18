@@ -120,6 +120,12 @@
     "precision": "Minute",
     "seen": "2026-12-17T01:47:29+00:00",
     "status": "In Flight"
+   },
+   {
+    "net": "2026-12-16T20:39:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-18T19:46:58+00:00",
+    "status": "Success"
    }
   ],
   "name": "HASTE | Blizzard"
@@ -3349,9 +3355,15 @@
     "precision": "Hour",
     "seen": "2026-12-15T01:49:46+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-18T17:12:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-18T19:46:58+00:00",
+    "status": "Success"
    }
   ],
-  "name": "Long March 6A | Unknown Payload"
+  "name": "Long March 6A | Yaogan 50-05"
  },
  "71df1dd0-d658-4762-b0bc-0fca6886aea7": {
   "changes": [
@@ -4270,6 +4282,12 @@
     "net": "2026-12-22T20:16:00Z",
     "precision": "Minute",
     "seen": "2026-12-11T09:18:07+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-23T20:02:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-18T19:46:58+00:00",
     "status": "Go"
    }
   ],
