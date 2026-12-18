@@ -1215,6 +1215,12 @@
     "precision": "Second",
     "seen": "2026-12-18T00:37:20+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-19T00:37:05Z",
+    "precision": "Second",
+    "seen": "2026-12-18T01:26:18+00:00",
+    "status": "TBC"
    }
   ],
   "name": "Ariane 62 | Metop-SG B1"
@@ -1729,6 +1735,12 @@
     "net": "2026-12-19T16:35:00Z",
     "precision": "Minute",
     "seen": "2026-12-11T09:18:07+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-20T20:45:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-18T01:26:18+00:00",
     "status": "Go"
    }
   ],
@@ -2679,6 +2691,12 @@
     "precision": "Minute",
     "seen": "2026-12-16T11:45:46+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-21T01:45:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-18T01:26:18+00:00",
+    "status": "Go"
    }
   ],
   "name": "Electron | LOXSAT 1"
