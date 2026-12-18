@@ -702,3 +702,8 @@ main > section.block:nth-of-type(even) { background: var(--surface-2); border-bl
 .page-photo.guide-diagram { aspect-ratio: auto; background: transparent; box-shadow: none; }
 .page-photo.guide-diagram img { height: auto; aspect-ratio: 16/9; object-fit: contain; border-radius: var(--r-lg); }
 .page-photo.guide-diagram .credit { position: static; display: block; color: var(--text-2); background: transparent; padding: 6px 0 0; white-space: normal; }
+.page-photo.guide-cover-photo { aspect-ratio: auto; background: transparent; box-shadow: none; overflow: visible; }
+.page-photo.guide-cover-photo img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--sh-1); }
+.page-photo.guide-cover-photo .credit { position: static; display: block; max-width: none; color: var(--text-2); background: transparent; padding: 8px 0 0; font-size: .78rem; line-height: 1.65; white-space: normal; overflow: visible; text-overflow: clip; }
+.page-photo.guide-cover-photo .credit a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+.page-photo.guide-cover-photo .credit a:hover { color: var(--accent); }
