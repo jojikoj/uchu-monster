@@ -43,6 +43,21 @@ STATUS_JA = {"Go": ("確定", "go"), "TBC": ("暫定", "tbc"), "TBD": ("未定",
 
 
 # --- 読み込み -------------------------------------------------------------
+def _label_tables(markup: str) -> str:
+    """Markdown の表の列見出しを、スマホ向けに各セルの属性にも入れる。"""
+    def label_table(match):
+        table = match.group()
+        headings = re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S)
+        if not headings:
+            return table
+        labels = [html_lib.escape(html_lib.unescape(re.sub(r"<[^>]*>", "", h))) for h in headings]
+        def label_row(row):
+            columns = iter(labels)
+            return re.sub(r"<td\b", lambda _: f'<td data-label="{next(columns, "")}"', row.group())
+        return re.sub(r"<tr\b[^>]*>.*?</tr>", label_row, table, flags=re.S)
+    return re.sub(r"<table\b[^>]*>.*?</table>", label_table, markup, flags=re.S)
+
+
 def load(path: Path, default=None):
     if not path.exists():
         return default
@@ -534,7 +549,8 @@ class Site:
                             h1=g["h1"], crumbs=[("ホーム", ""), ("参入ガイド", "guide/"), (g["h1"], f"guide/{g['slug']}/")],
                             g=g, guides=guides,
                             jsonld=[{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"],
-                                     "description": g["description"], "dateModified": g["checked"],
+                                     "description": g["description"], "dateModified": max(g["checked"], g.get("publish", "")),
+                                     **({"datePublished": g["publish"]} if g.get("publish") else {}),
                                      "author": {"@type": "Organization", "name": config.COMPANY_NAME, "url": config.COMPANY_URL},
                                      "publisher": {"@type": "Organization", "name": config.SITE_NAME},
                                      **({"image": f"{config.SITE_BASE_URL}/static/img/guides/{g['slug']}.webp"} if g["img"]["kind"] != "none" else {}),
@@ -559,12 +575,17 @@ class Site:
                 if ":" in line:
                     k, v = line.split(":", 1)
                     meta[k.strip()] = v.strip()
+            # 一覧、トップ、関連記事、サイトマップも掲載日を迎えた記事だけで組む。
+            if "publish" in meta:
+                day = datetime.strptime(meta["publish"], "%Y-%m-%d").date()
+                if day > self.now.astimezone(JST).date():
+                    continue
             body = m.group(2)
             html = md_lib.markdown(body, extensions=["tables", "sane_lists", "toc"],
                                    extension_configs={"toc": {"slugify": lambda v, sep: "s-" + hashlib.sha1(v.encode()).hexdigest()[:8]}})
             heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html)
             # 本文の外部リンクは別窓にしない・nofollow を付けない（出典は公式のため）
-            meta.update(body_html=html, heads=heads, order=int(meta.get("order", 50)),
+            meta.update(body_html=_label_tables(html) if meta.get("publish") else html, heads=heads, order=int(meta.get("order", 50)),
                         chars=len(re.sub(r"<[^>]+>|\s", "", html)))
             out.append(meta)
         imgs = load(config.CONTENT_DIR / "guide_images.json", {"guides": {}})["guides"]

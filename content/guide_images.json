@@ -47,6 +47,18 @@
   },
   "japan-manufacturing-strengths": {
    "kind": "none"
+  },
+  "mmx-camera-test": {
+   "kind": "diagram",
+   "caption": "火星の撮影を表す模式図"
+  },
+  "terra-image-handover": {
+   "kind": "diagram",
+   "caption": "観測のたびに雲で見える場所が変わる地球の模式図"
+  },
+  "apex-ocean-glint": {
+   "kind": "diagram",
+   "caption": "三日月形の地球と海面に反射する光の模式図"
   }
  }
 }
