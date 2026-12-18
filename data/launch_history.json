@@ -260,6 +260,17 @@
   ],
   "name": "Atlas V N22 | Starliner-1"
  },
+ "0825dab9-0f0f-4855-818e-3e88038d5799": {
+  "changes": [
+   {
+    "net": "2026-12-28T01:48:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-18T16:01:42+00:00",
+    "status": "TBC"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | USSF-xxx (\"R-9\")"
+ },
  "0a07a23e-606a-4589-bf3e-c3e41bd4de51": {
   "changes": [
    {
@@ -1221,6 +1232,12 @@
     "precision": "Second",
     "seen": "2026-12-18T01:26:18+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-18T16:01:42+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Ariane 62 | Metop-SG B1"
@@ -1383,6 +1400,12 @@
     "net": "2026-12-31T00:00:00Z",
     "precision": "Quarter 4",
     "seen": "2026-08-27T21:36:07.434629+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-18T16:01:42+00:00",
     "status": "TBD"
    }
   ],
@@ -1896,6 +1919,12 @@
     "net": "2026-12-31T00:00:00Z",
     "precision": "Quarter 4",
     "seen": "2026-08-27T21:36:07.434629+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-18T16:01:42+00:00",
     "status": "TBD"
    }
   ],
@@ -2558,6 +2587,12 @@
     "precision": "Month",
     "seen": "2026-11-20T21:34:01.373569+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-01-03T08:50:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-18T16:01:42+00:00",
+    "status": "TBC"
    }
   ],
   "name": "Falcon 9 Block 5 | NROL-195"
@@ -4517,6 +4552,17 @@
   ],
   "name": "New Glenn | Blue Moon Pathfinder"
  },
+ "99875c7b-400c-40e2-b16c-bb9b2a02a0d8": {
+  "changes": [
+   {
+    "net": "2027-07-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-18T16:01:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | Haven-1 Crew-1"
+ },
  "9999a3a3-b15d-4ee3-b70f-acf00d10d912": {
   "changes": [
    {
@@ -5217,6 +5263,12 @@
     "net": "2026-12-31T00:00:00Z",
     "precision": "Quarter 4",
     "seen": "2026-10-23T12:40:24.492368+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-18T16:01:42+00:00",
     "status": "TBD"
    }
   ],
@@ -6186,6 +6238,12 @@
     "precision": "Quarter 4",
     "seen": "2026-08-27T21:36:07.434629+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-18T16:01:42+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer F"
@@ -6420,6 +6478,12 @@
     "net": "2026-12-31T00:00:00Z",
     "precision": "Year",
     "seen": "2026-11-20T21:34:01.373569+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-03-31T00:00:00Z",
+    "precision": "Quarter 1",
+    "seen": "2026-12-18T16:01:42+00:00",
     "status": "TBD"
    }
   ],
@@ -6979,6 +7043,12 @@
     "precision": "Quarter 4",
     "seen": "2026-08-27T21:36:07.434629+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-06-30T00:00:00Z",
+    "precision": "Year Half 1",
+    "seen": "2026-12-18T16:01:42+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer C"
@@ -7430,6 +7500,12 @@
     "net": "2026-12-31T00:00:00Z",
     "precision": "Month",
     "seen": "2026-07-18T05:56:21.418868+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-03-31T00:00:00Z",
+    "precision": "Quarter 1",
+    "seen": "2026-12-18T16:01:42+00:00",
     "status": "TBD"
    }
   ],
