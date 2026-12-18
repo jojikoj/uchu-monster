@@ -2697,6 +2697,12 @@
     "precision": "Minute",
     "seen": "2026-12-18T01:26:18+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-22T01:45:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-18T05:26:59+00:00",
+    "status": "Go"
    }
   ],
   "name": "Electron | LOXSAT 1"
@@ -7907,6 +7913,17 @@
    }
   ],
   "name": "Electron | iQPS Launch 11"
+ },
+ "fa12ae06-9a43-447b-836b-977e5a3fdc97": {
+  "changes": [
+   {
+    "net": "2026-12-27T00:00:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-18T05:26:59+00:00",
+    "status": "TBC"
+   }
+  ],
+  "name": "Smart Dragon 3 | Unknown Payload"
  },
  "fa42624c-1e30-4b4b-a06b-59b6153bc4e5": {
   "changes": [
