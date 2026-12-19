@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-19T09:16:02+00:00",
+ "generated_at": "2026-12-19T15:03:24+00:00",
  "items": [
   {
    "country": "CHN",
@@ -50,13 +50,13 @@
      "url": "https://www.spacex.com/launches/lf-04"
     }
    ],
-   "last_updated": "2026-12-19T08:51:31Z",
+   "last_updated": "2026-12-19T11:40:12Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Amazon Leo (LF-04)",
    "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
    "mission_type": "Communications",
    "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
-   "net": "2026-12-19T10:52:00Z",
+   "net": "2026-12-19T11:18:00Z",
    "net_precision": "Minute",
    "orbit": "Low Earth Orbit",
    "pad": "Space Launch Complex 40",
@@ -66,15 +66,15 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
    "upcoming": true,
    "vid_urls": [
     {
      "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - Amazon LEO (LF-04) - SLC-40 - Cape Canaveral SFS - Space Affairs Live",
+     "title": "SpaceX Amazon Leo (LF-04)",
      "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=XjiPXy16CPo"
+     "url": "https://www.youtube.com/watch?v=8aPGY741lMg"
     },
     {
      "source": "youtube.com",
@@ -449,13 +449,13 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-17T19:06:55Z",
+   "last_updated": "2026-12-19T10:26:05Z",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "mission": "Unknown Payload",
    "mission_description": "Details TBD.",
    "mission_type": "Unknown",
    "name": "Long March 4B | Unknown Payload",
-   "net": "2026-12-26T10:00:00Z",
+   "net": "2026-12-26T11:40:00Z",
    "net_precision": "Hour",
    "orbit": "Unknown",
    "pad": "Launch Area 94 (SLS-2 / 603)",
@@ -465,12 +465,12 @@
    "provider_country": "CHN",
    "rocket": "Long March 4B",
    "rocket_family": "Long March",
-   "status": "TBC",
-   "status_name": "To Be Confirmed",
+   "status": "Go",
+   "status_name": "Go for Launch",
    "upcoming": true,
    "vid_urls": [],
-   "window_end": "2026-12-26T13:00:00Z",
-   "window_start": "2026-12-26T10:00:00Z"
+   "window_end": "2026-12-26T11:54:00Z",
+   "window_start": "2026-12-26T11:32:00Z"
   },
   {
    "country": "CHN",
@@ -520,7 +520,7 @@
      "url": "https://www.spacex.com/launches/ussf494"
     }
    ],
-   "last_updated": "2026-12-18T21:53:32Z",
+   "last_updated": "2026-12-19T12:29:19Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-494",
    "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -3336,6 +3336,64 @@
    "window_start": "2027-07-31T00:00:00Z"
   },
   {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/lf-04"
+    }
+   ],
+   "last_updated": "2026-12-19T11:40:12Z",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "mission": "Amazon Leo (LF-04)",
+   "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
+   "net": "2026-12-19T11:18:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 40",
+   "pad_lat": "28.56194122",
+   "pad_lon": "-80.57735736",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Amazon Leo (LF-04)",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=8aPGY741lMg"
+    },
+    {
+     "source": "youtube.com",
+     "title": "Live: SpaceX Falcon 9 rocket launches from Cape Canaveral with Amazon Leo satellites",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=DS0Njsyy3ts"
+    },
+    {
+     "source": "x.com",
+     "title": "LF-04 Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj"
+    }
+   ],
+   "window_end": "2026-12-19T11:18:00Z",
+   "window_start": "2026-12-19T08:54:00Z"
+  },
+  {
    "country": "CHN",
    "fail_reason": "",
    "id": "71b49ac5-941f-4804-9943-e9346877914a",
@@ -4148,7 +4206,7 @@
      "url": "https://www.spacex.com/launches/ng25"
     }
    ],
-   "last_updated": "2026-12-18T14:59:44Z",
+   "last_updated": "2026-12-19T14:57:35Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
    "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -4353,7 +4411,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-18T14:59:44Z",
+   "last_updated": "2026-12-19T14:57:35Z",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "mission": "Shenzhou 24",
    "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -4520,7 +4578,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-18T14:59:44Z",
+   "last_updated": "2026-12-19T14:57:35Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-36 (97P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
@@ -6393,7 +6451,7 @@
      "url": "https://www.spacex.com/launches/crew13"
     }
    ],
-   "last_updated": "2026-12-18T14:59:41Z",
+   "last_updated": "2026-12-19T14:57:32Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Crew-13",
    "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -7042,7 +7100,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-18T14:59:43Z",
+   "last_updated": "2026-12-19T14:57:34Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-35 (96P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
@@ -8061,76 +8119,6 @@
    ],
    "window_end": "2026-08-22T11:25:00Z",
    "window_start": "2026-08-22T07:25:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "bbdc4d47-1de3-428e-9fe1-bbf45d9b1e04",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-10-39"
-    },
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-10-39"
-    }
-   ],
-   "last_updated": "2026-09-13T01:43:04Z",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "mission": "Starlink Group 10-39",
-   "mission_description": "A batch of 29 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 10-39",
-   "net": "2026-08-21T15:14:22Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 40",
-   "pad_lat": "28.56194122",
-   "pad_lon": "-80.57735736",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Starlink Group 10-39",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=1051Kv6YfKM"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket launches 29 Starlink satellites from Cape Canaveral",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=cXMbCrnxOpI"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Launches Falcon 9 Starlink 10-39 - Second Attempt",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=Rp1KdM7_82s"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/1oKMvNQVqmkGQ"
-    }
-   ],
-   "window_end": "2026-08-21T18:57:00Z",
-   "window_start": "2026-08-21T14:57:00Z"
   }
  ]
 }

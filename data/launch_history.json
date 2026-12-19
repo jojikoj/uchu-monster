@@ -2259,6 +2259,12 @@
     "precision": "Hour",
     "seen": "2026-12-18T00:37:20+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-26T11:40:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-19T15:03:24+00:00",
+    "status": "Go"
    }
   ],
   "name": "Long March 4B | Unknown Payload"
@@ -4629,6 +4635,12 @@
     "precision": "Minute",
     "seen": "2026-12-19T09:16:02+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-19T11:18:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-19T15:03:24+00:00",
+    "status": "In Flight"
    }
   ],
   "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)"
