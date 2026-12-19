@@ -2902,6 +2902,17 @@
   ],
   "name": "Falcon 9 Block 5 | Cygnus CRS-2 NG-24 (S.S. Steven R. Nagel)"
  },
+ "602dd99f-c8da-43cb-b984-424ce57a50de": {
+  "changes": [
+   {
+    "net": "2027-01-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-19T19:07:41+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | Amazon Leo (LF-06)"
+ },
  "60f4ba6c-4201-4727-94aa-0015a5a0023f": {
   "changes": [
    {
@@ -4641,6 +4652,12 @@
     "precision": "Minute",
     "seen": "2026-12-19T15:03:24+00:00",
     "status": "In Flight"
+   },
+   {
+    "net": "2026-12-19T11:18:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-19T19:07:41+00:00",
+    "status": "Success"
    }
   ],
   "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)"
