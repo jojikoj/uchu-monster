@@ -505,7 +505,7 @@
     "url": "https://www.spacex.com/launches/ussf494"
    }
   ],
-  "last_updated": "2026-12-19T12:29:19Z",
+  "last_updated": "2026-12-19T23:48:02Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "USSF-494",
   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -525,6 +525,12 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "GO! - SpaceX - Falcon 9 - USSF-494 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=V8VS5QP2HAQ"
+   },
    {
     "source": "x.com",
     "title": "USSF-494 Mission",
@@ -2146,13 +2152,13 @@
     "url": "https://www.arianespace.com/press-release/arianespace-and-eumetsat-announce-signature-of-a-launch-contract-for-the-first-metop-sg-satellites/"
    }
   ],
-  "last_updated": "2026-12-19T08:57:35Z",
+  "last_updated": "2026-12-19T23:08:25Z",
   "location": "Guiana Space Centre, French Guiana",
   "mission": "Metop-SG B1",
   "mission_description": "Second of EUMETSAT's second generation of Metop weather satellites.",
   "mission_type": "Earth Science",
   "name": "Ariane 62 | Metop-SG B1",
-  "net": "2026-12-20T00:36:00Z",
+  "net": "2026-12-22T00:36:00Z",
   "net_precision": "Minute",
   "orbit": "Sun-Synchronous Orbit",
   "pad": "Ariane Launch Area 4",
@@ -2168,7 +2174,7 @@
   "vid_urls": [
    {
     "source": "youtube.com",
-    "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
+    "title": "Postponed | Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
     "type": "Official Webcast",
     "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ"
    },
@@ -2180,13 +2186,13 @@
    },
    {
     "source": "youtube.com",
-    "title": "Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
+    "title": "Report | Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
     "type": "Official Webcast",
     "url": "https://www.youtube.com/watch?v=PK3ktub36WM"
    }
   ],
-  "window_end": "2026-12-20T00:36:00Z",
-  "window_start": "2026-12-20T00:36:00Z"
+  "window_end": "2026-12-22T00:36:00Z",
+  "window_start": "2026-12-22T00:36:00Z"
  },
  "24675e3d-2458-48a3-8c70-5196e44d4dc3": {
   "country": "USA",
@@ -3112,7 +3118,7 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-18T21:47:31Z",
+  "last_updated": "2026-12-19T23:18:32Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -3947,6 +3953,38 @@
   "window_end": "2026-12-11T03:31:00Z",
   "window_start": "2026-12-11T03:03:00Z"
  },
+ "50a054f3-4e03-4158-af80-18f0b25ad644": {
+  "country": "USA",
+  "fail_reason": "",
+  "id": "50a054f3-4e03-4158-af80-18f0b25ad644",
+  "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/f9_liftoff_from_image_20240621050513.jpeg",
+  "image_credit": "SpaceX",
+  "image_license": "CC BY-NC 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "info_urls": [],
+  "last_updated": "2024-07-02T20:27:11Z",
+  "location": "Cape Canaveral SFS, FL, USA",
+  "mission": "COSI (Compton Spectrometer and Imager)",
+  "mission_description": "Wide-field gamma-ray telescope designed to study energetic phenomena in the Milky Way and beyond, including the creation and destruction of matter and antimatter and the final stages of the lives of stars. The mission is a collaboration between the University of California, Berkeley’s Space Sciences Laboratory, the University of California, San Diego, the Naval Research Laboratory, NASA’s Goddard Space Flight Center, and Northrop Grumman.",
+  "mission_type": "Astrophysics",
+  "name": "Falcon 9 Block 5 | COSI (Compton Spectrometer and Imager)",
+  "net": "2027-08-31T00:00:00Z",
+  "net_precision": "Month",
+  "orbit": "Low Earth Orbit",
+  "pad": "Space Launch Complex 40",
+  "pad_lat": "28.56194122",
+  "pad_lon": "-80.57735736",
+  "provider": "SpaceX",
+  "provider_country": "USA",
+  "rocket": "Falcon 9 Block 5",
+  "rocket_family": "Falcon",
+  "status": "TBD",
+  "status_name": "To Be Determined",
+  "upcoming": true,
+  "vid_urls": [],
+  "window_end": "2027-08-31T00:00:00Z",
+  "window_start": "2027-08-31T00:00:00Z"
+ },
  "511a3ef8-799e-4723-9293-b954d9d2eb83": {
   "country": "USA",
   "id": "511a3ef8-799e-4723-9293-b954d9d2eb83",
@@ -4716,15 +4754,22 @@
   "image_credit": "",
   "image_license": "Unknown",
   "image_license_url": "",
-  "info_urls": [],
-  "last_updated": "2026-12-18T21:41:38Z",
+  "info_urls": [
+   {
+    "source": "rocketlabcorp.com",
+    "title": "LOX'd & Loaded",
+    "type": "Official Page",
+    "url": "https://rocketlabcorp.com/missions/launches/loxsat/"
+   }
+  ],
+  "last_updated": "2026-12-19T22:32:18Z",
   "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-  "mission": "LOXSAT 1",
+  "mission": "LOX'd & Loaded (LOXSAT 1)",
   "mission_description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
   "mission_type": "Technology",
-  "name": "Electron | LOXSAT 1",
-  "net": "2026-12-31T00:00:00Z",
-  "net_precision": "Month",
+  "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
+  "net": "2026-12-22T01:45:00Z",
+  "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Unknown Pad",
   "pad_lat": "-39.260881",
@@ -4733,12 +4778,12 @@
   "provider_country": "USA",
   "rocket": "Electron",
   "rocket_family": "",
-  "status": "TBD",
-  "status_name": "To Be Determined",
+  "status": "Go",
+  "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [],
-  "window_end": "2026-12-31T00:00:00Z",
-  "window_start": "2026-12-31T00:00:00Z"
+  "window_end": "2026-12-22T01:45:00Z",
+  "window_start": "2026-12-22T01:45:00Z"
  },
  "5aa3575e-f3ff-48ec-969f-e7e4c669f866": {
   "country": "NZL",
@@ -6593,7 +6638,7 @@
     "url": "https://www.spacex.com/launches/starship-flight-16"
    }
   ],
-  "last_updated": "2026-12-17T00:17:08Z",
+  "last_updated": "2026-12-19T23:47:21Z",
   "location": "SpaceX Starbase, TX, USA",
   "mission": "Starlink Group 31-3 (Starship Flight 16)",
   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
@@ -6621,9 +6666,21 @@
    },
    {
     "source": "youtube.com",
+    "title": "Watch Live: SpaceX Starship launch plus double catch planned",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=kzja17_1Lmc"
+   },
+   {
+    "source": "youtube.com",
     "title": "SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch & Booster Catch Attempt",
     "type": "Unofficial Webcast",
     "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8"
+   },
+   {
+    "source": "youtube.com",
+    "title": "[4K] Watch Starship Flight 16 Launch and Booster Catch(?)",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4"
    }
   ],
   "window_end": "2026-12-20T22:15:00Z",
