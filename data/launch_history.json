@@ -4623,6 +4623,12 @@
     "precision": "Minute",
     "seen": "2026-12-10T03:05:44+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-19T10:52:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-19T09:16:02+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)"

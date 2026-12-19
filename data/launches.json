@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-19T01:02:05+00:00",
+ "generated_at": "2026-12-19T09:16:02+00:00",
  "items": [
   {
    "country": "CHN",
@@ -50,13 +50,13 @@
      "url": "https://www.spacex.com/launches/lf-04"
     }
    ],
-   "last_updated": "2026-12-18T22:55:09Z",
+   "last_updated": "2026-12-19T08:51:31Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Amazon Leo (LF-04)",
    "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
    "mission_type": "Communications",
    "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
-   "net": "2026-12-19T08:53:00Z",
+   "net": "2026-12-19T10:52:00Z",
    "net_precision": "Minute",
    "orbit": "Low Earth Orbit",
    "pad": "Space Launch Complex 40",
@@ -90,7 +90,7 @@
     }
    ],
    "window_end": "2026-12-19T11:18:00Z",
-   "window_start": "2026-12-19T08:53:00Z"
+   "window_start": "2026-12-19T08:54:00Z"
   },
   {
    "country": "GUF",
@@ -114,7 +114,7 @@
      "url": "https://www.arianespace.com/press-release/arianespace-and-eumetsat-announce-signature-of-a-launch-contract-for-the-first-metop-sg-satellites/"
     }
    ],
-   "last_updated": "2026-12-18T23:11:22Z",
+   "last_updated": "2026-12-19T08:57:35Z",
    "location": "Guiana Space Centre, French Guiana",
    "mission": "Metop-SG B1",
    "mission_description": "Second of EUMETSAT's second generation of Metop weather satellites.",
@@ -139,6 +139,12 @@
      "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
      "type": "Official Webcast",
      "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ"
+    },
+    {
+     "source": "youtube.com",
+     "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=KctsOOi_jis"
     },
     {
      "source": "youtube.com",
