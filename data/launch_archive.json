@@ -497,13 +497,20 @@
   "image_credit": "SpaceX",
   "image_license": "Unknown",
   "image_license_url": "",
-  "info_urls": [],
-  "last_updated": "2026-12-18T14:13:00Z",
+  "info_urls": [
+   {
+    "source": "spacex.com",
+    "title": "SpaceX",
+    "type": "Official Page",
+    "url": "https://www.spacex.com/launches/ussf494"
+   }
+  ],
+  "last_updated": "2026-12-18T21:53:32Z",
   "location": "Vandenberg SFB, CA, USA",
-  "mission": "USSF-xxx (\"R-9\")",
+  "mission": "USSF-494",
   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
   "mission_type": "Government/Top Secret",
-  "name": "Falcon 9 Block 5 | USSF-xxx (\"R-9\")",
+  "name": "Falcon 9 Block 5 | USSF-494",
   "net": "2026-12-28T01:48:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
@@ -514,10 +521,17 @@
   "provider_country": "USA",
   "rocket": "Falcon 9 Block 5",
   "rocket_family": "Falcon",
-  "status": "TBC",
-  "status_name": "To Be Confirmed",
+  "status": "Go",
+  "status_name": "Go for Launch",
   "upcoming": true,
-  "vid_urls": [],
+  "vid_urls": [
+   {
+    "source": "x.com",
+    "title": "USSF-494 Mission",
+    "type": "Official Webcast",
+    "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld"
+   }
+  ],
   "window_end": "2026-12-28T05:48:00Z",
   "window_start": "2026-12-28T01:48:00Z"
  },
@@ -2132,14 +2146,14 @@
     "url": "https://www.arianespace.com/press-release/arianespace-and-eumetsat-announce-signature-of-a-launch-contract-for-the-first-metop-sg-satellites/"
    }
   ],
-  "last_updated": "2026-12-18T14:25:27Z",
+  "last_updated": "2026-12-18T23:11:22Z",
   "location": "Guiana Space Centre, French Guiana",
   "mission": "Metop-SG B1",
   "mission_description": "Second of EUMETSAT's second generation of Metop weather satellites.",
   "mission_type": "Earth Science",
   "name": "Ariane 62 | Metop-SG B1",
-  "net": "2026-12-31T00:00:00Z",
-  "net_precision": "Month",
+  "net": "2026-12-20T00:36:00Z",
+  "net_precision": "Minute",
   "orbit": "Sun-Synchronous Orbit",
   "pad": "Ariane Launch Area 4",
   "pad_lat": "5.256319",
@@ -2148,31 +2162,25 @@
   "provider_country": "FRA",
   "rocket": "Ariane 62",
   "rocket_family": "Ariane",
-  "status": "TBD",
-  "status_name": "To Be Determined",
+  "status": "Go",
+  "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [
    {
     "source": "youtube.com",
     "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
     "type": "Official Webcast",
-    "url": "https://www.youtube.com/watch?v=hVEwA7QldlU"
-   },
-   {
-    "source": "youtube.com",
-    "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
-    "type": "Official Webcast",
-    "url": "https://www.youtube.com/watch?v=bb47_l6WIGs"
+    "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ"
    },
    {
     "source": "youtube.com",
     "title": "Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
     "type": "Official Webcast",
-    "url": "https://www.youtube.com/watch?v=AD0MyjLVnMw"
+    "url": "https://www.youtube.com/watch?v=PK3ktub36WM"
    }
   ],
-  "window_end": "2026-12-31T00:00:00Z",
-  "window_start": "2026-12-31T00:00:00Z"
+  "window_end": "2026-12-20T00:36:00Z",
+  "window_start": "2026-12-20T00:36:00Z"
  },
  "24675e3d-2458-48a3-8c70-5196e44d4dc3": {
   "country": "USA",
@@ -3098,7 +3106,7 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-18T16:54:42Z",
+  "last_updated": "2026-12-18T21:47:31Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -4703,14 +4711,14 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-18T01:51:21Z",
+  "last_updated": "2026-12-18T21:41:38Z",
   "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
   "mission": "LOXSAT 1",
   "mission_description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
   "mission_type": "Technology",
   "name": "Electron | LOXSAT 1",
-  "net": "2026-12-22T01:45:00Z",
-  "net_precision": "Minute",
+  "net": "2026-12-31T00:00:00Z",
+  "net_precision": "Month",
   "orbit": "Low Earth Orbit",
   "pad": "Unknown Pad",
   "pad_lat": "-39.260881",
@@ -4719,12 +4727,12 @@
   "provider_country": "USA",
   "rocket": "Electron",
   "rocket_family": "",
-  "status": "Go",
-  "status_name": "Go for Launch",
+  "status": "TBD",
+  "status_name": "To Be Determined",
   "upcoming": true,
   "vid_urls": [],
-  "window_end": "2026-12-22T01:45:00Z",
-  "window_start": "2026-12-22T01:45:00Z"
+  "window_end": "2026-12-31T00:00:00Z",
+  "window_start": "2026-12-31T00:00:00Z"
  },
  "5aa3575e-f3ff-48ec-969f-e7e4c669f866": {
   "country": "NZL",
@@ -7324,7 +7332,7 @@
     "url": "https://www.spacex.com/launches/sl-15-19"
    }
   ],
-  "last_updated": "2026-12-18T18:27:28Z",
+  "last_updated": "2026-12-18T21:47:31Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-19",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -7836,7 +7844,7 @@
     "url": "https://www.spacex.com/launches/lf-04"
    }
   ],
-  "last_updated": "2026-12-18T19:44:03Z",
+  "last_updated": "2026-12-18T22:55:09Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Amazon Leo (LF-04)",
   "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
@@ -7864,9 +7872,9 @@
    },
    {
     "source": "youtube.com",
-    "title": "SpaceX Launches Falcon 9 with Amazon LEO (LF-04)",
+    "title": "Live: SpaceX Falcon 9 rocket launches from Cape Canaveral with Amazon Leo satellites",
     "type": "Unofficial Webcast",
-    "url": "https://www.youtube.com/watch?v=y1ltvm3biZM"
+    "url": "https://www.youtube.com/watch?v=DS0Njsyy3ts"
    },
    {
     "source": "x.com",

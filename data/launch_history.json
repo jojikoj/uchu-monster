@@ -273,9 +273,15 @@
     "precision": "Minute",
     "seen": "2026-12-18T16:01:42+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-28T01:48:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-19T00:31:50+00:00",
+    "status": "Go"
    }
   ],
-  "name": "Falcon 9 Block 5 | USSF-xxx (\"R-9\")"
+  "name": "Falcon 9 Block 5 | USSF-494"
  },
  "0a07a23e-606a-4589-bf3e-c3e41bd4de51": {
   "changes": [
@@ -1244,6 +1250,12 @@
     "precision": "Month",
     "seen": "2026-12-18T16:01:42+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-20T00:36:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-19T00:31:50+00:00",
+    "status": "Go"
    }
   ],
   "name": "Ariane 62 | Metop-SG B1"
@@ -2744,6 +2756,12 @@
     "precision": "Minute",
     "seen": "2026-12-18T05:26:59+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-19T00:31:50+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Electron | LOXSAT 1"
