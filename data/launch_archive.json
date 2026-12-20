@@ -3118,14 +3118,14 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-19T23:18:32Z",
+  "last_updated": "2026-12-20T02:21:35Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-  "net": "2026-12-20T20:45:00Z",
-  "net_precision": "Minute",
+  "net": "2026-12-20T20:59:29Z",
+  "net_precision": "Second",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
   "pad_lat": "34.632",
@@ -6638,7 +6638,7 @@
     "url": "https://www.spacex.com/launches/starship-flight-16"
    }
   ],
-  "last_updated": "2026-12-19T23:47:21Z",
+  "last_updated": "2026-12-20T01:02:13Z",
   "location": "SpaceX Starbase, TX, USA",
   "mission": "Starlink Group 31-3 (Starship Flight 16)",
   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
