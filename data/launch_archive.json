@@ -1501,7 +1501,7 @@
     "url": "https://www.spacex.com/launches/crew13"
    }
   ],
-  "last_updated": "2026-12-19T14:57:32Z",
+  "last_updated": "2026-12-20T15:01:55Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Crew-13",
   "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -3118,14 +3118,14 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-20T08:22:21Z",
+  "last_updated": "2026-12-20T16:57:20Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-  "net": "2026-12-20T20:59:29Z",
-  "net_precision": "Second",
+  "net": "2026-12-23T20:02:00Z",
+  "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
   "pad_lat": "34.632",
@@ -3151,8 +3151,8 @@
     "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP"
    }
   ],
-  "window_end": "2026-12-21T00:45:00Z",
-  "window_start": "2026-12-20T20:45:00Z"
+  "window_end": "2026-12-24T00:02:00Z",
+  "window_start": "2026-12-23T20:02:00Z"
  },
  "3dd21d77-a37d-419c-86fb-8591fe256583": {
   "country": "CHN",
@@ -6638,14 +6638,14 @@
     "url": "https://www.spacex.com/launches/starship-flight-16"
    }
   ],
-  "last_updated": "2026-12-20T08:09:14Z",
+  "last_updated": "2026-12-20T19:02:29Z",
   "location": "SpaceX Starbase, TX, USA",
   "mission": "Starlink Group 31-3 (Starship Flight 16)",
   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
   "mission_type": "Communications",
   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-  "net": "2026-12-20T21:00:00Z",
-  "net_precision": "Minute",
+  "net": "2026-12-20T21:01:29Z",
+  "net_precision": "Second",
   "orbit": "Low Earth Orbit",
   "pad": "Orbital Launch Pad 2",
   "pad_lat": "25.99677",
@@ -6663,6 +6663,12 @@
     "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
     "type": "Unofficial Re-stream",
     "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI"
+   },
+   {
+    "source": "x.com",
+    "title": "Starship Flight 16",
+    "type": "Official Webcast",
+    "url": "https://x.com/i/broadcasts/2MELkbklKBlopK"
    },
    {
     "source": "youtube.com",
@@ -7111,7 +7117,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-19T14:57:35Z",
+  "last_updated": "2026-12-20T15:01:59Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-36 (97P)",
   "mission_description": "Progress resupply mission to the International Space Station.",
@@ -7427,13 +7433,13 @@
     "url": "https://www.spacex.com/launches/sl-15-19"
    }
   ],
-  "last_updated": "2026-12-18T21:47:31Z",
+  "last_updated": "2026-12-20T17:22:33Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-19",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Starlink Group 15-19",
-  "net": "2026-12-23T20:02:00Z",
+  "net": "2026-12-30T18:21:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
@@ -7460,8 +7466,8 @@
     "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa"
    }
   ],
-  "window_end": "2026-12-24T00:02:00Z",
-  "window_start": "2026-12-23T20:02:00Z"
+  "window_end": "2026-12-30T22:21:00Z",
+  "window_start": "2026-12-30T18:21:00Z"
  },
  "93cd9d2d-d8e2-49a1-8a85-a0eb8aef4804": {
   "country": "CHN",
@@ -10828,7 +10834,7 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-19T14:57:35Z",
+  "last_updated": "2026-12-20T15:01:59Z",
   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
   "mission": "Shenzhou 24",
   "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -11611,7 +11617,7 @@
     "url": "https://www.spacex.com/launches/ng25"
    }
   ],
-  "last_updated": "2026-12-19T14:57:35Z",
+  "last_updated": "2026-12-20T15:02:00Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
   "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -11674,7 +11680,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-19T14:57:34Z",
+  "last_updated": "2026-12-20T15:01:58Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-35 (96P)",
   "mission_description": "Progress resupply mission to the International Space Station.",

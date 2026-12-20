@@ -1,59 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-20T12:21:23+00:00",
+ "generated_at": "2026-12-20T19:21:04+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-15-21"
-    }
-   ],
-   "last_updated": "2026-12-20T08:22:21Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 15-21",
-   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "net": "2026-12-20T20:59:29Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - Starlink 15-21 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=z9uME3O2xHk"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP"
-    }
-   ],
-   "window_end": "2026-12-21T00:45:00Z",
-   "window_start": "2026-12-20T20:45:00Z"
-  },
   {
    "country": "USA",
    "fail_reason": "",
@@ -70,14 +18,14 @@
      "url": "https://www.spacex.com/launches/starship-flight-16"
     }
    ],
-   "last_updated": "2026-12-20T08:09:14Z",
+   "last_updated": "2026-12-20T19:02:29Z",
    "location": "SpaceX Starbase, TX, USA",
    "mission": "Starlink Group 31-3 (Starship Flight 16)",
    "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
    "mission_type": "Communications",
    "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "net": "2026-12-20T21:00:00Z",
-   "net_precision": "Minute",
+   "net": "2026-12-20T21:01:29Z",
+   "net_precision": "Second",
    "orbit": "Low Earth Orbit",
    "pad": "Orbital Launch Pad 2",
    "pad_lat": "25.99677",
@@ -95,6 +43,12 @@
      "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
      "type": "Unofficial Re-stream",
      "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI"
+    },
+    {
+     "source": "x.com",
+     "title": "Starship Flight 16",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2MELkbklKBlopK"
     },
     {
      "source": "youtube.com",
@@ -320,7 +274,7 @@
   {
    "country": "USA",
    "fail_reason": "",
-   "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
    "image_credit": "SpaceX",
    "image_license": "CC BY-NC 2.0",
@@ -330,15 +284,15 @@
      "source": "spacex.com",
      "title": "SpaceX",
      "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-15-19"
+     "url": "https://www.spacex.com/launches/sl-15-21"
     }
    ],
-   "last_updated": "2026-12-18T21:47:31Z",
+   "last_updated": "2026-12-20T16:57:20Z",
    "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 15-19",
+   "mission": "Starlink Group 15-21",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
    "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
    "net": "2026-12-23T20:02:00Z",
    "net_precision": "Minute",
    "orbit": "Low Earth Orbit",
@@ -355,15 +309,15 @@
    "vid_urls": [
     {
      "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - Starlink 15-19 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+     "title": "GO! - SpaceX - Falcon 9 - Starlink 15-21 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
      "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=sS0NXLyR0k4"
+     "url": "https://www.youtube.com/watch?v=z9uME3O2xHk"
     },
     {
      "source": "x.com",
      "title": "Starlink Mission",
      "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa"
+     "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP"
     }
    ],
    "window_end": "2026-12-24T00:02:00Z",
@@ -548,6 +502,58 @@
    "vid_urls": [],
    "window_end": "2026-12-28T23:00:00Z",
    "window_start": "2026-12-28T20:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/sl-15-19"
+    }
+   ],
+   "last_updated": "2026-12-20T17:22:33Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "Starlink Group 15-19",
+   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "net": "2026-12-30T18:21:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": true,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "GO! - SpaceX - Falcon 9 - Starlink 15-19 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=sS0NXLyR0k4"
+    },
+    {
+     "source": "x.com",
+     "title": "Starlink Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa"
+    }
+   ],
+   "window_end": "2026-12-30T22:21:00Z",
+   "window_start": "2026-12-30T18:21:00Z"
   },
   {
    "country": "NZL",
@@ -4205,7 +4211,7 @@
      "url": "https://www.spacex.com/launches/ng25"
     }
    ],
-   "last_updated": "2026-12-19T14:57:35Z",
+   "last_updated": "2026-12-20T15:02:00Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
    "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -4410,7 +4416,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-19T14:57:35Z",
+   "last_updated": "2026-12-20T15:01:59Z",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "mission": "Shenzhou 24",
    "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -4577,7 +4583,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-19T14:57:35Z",
+   "last_updated": "2026-12-20T15:01:59Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-36 (97P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
@@ -6450,7 +6456,7 @@
      "url": "https://www.spacex.com/launches/crew13"
     }
    ],
-   "last_updated": "2026-12-19T14:57:32Z",
+   "last_updated": "2026-12-20T15:01:55Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Crew-13",
    "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -7099,7 +7105,7 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-19T14:57:34Z",
+   "last_updated": "2026-12-20T15:01:58Z",
    "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "mission": "Progress MS-35 (96P)",
    "mission_description": "Progress resupply mission to the International Space Station.",
