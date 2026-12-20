@@ -1,65 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-20T05:04:50+00:00",
+ "generated_at": "2026-12-20T12:21:23+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/lf-04"
-    }
-   ],
-   "last_updated": "2026-12-19T17:06:24Z",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "mission": "Amazon Leo (LF-04)",
-   "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
-   "net": "2026-12-19T11:18:00Z",
-   "net_precision": "Minute",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 40",
-   "pad_lat": "28.56194122",
-   "pad_lon": "-80.57735736",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Amazon Leo (LF-04)",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=8aPGY741lMg"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket launches from Cape Canaveral with Amazon Leo satellites",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=DS0Njsyy3ts"
-    },
-    {
-     "source": "x.com",
-     "title": "LF-04 Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj"
-    }
-   ],
-   "window_end": "2026-12-19T11:18:00Z",
-   "window_start": "2026-12-19T08:54:00Z"
-  },
   {
    "country": "USA",
    "fail_reason": "",
@@ -76,7 +18,7 @@
      "url": "https://www.spacex.com/launches/sl-15-21"
     }
    ],
-   "last_updated": "2026-12-20T02:21:35Z",
+   "last_updated": "2026-12-20T08:22:21Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-21",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -128,7 +70,7 @@
      "url": "https://www.spacex.com/launches/starship-flight-16"
     }
    ],
-   "last_updated": "2026-12-20T01:02:13Z",
+   "last_updated": "2026-12-20T08:09:14Z",
    "location": "SpaceX Starbase, TX, USA",
    "mission": "Starlink Group 31-3 (Starship Flight 16)",
    "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
@@ -3359,6 +3301,38 @@
    "vid_urls": [],
    "window_end": "2027-08-31T00:00:00Z",
    "window_start": "2027-08-31T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "ce1317de-ec94-4479-9b28-38ebf11f13ae",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [],
+   "last_updated": "2026-10-29T21:54:01Z",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "mission": "Telesat Lightspeed 1",
+   "mission_description": "First two satellites manufactured by MDA for Canadian satellite operator Telesat's Lightspeed constellation.",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Telesat Lightspeed 1",
+   "net": "2027-09-30T00:00:00Z",
+   "net_precision": "Quarter 3",
+   "orbit": "Low Earth Orbit",
+   "pad": "Unknown Pad",
+   "pad_lat": "28.458",
+   "pad_lon": "-80.528",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2027-09-30T00:00:00Z",
+   "window_start": "2027-09-30T00:00:00Z"
   },
   {
    "country": "USA",

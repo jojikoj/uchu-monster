@@ -6546,6 +6546,12 @@
     "precision": null,
     "seen": "2026-07-18T05:56:21.418868+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-09-30T00:00:00Z",
+    "precision": "Quarter 3",
+    "seen": "2026-12-20T12:21:23+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Falcon 9 Block 5 | Telesat Lightspeed 1"

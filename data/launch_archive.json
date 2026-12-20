@@ -3118,7 +3118,7 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-20T02:21:35Z",
+  "last_updated": "2026-12-20T08:22:21Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -6638,7 +6638,7 @@
     "url": "https://www.spacex.com/launches/starship-flight-16"
    }
   ],
-  "last_updated": "2026-12-20T01:02:13Z",
+  "last_updated": "2026-12-20T08:09:14Z",
   "location": "SpaceX Starbase, TX, USA",
   "mission": "Starlink Group 31-3 (Starship Flight 16)",
   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
@@ -11033,26 +11033,35 @@
  },
  "ce1317de-ec94-4479-9b28-38ebf11f13ae": {
   "country": "USA",
+  "fail_reason": "",
   "id": "ce1317de-ec94-4479-9b28-38ebf11f13ae",
   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+  "image_credit": "SpaceX",
+  "image_license": "CC BY-NC 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "info_urls": [],
+  "last_updated": "2026-10-29T21:54:01Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Telesat Lightspeed 1",
   "mission_description": "First two satellites manufactured by MDA for Canadian satellite operator Telesat's Lightspeed constellation.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Telesat Lightspeed 1",
-  "net": "2026-12-31T00:00:00Z",
+  "net": "2027-09-30T00:00:00Z",
+  "net_precision": "Quarter 3",
+  "orbit": "Low Earth Orbit",
   "pad": "Unknown Pad",
   "pad_lat": "28.458",
   "pad_lon": "-80.528",
   "provider": "SpaceX",
   "provider_country": "USA",
-  "provider_url": "https://www.spacex.com/",
   "rocket": "Falcon 9 Block 5",
+  "rocket_family": "Falcon",
   "status": "TBD",
   "status_name": "To Be Determined",
   "upcoming": true,
-  "webcast": null,
-  "window_end": "2026-12-31T00:00:00Z"
+  "vid_urls": [],
+  "window_end": "2027-09-30T00:00:00Z",
+  "window_start": "2027-09-30T00:00:00Z"
  },
  "ce3db8f7-ba9b-4a2a-953c-c6c6ee926541": {
   "country": "USA",
