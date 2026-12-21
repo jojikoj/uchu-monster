@@ -440,7 +440,7 @@ class Site:
         self.render("home.html", "", title=f"{config.SITE_NAME}｜宇宙産業ポータル（宇宙の入札・公募、宇宙企業データベース、ロケット打ち上げ予定）",
                     description=self.home_desc(jnext, dated),
                     h1="宇宙産業ポータル",
-                    jnext=jnext, this_week=this_week[:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"], kigyo=self._kigyo_home(), guides=self._guides(),
+                    jnext=jnext, this_week=this_week[:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"], kigyo=self._kigyo_home(), guides=(_gs := self._guides()), picks=[g for g in _gs if g["img"]["kind"] != "none"][:5],
                     today=[x for x in dated if x.get("is_today")], results=results[:4],
                     today_date=jst_date(self.now),
                     jsonld=[self.ld_website(), self.ld_org()], **common)

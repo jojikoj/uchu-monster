@@ -271,6 +271,28 @@ h1, h2, h3, h4 {
 }
 .portal-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 
+
+/* --- トップのおすすめ記事バナー（写真の位置をそのまま使う） --- */
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+a.portal-banner { display:block; color:#fff; text-decoration:none; }
+.banner-text {
+  position:absolute; z-index:1; top:50%; transform:translateY(-50%);
+  left:clamp(22px,3.65vw,62px); width:min(46%,560px);
+  display:flex; flex-direction:column; gap:10px;
+}
+.banner-label { align-self:flex-start; padding:3px 10px; border-radius:999px; background:var(--accent); color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.06em; }
+.banner-title { font:900 clamp(1.3rem,2.3vw,2.15rem)/1.3 var(--font-head); text-shadow:0 2px 14px rgba(9,15,25,.52); }
+.banner-lead { font-size:.88rem; line-height:1.7; color:rgba(255,255,255,.86); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.banner-more { font-size:.86rem; font-weight:800; color:#fff; }
+a.portal-banner:hover .banner-more, a.portal-banner:focus-visible .banner-more { text-decoration:underline; text-underline-offset:3px; }
+a.portal-banner:focus-visible { outline:3px solid #fff; outline-offset:-6px; }
+@media (max-width: 640px) {
+  .banner-text { top:auto; bottom:62px; transform:none; left:15px; width:calc(100% - 30px); gap:6px; }
+  .banner-title { font-size:clamp(1.05rem,5vw,1.35rem); }
+  .banner-lead { display:none; }
+  .portal-banner .portal-hero-photo img, a.portal-banner img { width:100%; }
+}
+
 /* --- 今日の宇宙（トップ最上部の盤面） ------------------------- */
 .today-board { padding: 20px 28px 24px; background: var(--surface); border-block: 1px solid var(--line); }
 .today-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }

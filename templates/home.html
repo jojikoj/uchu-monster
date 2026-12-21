@@ -1,52 +1,11 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-<section class="portal-hero" aria-labelledby="portal-title">
-  <div class="portal-gallery" data-portal-gallery role="group" aria-label="トップの写真">
-    <div class="portal-slide-controls" data-slide-controls hidden>
-      <button type="button" data-slide-toggle aria-label="写真の自動切り替えを止める"><span aria-hidden="true">Ⅱ</span></button>
-      <button type="button" data-slide-prev aria-label="前の写真"><span aria-hidden="true">‹</span></button>
-      <button type="button" data-slide-next aria-label="次の写真"><span aria-hidden="true">›</span></button>
-    </div>
-    <figure class="portal-hero-photo is-current">
-      <img src="{{ base }}/static/img/home-h3-1440.webp"
-           srcset="{{ base }}/static/img/home-h3-720.webp 720w, {{ base }}/static/img/home-h3-1440.webp 1440w"
-           sizes="(max-width: 640px) 100vw, (max-width: 1000px) 75vw, 65vw"
-           width="1440" height="810" alt="種子島宇宙センターから打ち上がるH3ロケット4号機"
-           fetchpriority="high" decoding="async">
-      <figcaption class="portal-hero-credit">H3 4号機／撮影：<a href="https://commons.wikimedia.org/wiki/File:2024.11.04_H3ロケット4号機きらめき３号打上げ.jpg">nvs-live.com</a>・<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span class="nobr">（トリミング）</span></figcaption>
-    </figure>
-    <figure class="portal-hero-photo" aria-hidden="true" inert>
-      <img src="{{ base }}/static/img/home-h2a-1440.webp"
-           srcset="{{ base }}/static/img/home-h2a-720.webp 720w, {{ base }}/static/img/home-h2a-1440.webp 1440w"
-           sizes="(max-width: 640px) 100vw, (max-width: 1000px) 75vw, 65vw"
-           width="1440" height="960" alt="青空の下で打ち上がるH-IIAロケット47号機"
-           fetchpriority="low" decoding="async">
-      <figcaption class="portal-hero-credit">H-IIA 47号機／撮影：<a href="https://commons.wikimedia.org/wiki/File:H-IIAロケット47号機打ち上げ.jpg">G4qg</a>・<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> <span class="nobr">（トリミング）</span></figcaption>
-    </figure>
-    <figure class="portal-hero-photo" aria-hidden="true" inert>
-      <img src="{{ base }}/static/img/sites/tanegashima.webp"
-           srcset="{{ base }}/static/img/home-tanegashima-720.webp 720w, {{ base }}/static/img/sites/tanegashima.webp 1200w"
-           sizes="(max-width: 640px) 100vw, (max-width: 1000px) 75vw, 65vw"
-           width="1200" height="800" alt="海と緑に囲まれた種子島宇宙センターの大崎射場"
-           fetchpriority="low" decoding="async">
-      <figcaption class="portal-hero-credit">種子島宇宙センター／撮影：<a href="https://commons.wikimedia.org/wiki/File:Osaki_Range.jpg">ウニウニ</a>・<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> <span class="nobr">（トリミング）</span></figcaption>
-    </figure>
-    <span class="portal-slide-status" data-slide-status role="status"></span>
-  </div>
-  <h1 class="portal-hero-title" id="portal-title">{{ h1 }}</h1>
-  <nav class="portal-links" aria-label="UCHUの主要コンテンツ">
-    <a href="{{ base }}/nyusatsu/">入札・公募 <span aria-hidden="true">→</span></a>
-    {% if kigyo.total %}<a href="{{ base }}/kigyo/">企業データベース <span aria-hidden="true">→</span></a>{% endif %}
-    {% if guides %}<a href="{{ base }}/guide/">参入ガイド <span aria-hidden="true">→</span></a>{% endif %}
-    <a href="{{ base }}/launches/">打ち上げ予定 <span aria-hidden="true">→</span></a>
-  </nav>
-</section>
-
 {# 今日の宇宙：次の日本の打ち上げ・今日と今週の本数・最近の結果を1画面に（旧サイトの盤面と同じ形） #}
 <section class="today-board" aria-labelledby="today-h">
   <div class="today-head">
     <span class="live-dot" aria-hidden="true"></span>
+    <h1 class="visually-hidden">{{ h1 }}</h1>
     <h2 class="today-title" id="today-h">今日の宇宙</h2>
     <span class="today-date">{{ today_date }}</span>
     <a class="today-more" href="{{ base }}/launches/">打ち上げ予定 →</a>
@@ -83,6 +42,46 @@
   </div>
 </section>
 
+{% if jnext %}
+<section class="block">
+  {{ m.sec_head('JAPAN', '次の日本の打ち上げ', base ~ '/launches/japan/', '日本の打ち上げ予定と実績') }}
+  <div class="grid grid-jp">
+  {% for p in jnext %}{{ m.jp_card(p, viewing, eager=loop.first) }}
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="portal-hero" aria-label="おすすめの記事">
+  <div class="portal-gallery" data-portal-gallery role="group" aria-label="おすすめの記事">
+    <div class="portal-slide-controls" data-slide-controls hidden>
+      <button type="button" data-slide-toggle aria-label="写真の自動切り替えを止める"><span aria-hidden="true">Ⅱ</span></button>
+      <button type="button" data-slide-prev aria-label="前の写真"><span aria-hidden="true">‹</span></button>
+      <button type="button" data-slide-next aria-label="次の写真"><span aria-hidden="true">›</span></button>
+    </div>
+    {% for g in picks %}
+    <a class="portal-hero-photo portal-banner{% if loop.first %} is-current{% endif %}" href="{{ base }}/guide/{{ g.slug }}/"{% if not loop.first %} aria-hidden="true" inert{% endif %}>
+      <img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ '1440' if g.img.file else '1024' }}" height="{{ '810' if g.img.file else '576' }}" alt="{{ g.h1 }}"{% if loop.first %} fetchpriority="high"{% else %} fetchpriority="low" loading="lazy"{% endif %} decoding="async">
+      <span class="banner-text">
+        <span class="banner-label">おすすめの記事</span>
+        <span class="banner-title">{{ g.h1 }}</span>
+        {% if g.lead %}<span class="banner-lead">{{ g.lead }}</span>{% endif %}
+        <span class="banner-more">記事を読む →</span>
+      </span>
+      <span class="portal-hero-credit">{% if g.img.kind == 'photo' %}写真：{{ g.img.credit }}／{{ g.img.license }}{% elif g.img.kind == 'diagram' %}模式図{% else %}イメージ{% endif %}</span>
+    </a>
+    {% endfor %}
+    <span class="portal-slide-status" data-slide-status role="status"></span>
+  </div>
+  <nav class="portal-links" aria-label="UCHUの主要コンテンツ">
+    <a href="{{ base }}/nyusatsu/">入札・公募 <span aria-hidden="true">→</span></a>
+    {% if kigyo.total %}<a href="{{ base }}/kigyo/">企業データベース <span aria-hidden="true">→</span></a>{% endif %}
+    {% if guides %}<a href="{{ base }}/guide/">参入ガイド <span aria-hidden="true">→</span></a>{% endif %}
+    <a href="{{ base }}/launches/">打ち上げ予定 <span aria-hidden="true">→</span></a>
+  </nav>
+</section>
+
+
 <section class="block">
   {{ m.sec_head('TENDERS', '受付中の宇宙関連の公募', base ~ '/nyusatsu/', '入札・公募をすべて見る（' ~ proc.total ~ '件）') }}
   {% if proc.open %}
@@ -112,16 +111,6 @@
   <p class="block-lead">「うちの技術は宇宙で使えるのか」「何から始めればいいのか」に、公式の資料で確かめて答える手引きです。</p>
   <div class="guide-grid">
   {% for g in guides[:6] %}{{ m.guide_card(g, loop.index) }}
-  {% endfor %}
-  </div>
-</section>
-{% endif %}
-
-{% if jnext %}
-<section class="block">
-  {{ m.sec_head('JAPAN', '次の日本の打ち上げ', base ~ '/launches/japan/', '日本の打ち上げ予定と実績') }}
-  <div class="grid grid-jp">
-  {% for p in jnext %}{{ m.jp_card(p, viewing, eager=loop.first) }}
   {% endfor %}
   </div>
 </section>
