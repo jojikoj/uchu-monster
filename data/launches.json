@@ -1,77 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-20T19:21:04+00:00",
+ "generated_at": "2026-12-21T00:24:55+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_20261118092530.jpeg",
-   "image_credit": "SpaceX",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/starship-flight-16"
-    }
-   ],
-   "last_updated": "2026-12-20T19:02:29Z",
-   "location": "SpaceX Starbase, TX, USA",
-   "mission": "Starlink Group 31-3 (Starship Flight 16)",
-   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
-   "mission_type": "Communications",
-   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "net": "2026-12-20T21:01:29Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Orbital Launch Pad 2",
-   "pad_lat": "25.99677",
-   "pad_lon": "-97.15799",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Starship V3",
-   "rocket_family": "Starship",
-   "status": "Go",
-   "status_name": "Go for Launch",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI"
-    },
-    {
-     "source": "x.com",
-     "title": "Starship Flight 16",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2MELkbklKBlopK"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Watch Live: SpaceX Starship launch plus double catch planned",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=kzja17_1Lmc"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch & Booster Catch Attempt",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8"
-    },
-    {
-     "source": "youtube.com",
-     "title": "[4K] Watch Starship Flight 16 Launch and Booster Catch(?)",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4"
-    }
-   ],
-   "window_end": "2026-12-20T22:15:00Z",
-   "window_start": "2026-12-20T21:00:00Z"
-  },
   {
    "country": "CHN",
    "fail_reason": "",
@@ -81,7 +11,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-17T18:46:28Z",
+   "last_updated": "2026-12-21T00:23:16Z",
    "location": "Wenchang Space Launch Site, People's Republic of China",
    "mission": "SatNet LEO Group TBD?",
    "mission_description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
@@ -100,7 +30,14 @@
    "status": "Go",
    "status_name": "Go for Launch",
    "upcoming": true,
-   "vid_urls": [],
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "(NO COMMENTARY) Watch Long March 8A Launch SatNet LEO Group 32 from Wenchang, LIVE!!",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=uTAbVj1D3vQ"
+    }
+   ],
    "window_end": "2026-12-21T01:00:00Z",
    "window_start": "2026-12-21T00:35:00Z"
   },
@@ -135,6 +72,76 @@
    "vid_urls": [],
    "window_end": "2026-12-21T18:50:00Z",
    "window_start": "2026-12-21T18:28:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_20261118092530.jpeg",
+   "image_credit": "SpaceX",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/starship-flight-16"
+    }
+   ],
+   "last_updated": "2026-12-20T22:10:21Z",
+   "location": "SpaceX Starbase, TX, USA",
+   "mission": "Starlink Group 31-3 (Starship Flight 16)",
+   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
+   "mission_type": "Communications",
+   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "net": "2026-12-21T21:00:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Orbital Launch Pad 2",
+   "pad_lat": "25.99677",
+   "pad_lon": "-97.15799",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Starship V3",
+   "rocket_family": "Starship",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": true,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SCRUBBED - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - December 20, 2026",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI"
+    },
+    {
+     "source": "x.com",
+     "title": "Starship Flight 16",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2MELkbklKBlopK"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Starship Flight 16 launch scrubbed (Dec. 20, 2026)",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=kzja17_1Lmc"
+    },
+    {
+     "source": "youtube.com",
+     "title": "[SCRUB] SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch & Booster Catch Attempt",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8"
+    },
+    {
+     "source": "youtube.com",
+     "title": "[SCRUBBED] Watch Starship Flight 16 Launch and Booster Catch(?)",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=4JHyMzjx-o4"
+    }
+   ],
+   "window_end": "2026-12-21T22:15:00Z",
+   "window_start": "2026-12-21T21:00:00Z"
   },
   {
    "country": "GUF",
@@ -287,7 +294,7 @@
      "url": "https://www.spacex.com/launches/sl-15-21"
     }
    ],
-   "last_updated": "2026-12-20T16:57:20Z",
+   "last_updated": "2026-12-20T20:02:13Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-21",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
