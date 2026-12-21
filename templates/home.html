@@ -74,10 +74,10 @@
   {{ m.sec_head('TENDERS', '受付中の宇宙関連の公募', base ~ '/nyusatsu/', '入札・公募をすべて見る（' ~ proc.total ~ '件）') }}
   {% if proc.open %}
   <p class="block-lead">締切が分かっていて、いま受け付けている JAXA などの公募です。</p>
-  {{ m.proc_rows(proc.open[:6], show_deadline=True) }}
+  <div class="grid grid-4">{% for r in proc.open[:4] %}{{ m.proc_card(r) }}{% endfor %}</div>
   {% else %}
   <p class="block-lead">いま締切が分かっていて受付中の JAXA の公募はありません。掲載から30日以内で、締切を公告で確かめる必要がある案件は{{ proc.check | length }}件あります（新しい順）。</p>
-  {{ m.proc_rows(proc.check[:5]) }}
+  <div class="grid grid-4">{% for r in proc.check[:4] %}{{ m.proc_card(r) }}{% endfor %}</div>
   {% endif %}
 </section>
 
@@ -104,19 +104,16 @@
 </section>
 {% endif %}
 
-{% if jnext %}
 <section class="block">
-  {{ m.sec_head('JAPAN', '次の日本の打ち上げ', base ~ '/launches/japan/', '日本の打ち上げ予定と実績') }}
-  <div class="grid grid-jp">
+  {{ m.sec_head('LAUNCHES', '次の日本の打ち上げ・今週の世界の打ち上げ（日本時間）', base ~ '/launches/', '打ち上げ予定をすべて見る') }}
+  {% if jnext or this_week %}
+  <div class="grid grid-4">
   {% for p in jnext %}{{ m.jp_card(p, viewing, eager=loop.first) }}
+  {% endfor %}{% for x in this_week %}{{ m.launch_card(x) }}
   {% endfor %}
   </div>
-</section>
-{% endif %}
-
-<section class="block">
-  {{ m.sec_head('LAUNCHES', '今週の世界の打ち上げ（日本時間）', base ~ '/launches/', '世界の打ち上げ予定をすべて見る') }}
-  {% if this_week %}{{ m.launch_grid(this_week) }}{% else %}<p class="block-lead">7日以内に日時が決まっている打ち上げはありません。</p>{% endif %}
+  {% else %}<p class="block-lead">7日以内に日時が決まっている打ち上げはありません。</p>{% endif %}
+  <p class="block-lead"><a href="{{ base }}/launches/japan/">日本の打ち上げ予定と実績 →</a></p>
 </section>
 
 <section class="block">

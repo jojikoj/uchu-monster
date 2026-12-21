@@ -428,6 +428,9 @@ a.portal-banner:focus-visible { outline:3px solid #fff; outline-offset:-6px; }
 
 /* 日本の号機カード（大きめ） */
 .grid-jp { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.grid-4 > .proc-item { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fff; }
+@media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .jp-card .card-body { padding: 20px 22px 22px; gap: 11px; }
 .jp-card .card-title { font-size: 1.28rem; }
 .jp-card .launch-net { padding: 11px 14px; }
@@ -691,7 +694,7 @@ main > section.block:nth-of-type(even) { background: var(--surface-2); border-bl
   .today-next-meta { white-space: normal; word-break: break-word; }
   .today-stat-n { font-size: 1.1rem; }
   .sec-en { font-size: 1.6rem; }
-  .grid-launches, .grid-jp { grid-template-columns: minmax(0, 1fr); }
+  .grid-launches, .grid-jp, .grid-4 { grid-template-columns: minmax(0, 1fr); }
   .facts > div { grid-template-columns: 6em 1fr; gap: 8px; }
   .def > div { grid-template-columns: 1fr; gap: 2px; }
   .summary { padding: 18px 18px; }
