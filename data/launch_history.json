@@ -5925,9 +5925,15 @@
     "precision": "Minute",
     "seen": "2026-12-21T02:12:10+00:00",
     "status": "In Flight"
+   },
+   {
+    "net": "2026-12-21T00:46:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-21T07:11:13+00:00",
+    "status": "Success"
    }
   ],
-  "name": "Long March 8A | SatNet LEO Group TBD?"
+  "name": "Long March 8A | SatNet LEO Group 32"
  },
  "b78857c4-3b8d-4462-929e-bc76f39c0e6d": {
   "changes": [

@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-21T02:12:10+00:00",
+ "generated_at": "2026-12-21T07:11:13+00:00",
  "items": [
   {
    "country": "CHN",
@@ -11,12 +11,12 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-21T01:00:36Z",
+   "last_updated": "2026-12-21T02:29:28Z",
    "location": "Wenchang Space Launch Site, People's Republic of China",
-   "mission": "SatNet LEO Group TBD?",
+   "mission": "SatNet LEO Group 32",
    "mission_description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
    "mission_type": "Communications",
-   "name": "Long March 8A | SatNet LEO Group TBD?",
+   "name": "Long March 8A | SatNet LEO Group 32",
    "net": "2026-12-21T00:46:00Z",
    "net_precision": "Minute",
    "orbit": "Low Earth Orbit",
@@ -27,8 +27,8 @@
    "provider_country": "CHN",
    "rocket": "Long March 8A",
    "rocket_family": "Long March",
-   "status": "In Flight",
-   "status_name": "Launch in Flight",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": true,
    "vid_urls": [
     {
@@ -3356,12 +3356,12 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-21T01:00:36Z",
+   "last_updated": "2026-12-21T02:29:28Z",
    "location": "Wenchang Space Launch Site, People's Republic of China",
-   "mission": "SatNet LEO Group TBD?",
+   "mission": "SatNet LEO Group 32",
    "mission_description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
    "mission_type": "Communications",
-   "name": "Long March 8A | SatNet LEO Group TBD?",
+   "name": "Long March 8A | SatNet LEO Group 32",
    "net": "2026-12-21T00:46:00Z",
    "net_precision": "Minute",
    "orbit": "Low Earth Orbit",
@@ -3372,8 +3372,8 @@
    "provider_country": "CHN",
    "rocket": "Long March 8A",
    "rocket_family": "Long March",
-   "status": "In Flight",
-   "status_name": "Launch in Flight",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": false,
    "vid_urls": [
     {
