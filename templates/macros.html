@@ -39,11 +39,10 @@
 <article class="card launch-card{% if x.is_japan %} is-jp{% endif %}">
   {{ launch_photo(x.img, x.img_credit, x.rocket_name) }}
   <div class="card-body">
-    <div class="card-meta">{{ status(x.status_label, x.status_class) }}{% if x.is_japan %}<span class="pill">日本</span>{% endif %}</div>
+    {% if x.is_japan %}<div class="card-meta"><span class="pill">日本</span></div>{% endif %}
     <h3 class="card-title">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</h3>
     <div class="launch-net">
       <span class="net-abs">{{ x.when }}</span>
-      {% if x.upcoming and x.dated and not x.time_tbd and x.dt and x.status_class not in ('success', 'failure') %}<span class="net-countdown" data-start="{{ x.dt.isoformat() }}" data-fmt="short"></span>{% endif %}
     </div>
     <dl class="launch-specs">
       <dt>搭載物</dt><dd>{{ x.mission_ja }}{% if x.mission_type_ja and '未定' not in x.mission_ja and '未発表' not in x.mission_ja %} <span class="dim">（{{ x.mission_type_ja }}）</span>{% endif %}</dd>

@@ -416,6 +416,11 @@ a.portal-banner:focus-visible { outline:3px solid #fff; outline-offset:-6px; }
 .launch-specs { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin: 4px 0 0; font-size: .85rem; line-height: 1.65; }
 .launch-specs dt { color: var(--text-3); font-weight: 550; white-space: nowrap; }
 .launch-specs dd { margin: 0; color: var(--text); min-width: 0; }
+.launch-card .card-body { gap: 4px; padding-top: 12px; padding-bottom: 12px; }
+.launch-card .card-title { margin: 0; line-height: 1.35; }
+.launch-card .launch-net { padding: 0; margin: 0; background: none; border: 0; }
+.launch-card .launch-specs { gap: 1px 12px; line-height: 1.45; margin: 2px 0 0; }
+.launch-card .card-live { margin: 4px 0 0; }
 .launch-specs .dim { color: var(--text-3); }
 .card-live { margin: 0; font-size: .82rem; color: var(--text-3); }
 .card-live a { color: var(--accent); font-weight: 650; }
