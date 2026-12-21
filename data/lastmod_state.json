@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2026-12-21",
-  "hash": "0b79136bd493dc92c8827054fdf68aac4c417ca1"
+  "hash": "6da16099338bc5de881cf972ff83f51cd7b08e64"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-18",
@@ -137,6 +137,6 @@
  },
  "https://uchu.monster/nyusatsu/": {
   "date": "2026-12-21",
-  "hash": "2ee346a94e4bc5ae075ad09481cb69d0e584dab7"
+  "hash": "1314e7d7efa1f1b52822a71b35c88154f17d16e9"
  }
 }
