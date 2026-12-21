@@ -4762,13 +4762,13 @@
     "url": "https://rocketlabcorp.com/missions/launches/loxsat/"
    }
   ],
-  "last_updated": "2026-12-19T22:32:18Z",
+  "last_updated": "2026-12-21T01:24:36Z",
   "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
   "mission": "LOX'd & Loaded (LOXSAT 1)",
   "mission_description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
   "mission_type": "Technology",
   "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
-  "net": "2026-12-22T01:45:00Z",
+  "net": "2026-12-23T01:45:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Unknown Pad",
@@ -4782,8 +4782,8 @@
   "status_name": "Go for Launch",
   "upcoming": true,
   "vid_urls": [],
-  "window_end": "2026-12-22T01:45:00Z",
-  "window_start": "2026-12-22T01:45:00Z"
+  "window_end": "2026-12-23T01:45:00Z",
+  "window_start": "2026-12-23T01:45:00Z"
  },
  "5aa3575e-f3ff-48ec-969f-e7e4c669f866": {
   "country": "NZL",
@@ -9805,14 +9805,14 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-21T00:23:16Z",
+  "last_updated": "2026-12-21T01:00:36Z",
   "location": "Wenchang Space Launch Site, People's Republic of China",
   "mission": "SatNet LEO Group TBD?",
   "mission_description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
   "mission_type": "Communications",
   "name": "Long March 8A | SatNet LEO Group TBD?",
-  "net": "2026-12-21T00:40:00Z",
-  "net_precision": "Hour",
+  "net": "2026-12-21T00:46:00Z",
+  "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Commercial LC-1",
   "pad_lat": "19.597275",
@@ -9821,13 +9821,13 @@
   "provider_country": "CHN",
   "rocket": "Long March 8A",
   "rocket_family": "Long March",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": true,
+  "status": "In Flight",
+  "status_name": "Launch in Flight",
+  "upcoming": false,
   "vid_urls": [
    {
     "source": "youtube.com",
-    "title": "(NO COMMENTARY) Watch Long March 8A Launch SatNet LEO Group 32 from Wenchang, LIVE!!",
+    "title": "LIVE: Long March 8A Launches SatNet LEO Group 32 from Wenchang!! (Ambient Audio)",
     "type": "Unofficial Webcast",
     "url": "https://www.youtube.com/watch?v=uTAbVj1D3vQ"
    }
