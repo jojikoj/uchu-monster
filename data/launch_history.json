@@ -1268,6 +1268,12 @@
     "precision": "Minute",
     "seen": "2026-12-21T21:05:22+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-22T19:21:39+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Ariane 62 | Metop-SG B1"
@@ -3995,6 +4001,17 @@
   ],
   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)"
  },
+ "82949491-5117-4e7c-8d48-10304d2868ca": {
+  "changes": [
+   {
+    "net": "2026-12-22T21:00:00Z",
+    "precision": "Day",
+    "seen": "2026-12-22T19:21:39+00:00",
+    "status": "Go"
+   }
+  ],
+  "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)"
+ },
  "846775f9-6a84-4a63-9077-660feffa4dab": {
   "changes": [
    {
@@ -4351,6 +4368,12 @@
     "precision": "Second",
     "seen": "2026-12-21T21:05:22+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2026-12-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-22T19:21:39+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Vega-C | IRIDE 1"
