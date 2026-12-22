@@ -1414,6 +1414,12 @@
     "precision": "Quarter 1",
     "seen": "2026-12-07T22:54:44+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-02-27T06:50:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-22T02:41:23+00:00",
+    "status": "Go"
    }
   ],
   "name": "H3-22 | JSDF SDA satellite"
@@ -3973,6 +3979,12 @@
     "precision": "Second",
     "seen": "2026-12-21T21:05:22+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-21T21:13:57Z",
+    "precision": "Second",
+    "seen": "2026-12-22T02:41:23+00:00",
+    "status": "In Flight"
    }
   ],
   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)"
@@ -5503,6 +5515,12 @@
     "net": "2027-06-30T00:00:00Z",
     "precision": "Year Half 1",
     "seen": "2026-11-27T21:35:00.774830+00:00",
+    "status": "TBD"
+   },
+   {
+    "net": "2027-09-30T00:00:00Z",
+    "precision": "Quarter 3",
+    "seen": "2026-12-22T02:41:23+00:00",
     "status": "TBD"
    }
   ],
