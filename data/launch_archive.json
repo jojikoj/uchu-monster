@@ -1501,7 +1501,7 @@
     "url": "https://www.spacex.com/launches/crew13"
    }
   ],
-  "last_updated": "2026-12-22T14:46:46Z",
+  "last_updated": "2026-12-23T14:50:39Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Crew-13",
   "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -2397,13 +2397,13 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-17T19:07:02Z",
+  "last_updated": "2026-12-23T14:29:54Z",
   "location": "Wenchang Space Launch Site, People's Republic of China",
   "mission": "SatNet LEO Group TBD?",
   "mission_description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
   "mission_type": "Communications",
   "name": "Long March 12 | SatNet LEO Group TBD?",
-  "net": "2026-12-28T20:00:00Z",
+  "net": "2027-01-16T14:00:00Z",
   "net_precision": "Hour",
   "orbit": "Low Earth Orbit",
   "pad": "Commercial LC-2",
@@ -2417,8 +2417,8 @@
   "status_name": "To Be Confirmed",
   "upcoming": true,
   "vid_urls": [],
-  "window_end": "2026-12-28T23:00:00Z",
-  "window_start": "2026-12-28T20:00:00Z"
+  "window_end": "2027-01-16T18:00:00Z",
+  "window_start": "2027-01-16T14:00:00Z"
  },
  "2bedbf8c-8df2-4e24-8397-8c2a08fab581": {
   "country": "CHN",
@@ -3118,14 +3118,14 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-22T15:42:26Z",
+  "last_updated": "2026-12-23T18:40:32Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-  "net": "2026-12-23T20:02:00Z",
-  "net_precision": "Minute",
+  "net": "2026-12-23T22:49:25Z",
+  "net_precision": "Second",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
   "pad_lat": "34.632",
@@ -3145,10 +3145,22 @@
     "url": "https://www.youtube.com/watch?v=z9uME3O2xHk"
    },
    {
+    "source": "youtube.com",
+    "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
+    "type": "Unofficial Webcast",
+    "url": "https://www.youtube.com/watch?v=tPTZZkW_K4Y"
+   },
+   {
     "source": "x.com",
     "title": "Starlink Mission",
     "type": "Official Webcast",
     "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP"
+   },
+   {
+    "source": "youtube.com",
+    "title": "SpaceX Starlink Group 15-21",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=Rz3I3dsrDwM"
    }
   ],
   "window_end": "2026-12-24T00:02:00Z",
@@ -6645,7 +6657,7 @@
     "url": "https://www.spacex.com/launches/starship-flight-16"
    }
   ],
-  "last_updated": "2026-12-22T19:51:54Z",
+  "last_updated": "2026-12-23T14:50:41Z",
   "location": "SpaceX Starbase, TX, USA",
   "mission": "Starlink Group 31-3 (Starship Flight 16)",
   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
@@ -6708,14 +6720,14 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-22T16:20:59Z",
+  "last_updated": "2026-12-23T14:23:28Z",
   "location": "Plesetsk Cosmodrome, Russian Federation",
   "mission": "Kosmos (EKS 7/Tundra 7?)",
   "mission_description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
   "mission_type": "Government/Top Secret",
   "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-  "net": "2026-12-22T21:00:00Z",
-  "net_precision": "Day",
+  "net": "2026-12-31T00:00:00Z",
+  "net_precision": "Month",
   "orbit": "Elliptical Orbit",
   "pad": "Unknown Pad",
   "pad_lat": "62.925556",
@@ -6724,12 +6736,12 @@
   "provider_country": "RUS",
   "rocket": "Soyuz 2.1b Fregat",
   "rocket_family": "Soyuz",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": false,
+  "status": "TBD",
+  "status_name": "To Be Determined",
+  "upcoming": true,
   "vid_urls": [],
-  "window_end": "2026-12-23T09:00:00Z",
-  "window_start": "2026-12-22T21:00:00Z"
+  "window_end": "2026-12-31T00:00:00Z",
+  "window_start": "2026-12-31T00:00:00Z"
  },
  "846775f9-6a84-4a63-9077-660feffa4dab": {
   "country": "GUF",
@@ -7156,7 +7168,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-22T14:46:48Z",
+  "last_updated": "2026-12-23T14:50:41Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-36 (97P)",
   "mission_description": "Progress resupply mission to the International Space Station.",
@@ -7355,14 +7367,14 @@
   "image_license": "ESA Standard Licence",
   "image_license_url": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website",
   "info_urls": [],
-  "last_updated": "2026-12-22T15:45:10Z",
+  "last_updated": "2026-12-23T15:41:27Z",
   "location": "Guiana Space Centre, French Guiana",
   "mission": "IRIDE 1",
   "mission_description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
   "mission_type": "Earth Science",
   "name": "Vega-C | IRIDE 1",
-  "net": "2026-12-31T00:00:00Z",
-  "net_precision": "Month",
+  "net": "2026-12-28T09:44:25Z",
+  "net_precision": "Second",
   "orbit": "Low Earth Orbit",
   "pad": "Ariane Launch Area 1 (ELV)",
   "pad_lat": "5.236",
@@ -7371,12 +7383,19 @@
   "provider_country": "ITA",
   "rocket": "Vega-C",
   "rocket_family": "Vega",
-  "status": "TBD",
-  "status_name": "To Be Determined",
+  "status": "Go",
+  "status_name": "Go for Launch",
   "upcoming": true,
-  "vid_urls": [],
-  "window_end": "2026-12-31T00:00:00Z",
-  "window_start": "2026-12-31T00:00:00Z"
+  "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "IRIDE satellite launch on Vega-C (Official broadcast)",
+    "type": "Official Webcast",
+    "url": "https://www.youtube.com/watch?v=Y4-I-_FLO8w"
+   }
+  ],
+  "window_end": "2026-12-28T09:44:25Z",
+  "window_start": "2026-12-28T09:44:25Z"
  },
  "91b13c6c-4525-496d-997b-3521bb6a4cd8": {
   "country": "GBR",
@@ -8828,6 +8847,38 @@
   "vid_urls": [],
   "window_end": "2026-12-03T03:22:00Z",
   "window_start": "2026-12-03T03:22:00Z"
+ },
+ "a831a433-f60c-4229-864c-b1b0429b1890": {
+  "country": "USA",
+  "fail_reason": "",
+  "id": "a831a433-f60c-4229-864c-b1b0429b1890",
+  "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+  "image_credit": "SpaceX",
+  "image_license": "CC BY-NC 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "info_urls": [],
+  "last_updated": "2026-09-30T06:42:53Z",
+  "location": "Vandenberg SFB, CA, USA",
+  "mission": "Transporter 21 (Dedicated SSO Rideshare)",
+  "mission_description": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
+  "mission_type": "Dedicated Rideshare",
+  "name": "Falcon 9 Block 5 | Transporter 21 (Dedicated SSO Rideshare)",
+  "net": "2027-10-31T00:00:00Z",
+  "net_precision": "Month",
+  "orbit": "Sun-Synchronous Orbit",
+  "pad": "Space Launch Complex 4E",
+  "pad_lat": "34.632",
+  "pad_lon": "-120.611",
+  "provider": "SpaceX",
+  "provider_country": "USA",
+  "rocket": "Falcon 9 Block 5",
+  "rocket_family": "Falcon",
+  "status": "TBD",
+  "status_name": "To Be Determined",
+  "upcoming": true,
+  "vid_urls": [],
+  "window_end": "2027-10-31T00:00:00Z",
+  "window_start": "2027-10-31T00:00:00Z"
  },
  "a89636b5-20f0-491a-88a4-0ff26880ae77": {
   "country": "CHN",
@@ -10912,7 +10963,7 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-22T14:46:48Z",
+  "last_updated": "2026-12-23T14:50:41Z",
   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
   "mission": "Shenzhou 24",
   "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -11695,7 +11746,7 @@
     "url": "https://www.spacex.com/launches/ng25"
    }
   ],
-  "last_updated": "2026-12-22T14:46:48Z",
+  "last_updated": "2026-12-23T14:50:41Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
   "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -11758,7 +11809,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-22T14:46:47Z",
+  "last_updated": "2026-12-23T14:50:40Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-35 (96P)",
   "mission_description": "Progress resupply mission to the International Space Station.",

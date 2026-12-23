@@ -1387,6 +1387,12 @@
     "precision": "Hour",
     "seen": "2026-12-18T00:37:20+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2027-01-16T14:00:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-23T19:00:35+00:00",
+    "status": "TBC"
    }
   ],
   "name": "Long March 12 | SatNet LEO Group TBD?"
@@ -1824,6 +1830,12 @@
     "net": "2026-12-23T20:02:00Z",
     "precision": "Minute",
     "seen": "2026-12-20T19:21:04+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-23T22:49:25Z",
+    "precision": "Second",
+    "seen": "2026-12-23T19:00:35+00:00",
     "status": "Go"
    }
   ],
@@ -4032,6 +4044,12 @@
     "precision": "Day",
     "seen": "2026-12-22T19:21:39+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-23T19:00:35+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)"
@@ -4398,6 +4416,12 @@
     "precision": "Month",
     "seen": "2026-12-22T19:21:39+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-28T09:44:25Z",
+    "precision": "Second",
+    "seen": "2026-12-23T19:00:35+00:00",
+    "status": "Go"
    }
   ],
   "name": "Vega-C | IRIDE 1"
@@ -5390,6 +5414,17 @@
    }
   ],
   "name": "Soyuz 2.1b | 16 x Rassvet-3"
+ },
+ "a831a433-f60c-4229-864c-b1b0429b1890": {
+  "changes": [
+   {
+    "net": "2027-10-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-23T19:00:35+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | Transporter 21 (Dedicated SSO Rideshare)"
  },
  "a89636b5-20f0-491a-88a4-0ff26880ae77": {
   "changes": [
