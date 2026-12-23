@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-23T01:25:29+00:00",
+ "generated_at": "2026-12-23T10:05:19+00:00",
  "items": [
   {
    "country": "RUS",
@@ -50,13 +50,13 @@
      "url": "https://rocketlabcorp.com/missions/launches/loxsat/"
     }
    ],
-   "last_updated": "2026-12-22T21:04:50Z",
+   "last_updated": "2026-12-23T06:46:06Z",
    "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "mission": "LOX'd & Loaded (LOXSAT 1)",
    "mission_description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
    "mission_type": "Technology",
    "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
-   "net": "2026-12-23T04:45:00Z",
+   "net": "2026-12-23T05:16:00Z",
    "net_precision": "Minute",
    "orbit": "Low Earth Orbit",
    "pad": "Rocket Lab Launch Complex 1B",
@@ -66,8 +66,8 @@
    "provider_country": "USA",
    "rocket": "Electron",
    "rocket_family": "",
-   "status": "Go",
-   "status_name": "Go for Launch",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": true,
    "vid_urls": [
     {
@@ -77,8 +77,8 @@
      "url": "https://www.youtube.com/watch?v=XXhtGLsOodw"
     }
    ],
-   "window_end": "2026-12-23T04:45:00Z",
-   "window_start": "2026-12-23T04:45:00Z"
+   "window_end": "2026-12-23T05:16:00Z",
+   "window_start": "2026-12-23T05:16:00Z"
   },
   {
    "country": "USA",
@@ -3308,6 +3308,52 @@
    "vid_urls": [],
    "window_end": "2027-10-31T00:00:00Z",
    "window_start": "2027-10-31T00:00:00Z"
+  },
+  {
+   "country": "NZL",
+   "fail_reason": "",
+   "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/electron_image_20190705175640.jpeg",
+   "image_credit": "",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [
+    {
+     "source": "rocketlabcorp.com",
+     "title": "LOX'd & Loaded",
+     "type": "Official Page",
+     "url": "https://rocketlabcorp.com/missions/launches/loxsat/"
+    }
+   ],
+   "last_updated": "2026-12-23T06:46:06Z",
+   "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mission": "LOX'd & Loaded (LOXSAT 1)",
+   "mission_description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
+   "mission_type": "Technology",
+   "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
+   "net": "2026-12-23T05:16:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Rocket Lab Launch Complex 1B",
+   "pad_lat": "-39.262833",
+   "pad_lon": "177.864469",
+   "provider": "Rocket Lab",
+   "provider_country": "USA",
+   "rocket": "Electron",
+   "rocket_family": "",
+   "status": "Success",
+   "status_name": "Launch Successful",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "Rocket Lab Launch - LOX'd and Loaded",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=XXhtGLsOodw"
+    }
+   ],
+   "window_end": "2026-12-23T05:16:00Z",
+   "window_start": "2026-12-23T05:16:00Z"
   },
   {
    "country": "RUS",
@@ -8016,64 +8062,6 @@
    ],
    "window_end": "2026-08-27T22:40:00Z",
    "window_start": "2026-08-27T20:10:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "95653d52-bb77-4860-a815-dd7141778d17",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-15-22"
-    }
-   ],
-   "last_updated": "2026-09-13T02:36:36Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 15-22",
-   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-22",
-   "net": "2026-08-26T09:35:11Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Starlink Group 15-22",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=ZUSimYVey_c"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket launches 27 Starlink satellites from Vandenberg, California",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=ww3y8y5RLwU"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/1AKEmvvQLayKL"
-    }
-   ],
-   "window_end": "2026-08-26T13:27:00Z",
-   "window_start": "2026-08-26T09:27:00Z"
   }
  ]
 }
