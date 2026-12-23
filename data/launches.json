@@ -1,77 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-22T19:21:39+00:00",
+ "generated_at": "2026-12-23T01:25:29+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_20261118092530.jpeg",
-   "image_credit": "SpaceX",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/starship-flight-16"
-    }
-   ],
-   "last_updated": "2026-12-22T14:46:48Z",
-   "location": "SpaceX Starbase, TX, USA",
-   "mission": "Starlink Group 31-3 (Starship Flight 16)",
-   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
-   "mission_type": "Communications",
-   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "net": "2026-12-21T21:13:57Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Orbital Launch Pad 2",
-   "pad_lat": "25.99677",
-   "pad_lon": "-97.15799",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Starship V3",
-   "rocket_family": "Starship",
-   "status": "In Flight",
-   "status_name": "Launch in Flight",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - December 21, 2026",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=sZ1Q-9AcoAs"
-    },
-    {
-     "source": "x.com",
-     "title": "Starship Flight 16",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Watch Live: SpaceX Starship launch plus double catch planned",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=7A95TdC6PCg"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch & Booster Catch Attempt 2",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=Mx-Z-yyhORk"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Watch Starship Flight 16 Launch and Booster Catch(?)",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=fMIxeBzASrA"
-    }
-   ],
-   "window_end": "2026-12-21T22:15:00Z",
-   "window_start": "2026-12-21T21:00:00Z"
-  },
   {
    "country": "RUS",
    "fail_reason": "",
@@ -120,18 +50,18 @@
      "url": "https://rocketlabcorp.com/missions/launches/loxsat/"
     }
    ],
-   "last_updated": "2026-12-21T01:24:36Z",
+   "last_updated": "2026-12-22T21:04:50Z",
    "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "mission": "LOX'd & Loaded (LOXSAT 1)",
    "mission_description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
    "mission_type": "Technology",
    "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
-   "net": "2026-12-23T01:45:00Z",
+   "net": "2026-12-23T04:45:00Z",
    "net_precision": "Minute",
    "orbit": "Low Earth Orbit",
-   "pad": "Unknown Pad",
-   "pad_lat": "-39.260881",
-   "pad_lon": "177.865826",
+   "pad": "Rocket Lab Launch Complex 1B",
+   "pad_lat": "-39.262833",
+   "pad_lon": "177.864469",
    "provider": "Rocket Lab",
    "provider_country": "USA",
    "rocket": "Electron",
@@ -139,9 +69,16 @@
    "status": "Go",
    "status_name": "Go for Launch",
    "upcoming": true,
-   "vid_urls": [],
-   "window_end": "2026-12-23T01:45:00Z",
-   "window_start": "2026-12-23T01:45:00Z"
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "Rocket Lab Launch - LOX'd and Loaded",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=XXhtGLsOodw"
+    }
+   ],
+   "window_end": "2026-12-23T04:45:00Z",
+   "window_start": "2026-12-23T04:45:00Z"
   },
   {
    "country": "USA",
@@ -462,70 +399,6 @@
   {
    "country": "GUF",
    "fail_reason": "",
-   "id": "22e117bf-041c-49d5-9d09-7b180036e143",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_20240711132056.jpeg",
-   "image_credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin",
-   "image_license": "ESA Standard Licence",
-   "image_license_url": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website",
-   "info_urls": [
-    {
-     "source": "arianespace.com",
-     "title": "Flight VA272 - Metop-SGB1",
-     "type": "Official Page",
-     "url": "https://www.arianespace.com/folders/flight-va272-metop-sgb1/"
-    },
-    {
-     "source": "",
-     "title": "and EUMETSAT announce the signature of a launch contract for the first Metop-SG satellites",
-     "type": "",
-     "url": "https://www.arianespace.com/press-release/arianespace-and-eumetsat-announce-signature-of-a-launch-contract-for-the-first-metop-sg-satellites/"
-    }
-   ],
-   "last_updated": "2026-12-22T15:43:49Z",
-   "location": "Guiana Space Centre, French Guiana",
-   "mission": "Metop-SG B1",
-   "mission_description": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "mission_type": "Earth Science",
-   "name": "Ariane 62 | Metop-SG B1",
-   "net": "2026-12-31T00:00:00Z",
-   "net_precision": "Month",
-   "orbit": "Sun-Synchronous Orbit",
-   "pad": "Ariane Launch Area 4",
-   "pad_lat": "5.256319",
-   "pad_lon": "-52.786838",
-   "provider": "Arianespace",
-   "provider_country": "FRA",
-   "rocket": "Ariane 62",
-   "rocket_family": "Ariane",
-   "status": "TBD",
-   "status_name": "To Be Determined",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "Postponed | Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
-     "type": "Official Webcast",
-     "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ"
-    },
-    {
-     "source": "youtube.com",
-     "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
-     "type": "Official Webcast",
-     "url": "https://www.youtube.com/watch?v=KctsOOi_jis"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Report | Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
-     "type": "Official Webcast",
-     "url": "https://www.youtube.com/watch?v=PK3ktub36WM"
-    }
-   ],
-   "window_end": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z"
-  },
-  {
-   "country": "GUF",
-   "fail_reason": "",
    "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/vega-c_image_20220713154437.jpg",
    "image_credit": "ESA/CNES/Arianespace/Optique vidéo du CSG–S. Martin",
@@ -746,6 +619,70 @@
    "vid_urls": [],
    "window_end": "2027-01-29T00:00:00Z",
    "window_start": "2027-01-29T00:00:00Z"
+  },
+  {
+   "country": "GUF",
+   "fail_reason": "",
+   "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_20240711132056.jpeg",
+   "image_credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin",
+   "image_license": "ESA Standard Licence",
+   "image_license_url": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website",
+   "info_urls": [
+    {
+     "source": "arianespace.com",
+     "title": "Flight VA272 - Metop-SGB1",
+     "type": "Official Page",
+     "url": "https://www.arianespace.com/folders/flight-va272-metop-sgb1/"
+    },
+    {
+     "source": "",
+     "title": "and EUMETSAT announce the signature of a launch contract for the first Metop-SG satellites",
+     "type": "",
+     "url": "https://www.arianespace.com/press-release/arianespace-and-eumetsat-announce-signature-of-a-launch-contract-for-the-first-metop-sg-satellites/"
+    }
+   ],
+   "last_updated": "2026-12-22T20:03:46Z",
+   "location": "Guiana Space Centre, French Guiana",
+   "mission": "Metop-SG B1",
+   "mission_description": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "mission_type": "Earth Science",
+   "name": "Ariane 62 | Metop-SG B1",
+   "net": "2027-01-31T00:00:00Z",
+   "net_precision": "Month",
+   "orbit": "Sun-Synchronous Orbit",
+   "pad": "Ariane Launch Area 4",
+   "pad_lat": "5.256319",
+   "pad_lon": "-52.786838",
+   "provider": "Arianespace",
+   "provider_country": "FRA",
+   "rocket": "Ariane 62",
+   "rocket_family": "Ariane",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "Postponed | Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ"
+    },
+    {
+     "source": "youtube.com",
+     "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=KctsOOi_jis"
+    },
+    {
+     "source": "youtube.com",
+     "title": "Report | Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=PK3ktub36WM"
+    }
+   ],
+   "window_end": "2027-01-31T00:00:00Z",
+   "window_start": "2027-01-31T00:00:00Z"
   },
   {
    "country": "USA",
@@ -3343,6 +3280,70 @@
   {
    "country": "USA",
    "fail_reason": "",
+   "id": "c07cac30-849b-4e24-91e2-c064e6db456e",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [],
+   "last_updated": "2025-09-19T14:14:28Z",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "mission": "Arabsat 7A",
+   "mission_description": "Geostationary communications satellite",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Arabsat 7A",
+   "net": "2027-10-31T00:00:00Z",
+   "net_precision": "Month",
+   "orbit": "Geostationary Transfer Orbit",
+   "pad": "Unknown Pad",
+   "pad_lat": "28.458",
+   "pad_lon": "-80.528",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2027-10-31T00:00:00Z",
+   "window_start": "2027-10-31T00:00:00Z"
+  },
+  {
+   "country": "RUS",
+   "fail_reason": "",
+   "id": "82949491-5117-4e7c-8d48-10304d2868ca",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/soyuz_2.1b_image_20230802085331.jpg",
+   "image_credit": "Roscosmos",
+   "image_license": "Roscosmos Image Use Policy",
+   "image_license_url": "https://www.roscosmos.ru/22650/",
+   "info_urls": [],
+   "last_updated": "2026-12-22T16:20:59Z",
+   "location": "Plesetsk Cosmodrome, Russian Federation",
+   "mission": "Kosmos (EKS 7/Tundra 7?)",
+   "mission_description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
+   "mission_type": "Government/Top Secret",
+   "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+   "net": "2026-12-22T21:00:00Z",
+   "net_precision": "Day",
+   "orbit": "Elliptical Orbit",
+   "pad": "Unknown Pad",
+   "pad_lat": "62.925556",
+   "pad_lon": "40.577778",
+   "provider": "Russian Space Forces",
+   "provider_country": "RUS",
+   "rocket": "Soyuz 2.1b Fregat",
+   "rocket_family": "Soyuz",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": false,
+   "vid_urls": [],
+   "window_end": "2026-12-23T09:00:00Z",
+   "window_start": "2026-12-22T21:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_20261118092530.jpeg",
    "image_credit": "SpaceX",
@@ -3356,7 +3357,7 @@
      "url": "https://www.spacex.com/launches/starship-flight-16"
     }
    ],
-   "last_updated": "2026-12-22T14:46:48Z",
+   "last_updated": "2026-12-22T19:51:54Z",
    "location": "SpaceX Starbase, TX, USA",
    "mission": "Starlink Group 31-3 (Starship Flight 16)",
    "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
@@ -3372,8 +3373,8 @@
    "provider_country": "USA",
    "rocket": "Starship V3",
    "rocket_family": "Starship",
-   "status": "In Flight",
-   "status_name": "Launch in Flight",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": false,
    "vid_urls": [
     {
@@ -5106,7 +5107,7 @@
      "url": "https://www.spacex.com/launches/starship-flight-15"
     }
    ],
-   "last_updated": "2026-11-22T05:34:51Z",
+   "last_updated": "2026-12-22T20:05:54Z",
    "location": "SpaceX Starbase, TX, USA",
    "mission": "Starlink Group 31-2 (Starship Flight 15)",
    "mission_description": "15th test flight of the two-stage Starship launch vehicle and 4th flight of Starship V3. Second Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-2) into stable Low Earth Orbit and first ever to attempt returning the Starship 2nd stage back to the launch site.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary te",
@@ -8073,70 +8074,6 @@
    ],
    "window_end": "2026-08-26T13:27:00Z",
    "window_start": "2026-08-26T09:27:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "ad501ebd-a357-4305-90c1-c46c6feb2ecf",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-10-49"
-    }
-   ],
-   "last_updated": "2026-09-13T02:23:34Z",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "mission": "Starlink Group 10-49",
-   "mission_description": "A batch of 29 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 10-49",
-   "net": "2026-08-25T09:33:38Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 40",
-   "pad_lat": "28.56194122",
-   "pad_lon": "-80.57735736",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Starlink Group 10-49",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=iXcAJQ5r0jI"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket launches from Cape Canaveral on Starlink mission",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=QMm5d54Xrbo"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Final Falcon 9 Starlink from Florida: SpaceX Launches Starlink 10-49",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=m5c9Gn5DH0o"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/1AKEmvmQBwgKL"
-    }
-   ],
-   "window_end": "2026-08-25T09:49:00Z",
-   "window_start": "2026-08-25T05:49:00Z"
   }
  ]
 }

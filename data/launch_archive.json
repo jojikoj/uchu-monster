@@ -907,7 +907,7 @@
     "url": "https://www.spacex.com/launches/starship-flight-15"
    }
   ],
-  "last_updated": "2026-11-22T05:34:51Z",
+  "last_updated": "2026-12-22T20:05:54Z",
   "location": "SpaceX Starbase, TX, USA",
   "mission": "Starlink Group 31-2 (Starship Flight 15)",
   "mission_description": "15th test flight of the two-stage Starship launch vehicle and 4th flight of Starship V3. Second Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-2) into stable Low Earth Orbit and first ever to attempt returning the Starship 2nd stage back to the launch site.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary te",
@@ -2152,13 +2152,13 @@
     "url": "https://www.arianespace.com/press-release/arianespace-and-eumetsat-announce-signature-of-a-launch-contract-for-the-first-metop-sg-satellites/"
    }
   ],
-  "last_updated": "2026-12-22T15:43:49Z",
+  "last_updated": "2026-12-22T20:03:46Z",
   "location": "Guiana Space Centre, French Guiana",
   "mission": "Metop-SG B1",
   "mission_description": "Second of EUMETSAT's second generation of Metop weather satellites.",
   "mission_type": "Earth Science",
   "name": "Ariane 62 | Metop-SG B1",
-  "net": "2026-12-31T00:00:00Z",
+  "net": "2027-01-31T00:00:00Z",
   "net_precision": "Month",
   "orbit": "Sun-Synchronous Orbit",
   "pad": "Ariane Launch Area 4",
@@ -2191,8 +2191,8 @@
     "url": "https://www.youtube.com/watch?v=PK3ktub36WM"
    }
   ],
-  "window_end": "2026-12-31T00:00:00Z",
-  "window_start": "2026-12-31T00:00:00Z"
+  "window_end": "2027-01-31T00:00:00Z",
+  "window_start": "2027-01-31T00:00:00Z"
  },
  "24675e3d-2458-48a3-8c70-5196e44d4dc3": {
   "country": "USA",
@@ -4762,18 +4762,18 @@
     "url": "https://rocketlabcorp.com/missions/launches/loxsat/"
    }
   ],
-  "last_updated": "2026-12-21T01:24:36Z",
+  "last_updated": "2026-12-22T21:04:50Z",
   "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
   "mission": "LOX'd & Loaded (LOXSAT 1)",
   "mission_description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
   "mission_type": "Technology",
   "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
-  "net": "2026-12-23T01:45:00Z",
+  "net": "2026-12-23T04:45:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
-  "pad": "Unknown Pad",
-  "pad_lat": "-39.260881",
-  "pad_lon": "177.865826",
+  "pad": "Rocket Lab Launch Complex 1B",
+  "pad_lat": "-39.262833",
+  "pad_lon": "177.864469",
   "provider": "Rocket Lab",
   "provider_country": "USA",
   "rocket": "Electron",
@@ -4781,9 +4781,16 @@
   "status": "Go",
   "status_name": "Go for Launch",
   "upcoming": true,
-  "vid_urls": [],
-  "window_end": "2026-12-23T01:45:00Z",
-  "window_start": "2026-12-23T01:45:00Z"
+  "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "Rocket Lab Launch - LOX'd and Loaded",
+    "type": "Official Webcast",
+    "url": "https://www.youtube.com/watch?v=XXhtGLsOodw"
+   }
+  ],
+  "window_end": "2026-12-23T04:45:00Z",
+  "window_start": "2026-12-23T04:45:00Z"
  },
  "5aa3575e-f3ff-48ec-969f-e7e4c669f866": {
   "country": "NZL",
@@ -6638,7 +6645,7 @@
     "url": "https://www.spacex.com/launches/starship-flight-16"
    }
   ],
-  "last_updated": "2026-12-22T14:46:48Z",
+  "last_updated": "2026-12-22T19:51:54Z",
   "location": "SpaceX Starbase, TX, USA",
   "mission": "Starlink Group 31-3 (Starship Flight 16)",
   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on F",
@@ -6654,8 +6661,8 @@
   "provider_country": "USA",
   "rocket": "Starship V3",
   "rocket_family": "Starship",
-  "status": "In Flight",
-  "status_name": "Launch in Flight",
+  "status": "Success",
+  "status_name": "Launch Successful",
   "upcoming": false,
   "vid_urls": [
    {
@@ -6719,7 +6726,7 @@
   "rocket_family": "Soyuz",
   "status": "Go",
   "status_name": "Go for Launch",
-  "upcoming": true,
+  "upcoming": false,
   "vid_urls": [],
   "window_end": "2026-12-23T09:00:00Z",
   "window_start": "2026-12-22T21:00:00Z"
@@ -10480,6 +10487,38 @@
   ],
   "window_end": "2026-11-14T01:50:00Z",
   "window_start": "2026-11-14T00:50:00Z"
+ },
+ "c07cac30-849b-4e24-91e2-c064e6db456e": {
+  "country": "USA",
+  "fail_reason": "",
+  "id": "c07cac30-849b-4e24-91e2-c064e6db456e",
+  "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+  "image_credit": "SpaceX",
+  "image_license": "CC BY-NC 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "info_urls": [],
+  "last_updated": "2025-09-19T14:14:28Z",
+  "location": "Cape Canaveral SFS, FL, USA",
+  "mission": "Arabsat 7A",
+  "mission_description": "Geostationary communications satellite",
+  "mission_type": "Communications",
+  "name": "Falcon 9 Block 5 | Arabsat 7A",
+  "net": "2027-10-31T00:00:00Z",
+  "net_precision": "Month",
+  "orbit": "Geostationary Transfer Orbit",
+  "pad": "Unknown Pad",
+  "pad_lat": "28.458",
+  "pad_lon": "-80.528",
+  "provider": "SpaceX",
+  "provider_country": "USA",
+  "rocket": "Falcon 9 Block 5",
+  "rocket_family": "Falcon",
+  "status": "TBD",
+  "status_name": "To Be Determined",
+  "upcoming": true,
+  "vid_urls": [],
+  "window_end": "2027-10-31T00:00:00Z",
+  "window_start": "2027-10-31T00:00:00Z"
  },
  "c0d1609f-edc0-4970-8dc1-1b80a5d8c4cb": {
   "country": "CHN",
