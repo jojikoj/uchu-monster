@@ -1397,6 +1397,17 @@
   ],
   "name": "Long March 12 | SatNet LEO Group TBD?"
  },
+ "2b33643b-681b-4616-96a2-f1e986e03615": {
+  "changes": [
+   {
+    "net": "2027-11-30T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-24T10:26:31+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | SICRAL 3B"
+ },
  "2bedbf8c-8df2-4e24-8397-8c2a08fab581": {
   "changes": [
    {
@@ -1848,6 +1859,12 @@
     "net": "2026-12-24T19:47:00Z",
     "precision": "Minute",
     "seen": "2026-12-24T01:29:58+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-26T19:18:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-24T10:26:31+00:00",
     "status": "Go"
    }
   ],

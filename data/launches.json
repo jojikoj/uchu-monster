@@ -1,53 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-24T01:29:58+00:00",
+ "generated_at": "2026-12-24T10:26:31+00:00",
  "items": [
-  {
-   "country": "NZL",
-   "fail_reason": "",
-   "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/electron_image_20190705175640.jpeg",
-   "image_credit": "",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "rocketlabcorp.com",
-     "title": "LOX'd & Loaded",
-     "type": "Official Page",
-     "url": "https://rocketlabcorp.com/missions/launches/loxsat/"
-    }
-   ],
-   "last_updated": "2026-12-23T23:38:57Z",
-   "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mission": "LOX'd & Loaded (LOXSAT 1)",
-   "mission_description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
-   "mission_type": "Technology",
-   "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
-   "net": "2026-12-23T05:16:00Z",
-   "net_precision": "Minute",
-   "orbit": "Low Earth Orbit",
-   "pad": "Rocket Lab Launch Complex 1B",
-   "pad_lat": "-39.262833",
-   "pad_lon": "177.864469",
-   "provider": "Rocket Lab",
-   "provider_country": "USA",
-   "rocket": "Electron",
-   "rocket_family": "",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "Rocket Lab Launch - LOX'd and Loaded",
-     "type": "Official Webcast",
-     "url": "https://www.youtube.com/watch?v=XXhtGLsOodw"
-    }
-   ],
-   "window_end": "2026-12-23T05:16:00Z",
-   "window_start": "2026-12-23T05:16:00Z"
-  },
   {
    "country": "CHN",
    "fail_reason": "",
@@ -79,45 +33,6 @@
    "vid_urls": [],
    "window_end": "2026-12-24T14:46:00Z",
    "window_start": "2026-12-24T14:21:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-15-21"
-    }
-   ],
-   "last_updated": "2026-12-24T00:17:43Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 15-21",
-   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "net": "2026-12-24T19:47:00Z",
-   "net_precision": "Minute",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
-   "upcoming": true,
-   "vid_urls": [],
-   "window_end": "2026-12-24T23:47:00Z",
-   "window_start": "2026-12-24T19:47:00Z"
   },
   {
    "country": "CHN",
@@ -182,6 +97,45 @@
    "vid_urls": [],
    "window_end": "2026-12-26T15:00:00Z",
    "window_start": "2026-12-26T12:45:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/sl-15-21"
+    }
+   ],
+   "last_updated": "2026-12-24T03:42:30Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "Starlink Group 15-21",
+   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "net": "2026-12-26T19:18:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2026-12-26T23:18:00Z",
+   "window_start": "2026-12-26T19:18:00Z"
   },
   {
    "country": "CHN",
@@ -3302,6 +3256,38 @@
    "vid_urls": [],
    "window_end": "2027-10-31T00:00:00Z",
    "window_start": "2027-10-31T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "2b33643b-681b-4616-96a2-f1e986e03615",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [],
+   "last_updated": "2026-03-16T21:05:42Z",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "mission": "SICRAL 3B",
+   "mission_description": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civil protection services. The new SICRAL 3 system is designed to meet Italian defen",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | SICRAL 3B",
+   "net": "2027-11-30T00:00:00Z",
+   "net_precision": "Month",
+   "orbit": "Geostationary Transfer Orbit",
+   "pad": "Unknown Pad",
+   "pad_lat": "28.458",
+   "pad_lon": "-80.528",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2027-11-30T00:00:00Z",
+   "window_start": "2027-11-30T00:00:00Z"
   },
   {
    "country": "NZL",
