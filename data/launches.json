@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-24T00:09:40+00:00",
+ "generated_at": "2026-12-24T01:29:58+00:00",
  "items": [
   {
    "country": "NZL",
@@ -49,70 +49,6 @@
    "window_start": "2026-12-23T05:16:00Z"
   },
   {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-15-21"
-    }
-   ],
-   "last_updated": "2026-12-23T23:30:15Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 15-21",
-   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "net": "2026-12-23T23:08:47Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Hold",
-   "status_name": "On Hold",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "[SCRUB] SpaceX Starlink Group 15-21",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=Rz3I3dsrDwM"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=tPTZZkW_K4Y"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SCRUBBED - SpaceX - Falcon 9 - Starlink 15-21 - SLC-4E - Vandenberg SFB, CA - December 23, 2026",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=z9uME3O2xHk"
-    }
-   ],
-   "window_end": "2026-12-24T00:02:00Z",
-   "window_start": "2026-12-23T20:02:00Z"
-  },
-  {
    "country": "CHN",
    "fail_reason": "",
    "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
@@ -143,6 +79,45 @@
    "vid_urls": [],
    "window_end": "2026-12-24T14:46:00Z",
    "window_start": "2026-12-24T14:21:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/sl-15-21"
+    }
+   ],
+   "last_updated": "2026-12-24T00:17:43Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "Starlink Group 15-21",
+   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "net": "2026-12-24T19:47:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": true,
+   "vid_urls": [],
+   "window_end": "2026-12-24T23:47:00Z",
+   "window_start": "2026-12-24T19:47:00Z"
   },
   {
    "country": "CHN",
@@ -3327,70 +3302,6 @@
    "vid_urls": [],
    "window_end": "2027-10-31T00:00:00Z",
    "window_start": "2027-10-31T00:00:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-15-21"
-    }
-   ],
-   "last_updated": "2026-12-23T23:30:15Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 15-21",
-   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "net": "2026-12-23T23:08:47Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Hold",
-   "status_name": "On Hold",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "[SCRUB] SpaceX Starlink Group 15-21",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=Rz3I3dsrDwM"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=tPTZZkW_K4Y"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SCRUBBED - SpaceX - Falcon 9 - Starlink 15-21 - SLC-4E - Vandenberg SFB, CA - December 23, 2026",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=z9uME3O2xHk"
-    }
-   ],
-   "window_end": "2026-12-24T00:02:00Z",
-   "window_start": "2026-12-23T20:02:00Z"
   },
   {
    "country": "NZL",
@@ -8113,6 +8024,64 @@
    ],
    "window_end": "2026-08-27T22:40:00Z",
    "window_start": "2026-08-27T20:10:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "95653d52-bb77-4860-a815-dd7141778d17",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/sl-15-22"
+    }
+   ],
+   "last_updated": "2026-09-13T02:36:36Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "Starlink Group 15-22",
+   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Starlink Group 15-22",
+   "net": "2026-08-26T09:35:11Z",
+   "net_precision": "Second",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Success",
+   "status_name": "Launch Successful",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Starlink Group 15-22",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=ZUSimYVey_c"
+    },
+    {
+     "source": "youtube.com",
+     "title": "Live: SpaceX Falcon 9 rocket launches 27 Starlink satellites from Vandenberg, California",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=ww3y8y5RLwU"
+    },
+    {
+     "source": "x.com",
+     "title": "Starlink Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/1AKEmvvQLayKL"
+    }
+   ],
+   "window_end": "2026-08-26T13:27:00Z",
+   "window_start": "2026-08-26T09:27:00Z"
   }
  ]
 }

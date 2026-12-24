@@ -3118,14 +3118,14 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-23T23:30:15Z",
+  "last_updated": "2026-12-24T00:17:43Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-  "net": "2026-12-23T23:08:47Z",
-  "net_precision": "Second",
+  "net": "2026-12-24T19:47:00Z",
+  "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
   "pad_lat": "34.632",
@@ -3134,37 +3134,12 @@
   "provider_country": "USA",
   "rocket": "Falcon 9 Block 5",
   "rocket_family": "Falcon",
-  "status": "Hold",
-  "status_name": "On Hold",
-  "upcoming": false,
-  "vid_urls": [
-   {
-    "source": "youtube.com",
-    "title": "[SCRUB] SpaceX Starlink Group 15-21",
-    "type": "Unofficial Re-stream",
-    "url": "https://www.youtube.com/watch?v=Rz3I3dsrDwM"
-   },
-   {
-    "source": "youtube.com",
-    "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
-    "type": "Unofficial Webcast",
-    "url": "https://www.youtube.com/watch?v=tPTZZkW_K4Y"
-   },
-   {
-    "source": "x.com",
-    "title": "Starlink Mission",
-    "type": "Official Webcast",
-    "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP"
-   },
-   {
-    "source": "youtube.com",
-    "title": "SCRUBBED - SpaceX - Falcon 9 - Starlink 15-21 - SLC-4E - Vandenberg SFB, CA - December 23, 2026",
-    "type": "Unofficial Re-stream",
-    "url": "https://www.youtube.com/watch?v=z9uME3O2xHk"
-   }
-  ],
-  "window_end": "2026-12-24T00:02:00Z",
-  "window_start": "2026-12-23T20:02:00Z"
+  "status": "Go",
+  "status_name": "Go for Launch",
+  "upcoming": true,
+  "vid_urls": [],
+  "window_end": "2026-12-24T23:47:00Z",
+  "window_start": "2026-12-24T19:47:00Z"
  },
  "3dd21d77-a37d-419c-86fb-8591fe256583": {
   "country": "CHN",
