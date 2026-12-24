@@ -505,13 +505,13 @@
     "url": "https://www.spacex.com/launches/ussf494"
    }
   ],
-  "last_updated": "2026-12-19T23:48:02Z",
+  "last_updated": "2026-12-24T18:00:10Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "USSF-494",
   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
   "mission_type": "Government/Top Secret",
   "name": "Falcon 9 Block 5 | USSF-494",
-  "net": "2026-12-28T01:48:00Z",
+  "net": "2026-12-30T01:20:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
@@ -527,6 +527,12 @@
   "vid_urls": [
    {
     "source": "youtube.com",
+    "title": "SpaceX USSF-494",
+    "type": "Official Webcast",
+    "url": "https://www.youtube.com/watch?v=uIQvVStUl_k"
+   },
+   {
+    "source": "youtube.com",
     "title": "GO! - SpaceX - Falcon 9 - USSF-494 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
     "type": "Unofficial Re-stream",
     "url": "https://www.youtube.com/watch?v=V8VS5QP2HAQ"
@@ -538,8 +544,8 @@
     "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld"
    }
   ],
-  "window_end": "2026-12-28T05:48:00Z",
-  "window_start": "2026-12-28T01:48:00Z"
+  "window_end": "2026-12-30T05:20:00Z",
+  "window_start": "2026-12-30T01:20:00Z"
  },
  "0a07a23e-606a-4589-bf3e-c3e41bd4de51": {
   "country": "USA",
@@ -1054,15 +1060,15 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-17T19:06:47Z",
+  "last_updated": "2026-12-24T15:15:11Z",
   "location": "Xichang Satellite Launch Center, People's Republic of China",
-  "mission": "Unknown Payload",
-  "mission_description": "Details TBD.",
-  "mission_type": "Unknown",
-  "name": "Long March 2C | Unknown Payload",
-  "net": "2026-12-24T14:25:00Z",
-  "net_precision": "Hour",
-  "orbit": "Unknown",
+  "mission": "Yaogan 51-01 to 03",
+  "mission_description": "3 Chinese military “remote sensing” satellite of unknown purposes.",
+  "mission_type": "Government/Top Secret",
+  "name": "Long March 2C | Yaogan 51-01 to 03",
+  "net": "2026-12-24T14:27:00Z",
+  "net_precision": "Minute",
+  "orbit": "Low Earth Orbit",
   "pad": "Launch Complex 3 (LC-3/LA-1)",
   "pad_lat": "28.247059",
   "pad_lon": "102.029008",
@@ -1070,9 +1076,9 @@
   "provider_country": "CHN",
   "rocket": "Long March 2C",
   "rocket_family": "Long March",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": true,
+  "status": "Success",
+  "status_name": "Launch Successful",
+  "upcoming": false,
   "vid_urls": [],
   "window_end": "2026-12-24T14:46:00Z",
   "window_start": "2026-12-24T14:21:00Z"
@@ -1501,7 +1507,7 @@
     "url": "https://www.spacex.com/launches/crew13"
    }
   ],
-  "last_updated": "2026-12-23T14:50:39Z",
+  "last_updated": "2026-12-24T14:36:28Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Crew-13",
   "mission_description": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
@@ -7175,7 +7181,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-23T14:50:41Z",
+  "last_updated": "2026-12-24T14:36:30Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-36 (97P)",
   "mission_description": "Progress resupply mission to the International Space Station.",
@@ -7498,13 +7504,13 @@
     "url": "https://www.spacex.com/launches/sl-15-19"
    }
   ],
-  "last_updated": "2026-12-20T17:22:33Z",
+  "last_updated": "2026-12-24T18:02:26Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-19",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Starlink Group 15-19",
-  "net": "2026-12-30T18:21:00Z",
+  "net": "2027-01-02T17:38:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
@@ -7520,6 +7526,12 @@
   "vid_urls": [
    {
     "source": "youtube.com",
+    "title": "SpaceX Starlink Group 15-19",
+    "type": "Official Webcast",
+    "url": "https://www.youtube.com/watch?v=MZD8P9Wz-BY"
+   },
+   {
+    "source": "youtube.com",
     "title": "GO! - SpaceX - Falcon 9 - Starlink 15-19 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
     "type": "Unofficial Re-stream",
     "url": "https://www.youtube.com/watch?v=sS0NXLyR0k4"
@@ -7531,8 +7543,8 @@
     "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa"
    }
   ],
-  "window_end": "2026-12-30T22:21:00Z",
-  "window_start": "2026-12-30T18:21:00Z"
+  "window_end": "2027-01-02T21:38:00Z",
+  "window_start": "2027-01-02T17:38:00Z"
  },
  "93cd9d2d-d8e2-49a1-8a85-a0eb8aef4804": {
   "country": "CHN",
@@ -10970,7 +10982,7 @@
   "image_license": "Unknown",
   "image_license_url": "",
   "info_urls": [],
-  "last_updated": "2026-12-23T14:50:41Z",
+  "last_updated": "2026-12-24T14:36:30Z",
   "location": "Jiuquan Satellite Launch Center, People's Republic of China",
   "mission": "Shenzhou 24",
   "mission_description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange.",
@@ -11753,7 +11765,7 @@
     "url": "https://www.spacex.com/launches/ng25"
    }
   ],
-  "last_updated": "2026-12-23T14:50:41Z",
+  "last_updated": "2026-12-24T14:36:30Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
   "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
@@ -11816,7 +11828,7 @@
   "image_license": "Roscosmos Image Use Policy",
   "image_license_url": "https://www.roscosmos.ru/22650/",
   "info_urls": [],
-  "last_updated": "2026-12-23T14:50:40Z",
+  "last_updated": "2026-12-24T14:36:29Z",
   "location": "Baikonur Cosmodrome, Republic of Kazakhstan",
   "mission": "Progress MS-35 (96P)",
   "mission_description": "Progress resupply mission to the International Space Station.",
