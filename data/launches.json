@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-25T01:21:33+00:00",
+ "generated_at": "2026-12-25T10:37:35+00:00",
  "items": [
   {
    "country": "CHN",
@@ -82,7 +82,7 @@
      "url": "https://www.spacex.com/launches/sl-15-21"
     }
    ],
-   "last_updated": "2026-12-24T03:42:30Z",
+   "last_updated": "2026-12-25T06:50:18Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-21",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -101,7 +101,20 @@
    "status": "Go",
    "status_name": "Go for Launch",
    "upcoming": true,
-   "vid_urls": [],
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Starlink Group 15-21",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=usLQWdGPMII"
+    },
+    {
+     "source": "x.com",
+     "title": "Starlink Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2LPEklXbaRzaPX"
+    }
+   ],
    "window_end": "2026-12-26T23:18:00Z",
    "window_start": "2026-12-26T19:18:00Z"
   },
@@ -224,7 +237,7 @@
      "url": "https://www.spacex.com/launches/ussf494"
     }
    ],
-   "last_updated": "2026-12-24T18:00:10Z",
+   "last_updated": "2026-12-25T06:57:23Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-494",
    "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -314,7 +327,7 @@
      "url": "https://www.spacex.com/launches/sl-15-19"
     }
    ],
-   "last_updated": "2026-12-24T18:02:26Z",
+   "last_updated": "2026-12-25T06:57:23Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-19",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
