@@ -2779,6 +2779,17 @@
   ],
   "name": "Electron | The Lightning God Defends (iQPS Launch 8)"
  },
+ "5756f935-71f4-44de-a5e9-ecf1fb04ca3c": {
+  "changes": [
+   {
+    "net": "2027-11-30T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-25T18:44:24+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Vega-C | PLATiNO 2"
+ },
  "57ce0a39-d035-4f16-a418-bd6108f78199": {
   "changes": [
    {
