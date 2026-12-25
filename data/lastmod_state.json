@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2026-12-25",
-  "hash": "5a99d14b1bde6fbe393ae57beca29f6aa268f828"
+  "hash": "bdf9064852d875476dafaf593dbadd98acf2d622"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-18",
@@ -80,16 +80,16 @@
   "hash": "2ddb6db42adc44d51d37817ae2ab265556743d7a"
  },
  "https://uchu.monster/kengaku/": {
-  "date": "2026-12-24",
-  "hash": "5755c4fea4d46d2846e86265dd937b4e56c63b4e"
+  "date": "2026-12-25",
+  "hash": "d2415945ca989df5495faf765aa84205caad0c9e"
  },
  "https://uchu.monster/kengaku/kii/": {
-  "date": "2026-12-24",
-  "hash": "7fd2a8620b092998154a324d0e4ef99e9533b5d5"
+  "date": "2026-12-25",
+  "hash": "6c907d41e53ce2ec903005566d822474ea678be9"
  },
  "https://uchu.monster/kengaku/tanegashima/": {
-  "date": "2026-12-24",
-  "hash": "f2aa76e23c356368aa4f36001b6859001cf5f006"
+  "date": "2026-12-25",
+  "hash": "18073c89a3e2ca5e29c5ece8bf7aac2b57d9b7e4"
  },
  "https://uchu.monster/kigyo/": {
   "date": "2026-12-01",
@@ -121,22 +121,22 @@
  },
  "https://uchu.monster/launches/": {
   "date": "2026-12-25",
-  "hash": "447e94008a16ada33df76e67f9168fdac6d850bd"
+  "hash": "54bb8a3098cbf9ba32bd2e3513115b7713d26704"
  },
  "https://uchu.monster/launches/h3-f11/": {
-  "date": "2026-12-24",
-  "hash": "0420256667bd6ccb807d7bcea875b5540b2af218"
+  "date": "2026-12-25",
+  "hash": "a41862c94d9b49d1c826a950d13529f454423265"
  },
  "https://uchu.monster/launches/japan/": {
   "date": "2026-12-08",
   "hash": "32a7913618abba4913209341d68356475e4b7c41"
  },
  "https://uchu.monster/launches/kairos-f4/": {
-  "date": "2026-12-24",
-  "hash": "33f5df2e2d0f11c1a3887b1e47b90f686fa6f828"
+  "date": "2026-12-25",
+  "hash": "6202e25b5a1f5d9290dc250f50f3eb9dc6c6f741"
  },
  "https://uchu.monster/nyusatsu/": {
   "date": "2026-12-25",
-  "hash": "1a619c926a30e6addcf13c98582eed2b4d4ab24f"
+  "hash": "bdf236294322ffcb27e3cc04fe19e806fdb4b75e"
  }
 }
