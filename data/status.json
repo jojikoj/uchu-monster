@@ -1,16 +1,16 @@
 {
  "launches": {
-  "checked_at": "2026-12-24T18:45:38+00:00",
+  "checked_at": "2026-12-25T00:10:05+00:00",
   "errors": [],
-  "last_success": "2026-12-24T18:45:38+00:00",
+  "last_success": "2026-12-25T00:10:05+00:00",
   "ok": true
  },
  "procurement": {
-  "added": 0,
-  "checked_at": "2026-12-24T18:45:39+00:00",
+  "added": 7,
+  "checked_at": "2026-12-25T00:10:10+00:00",
   "errors": [],
-  "jaxa": 24,
-  "kkj": 45,
+  "jaxa": 30,
+  "kkj": 46,
   "ok": true
  }
 }

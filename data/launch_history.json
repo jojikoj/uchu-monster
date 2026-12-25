@@ -2723,6 +2723,12 @@
     "precision": "Minute",
     "seen": "2026-12-18T16:01:42+00:00",
     "status": "TBC"
+   },
+   {
+    "net": "2027-01-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-25T00:10:05+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Falcon 9 Block 5 | NROL-195"
@@ -2920,6 +2926,12 @@
     "net": "2026-12-26T12:45:00Z",
     "precision": "Hour",
     "seen": "2026-12-24T00:09:40+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-27T12:15:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-25T00:10:05+00:00",
     "status": "Go"
    }
   ],
