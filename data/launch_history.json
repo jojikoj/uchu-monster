@@ -439,6 +439,17 @@
   ],
   "name": "Falcon 9 Block 5 | Turkish Lunar Mission-1 (TLM-1)"
  },
+ "0dd110e8-afc2-4a91-b4b1-b7d2d1f5c1ee": {
+  "changes": [
+   {
+    "net": "2027-11-30T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Vega-C | Sentinel CO2M-A"
+ },
  "0f6780cf-edae-4d7c-99d6-ce7de784d140": {
   "changes": [
    {
@@ -1650,6 +1661,17 @@
   ],
   "name": "Falcon 9 Block 5 | Starlink Group 10-19"
  },
+ "37908d2e-fb37-4cb1-80ca-35f1ca949b76": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Quarter 4",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | Exolaunch Exo-1"
+ },
  "384fb817-2a18-46ec-b294-613c08ecea52": {
   "changes": [
    {
@@ -1671,6 +1693,17 @@
    }
   ],
   "name": "Falcon 9 Block 5 | Blue Ghost Lunar Lander Mission 2"
+ },
+ "388a2d4d-7779-4967-a825-56e751cc5ced": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Quarter 4",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | MUSE (Multi-slit Solar Explorer)"
  },
  "394d2745-610b-409e-b4ea-2071a35f8668": {
   "changes": [
@@ -1883,6 +1916,12 @@
     "net": "2026-12-26T20:00:00Z",
     "precision": "Second",
     "seen": "2026-12-26T01:12:43+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-26T20:07:45Z",
+    "precision": "Second",
+    "seen": "2026-12-26T17:41:42+00:00",
     "status": "Go"
    }
   ],
@@ -2377,9 +2416,15 @@
     "precision": "Hour",
     "seen": "2026-12-19T15:03:24+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-26T11:40:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "Success"
    }
   ],
-  "name": "Long March 4B | Unknown Payload"
+  "name": "Long March 4B | Yaogan 56-04 to 09"
  },
  "521f3a1c-f977-4306-9b7f-495858719adf": {
   "changes": [
@@ -3232,6 +3277,17 @@
    }
   ],
   "name": "Minotaur IV | EWS OD-1"
+ },
+ "64730687-6dc3-412e-b3e3-1c7d2729c2c6": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Quarter 4",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Vega-C | CRISTAL-A"
  },
  "649bf8ed-f2a6-4923-aaf0-6086ad0227f5": {
   "changes": [
@@ -4126,6 +4182,12 @@
     "precision": "Month",
     "seen": "2026-12-23T19:00:35+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2026-12-26T05:30:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "Success"
    }
   ],
   "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)"
@@ -4151,6 +4213,17 @@
    }
   ],
   "name": "Hyperbola-3 | Demo Flight"
+ },
+ "86d2e053-fb3d-4884-8f47-62527e104d4c": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Year Half 2",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Ariane 6 | NEXUS-1"
  },
  "870f6e2b-c440-48c2-9f5a-4b9b9fbc4dd7": {
   "changes": [
@@ -6243,6 +6316,17 @@
   ],
   "name": "Starship | SpaceX HLS LEO Demo"
  },
+ "ba9e5260-f058-4239-ab47-cfe13762e36a": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Quarter 4",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "H3 | Mid-Inclination Rideshare"
+ },
  "bad5ea8c-8b17-4cb3-a063-d427fb092275": {
   "changes": [
    {
@@ -6606,6 +6690,17 @@
    }
   ],
   "name": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer F"
+ },
+ "c5ebc8b1-ae7f-4e8d-8619-99bbe0d8025a": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Quarter 4",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "New Glenn | Blue Moon Pathfinder Mission 2 & VIPER"
  },
  "c6cd904e-9770-474d-912a-e7bdfd6ca953": {
   "changes": [
@@ -7003,6 +7098,12 @@
     "precision": "Month",
     "seen": "2026-12-07T08:33:36+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-02-28T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Falcon Heavy | Griffin Mission One"
@@ -7202,6 +7303,17 @@
    }
   ],
   "name": "Soyuz 2.1b | Progress MS-35 (96P)"
+ },
+ "d88a9bd5-76c4-4c55-b2eb-8cd3e071b02c": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | JPSS 4 (Joint Polar Satellite System spacecraft No. 4)"
  },
  "d89815f1-7cc8-4dad-b3c4-5db80a9f4c01": {
   "changes": [
@@ -8245,6 +8357,17 @@
    }
   ],
   "name": "Pegasus XL | Swift Boost Mission"
+ },
+ "f615ff6a-a077-4b89-bb9a-f07c2171b962": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Quarter 4",
+    "seen": "2026-12-26T17:41:42+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | Thor 8"
  },
  "f6958a77-37bb-4559-a108-40ba0ff9e34a": {
   "changes": [
