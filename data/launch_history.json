@@ -8350,6 +8350,17 @@
   ],
   "name": "Long March 7A | TJSW-26A"
  },
+ "f7478a55-a68d-4cf3-90e6-b5aa889eb141": {
+  "changes": [
+   {
+    "net": "2026-10-09T07:43:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-26T10:03:24+00:00",
+    "status": "Success"
+   }
+  ],
+  "name": "Minotaur I Lite | Mk 21-2B RV"
+ },
  "f9a8c9f6-5dc4-4e83-9876-2a51140ec806": {
   "changes": [
    {
