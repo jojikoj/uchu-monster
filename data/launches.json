@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-26T18:00:34+00:00",
+ "generated_at": "2026-12-26T21:52:09+00:00",
  "items": [
   {
    "country": "RUS",
@@ -11,14 +11,14 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-26T11:26:51Z",
+   "last_updated": "2026-12-26T21:09:07Z",
    "location": "Plesetsk Cosmodrome, Russian Federation",
-   "mission": "Kosmos (EKS 7/Tundra 7?)",
-   "mission_description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
+   "mission": "Kosmos 2626? (EKS 7/Tundra 7)",
+   "mission_description": "Note: Payload identity and launch time are tentative, based on actual orbit parameters. Kosmos designation uncertain.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
    "mission_type": "Government/Top Secret",
-   "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-   "net": "2026-12-26T05:30:00Z",
-   "net_precision": "Hour",
+   "name": "Soyuz 2.1b/Fregat | Kosmos 2626? (EKS 7/Tundra 7)",
+   "net": "2026-12-26T03:30:00Z",
+   "net_precision": "Minute",
    "orbit": "Elliptical Orbit",
    "pad": "43/4 (43R)",
    "pad_lat": "62.92883",
@@ -43,7 +43,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-26T12:31:36Z",
+   "last_updated": "2026-12-26T18:49:09Z",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "mission": "Yaogan 56-04 to 09",
    "mission_description": "6 Chinese military “remote sensing” satellite of unknown purposes.",
@@ -82,13 +82,13 @@
      "url": "https://www.spacex.com/launches/sl-15-21"
     }
    ],
-   "last_updated": "2026-12-26T16:06:28Z",
+   "last_updated": "2026-12-26T21:40:31Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-21",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
    "mission_type": "Communications",
    "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "net": "2026-12-26T20:07:45Z",
+   "net": "2026-12-26T22:28:02Z",
    "net_precision": "Second",
    "orbit": "Low Earth Orbit",
    "pad": "Space Launch Complex 4E",
@@ -107,6 +107,12 @@
      "title": "SpaceX Starlink Group 15-21",
      "type": "Official Webcast",
      "url": "https://www.youtube.com/watch?v=usLQWdGPMII"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=YQo5e6UHRyY"
     },
     {
      "source": "x.com",
@@ -237,7 +243,7 @@
      "url": "https://www.spacex.com/launches/ussf494"
     }
    ],
-   "last_updated": "2026-12-25T06:57:23Z",
+   "last_updated": "2026-12-26T19:46:15Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-494",
    "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -262,12 +268,6 @@
      "title": "SpaceX USSF-494",
      "type": "Official Webcast",
      "url": "https://www.youtube.com/watch?v=uIQvVStUl_k"
-    },
-    {
-     "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - USSF-494 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=V8VS5QP2HAQ"
     },
     {
      "source": "x.com",
@@ -295,7 +295,7 @@
      "url": "https://www.spacex.com/launches/sl-15-19"
     }
    ],
-   "last_updated": "2026-12-25T06:57:23Z",
+   "last_updated": "2026-12-26T19:46:00Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-19",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -320,12 +320,6 @@
      "title": "SpaceX Starlink Group 15-19",
      "type": "Official Webcast",
      "url": "https://www.youtube.com/watch?v=MZD8P9Wz-BY"
-    },
-    {
-     "source": "youtube.com",
-     "title": "GO! - SpaceX - Falcon 9 - Starlink 15-19 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=sS0NXLyR0k4"
     },
     {
      "source": "x.com",
@@ -3323,7 +3317,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-26T12:31:36Z",
+   "last_updated": "2026-12-26T18:49:09Z",
    "location": "Jiuquan Satellite Launch Center, People's Republic of China",
    "mission": "Yaogan 56-04 to 09",
    "mission_description": "6 Chinese military “remote sensing” satellite of unknown purposes.",
@@ -3355,14 +3349,14 @@
    "image_license": "Roscosmos Image Use Policy",
    "image_license_url": "https://www.roscosmos.ru/22650/",
    "info_urls": [],
-   "last_updated": "2026-12-26T11:26:51Z",
+   "last_updated": "2026-12-26T21:09:07Z",
    "location": "Plesetsk Cosmodrome, Russian Federation",
-   "mission": "Kosmos (EKS 7/Tundra 7?)",
-   "mission_description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
+   "mission": "Kosmos 2626? (EKS 7/Tundra 7)",
+   "mission_description": "Note: Payload identity and launch time are tentative, based on actual orbit parameters. Kosmos designation uncertain.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
    "mission_type": "Government/Top Secret",
-   "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-   "net": "2026-12-26T05:30:00Z",
-   "net_precision": "Hour",
+   "name": "Soyuz 2.1b/Fregat | Kosmos 2626? (EKS 7/Tundra 7)",
+   "net": "2026-12-26T03:30:00Z",
+   "net_precision": "Minute",
    "orbit": "Elliptical Orbit",
    "pad": "43/4 (43R)",
    "pad_lat": "62.92883",
@@ -4031,12 +4025,12 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-12T17:55:02Z",
+   "last_updated": "2026-12-26T21:07:25Z",
    "location": "Plesetsk Cosmodrome, Russian Federation",
-   "mission": "Kosmos (Unknown Payload)",
-   "mission_description": "Classified satellite(s) for the Russian military.",
+   "mission": "Kosmos 2622-2625?",
+   "mission_description": "Note: Payload identities and Kosmos designation uncertain.\r\n\r\n4 classified satellites for the Russian military, presumably for optical reconnaissance purposes.",
    "mission_type": "Government/Top Secret",
-   "name": "Angara 1.2 | Kosmos (Unknown Payload)",
+   "name": "Angara 1.2 | Kosmos 2622-2625?",
    "net": "2026-12-11T10:50:00Z",
    "net_precision": "Minute",
    "orbit": "Sun-Synchronous Orbit",
