@@ -3156,14 +3156,14 @@
     "url": "https://www.spacex.com/launches/sl-15-21"
    }
   ],
-  "last_updated": "2026-12-25T06:50:18Z",
+  "last_updated": "2026-12-25T20:56:31Z",
   "location": "Vandenberg SFB, CA, USA",
   "mission": "Starlink Group 15-21",
   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-  "net": "2026-12-26T19:18:00Z",
-  "net_precision": "Minute",
+  "net": "2026-12-26T20:00:00Z",
+  "net_precision": "Second",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 4E",
   "pad_lat": "34.632",
