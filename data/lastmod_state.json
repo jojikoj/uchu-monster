@@ -121,7 +121,7 @@
  },
  "https://uchu.monster/launches/": {
   "date": "2026-12-26",
-  "hash": "7aa9adcf5a7f7aa5688abf5ecb0acf6f63a549c2"
+  "hash": "e5f81ab342425bdba818c31b1ada52ef0b2748b1"
  },
  "https://uchu.monster/launches/h3-f11/": {
   "date": "2026-12-25",
@@ -137,6 +137,6 @@
  },
  "https://uchu.monster/nyusatsu/": {
   "date": "2026-12-26",
-  "hash": "dbbde416e845debe54228e570b1d5bd7f7907c61"
+  "hash": "20748afa1a2e48cb08894f68b8c619566c86f9cd"
  }
 }
