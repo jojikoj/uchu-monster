@@ -455,7 +455,7 @@ a.portal-banner:focus-visible { outline:3px solid #fff; outline-offset:-6px; }
 .summary .small { margin: 12px 0 0; }
 
 /* 見学カード */
-.viewing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.viewing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .viewing-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
   padding: 22px 24px; box-shadow: var(--sh-1); display: flex; flex-direction: column; gap: 10px; min-width: 0;
@@ -508,10 +508,10 @@ a.viewing-card:hover { border-color: rgba(47,95,224,.42); box-shadow: var(--sh-2
 .facts { margin: 0; display: grid; gap: 8px; max-width: 46em; }
 .facts > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; }
 .facts dt { color: var(--text-3); font-size: .86rem; font-weight: 550; padding-top: 2px; }
-.facts dd { margin: 0; }
+.facts dd { margin: 0; min-width: 0; }
 .def { margin: 0 0 1em; }
 .def > div { display: grid; grid-template-columns: 6.5em 1fr; gap: 14px; margin: 10px 0; max-width: 46em; }
-.def dd { margin: 0; }
+.def dd { margin: 0; min-width: 0; }
 
 .sources { margin-top: 44px; padding: 16px 18px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); max-width: 860px; }
 .sources h2 { font-family: var(--font-head); font-weight: 900; font-size: .95rem; margin: 0 0 8px; }
@@ -588,7 +588,7 @@ main > section.block:nth-of-type(even) { background: var(--surface-2); border-bl
 .cf-areas { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
 .cf-n { margin-left: 6px; font-family: var(--mono); font-size: .72rem; opacity: .75; }
 .cf-result { margin: 11px 0 0; font-size: .82rem; color: var(--text-3); }
-.company-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.company-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
 .company-card {
   display: flex; flex-direction: column; gap: 9px; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--r-lg); padding: 18px 20px 18px; box-shadow: var(--sh-1); min-width: 0;
@@ -611,7 +611,7 @@ main > section.block:nth-of-type(even) { background: var(--surface-2); border-bl
 .cat-photo { aspect-ratio: 21 / 7; }
 
 /* --- 参入ガイド ------------------------------------------------- */
-.guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
 .guide-card { color: inherit; }
 .guide-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-3); }
 .guide-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.3,1); }

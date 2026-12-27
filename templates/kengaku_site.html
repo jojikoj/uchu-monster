@@ -69,7 +69,7 @@
   <p><a href="{{ base }}/kengaku/">ロケット打ち上げの見学ガイド（種子島・串本・内之浦）</a></p>
 </section>
 
-{{ m.sources(s.sources, checked) }}
+{{ m.sources(s.sources, s.checked or checked) }}
 <p class="small" style="margin-top:14px">見学場や入場の決まりは、打ち上げごとに変わります。出かける前に、上の公式ページで最新の案内を確かめてください。</p>
 </div>
 {% endblock %}

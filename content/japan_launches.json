@@ -4,6 +4,7 @@
  "pages": [
   {
    "slug": "h3-f11",
+   "checked": "2026-12-27",
    "name": "H3ロケット11号機",
    "name_short": "H3 11号機",
    "rocket": "H3ロケット",
@@ -27,7 +28,7 @@
    ],
    "config_note": "三菱重工業は同じ発表で、LE-9エンジン Type1A を使う H3ロケット22形態の打ち上げを今後は自社が行うと説明しています。",
    "ll2_match": "IGS Optical Diversification 1",
-   "broadcast": "中継の有無と配信先は、11月29日時点で公式に発表されていません。発表されしだい、このページに載せます。",
+   "broadcast": "三菱重工業の2026年11月20日の打ち上げ発表資料には、ライブ中継や配信先についての記載はありません。中継が行われるかや配信先は、打ち上げが近づいた段階の最新公式発表（三菱重工業・内閣官房・JAXA種子島宇宙センター公式Xなど）で確認してください。",
    "announce_where": [
     {
      "title": "三菱重工業 ニュース",
@@ -39,7 +40,7 @@
     },
     {
      "title": "南種子町 H3ロケット11号機 打ち上げ関連情報",
-     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11.html"
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11_2.html"
     },
     {
      "title": "JAXA 種子島宇宙センター公式X（@tnsc_JAXA）",
@@ -56,8 +57,16 @@
      "url": "https://www.cas.go.jp/jp/houdou/261120sate.html"
     },
     {
-     "title": "南種子町「各見学場と、コスモテック展望公園『事前抽選』のご案内」",
-     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11/Vieing-Area.html"
+     "title": "南種子町「H3ロケット11号機 打ち上げ関連情報」",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11_2.html"
+    },
+    {
+     "title": "南種子町「各見学場・コスモテック展望公園 事前抽選（抽選結果）」",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11_2/Viewing-Area.html"
+    },
+    {
+     "title": "南種子町「H3ロケット11号機 交通規制」",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11_2/Traffic-Regulations.html"
     },
     {
      "title": "内閣官房「内閣衛星情報センター」（設立の経緯と任務）",
@@ -67,6 +76,7 @@
   },
   {
    "slug": "kairos-f4",
+   "checked": "2026-12-27",
    "name": "カイロスロケット4号機",
    "name_short": "カイロス4号機",
    "rocket": "カイロスロケット",
@@ -82,10 +92,10 @@
    "provider": "スペースワン",
    "provider_note": "打ち上げ予定時刻は、時間帯の中で設定し直されることがあります（スペースワンの発表）。",
    "payload": [],
-   "payload_note": "4号機に載せる衛星は、11月29日時点でスペースワンの発表に書かれていません。",
+   "payload_note": "スペースワンの2026年11月24日の打ち上げ発表資料および打上げ応援サイト（12月27日確認）には、4号機に搭載する衛星についての記載はありません。",
    "ll2_match": "KAIROS | ",
    "ll2_after": "2027-01-01",
-   "broadcast": "スペースポート紀伊周辺地域協議会が YouTube で生配信する予定です（カイロスロケット打上げ応援サイト）。配信のURLはまだ出ていません。",
+   "broadcast": "スペースポート紀伊周辺地域協議会が打上げ当日にYouTubeで無料リアルタイム配信を行う予定です（カイロスロケット打上げ応援サイト）。確認した応援サイト上には配信URLの個別リンクは掲載されていないため、視聴方法やサテライト会場の案内は同公式サイトで確認してください。",
    "announce_where": [
     {
      "title": "スペースワン ニュース",

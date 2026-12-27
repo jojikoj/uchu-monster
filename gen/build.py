@@ -412,7 +412,7 @@ class Site:
             if not x:
                 continue
             x["rocket_name"] = p["name"]
-            x["mission_ja"] = ("、".join(y["name"] for y in p["payload"]) if p["payload"] else "搭載物は未発表")
+            x["mission_ja"] = ("、".join(y["name"] for y in p["payload"]) if p["payload"] else "搭載物は公表資料に記載なし")
             x["mission_type_ja"] = ""
             x["provider_ja"] = p["provider"]
             x["page"] = p["slug"]
@@ -492,7 +492,7 @@ class Site:
                         description=self.kengaku_desc(s, nexts),
                         h1=s["h1"],
                         jsonld=[self.ld_article(s["h1"], self.kengaku_desc(s, nexts), f"kengaku/{key}/",
-                                                modified=viewing.get("checked", ""))],
+                                                modified=s.get("checked") or viewing.get("checked", ""))],
                         crumbs=[("ホーム", ""), ("打ち上げの見学", "kengaku/"), (s["name"], f"kengaku/{key}/")],
                         s=s, nexts=nexts, **common)
 
