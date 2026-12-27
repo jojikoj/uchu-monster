@@ -2100,6 +2100,17 @@
   ],
   "name": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer D"
  },
+ "4548bcd5-4e69-46f7-a40e-d4717a0949f8": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Year Half 2",
+    "seen": "2026-12-27T13:21:32+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | FOO Fighter (F2)"
+ },
  "458e2e52-87b0-4707-96d8-6899f92e53ee": {
   "changes": [
    {
@@ -3006,6 +3017,12 @@
     "net": "2026-12-27T12:15:00Z",
     "precision": "Hour",
     "seen": "2026-12-25T00:10:05+00:00",
+    "status": "Go"
+   },
+   {
+    "net": "2026-12-27T12:45:00Z",
+    "precision": "Hour",
+    "seen": "2026-12-27T13:21:32+00:00",
     "status": "Go"
    }
   ],
