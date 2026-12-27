@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-26T21:52:09+00:00",
+ "generated_at": "2026-12-27T00:20:16+00:00",
  "items": [
   {
    "country": "RUS",
@@ -82,7 +82,7 @@
      "url": "https://www.spacex.com/launches/sl-15-21"
     }
    ],
-   "last_updated": "2026-12-26T21:40:31Z",
+   "last_updated": "2026-12-26T23:58:59Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-21",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -98,14 +98,14 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
+   "status": "Success",
+   "status_name": "Launch Successful",
    "upcoming": true,
    "vid_urls": [
     {
      "source": "youtube.com",
      "title": "SpaceX Starlink Group 15-21",
-     "type": "Official Webcast",
+     "type": "Unofficial Re-stream",
      "url": "https://www.youtube.com/watch?v=usLQWdGPMII"
     },
     {
@@ -243,7 +243,7 @@
      "url": "https://www.spacex.com/launches/ussf494"
     }
    ],
-   "last_updated": "2026-12-26T19:46:15Z",
+   "last_updated": "2026-12-26T22:23:57Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "USSF-494",
    "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
@@ -266,7 +266,7 @@
     {
      "source": "youtube.com",
      "title": "SpaceX USSF-494",
-     "type": "Official Webcast",
+     "type": "Unofficial Re-stream",
      "url": "https://www.youtube.com/watch?v=uIQvVStUl_k"
     },
     {
@@ -295,7 +295,7 @@
      "url": "https://www.spacex.com/launches/sl-15-19"
     }
    ],
-   "last_updated": "2026-12-26T19:46:00Z",
+   "last_updated": "2026-12-26T22:24:12Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-19",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -318,7 +318,7 @@
     {
      "source": "youtube.com",
      "title": "SpaceX Starlink Group 15-19",
-     "type": "Official Webcast",
+     "type": "Unofficial Re-stream",
      "url": "https://www.youtube.com/watch?v=MZD8P9Wz-BY"
     },
     {
@@ -3307,6 +3307,64 @@
    "vid_urls": [],
    "window_end": "2027-12-31T00:00:00Z",
    "window_start": "2027-12-31T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
+   "image_credit": "SpaceX",
+   "image_license": "CC BY-NC 2.0",
+   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/sl-15-21"
+    }
+   ],
+   "last_updated": "2026-12-26T23:58:59Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "Starlink Group 15-21",
+   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "mission_type": "Communications",
+   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "net": "2026-12-26T22:28:02Z",
+   "net_precision": "Second",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Success",
+   "status_name": "Launch Successful",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Starlink Group 15-21",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=usLQWdGPMII"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=YQo5e6UHRyY"
+    },
+    {
+     "source": "x.com",
+     "title": "Starlink Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2LPEklXbaRzaPX"
+    }
+   ],
+   "window_end": "2026-12-26T23:18:00Z",
+   "window_start": "2026-12-26T19:18:00Z"
   },
   {
    "country": "CHN",
@@ -7946,70 +8004,6 @@
    ],
    "window_end": "2026-09-02T12:01:00Z",
    "window_start": "2026-09-02T11:12:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "63181269-b125-4c36-951c-c9bd9bbc4b55",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
-   "image_credit": "SpaceX",
-   "image_license": "CC BY-NC 2.0",
-   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/sl-15-23"
-    }
-   ],
-   "last_updated": "2026-09-13T03:12:56Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "Starlink Group 15-23",
-   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "mission_type": "Communications",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-23",
-   "net": "2026-09-02T08:42:12Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Starlink Group 15-23",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=d-uqfWcK6no"
-    },
-    {
-     "source": "youtube.com",
-     "title": "Live: SpaceX Falcon 9 rocket from West Coast with 27 satellites for Starlink internet service",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=bwGo6lIW3rQ"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Launches Falcon 9 Starlink 15-23 from Vandenberg",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=msp_aXGeB0I"
-    },
-    {
-     "source": "x.com",
-     "title": "Starlink Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/1yKAPwXpMlqxb"
-    }
-   ],
-   "window_end": "2026-09-02T11:46:00Z",
-   "window_start": "2026-09-02T07:46:00Z"
   }
  ]
 }
