@@ -3370,6 +3370,17 @@
   ],
   "name": "Falcon 9 Block 5 | Transporter 18 (Dedicated SSO Rideshare)"
  },
+ "67787be2-7b6b-44df-ab10-8c828900868b": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Year Half 2",
+    "seen": "2026-12-27T22:46:11+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | GEO-KOMPSAT-3"
+ },
  "69ebbcd2-b257-4070-9ef9-21e7d1f8a883": {
   "changes": [
    {
