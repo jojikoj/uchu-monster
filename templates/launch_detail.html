@@ -90,9 +90,9 @@
 </section>
 {% endif %}
 
-{{ m.sources(p.sources, checked) }}
+{{ m.sources(p.sources, p.checked or checked) }}
 <p class="ics-line" style="margin-top:24px"><a class="btn btn-primary" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a></p>
 </div>
 
-<p class="updated">公式情報の確認：{{ checked | replace('-', '/') }}　／　データ取得：{{ data_label }}</p>
+<p class="updated">公式情報の確認：{{ (p.checked or checked) | replace('-', '/') }}　／　データ取得：{{ data_label }}</p>
 {% endblock %}
