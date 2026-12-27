@@ -74,6 +74,15 @@
    "license": "NASAの利用条件",
    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
    "file": "apex-ocean-glint-photo.webp"
+  },
+  "jem-sfcb-review": {
+   "kind": "photo",
+   "caption": "参考写真　2022年3月23日に南米沖太平洋上空で撮影された国際宇宙ステーションの日本実験棟「きぼう」（iss066e174306）。",
+   "credit": "NASA",
+   "source_url": "https://www.nasa.gov/image-article/japans-kibo-laboratory-module/",
+   "license": "出典明記・推奨を示唆しない報道利用",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "file": "jem-sfcb-review-photo.webp"
   }
  }
 }
