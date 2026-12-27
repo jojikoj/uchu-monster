@@ -83,6 +83,15 @@
    "license": "出典明記・推奨を示唆しない報道利用",
    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
    "file": "jem-sfcb-review-photo.webp"
+  },
+  "satellite-interface-standard": {
+   "kind": "photo",
+   "caption": "参考写真　NASAの地球観測衛星PACEに観測機器SPEXoneを取り付けた後の配線。2022年6月15日撮影。今回の採択事業とは別の機体です。",
+   "credit": "NASA / Denny Henry",
+   "source_url": "https://images.nasa.gov/details/GSFC_20220615_PACE_053936",
+   "license": "出典明記・推奨を示唆しない報道利用",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "file": "satellite-interface-standard-photo.webp"
   }
  }
 }
