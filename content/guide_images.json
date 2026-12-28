@@ -92,6 +92,13 @@
    "license": "出典明記・推奨を示唆しない報道利用",
    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
    "file": "satellite-interface-standard-photo.webp"
+  },
+  "space-parts-visual-inspection": {
+   "kind": "diagram",
+   "file": "space-parts-visual-inspection-diagram.webp",
+   "caption": "編集部の試算図。横2,000画素で幅0.10mmの傷を写すと、撮影範囲の幅50mmで4画素、100mmで2画素相当。",
+   "credit": "UCHU編集部",
+   "license": "自社制作の説明図"
   }
  }
 }
