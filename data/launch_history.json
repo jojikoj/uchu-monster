@@ -4634,6 +4634,12 @@
     "precision": "Second",
     "seen": "2026-12-23T19:00:35+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2026-12-28T09:44:25Z",
+    "precision": "Second",
+    "seen": "2026-12-28T11:34:59+00:00",
+    "status": "In Flight"
    }
   ],
   "name": "Vega-C | IRIDE 1"

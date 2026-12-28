@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-28T07:45:20+00:00",
+ "generated_at": "2026-12-28T11:34:59+00:00",
  "items": [
   {
    "country": "NZL",
@@ -50,7 +50,7 @@
      "url": "https://api.avio.it/assets/54e645f3-aa14-4f3c-926f-3342f8627a93/LAUNCH-KIT-eng_web.pdf"
     }
    ],
-   "last_updated": "2026-12-27T14:56:15Z",
+   "last_updated": "2026-12-28T11:33:28Z",
    "location": "Guiana Space Centre, French Guiana",
    "mission": "IRIDE 1",
    "mission_description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
@@ -66,8 +66,8 @@
    "provider_country": "ITA",
    "rocket": "Vega-C",
    "rocket_family": "Vega",
-   "status": "Go",
-   "status_name": "Go for Launch",
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
    "upcoming": true,
    "vid_urls": [
     {
@@ -3294,6 +3294,58 @@
    "vid_urls": [],
    "window_end": "2027-12-31T00:00:00Z",
    "window_start": "2027-12-31T00:00:00Z"
+  },
+  {
+   "country": "GUF",
+   "fail_reason": "",
+   "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/vega-c_image_20220713154437.jpg",
+   "image_credit": "ESA/CNES/Arianespace/Optique vidéo du CSG–S. Martin",
+   "image_license": "ESA Standard Licence",
+   "image_license_url": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website",
+   "info_urls": [
+    {
+     "source": "",
+     "title": "",
+     "type": "Official Press Kit",
+     "url": "https://api.avio.it/assets/54e645f3-aa14-4f3c-926f-3342f8627a93/LAUNCH-KIT-eng_web.pdf"
+    }
+   ],
+   "last_updated": "2026-12-28T11:33:28Z",
+   "location": "Guiana Space Centre, French Guiana",
+   "mission": "IRIDE 1",
+   "mission_description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+   "mission_type": "Earth Science",
+   "name": "Vega-C | IRIDE 1",
+   "net": "2026-12-28T09:44:25Z",
+   "net_precision": "Second",
+   "orbit": "Low Earth Orbit",
+   "pad": "Ariane Launch Area 1 (ELV)",
+   "pad_lat": "5.236",
+   "pad_lon": "-52.775",
+   "provider": "Avio S.p.A",
+   "provider_country": "ITA",
+   "rocket": "Vega-C",
+   "rocket_family": "Vega",
+   "status": "In Flight",
+   "status_name": "Launch in Flight",
+   "upcoming": false,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "Vega C | Flight VV31 | IRIDE Nimbus SAR | Avio",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=bWJNVIyAQ1U"
+    },
+    {
+     "source": "youtube.com",
+     "title": "IRIDE satellite launch on Vega-C (Official broadcast)",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=Y4-I-_FLO8w"
+    }
+   ],
+   "window_end": "2026-12-28T09:44:25Z",
+   "window_start": "2026-12-28T09:44:25Z"
   },
   {
    "country": "NZL",
@@ -7918,58 +7970,6 @@
    ],
    "window_end": "2026-09-06T14:59:00Z",
    "window_start": "2026-09-06T10:59:00Z"
-  },
-  {
-   "country": "NOR",
-   "fail_reason": "",
-   "id": "1b23eb18-e06e-4058-9b42-e95ca0980511",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/spectrum_on_the_image_20250321072643.jpeg",
-   "image_credit": "Isar Aerospace | Robin Brillert, Wingmen Media",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "isaraerospace.com",
-     "title": "",
-     "type": "Official Page",
-     "url": "https://isaraerospace.com/mission-2"
-    }
-   ],
-   "last_updated": "2026-09-13T03:55:24Z",
-   "location": "Andøya Spaceport",
-   "mission": "Onward and Upward",
-   "mission_description": "Second test flight of the Isar Spectrum launch vehicle. This launch will carry 5 cubesats and 1 non-separable experiment as part of European Space Agency (ESA)'s “Boost!” program:\r\n\r\n* CyBEEsat (TU Berlin)\r\n* TriSat-S (University of Maribor)\r\n* Platform 6 (EnduroSat)\r\n* FramSat-1 (NTNU)\r\n* SpaceTeamSat1 (TU Wien Space Team)\r\n* Let It Go (Dcubed, non-separable experiment)",
-   "mission_type": "Test Flight",
-   "name": "Spectrum | Onward and Upward",
-   "net": "2026-09-05T20:12:00Z",
-   "net_precision": "Minute",
-   "orbit": "Sun-Synchronous Orbit",
-   "pad": "Orbital Launch Pad",
-   "pad_lat": "69.1084",
-   "pad_lon": "15.5895",
-   "provider": "Isar Aerospace",
-   "provider_country": "DEU",
-   "rocket": "Spectrum",
-   "rocket_family": "",
-   "status": "Success",
-   "status_name": "Launch Successful",
-   "upcoming": false,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "\"Onward and Upward\" Mission of Isar Aerospace",
-     "type": "Official Webcast",
-     "url": "https://www.youtube.com/watch?v=Ss1DUqLjecc"
-    },
-    {
-     "source": "",
-     "title": "Isar Aerospace Launches \"Onward and Upward\" Mission",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=uUc2d_NPBN0"
-    }
-   ],
-   "window_end": "2026-09-05T21:00:00Z",
-   "window_start": "2026-09-05T20:00:00Z"
   }
  ]
 }

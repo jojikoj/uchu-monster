@@ -7688,7 +7688,7 @@
     "url": "https://api.avio.it/assets/54e645f3-aa14-4f3c-926f-3342f8627a93/LAUNCH-KIT-eng_web.pdf"
    }
   ],
-  "last_updated": "2026-12-27T14:56:15Z",
+  "last_updated": "2026-12-28T11:33:28Z",
   "location": "Guiana Space Centre, French Guiana",
   "mission": "IRIDE 1",
   "mission_description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
@@ -7704,9 +7704,9 @@
   "provider_country": "ITA",
   "rocket": "Vega-C",
   "rocket_family": "Vega",
-  "status": "Go",
-  "status_name": "Go for Launch",
-  "upcoming": true,
+  "status": "In Flight",
+  "status_name": "Launch in Flight",
+  "upcoming": false,
   "vid_urls": [
    {
     "source": "youtube.com",
