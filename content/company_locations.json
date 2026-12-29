@@ -742,6 +742,12 @@
    "label": "本社",
    "source": "https://www.meira.co.jp/company/company-profile/",
    "checked": "2026-12-30"
+  },
+  "npm": {
+   "area": "東京都文京区",
+   "label": "所在地",
+   "source": "https://npm-ht.co.jp/company",
+   "checked": "2026-12-30"
   }
  }
 }

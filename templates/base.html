@@ -51,6 +51,7 @@
 <link rel="stylesheet" href="{{ base }}/static/site.css?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ base }}/static/portal.css?v={{ asset_v }}">
 {% if path.startswith('products/') or op is defined or not path or path.startswith('kigyo/test/') %}<link rel="stylesheet" href="{{ base }}/static/selection.css?v={{ asset_v }}">{% endif %}
+{% if field is defined and field.columns %}<link rel="stylesheet" href="{{ base }}/static/specmap.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith(('launches/', 'kengaku/')) %}<link rel="stylesheet" href="{{ base }}/static/travel.css?v={{ asset_v }}">{% endif %}
 {% if lab is defined %}<link rel="stylesheet" href="{{ base }}/static/labs.css?v={{ asset_v }}">{% endif %}
 {% if op is defined %}<link rel="stylesheet" href="{{ base }}/static/opportunities.css?v={{ asset_v }}">{% endif %}
@@ -166,6 +167,7 @@ gtag('config','{{ ga_id }}');
 {% if path.startswith('products/') or lab is defined %}<script src="{{ base }}/static/inquiry.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if lab is defined %}<script src="{{ base }}/static/labs.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if comps is defined or path == 'products/' or lab is defined %}<script src="{{ base }}/static/directory.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if field is defined and field.columns %}<script src="{{ base }}/static/specmap.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if field is defined %}<script src="{{ base }}/static/selection.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'launches/' %}<script src="{{ base }}/static/launches.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if op is defined %}<script src="{{ base }}/static/opportunities.js?v={{ asset_v }}" defer></script>{% endif %}

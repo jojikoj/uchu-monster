@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from datetime import date
 import math
+import re
 
 from . import config, industry
 
@@ -45,6 +46,43 @@ def _check_inputs(f, products):
         raise ValueError("計算例の入力条件 " + key)
 
 
+def _table(f, group, catalog):
+    """表の表示、閾値、散布図を型式ごとの根拠に結び付ける。"""
+    wheel = f["key"] == "wheel"
+    if len(f["columns"]) != 3 or f["labels"] != [x["unit"] for x in f["inputs"]]:
+        raise ValueError("選定表の軸と単位 " + f["key"])
+    if set(group.keys()) != {r["id"] for r in f["rules"]} or len(f["rules"]) != len(group):
+        raise ValueError("仕様一覧の不足・重複 " + f["key"])
+    if {p["company"] for p in group.values()} != set(f["series"]):
+        raise ValueError("仕様の提供元 " + f["key"])
+    for r in f["rules"]:
+        item = group[r["id"]]
+        s = item["specs"]
+        # 同一仕様の組み合わせ。複数仕様がある型では質量を公表した動作点を優先。
+        low = float(re.match(r"^([\d.]+)g", s["質量"])[1])
+        if wheel:
+            capacity = s.get("照合に使う角運動量", s["角運動量"])
+            h = float(re.match(r"^([\d.]+)N·m·s", capacity)[1])
+            voltage = re.search(r"([\d.]+)〜([\d.]+)V", s["電圧"])
+            limits = [[None, h], [float(voltage[1]), float(voltage[2])], [low, None]]
+            if "照合に使う角運動量" in s and capacity not in s["質量"]:
+                raise ValueError("角運動量と代表質量の対応 " + r["id"])
+        else:
+            torque = float(re.fullmatch(r"([\d.]+)mN·m", s["保持トルク"])[1])
+            angle = float(re.fullmatch(r"([\d.]+)°", s["ステップ角"])[1])
+            limits = [[None, torque], [low, None], [angle, None]]
+        if limits != r["limits"]:
+            raise ValueError("条件の数値と仕様が一致しません " + r["id"])
+        r["values"] = ["〜".join(f"{x:,}" for x in vals if x is not None) for vals in r["limits"]]
+        r["make"] = f["series"][item["company"]]
+        r["company"] = item["company"]
+        r["doc"] = item["url"]
+    cross = f["cross"]
+    if not all(pk in {x["id"] for x in catalog["rows"]} for pk in [cross["id"], *cross["compare"]]):
+        raise ValueError("関連製品のリンク")
+    cross["product"] = next(x for x in catalog["rows"] if x["id"] == cross["id"])
+
+
 def prepare(catalog, guides, contracts):
     data = industry.read("product_selection")
     date.fromisoformat(data["checked"])
@@ -64,10 +102,13 @@ def prepare(catalog, guides, contracts):
                 raise ValueError("分野の写真がありません " + key)
         if any(k == key or k not in names for k in f["others"]):
             raise ValueError("関連分野の参照 " + key)
-        f.update(key=key, label=names[key], path=f"products/{key}/", checked=data["checked"],
+        f.update(key=key, label=names[key], path=f"products/{key}/", checked=f.get("checked", data["checked"]),
                  count=len(group), firms=len({p["company"] for p in group.values()}),
                  related=related[f["guide"]], cases=[awards[n] for n in f["traces"]])
         _check_inputs(f, group)
+        f["last_checked"] = max(p["checked"] for p in group.values())
+        if "columns" in f:
+            _table(f, group, catalog)
         f["evidence_items"] = [group[k] for k in f["evidence"]]
         for c in f["chapters"]:
             c["entries"] = [group[pk] for pk in c["ids"]]

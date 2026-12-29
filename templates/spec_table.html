@@ -1,0 +1,63 @@
+{# 条件に合う製品の一覧。同じ値から散布図と照合結果も描く。 #}
+<div class="bench-results spec-results">
+  <div class="spec-controls">
+    <p role="status" aria-live="polite" data-within></p>
+    <label class="scope-check"><input type="checkbox" data-include> 条件外も表示</label>
+    <label class="rank"><span class="visually-hidden">表示順</span>
+      <select data-sort-spec aria-label="候補の並び順">
+        <option value="mass">軽い順</option>
+        <option value="size">{{ '角運動量' if field.key == 'wheel' else '保持トルク' }}が大きい順</option>
+        <option value="provider">メーカー順</option>
+      </select>
+    </label>
+  </div>
+  <div class="matrix-panel">
+    <div class="matrix-candidates">
+      <p data-none-fit hidden>3条件すべてに収まる掲載値はありません。条件を外れる欄に差を表示します。別仕様の有無は各社にご相談ください。</p>
+      <div class="matrix-wrap" role="region" aria-label="選定結果" tabindex="0">
+        <table class="matrix">
+          <caption class="visually-hidden">1台あたりの比較値。型式名から掲載仕様と根拠を開けます。</caption>
+          <thead><tr><th scope="col">比較</th><th scope="col">型式・機種</th>
+          {% for title in field.columns %}<th scope="col">{{ title }}<small>{{ field.labels[loop.index0] }}</small></th>{% endfor %}
+          </tr></thead>
+          <tbody>
+          {% for r in field.rules %}
+            <tr data-bounds='{{ r.limits|tojson }}' data-spec="{{ r.id }}" data-company="{{ r.company }}" data-doc="{{ r.doc }}" data-make="{{ r.make }}" data-title="{{ r.short }}">
+              <td><label><input type="checkbox" data-checked-model aria-label="{{ r.make }} {{ r.short }}を比較に追加"></label></td>
+              <th scope="row"><a href="#model-{{ r.id }}">{{ r.short }}</a><small>{{ r.make }}</small><em></em></th>
+              {% for v in r["values"] %}<td data-reading>{{ v }}<small></small></td>{% endfor %}
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="matrix-action">
+        <a class="soft-btn" data-spec-compare aria-disabled="true" href="{{ base }}/products/">選択して比較</a>
+        <button type="button" class="sub-link" data-spec-csv>CSVを保存</button>
+        <button type="button" class="reset-link" data-spec-clear hidden>選択を解除</button>
+      </div>
+      <p class="matrix-help" data-pick-status>型式名で詳細へ。4件まで選んで仕様を並べられます。</p>
+    </div>
+    <details class="scatter">
+      <summary>質量と{{ field.columns[0] }}の分布<span>対数目盛</span></summary>
+      <div class="chart-body">
+        <div class="chart-key"><span>● 条件内</span><span>○ 条件外</span><span>水色の範囲は質量と{{ field.columns[0] }}の条件内</span></div>
+        <div class="scatter-y">{{ field.columns[0] }}（{{ field.labels[0] }}）</div>
+        <div class="chart-shell">
+          <div data-plot class="scatter-frame" role="group" aria-label="各点から型式と値を確認。左右の矢印キーで軽い順に移動できます">
+            <div class="match-zone"></div>
+          </div>
+        </div>
+        <div class="scatter-x">質量（g）</div>
+        <div class="plot-footer">
+          <div class="plot-note" data-plot-note aria-live="polite"></div>
+          <div class="plot-steps">
+            <button type="button" data-plot-prev aria-label="質量順で前の型式">←</button>
+            <span data-plot-pos></span>
+            <button type="button" data-plot-next aria-label="質量順で次の型式">→</button>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>

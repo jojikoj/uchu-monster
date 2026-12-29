@@ -22,7 +22,7 @@
     if (lab) return lab.item(card, name, pick);
     if (productMode) {
       const specs = new Map(all(".product-specs dt", card).map(dt => [dt.textContent, dt.nextElementSibling.textContent]));
-      const key = norm([name, card.dataset.en, text(card, ".product-brand"), text(card, ".product-group"),
+      const key = norm([name, card.dataset.en, card.dataset.alias, text(card, ".product-brand"), text(card, ".product-group"),
         card.dataset.route, text(card, "[data-usage]"), ...Array.from(specs).flat(), text(card, ".product-note"), "宇宙 部品"].join(" "));
       return {card, key, name, specs, pick};
     }
@@ -81,6 +81,21 @@
     track(event + "layout", {view: compact ? "list" : "cards"});
   });
 
+  const presets = one(".product-presets",root);
+  const pairOptions = presets ? all("[data-pair] option",presets) : [];
+  let presetCategory = null;
+  function updateExamples() {
+    if (!presets || presetCategory === cat) return;
+    presetCategory=cat;
+    const related = item => !cat || item.dataset.groups.split(" ").includes(cat);
+    const options = pairOptions.filter(related);
+    presets.hidden = !options.length;
+    one("[data-pair]",presets).replaceChildren(...options);
+    one("[data-pair-total]",presets).textContent=" "+options.length+"組";
+    const examples=all("[data-example]",presets), shortlist=examples.filter(related);
+    one(".pair-links",presets).hidden=shortlist.length<=1;
+    for (const b of examples) b.hidden=!shortlist.slice(0,3).includes(b);
+  }
   function render() {
     const words = terms(query.value);
     let hits = cards.filter(({card, key}) => {
@@ -96,6 +111,7 @@
     for (const chip of chips) chip.setAttribute("aria-pressed", String(cat === chip.dataset.cfCat));
     if (category) category.value = cat;
     if (productMode) {
+      updateExamples();
       const guide = one(".field-context");
       guide.hidden = !cat;
       all("[data-field-link]", guide).forEach(link => { link.hidden = link.dataset.fieldLink !== cat; });
@@ -185,7 +201,7 @@
       ["分野", fields.join("、")],
       ["製品・工程", products.join("、")],
       ["主な実績", note],
-      ["掲載事例", all(".related-products a", card).map(a => a.textContent.replace(/ →$/, "")).join("、") || "—"],
+      ["掲載事例", all(".related-products a:not(.company-field)", card).map(a => a.textContent.replace(/ →$/, "").replace(/^(宇宙向けステッピングモーター |ステッピングモーター CDA |リアクションホイール )/,"")).join("、") || "—"],
       ...(showNeeds ? [["公開ニーズ", text(card, ".buyer-needs").replace(/\s+/g, " ") || "—", href(card, ".buyer-needs a")]] : []),
       ["窓口", contact || "掲載なし", href(card, ".contact-line a")],
       ["窓口の対象", text(card, ".contact-line span") || "公式サイトで確認"],
