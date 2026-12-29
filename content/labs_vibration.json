@@ -1,0 +1,5107 @@
+{
+ "checked": "2026-12-30",
+ "img": {
+  "w": 1200,
+  "h": 800,
+  "caption": "振動試験に備えて海色観測装置を保護した様子。米国のNASAゴダード宇宙飛行センターで撮影。",
+  "position": "50% 55%",
+  "url": "https://images.nasa.gov/details/GSFC_20220727_PACE_061058",
+  "credit": "NASA / Katie Mellos"
+ },
+ "subject": "振動試験",
+ "short": "振動試験の依頼先と料金",
+ "kicker": "VIBRATION",
+ "h1": "振動試験の依頼先を探す",
+ "intro": "衛星部品の振動試験なら九州工業大学やJAXA筑波、試験を頼むか自社で操作するかで迷う場合は東京都立産業技術研究センターが候補です。電子部品や輸送品向けの設備も、周波数や搭載質量、利用料で比べられます。",
+ "ex": "大阪、複合、IMV、輸送",
+ "inputs": [
+  [
+   "最低周波数",
+   "Hz",
+   5
+  ],
+  [
+   "最高周波数",
+   "Hz",
+   2000
+  ],
+  [
+   "搭載質量",
+   "kg",
+   35
+  ]
+ ],
+ "labels": [
+  "周波数",
+  "加振力・波形",
+  "質量・取付台"
+ ],
+ "help": "調べたい数値だけ入力できます。搭載質量には試験品と治具を含めます。宮城・埼玉は振動台、和歌山県工業技術センターは可動部とボルトも含めます。波形・方向で値が分かれるときは、選んだ側の値を使います。",
+ "example": [
+  "kyutech",
+  "tiri",
+  "fukui"
+ ],
+ "exname": "九工大・都産技研・福井県",
+ "guide": "衛星に使う部品の仕様を比較する",
+ "related": "satellite-parts-comparison",
+ "aliases": "宇宙 衛星 部品 振動試験 試験設備 試験所 加振機 環境試験 加速度 耐振 複合 振動台 振動試験機 依頼先 試験費用 受託 設備利用 レンタル 外注 貸出",
+ "holds": [
+  {
+   "name": "福島県ハイテクプラザ 郡山本部・振動試験機（196番）",
+   "reason": "装置更新に伴う貸出休止の告知期間は2026年11月2日〜2027年3月31日。再開予定は4月1日です。県の案内では輸送試験は郡山の小型機、その他の試験は南相馬の装置を利用できます。",
+   "source": "https://www.pref.fukushima.lg.jp/site/hightech/20261102-robotsei-vibrationtest.html",
+   "options": [
+    "koriyama",
+    "soma-biaxial",
+    "soma-single"
+   ]
+  },
+  {
+   "name": "山口県産業技術センター・大型複合環境試験機",
+   "reason": "更新のため使用不可と記載。代替として小型機を案内しています。",
+   "source": "https://www.iti-yamaguchi.or.jp/equipment/320/",
+   "options": [
+    "yamaguchi"
+   ]
+  },
+  {
+   "name": "明星電気",
+   "reason": "振動衝撃試験装置と小型スペースチャンバを使う受託試験は、受付停止と案内されています。",
+   "source": "https://www.meisei.co.jp/products/products_category/facility/testing_work"
+  }
+ ],
+ "learn": [
+  [
+   "5〜2,000 Hzなら、どの取付台でも使える？",
+   "宮城県の装置は加振機単体とサイコロ治具で5〜2,000 Hz。垂直補助振動台の大きい方は500 Hz未満、水平補助振動台は1,700 Hz未満に限られます。2,000 Hzまで必要なら、取り付け方と周波数をセットで相談します。",
+   "miyagi"
+  ],
+  [
+   "正弦波で16 kNならランダム波も同じ？",
+   "都産技研の中型機は正弦波16 kN、ランダム波11.2 kN rms。rmsは実効値です。両者は条件が異なります。該当する波形の仕様を読み、評価に必要な周波数の範囲と試験条件表を窓口に渡します。",
+   "tiri"
+  ],
+  [
+   "自社で操作するといくら変わる？",
+   "岡山県の中国5県内の料金で4時間使うと、設備の利用は12,360円、試験依頼は23,160円。差は10,800円です。準備、担当者の移動、計測と報告書の作業範囲をそろえて比較してください。",
+   "okayama"
+  ],
+  [
+   "同じ型番なら使える範囲も同じ？",
+   "長野と新潟にあるエミックのF-16000BDH/LA16AWは、公開している周波数の下限が長野3 Hz、新潟5 Hzです。水平テーブルはどちらも上限2,000 Hz。4 Hzからの試験なら、まず長野に使う台と治具を伝えて相談します。",
+   "nagano"
+  ],
+  [
+   "県外から依頼すると料金はどれくらい変わる？",
+   "高知県工業技術センターの振動試験装置を4時間使う例では、県内企業は9,960円、県外企業は19,920円です。県外企業がすべての施設で割増になるわけではありません。福島県の南相馬技術支援センターの二軸切替機はどちらも4時間17,800円です。",
+   "kochi"
+  ]
+ ],
+ "rows": [
+  {
+   "id": "kyutech",
+   "org": "九州工業大学 超小型衛星試験センター",
+   "area": "福岡県北九州市",
+   "model": "35 kN振動試験機",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "5〜2,000 Hz",
+    "正弦波35 kN、ランダム28 kN、衝撃87.5 kN。",
+    "最大搭載質量は垂直400 kg、水平500 kg。垂直テーブル径330 mm、水平500 mm角。"
+   ],
+   "note": "25チャンネル以上の計測や認定範囲の報告書は先に相談。試験品側の治具図面と固定方法も伝えます。 自社操作は申請と習熟の認定が必要です。",
+   "price": "機器2万円と成果譲渡料3万円が1日分。操作依頼は1名1日4.5万円を加算。複雑な事前準備は別途2万円。事前相談・報告書・消耗品等は別。2025年版の一般料金表。",
+   "contact": "https://kyutech-cent.net/guidance_j.html",
+   "refs": [
+    {
+     "label": "装置仕様",
+     "url": "https://kyutech-cent.net/pdf/notes_on_vibration_test_JPN.pdf#page=2"
+    },
+    {
+     "label": "料金表",
+     "url": "https://kyutech-cent.net/pdf/ryokin01_2025.pdf"
+    },
+    {
+     "label": "設備一覧",
+     "url": "https://kyutech-cent.net/activity_j.html"
+    },
+    {
+     "label": "利用要項",
+     "url": "https://kyutech-cent.net/pdf/2026/guidelines.pdf"
+    }
+   ],
+   "aliases": "九工大 九州工大 CENT F-35000BD LA36AP",
+   "hz": [
+    5,
+    2000
+   ],
+   "kg": [
+    400,
+    500
+   ],
+   "rates": [
+    [
+     "操作依頼・準備料なし",
+     "日",
+     95000,
+     0
+    ],
+    [
+     "自社操作・準備料なし",
+     "日",
+     50000,
+     0
+    ],
+    [
+     "操作依頼・準備料あり",
+     "日",
+     95000,
+     20000
+    ],
+    [
+     "自社操作・準備料あり",
+     "日",
+     50000,
+     20000
+    ]
+   ],
+   "rate_modes": [
+    "受託",
+    "設備利用",
+    "受託",
+    "設備利用"
+   ]
+  },
+  {
+   "id": "tiri",
+   "org": "東京都立産業技術研究センター 本部",
+   "area": "東京都江東区",
+   "model": "中型振動試験機",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "3〜3,000 Hz",
+    "正弦波16 kN、ランダム11.2 kN rms、衝撃32 kN peak。",
+    "上下と水平に対応。機器利用ではピックアップやクレーンを借りられません。"
+   ],
+   "note": "機器利用の共振点探査にはピックアップを持参します。依頼試験で施設側が担当する計測範囲も確認します。",
+   "price": "機器利用は中小2,590円、一般5,080円。依頼は中小7,220円、一般8,870円。いずれも1時間・税込。",
+   "contact": "https://www.iri-tokyo.jp/service/search/vibration-middle/",
+   "refs": [
+    {
+     "label": "仕様・料金",
+     "url": "https://www.iri-tokyo.jp/service/search/vibration-middle/"
+    }
+   ],
+   "aliases": "都産技研 S61421 T311111 TIRI",
+   "hz": [
+    3,
+    3000
+   ],
+   "rates": [
+    [
+     "機器利用・中小",
+     "時間",
+     2590,
+     0
+    ],
+    [
+     "機器利用・一般",
+     "時間",
+     5080,
+     0
+    ],
+    [
+     "依頼試験・中小",
+     "時間",
+     7220,
+     0
+    ],
+    [
+     "依頼試験・一般",
+     "時間",
+     8870,
+     0
+    ]
+   ],
+   "rate_modes": [
+    "設備利用",
+    "設備利用",
+    "受託",
+    "受託"
+   ]
+  },
+  {
+   "id": "fukui",
+   "org": "福井県工業技術センター",
+   "area": "福井県福井市",
+   "model": "大動変位振動試験機",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5〜2,000 Hz",
+    "加振力35 kN。正弦波・ランダム波・ショック波に対応。",
+    "最大搭載質量600 kg。可動部質量は45 kg。水平と垂直に対応。"
+   ],
+   "note": "水平・垂直ごとの搭載条件を確認します。最大変位は100 mm p-p。機械的ストロークとは区別します。",
+   "price": "県内3,770円、県外7,540円／時間（税込）。県内の住所・事業所の有無で区分。準備時間も確認。",
+   "contact": "https://www.fklab.fukui.fukui.jp/kougi/reference.html",
+   "refs": [
+    {
+     "label": "仕様",
+     "url": "https://www.fklab.fukui.fukui.jp/kougi/foip/sp/dl/spf.pdf#page=4"
+    },
+    {
+     "label": "利用条件",
+     "url": "https://www.fklab.fukui.fukui.jp/kougi/dl/r08siyou_tesuryo.pdf#page=2"
+    },
+    {
+     "label": "料金",
+     "url": "https://www.fklab.fukui.fukui.jp/kougi/dl/r08siyou_tesuryo.pdf#page=4"
+    }
+   ],
+   "aliases": "IMV J250 SA5M",
+   "hz": [
+    5,
+    2000
+   ],
+   "kg": 600,
+   "rates": [
+    [
+     "県内",
+     "時間",
+     3770,
+     0
+    ],
+    [
+     "県外",
+     "時間",
+     7540,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "nagoya",
+   "org": "名古屋大学 宇宙開発利用推進室",
+   "area": "愛知県名古屋市",
+   "model": "単軸振動試験装置",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5〜2,300 Hz",
+    "無負荷の正弦波で最大加速度706 m/s²。加振力は要照会。",
+    "鉛直の単軸。方向を変えるには治具を使用。"
+   ],
+   "note": "試験品側の治具を用意します。取付方法と方向ごとの段取りを確認し、自社で操作する人も手配します。",
+   "price": "21,800円／日。学外にも開放。消費税と1日の利用時間は要照会。",
+   "contact": "https://coso.isee.nagoya-u.ac.jp/sero/pdf/poster_equip.pdf",
+   "refs": [
+    {
+     "label": "仕様・料金",
+     "url": "https://coso.isee.nagoya-u.ac.jp/sero/equip-dtl/dtl-equip02.html"
+    }
+   ],
+   "aliases": "名大 SERO",
+   "hz": [
+    5,
+    2300
+   ],
+   "rates": [
+    [
+     "機器使用料",
+     "日",
+     21800,
+     0
+    ]
+   ],
+   "axis": 0
+  },
+  {
+   "id": "ssv",
+   "org": "JAXA筑波宇宙センター",
+   "area": "茨城県つくば市",
+   "model": "小型衛星用振動試験設備",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "正弦波・ランダム波 5〜2,000 Hz",
+    "正弦波・ランダム波42 kN。トランジェント波84 kN。",
+    "垂直単体600 kg、垂直台558 kg。水平はJAXAの案内が200 kg、マニュアルの台仕様は1,500 kgのため個別照会。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象です。「小型振動試験設備」とは別です。垂直台と単体で最大加速度も変わります。",
+   "price": "見積りを依頼",
+   "contact": "https://www.orixrentec.jp/service/jaxa_test/index.html",
+   "refs": [
+    {
+     "label": "JAXA仕様",
+     "url": "https://shiken.jaxa.jp/facility/vibrationTestFaciliryforSmallSatellite.html"
+    },
+    {
+     "label": "利用マニュアル",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/9.GCA-2020013A_SSV_.pdf#page=4"
+    },
+    {
+     "label": "法人の条件",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    }
+   ],
+   "aliases": "AES エイ・イー・エス オリックス レンテック",
+   "mounts": [
+    {
+     "name": "単体",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 600
+    },
+    {
+     "name": "振動台",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 558
+    },
+    {
+     "name": "水平振動台",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null
+    }
+   ]
+  },
+  {
+   "id": "small",
+   "org": "JAXA筑波宇宙センター",
+   "area": "茨城県つくば市",
+   "model": "小型振動試験設備",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "5〜2,000 Hz",
+    "HIGHモードは正弦波・ランダム波178 kN。ランダム波の最大能力時は20 Hz以上。",
+    "台ごとの搭載上限は1,586〜2,000 kg。制御48、計測192チャンネル。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象です。制御に使う点と応答を記録する点を区別し、使用する振動台ごとの上限を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.orixrentec.jp/service/jaxa_test/index.html",
+   "refs": [
+    {
+     "label": "JAXA仕様",
+     "url": "https://shiken.jaxa.jp/facility/smallVibrationTestFacility.html"
+    },
+    {
+     "label": "利用マニュアル",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/7.GCA-2015025D_s-shindo_.pdf#page=11"
+    },
+    {
+     "label": "法人の条件",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    },
+    {
+     "label": "振動台の仕様",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/7.GCA-2015025D_s-shindo_.pdf#page=13"
+    }
+   ],
+   "aliases": "AES エイ・イー・エス オリックス レンテック",
+   "mounts": [
+    {
+     "name": "単体",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 1818
+    },
+    {
+     "name": "HEG24-63R-20",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 2000
+    },
+    {
+     "name": "AST-210VDM",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 1586
+    },
+    {
+     "name": "483.48-16",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 2000
+    }
+   ]
+  },
+  {
+   "id": "18t",
+   "org": "JAXA筑波宇宙センター",
+   "area": "茨城県つくば市",
+   "model": "18トン振動試験設備",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "5〜2,000 Hz。最大能力での条件に注意。",
+    "正弦波176.5 kN、ランダム147.1 kN rms。最大能力で加振する場合は下限20 Hz以上。",
+    "垂直単体1,000 kg、垂直台は機種により768 kgまたは2,000 kg。水平は個別照会。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象です。水平は利用案内とマニュアルで周波数の記載が異なるため、自動照合しません。",
+   "price": "見積りを依頼",
+   "contact": "https://www.orixrentec.jp/service/jaxa_test/index.html",
+   "refs": [
+    {
+     "label": "設備一覧",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    },
+    {
+     "label": "マニュアル",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/8.AD2-R18-A003A_18t_.pdf#page=11"
+    },
+    {
+     "label": "振動台の仕様",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/8.AD2-R18-A003A_18t_.pdf#page=15"
+    }
+   ],
+   "aliases": "AES エイ・イー・エス オリックス レンテック",
+   "mounts": [
+    {
+     "name": "単体",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 1000
+    },
+    {
+     "name": "AST-116V",
+     "axis": 0,
+     "hz": [
+      5,
+      300
+     ],
+     "kg": 2000
+    },
+    {
+     "name": "AST-210VDM",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 768
+    }
+   ]
+  },
+  {
+   "id": "large",
+   "org": "JAXA筑波宇宙センター",
+   "area": "茨城県つくば市",
+   "model": "大型振動試験設備",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "正弦波 5〜100 Hz、ランダム波 5〜200 Hz",
+    "マニュアルでは垂直784 kN、水平245 kN。設備紹介では約800 kN、250 kN。",
+    "最大搭載質量8,000 kg。8,000 kgでの正弦波は垂直15.6 m/s²、水平9.8 m/s²。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象です。大きな試験品向け。2,000 Hzまで必要な案件は周波数帯が異なる小型設備なども検討します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.orixrentec.jp/service/jaxa_test/index.html",
+   "refs": [
+    {
+     "label": "JAXA仕様",
+     "url": "https://shiken.jaxa.jp/facility/largeVibrationTestFacility.html"
+    },
+    {
+     "label": "利用マニュアル",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/04/6.GCA-02009-K_l-sihindo.pdf#page=10"
+    },
+    {
+     "label": "法人の条件",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    }
+   ],
+   "aliases": "AES エイ・イー・エス オリックス レンテック",
+   "hz": [
+    [
+     5,
+     100
+    ],
+    [
+     5,
+     200
+    ]
+   ],
+   "kg": 8000
+  },
+  {
+   "id": "nec-m",
+   "org": "NECスペーステクノロジー",
+   "area": "東京都府中市（窓口）",
+   "model": "振動試験・中型",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "周波数は個別相談",
+    "加振レベルを提示して相談。",
+    "治具込み30 kgが目安。供試体の幅 × 奥行 × 高さは水平550 × 550 × 500 mm、垂直350 × 350 × 500 mm。"
+   ],
+   "note": "実際に載せられる質量は加振レベルで変わります。製品と治具の質量、姿勢別の外形を添えてください。",
+   "price": "見積りを依頼",
+   "contact": "https://contact.nec.com/http-www.necspace.co.jp_tb_root_contact/",
+   "refs": [
+    {
+     "label": "3区分の仕様",
+     "url": "https://group.nec/space-technologies/ja/services/vibration-test"
+    },
+    {
+     "label": "窓口所在地",
+     "url": "https://group.nec/space-technologies/ja/about/corporate/profile"
+    }
+   ],
+   "kg": 30,
+   "company": "nec-space"
+  },
+  {
+   "id": "nec-l",
+   "org": "NECスペーステクノロジー",
+   "area": "東京都府中市（窓口）",
+   "model": "振動試験・準大型",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "周波数は個別相談",
+    "加振レベルを提示して相談。",
+    "治具込み50 kgが目安。供試体の幅 × 奥行 × 高さは水平600 × 600 × 1,000 mm、垂直400 × 400 × 400 mm。"
+   ],
+   "note": "実際に載せられる質量は加振レベルで変わります。製品と治具の質量、姿勢別の外形を添えてください。",
+   "price": "見積りを依頼",
+   "contact": "https://contact.nec.com/http-www.necspace.co.jp_tb_root_contact/",
+   "refs": [
+    {
+     "label": "3区分の仕様",
+     "url": "https://group.nec/space-technologies/ja/services/vibration-test"
+    },
+    {
+     "label": "窓口所在地",
+     "url": "https://group.nec/space-technologies/ja/about/corporate/profile"
+    }
+   ],
+   "kg": 50,
+   "company": "nec-space"
+  },
+  {
+   "id": "nec-xl",
+   "org": "NECスペーステクノロジー",
+   "area": "東京都府中市（窓口）",
+   "model": "振動試験・大型",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "周波数は個別相談",
+    "加振レベルを提示して相談。",
+    "治具込み150 kgが目安。供試体の幅 × 奥行 × 高さは水平1,600 × 1,500 × 1,000 mm。垂直は直径1,120 mmのヘッドエキスパンダを使用。"
+   ],
+   "note": "実際に載せられる質量は加振レベルで変わります。製品と治具の質量、姿勢別の外形を添えてください。",
+   "price": "見積りを依頼",
+   "contact": "https://contact.nec.com/http-www.necspace.co.jp_tb_root_contact/",
+   "refs": [
+    {
+     "label": "3区分の仕様",
+     "url": "https://group.nec/space-technologies/ja/services/vibration-test"
+    },
+    {
+     "label": "窓口所在地",
+     "url": "https://group.nec/space-technologies/ja/about/corporate/profile"
+    }
+   ],
+   "kg": 150,
+   "company": "nec-space"
+  },
+  {
+   "id": "fitc",
+   "org": "福岡県工業技術センター 機械電子研究所",
+   "area": "福岡県北九州市",
+   "model": "振動試験システム A30/EM3HM",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5〜2,600 Hz",
+    "正弦波の最大加振力30 kN。",
+    "最大搭載質量400 kg。恒温恒湿槽の内寸は1,000 mm角。"
+   ],
+   "note": "原則として福岡県内の中小企業者向けです。県外企業などは利用できるか先に確認。機器利用では試験成績証明書は出ません。",
+   "price": "振動試験部2,730円／時間。恒温恒湿槽1,100円、振動解析部830円は別の時間単価。",
+   "contact": "https://www.fitc.pref.fukuoka.jp/facility/setsubi-siyou-flow/",
+   "refs": [
+    {
+     "label": "仕様・料金",
+     "url": "https://www.fitc.pref.fukuoka.jp/facility/setsubi/dep-list/meri/vibration-shiken-system.php"
+    },
+    {
+     "label": "所在地",
+     "url": "https://www.fitc.pref.fukuoka.jp/access/"
+    },
+    {
+     "label": "使用規程",
+     "url": "https://www.fitc.pref.fukuoka.jp/facility/setsubi-siyou-flow/setsubi_shiyoukitei_20240401.pdf"
+    }
+   ],
+   "hz": [
+    5,
+    2600
+   ],
+   "kg": 400,
+   "rates": [
+    [
+     "振動試験部のみ",
+     "時間",
+     2730,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "miyagi",
+   "org": "宮城県産業技術総合センター",
+   "area": "宮城県仙台市",
+   "model": "エミック F-35000BDHH/SLS36MS",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "単体・サイコロ治具 5〜2,000 Hz。垂直補助台（大）は500 Hz未満、水平補助台は1,700 Hz未満。",
+    "正弦波35 kN、ランダム28 kN rms。",
+    "垂直300 kg、水平500 kg。治具と振動台を含む。試験品の底辺は50 cm程度まで。"
+   ],
+   "note": "習熟が認められた人が操作します。搭載質量には必ず振動台を含めてください。",
+   "price": "通常2,500円／時間。研究員支援・操作説明は各4,000円／時間。時間外の利用料は2割増。",
+   "contact": "https://www.mit.pref.miyagi.jp/services/%e6%96%bd%e8%a8%ad%e3%83%bb%e6%a9%9f%e5%99%a8%e5%88%a9%e7%94%a8%e3%81%ae%e6%b5%81%e3%82%8c/",
+   "refs": [
+    {
+     "label": "仕様・料金",
+     "url": "https://www.mit.pref.miyagi.jp/product/%E6%8C%AF%E5%8B%95%E8%A9%A6%E9%A8%93%E8%A3%85%E7%BD%AE/"
+    },
+    {
+     "label": "利用条件",
+     "url": "https://www.mit.pref.miyagi.jp/services/%e6%96%bd%e8%a8%ad%e3%83%bb%e6%a9%9f%e5%99%a8%e5%88%a9%e7%94%a8%e3%81%ae%e6%b5%81%e3%82%8c/%e6%96%bd%e8%a8%ad%e7%ad%89%e4%bd%bf%e7%94%a8%e6%9d%a1%e4%bb%b6/"
+    }
+   ],
+   "rates": [
+    [
+     "通常時間・支援なし",
+     "時間",
+     2500,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "単体・サイコロ治具",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 300
+    },
+    {
+     "name": "大型補助台",
+     "axis": 0,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": 300,
+     "exclusive": true
+    },
+    {
+     "name": "補助台",
+     "axis": 1,
+     "hz": [
+      5,
+      1700
+     ],
+     "kg": 500,
+     "exclusive": true
+    }
+   ]
+  },
+  {
+   "id": "iwate",
+   "org": "岩手県工業技術センター",
+   "area": "岩手県盛岡市",
+   "model": "振動試験装置 EM2505",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "周波数は要照会",
+    "一般振動と輸送振動を相談。加振力は要照会。",
+    "取付台・搭載上限を確認。"
+   ],
+   "note": "機器貸出番号は527。事前に職員の説明を受ける必要があります。複合環境なら同じ表の528も確認します。",
+   "price": "3,200円／時間。試験用の恒温恒湿槽は1,400円／時間。 操作指導を頼む場合は別に2,700円。",
+   "contact": "https://www2.pref.iwate.jp/~kiri/facility/tool/",
+   "refs": [
+    {
+     "label": "貸出条件と料金",
+     "url": "https://www5.pref.iwate.jp/~kiri/pkobo_news/upload/529-3.pdf#page=5"
+    },
+    {
+     "label": "指導料",
+     "url": "https://www5.pref.iwate.jp/~kiri/pkobo_news/upload/529-3.pdf#page=8"
+    }
+   ],
+   "rates": [
+    [
+     "振動試験装置のみ",
+     "時間",
+     3200,
+     0
+    ],
+    [
+     "操作指導1回を含む",
+     "時間",
+     3200,
+     2700
+    ]
+   ]
+  },
+  {
+   "id": "hyogo",
+   "org": "兵庫県立工業技術センター",
+   "area": "兵庫県神戸市",
+   "model": "振動発生装置 VS-2000A/SA2M",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "1〜3,000 Hz",
+    "正弦波19.6 kN。",
+    "小型機械や電気・電子機器など。搭載上限は要照会。"
+   ],
+   "note": "初回は研修の必要性を確認。装置の業務コードは3106620、研修は8030037です。",
+   "price": "2,400円／時間。研修は受講料3,000円と研修時間分の機器使用料が必要。時間欄に研修も含めます。",
+   "contact": "https://www.hyogo-kg.jp/search-kiki-irai",
+   "refs": [
+    {
+     "label": "機器仕様",
+     "url": "https://www.hyogo-kg.jp/kiki/item1408"
+    },
+    {
+     "label": "利用料",
+     "url": "https://www.hyogo-kg.jp/download/kiki/Ryoukin.pdf#page=7"
+    },
+    {
+     "label": "研修",
+     "url": "https://www.hyogo-kg.jp/download/kiki/Kensyu.pdf#page=2"
+    }
+   ],
+   "hz": [
+    1,
+    3000
+   ],
+   "rates": [
+    [
+     "機器利用",
+     "時間",
+     2400,
+     0
+    ],
+    [
+     "研修1回込み",
+     "時間",
+     2400,
+     3000
+    ]
+   ]
+  },
+  {
+   "id": "kyoto",
+   "org": "京都市産業技術研究所",
+   "area": "京都府京都市",
+   "model": "振動試験装置 i210/SA1M",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "5〜4,000 Hz",
+    "正弦波3 kN、ランダム2.1 kN rms。",
+    "最大搭載質量120 kg。標準台は500 mm角。"
+   ],
+   "note": "研究員が測定。料金は企業の規模と地域で変わります。減免料金は申請が必要です。",
+   "price": "1試料1時間までごと。関西広域連合内は中小2,790円、減免2,610円、大企業3,620円。域外では中小・小規模5,580円、大企業6,410円。",
+   "contact": "https://tc-kyoto.or.jp/equipment/equipment-0-15/",
+   "refs": [
+    {
+     "label": "研究員への依頼",
+     "url": "https://tc-kyoto.or.jp/equipment/equipment-0-15/"
+    },
+    {
+     "label": "振動試験料",
+     "url": "https://tc-kyoto.or.jp/app/uploads/2025/03/List_fee2025-4.pdf#page=7"
+    },
+    {
+     "label": "企業区分",
+     "url": "https://tc-kyoto.or.jp/shiken/fee-structure/"
+    }
+   ],
+   "hz": [
+    5,
+    4000
+   ],
+   "kg": 120,
+   "rates": [
+    [
+     "1試料・通常",
+     "時間",
+     2790,
+     0
+    ],
+    [
+     "1試料・減免適用",
+     "時間",
+     2610,
+     0
+    ],
+    [
+     "1試料・域外中小",
+     "時間",
+     5580,
+     0
+    ],
+    [
+     "1試料・域内大企業",
+     "時間",
+     3620,
+     0
+    ],
+    [
+     "1試料・域外大企業",
+     "時間",
+     6410,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "shiga",
+   "org": "滋賀県南部産業技術共創センター",
+   "area": "滋賀県栗東市",
+   "model": "大変位振動衝撃試験機 KA1",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "正弦波の下限3 Hz、最大2,000 Hz。垂直台800 mm角は300 Hz、500 mm角は500 Hzまで。",
+    "仕様22 kN。最大能力の70％以上は利用不可。",
+    "垂直の150 mm角立方体治具は小型軽量品向け。水平台は800 mm角。"
+   ],
+   "note": "正弦波は3 Hz未満不可。垂直で2,000 Hzに対応するのは小型軽量の電子部品・基板用の立方体治具です。",
+   "price": "初めの1時間2,500円、以降は1時間2,270円。関西広域連合外は2倍。受付から撤収までを計上。",
+   "contact": "https://info.shiga-irc.go.jp/public/117m00_bihin.php?kinou=list&KNO=KA1&SCD=1&RtKbn=1-1&DsKbn=6",
+   "refs": [
+    {
+     "label": "予約と利用制限",
+     "url": "https://info.shiga-irc.go.jp/public/117m00_bihin.php?kinou=list&KNO=KA1&SCD=1&RtKbn=1-1&DsKbn=6"
+    },
+    {
+     "label": "台の制限",
+     "url": "https://info.shiga-irc.go.jp/public/data/1381/580.pdf#page=2"
+    },
+    {
+     "label": "料金表",
+     "url": "https://info.shiga-irc.go.jp/public/117m00_bihin.php?RtKbn=1-1&DsKbn=6"
+    },
+    {
+     "label": "県外の扱い",
+     "url": "https://www.shiga-irc.go.jp/activities/opening_facilities"
+    },
+    {
+     "label": "時間の計算",
+     "url": "https://info.shiga-irc.go.jp/public/data/1381/580.pdf#page=3"
+    }
+   ],
+   "rates": [
+    [
+     "域内",
+     "時間",
+     2270,
+     230
+    ],
+    [
+     "域外",
+     "時間",
+     4540,
+     460
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "800 mm角",
+     "axis": 0,
+     "hz": [
+      3,
+      300
+     ],
+     "kg": null,
+     "wave": 0
+    },
+    {
+     "name": "500 mm角",
+     "axis": 0,
+     "hz": [
+      3,
+      500
+     ],
+     "kg": null,
+     "wave": 0
+    },
+    {
+     "name": "立方体150 mm角・小型軽量品",
+     "axis": 0,
+     "hz": [
+      3,
+      2000
+     ],
+     "kg": null,
+     "wave": 0
+    },
+    {
+     "name": "800 mm角",
+     "axis": 1,
+     "hz": [
+      3,
+      2000
+     ],
+     "kg": null,
+     "wave": 0
+    }
+   ],
+   "step": true
+  },
+  {
+   "id": "orist",
+   "org": "大阪産業技術研究所 和泉センター",
+   "area": "大阪府和泉市",
+   "model": "大型貨物用振動試験機 A9275",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "正弦波はx・yが1〜200 Hz、zは1〜100 Hz。ランダムは各軸1〜200 Hz。",
+    "加振力20.5 kN。",
+    "テーブル1,500 mm角、最大搭載質量300 kg。"
+   ],
+   "note": "貨物の輸送試験向け。フォークリフトでの積み下ろしはできません。予約が混み合う旨の案内があり、日程は早めに照会します。",
+   "price": "15,900円／時間（税込）。指導が必要な場合は30分ごとに2,500円加算。",
+   "contact": "https://orist.jp/riyou-annai/izumi/equipment.html",
+   "refs": [
+    {
+     "label": "装置仕様",
+     "url": "https://orist.jp/ryokin/kiki/kiki_detail/A9275.html"
+    },
+    {
+     "label": "指導料",
+     "url": "https://orist.jp/ryokin/kiki/42.html"
+    }
+   ],
+   "aliases": "ORIST 輸送試験",
+   "hz": [
+    [
+     [
+      1,
+      100
+     ],
+     [
+      1,
+      200
+     ]
+    ],
+    [
+     1,
+     200
+    ]
+   ],
+   "kg": 300,
+   "rates": [
+    [
+     "機器利用・指導なし",
+     "時間",
+     15900,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "tottori",
+   "org": "鳥取県産業技術センター 鳥取施設",
+   "area": "鳥取県鳥取市",
+   "model": "振動試験装置 J230/SA3M",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "本体2〜3,000 Hz。垂直補助台の630 mm角は360 Hz、800 mm角は350 Hzまで。",
+    "正弦波、ランダム、共振点探査、衝撃に対応。加振力は要照会。",
+    "装置は最大300 kg。立方体治具は2,000 Hzまで。各治具の耐荷重は別途照会。"
+   ],
+   "note": "500 mm角の補助台には上限が500 Hzと2,000 Hzの2種類があります。予約時に使う台も指定します。",
+   "price": "600円／時間。中国5県と関西広域連合の対象外は2倍。研究員の支援は別料金。",
+   "contact": "https://tiit.or.jp/search/152/",
+   "refs": [
+    {
+     "label": "仕様・予約",
+     "url": "https://tiit.or.jp/search/152/"
+    },
+    {
+     "label": "地域区分",
+     "url": "https://tiit.or.jp/user/filer_public/a8/31/a8312cd4-7f2f-4af3-ab9f-7e49a26fede6/sentapanhubie-ce-ban-r8513gai-ding-ban-_.pdf#page=4"
+    },
+    {
+     "label": "料金",
+     "url": "https://tiit.or.jp/user/filer_public/a8/31/a8312cd4-7f2f-4af3-ab9f-7e49a26fede6/sentapanhubie-ce-ban-r8513gai-ding-ban-_.pdf#page=5"
+    }
+   ],
+   "rates": [
+    [
+     "標準",
+     "時間",
+     600,
+     0
+    ],
+    [
+     "域外・倍額",
+     "時間",
+     1200,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "500 mm角（低域）",
+     "axis": 0,
+     "hz": [
+      2,
+      500
+     ],
+     "kg": null
+    },
+    {
+     "name": "630 mm角",
+     "axis": 0,
+     "hz": [
+      2,
+      360
+     ],
+     "kg": null
+    },
+    {
+     "name": "800 mm角",
+     "axis": 0,
+     "hz": [
+      2,
+      350
+     ],
+     "kg": null
+    },
+    {
+     "name": "500 mm角（高域）",
+     "axis": 0,
+     "hz": [
+      2,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "立方体150・200 mm角",
+     "axis": 0,
+     "hz": [
+      2,
+      2000
+     ],
+     "kg": null
+    }
+   ],
+   "kg": 300
+  },
+  {
+   "id": "hiroshima-west",
+   "org": "広島県 西部工業技術センター",
+   "area": "広島県呉市",
+   "model": "振動試験機 i230/SA2M",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "本体の特性図は5〜3,000 Hz。垂直補助台は360 Hz、200 mm角の立方体治具は2,000 Hzまで。",
+    "正弦波16 kN、ランダム16 kN rms、ショック32 kN。",
+    "最大搭載重量300 kg（治具等を含む）。垂直・水平に対応。"
+   ],
+   "note": "職員操作は別料金。中国5県外は原則2倍です。申請による減免の該当有無を確認してください。",
+   "price": "機器利用は4時間以内1回5,300円、依頼試験は4時間までごとに1件8,800円（中国5県内の例）。",
+   "contact": "https://www.pref.hiroshima.lg.jp/soshiki/27/1191283019313.html",
+   "refs": [
+    {
+     "label": "仕様",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/382290.pdf"
+    },
+    {
+     "label": "機器利用",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/663341.pdf#page=2"
+    },
+    {
+     "label": "職員操作と割増",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/663341.pdf#page=4"
+    },
+    {
+     "label": "依頼試験",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/663341.pdf#page=5"
+    },
+    {
+     "label": "性能図・治具",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/484670.pdf"
+    },
+    {
+     "label": "依頼試験の地域区分",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/663341.pdf#page=11"
+    }
+   ],
+   "rates": [
+    [
+     "機器・中国5県内",
+     "回",
+     5300,
+     0
+    ],
+    [
+     "機器・中国5県外",
+     "回",
+     10600,
+     0
+    ],
+    [
+     "依頼・中国5県内",
+     "4時間",
+     8800,
+     0
+    ],
+    [
+     "依頼・中国5県外",
+     "4時間",
+     17600,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体特性図",
+     "axis": 0,
+     "hz": [
+      5,
+      3000
+     ],
+     "kg": 300
+    },
+    {
+     "name": "補助台630 mm角",
+     "axis": 0,
+     "hz": [
+      5,
+      360
+     ],
+     "kg": null
+    },
+    {
+     "name": "立方体200 mm角",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null
+    }
+   ],
+   "kg": 300,
+   "rate_modes": [
+    "設備利用",
+    "設備利用",
+    "受託",
+    "受託"
+   ]
+  },
+  {
+   "id": "hiroshima-east",
+   "org": "広島県 東部工業技術センター",
+   "area": "広島県福山市",
+   "model": "振動試験機 J230/EM3AM",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "垂直DC〜3,000 Hz。水平は正弦波DC〜1,000 Hz、ランダム波DC〜2,000 Hz。",
+    "正弦波16 kN、ランダム16 kN rms、ショック40 kN peak。",
+    "最大搭載質量は垂直300 kg、水平700 kg。水平台の有効寸法は500 mm角。"
+   ],
+   "note": "水平ランダム波の高域は応答のずれに注意し、使う台と制御点を確認。職員の操作は別料金です。",
+   "price": "1時間2,000円。中国5県外は2倍。時間外加算は別。",
+   "contact": "https://www.pref.hiroshima.lg.jp/soshiki/29/setsubiriyo.html",
+   "refs": [
+    {
+     "label": "装置仕様",
+     "url": "https://www.pref.hiroshima.lg.jp/soshiki/29/1142vibrationtestingmachine.html"
+    },
+    {
+     "label": "使用料",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/683615.pdf#page=2"
+    },
+    {
+     "label": "県外料金",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/683615.pdf#page=4"
+    },
+    {
+     "label": "方向別の仕様",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/569667.pdf#page=2"
+    },
+    {
+     "label": "職員操作料",
+     "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/662510.pdf#page=5"
+    }
+   ],
+   "hz": [
+    [
+     [
+      0,
+      3000
+     ],
+     [
+      0,
+      1000
+     ]
+    ],
+    [
+     [
+      0,
+      3000
+     ],
+     [
+      0,
+      2000
+     ]
+    ]
+   ],
+   "rates": [
+    [
+     "中国5県内",
+     "時間",
+     2000,
+     0
+    ],
+    [
+     "中国5県外",
+     "時間",
+     4000,
+     0
+    ]
+   ],
+   "kg": [
+    300,
+    700
+   ]
+  },
+  {
+   "id": "okayama",
+   "org": "岡山県工業技術センター",
+   "area": "岡山県岡山市",
+   "model": "振動試験機の開放・試験依頼",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "周波数は要照会",
+    "波形と加振力は要照会。",
+    "テーブル寸法と最大搭載質量を確認。"
+   ],
+   "note": "利用方法ごとに手続きと手数料が異なります。相談先は同じです。手数料は現金で納付する案内です。",
+   "price": "中国5県内は機器利用3,090円／時間、依頼試験5,790円／時間。5県外は各2倍。",
+   "contact": "https://www.pref.okayama.lg.jp/site/kougi/598235.html",
+   "refs": [
+    {
+     "label": "開放利用",
+     "url": "https://www.pref.okayama.lg.jp/site/kougi/598237.html"
+    },
+    {
+     "label": "機器利用料",
+     "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/411267.pdf"
+    },
+    {
+     "label": "依頼試験料",
+     "url": "https://www.pref.okayama.lg.jp/uploaded/attachment/411255.pdf"
+    }
+   ],
+   "rates": [
+    [
+     "機器・中国5県内",
+     "時間",
+     3090,
+     0
+    ],
+    [
+     "機器・中国5県外",
+     "時間",
+     6180,
+     0
+    ],
+    [
+     "依頼・中国5県内",
+     "時間",
+     5790,
+     0
+    ],
+    [
+     "依頼・中国5県外",
+     "時間",
+     11580,
+     0
+    ]
+   ],
+   "rate_modes": [
+    "設備利用",
+    "設備利用",
+    "受託",
+    "受託"
+   ]
+  },
+  {
+   "id": "tokushima",
+   "org": "徳島県立工業技術センター",
+   "area": "徳島県徳島市",
+   "model": "振動試験システム i230/SA2M＋TBH-6",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "本体5〜3,000 Hz。垂直台は500 Hz、水平と立方体治具は2,000 Hzまで。",
+    "無負荷で正弦波16 kN、ランダム16 kN rms。",
+    "垂直500 mm角で15 kg、水平630 mm角で45 kg、立方体150 mm角で3.5 kgが上限。"
+   ],
+   "note": "利用希望機器はNo.200です。依頼試験では複数軸や条件変更が何件扱いになるか確認します。",
+   "price": "機器利用は2,970円／時間、依頼試験は30,410円／件。県外原則2倍で減免の対象地域あり。試算は機器利用のみ。",
+   "contact": "https://www.itc.pref.tokushima.jp/kiki/kikisearch/view.php?kikiid=469",
+   "refs": [
+    {
+     "label": "装置の仕様",
+     "url": "https://www.itc.pref.tokushima.jp/kiki/kikisearch/view.php?kikiid=469"
+    },
+    {
+     "label": "機器の料金表",
+     "url": "https://www.itc.pref.tokushima.jp/facilities/02machine_04_1.html"
+    },
+    {
+     "label": "依頼試験料",
+     "url": "https://www.itc.pref.tokushima.jp/analysis/01test_04_1.html"
+    },
+    {
+     "label": "所在地",
+     "url": "https://www.itc.pref.tokushima.jp/about/information/03access_01.html"
+    }
+   ],
+   "rates": [
+    [
+     "機器・標準",
+     "時間",
+     2970,
+     0
+    ],
+    [
+     "機器・県外倍額",
+     "時間",
+     5940,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "500 mm角",
+     "axis": 0,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": 15
+    },
+    {
+     "name": "立方体150 mm角",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 3.5
+    },
+    {
+     "name": "630 mm角",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 45
+    }
+   ],
+   "rate_modes": [
+    "設備利用",
+    "設備利用"
+   ]
+  },
+  {
+   "id": "espec",
+   "org": "エスペック 神戸試験所",
+   "area": "兵庫県神戸市",
+   "model": "温湿度・振動複合環境試験装置",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "5〜2,000 Hz",
+    "最大45 kN。正弦波・ランダム波・ショック波。",
+    "垂直単軸。恒温槽は内寸1,000 mm角で−70〜＋180℃。"
+   ],
+   "note": "温湿度を加えた状態で必要な周波数を伝え、試験品、治具とケーブルのスペースを確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.espec.co.jp/inquiry/trustee.php",
+   "refs": [
+    {
+     "label": "PVS-5PH/A45",
+     "url": "https://www.espec.co.jp/testing-rental/test/equipment/kobe/"
+    },
+    {
+     "label": "神戸試験所",
+     "url": "https://www.espec.co.jp/testing-rental/testcenter/kobe/"
+    }
+   ],
+   "hz": [
+    5,
+    2000
+   ],
+   "aliases": "PVS-5PH/A45",
+   "axis": 0
+  },
+  {
+   "id": "qualtec",
+   "org": "クオルテック",
+   "area": "大阪府堺市（窓口）",
+   "model": "複合振動試験機 IMV A30",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "5〜2,600 Hz",
+    "正弦波30 kN、ランダム30 kN rms、ショック60 kN。",
+    "最大積載重量400 kg。治具や試料で仕様が変わります。"
+   ],
+   "note": "実施拠点と使う機種を先に確認します。振動に温度や湿度を組み合わせる条件も伝えます。",
+   "price": "見積りを依頼",
+   "contact": "https://www.qualtec.co.jp/contact/",
+   "refs": [
+    {
+     "label": "A30の仕様",
+     "url": "https://www.qualtec.co.jp/case_study/3282/"
+    },
+    {
+     "label": "振動・複合振動",
+     "url": "https://www.qualtec.co.jp/reliability/"
+    },
+    {
+     "label": "機器一覧",
+     "url": "https://www.qualtec.co.jp/device_category/reliability"
+    }
+   ],
+   "aliases": "A30/EM3HM",
+   "hz": [
+    5,
+    2600
+   ],
+   "kg": 400
+  },
+  {
+   "id": "kmtl",
+   "org": "神戸工業試験場",
+   "area": "兵庫県播磨町（播磨事業所）",
+   "model": "振動試験と損傷調査",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "周波数は要照会",
+    "複合環境での振動評価を相談可能。",
+    "通電や温度変化を伴う条件での取付台と搭載上限を確認。"
+   ],
+   "note": "通電して行う試験や試験後の破面解析が必要なときの候補です。評価と原因調査を分けて見積もります。",
+   "price": "見積りを依頼",
+   "contact": "https://www.kmtl.co.jp/service/tests/vibration",
+   "refs": [
+    {
+     "label": "振動試験",
+     "url": "https://www.kmtl.co.jp/service/tests/vibration"
+    },
+    {
+     "label": "窓口所在地",
+     "url": "https://www.kmtl.co.jp/company/company-info"
+    }
+   ],
+   "aliases": "KMTL"
+  },
+  {
+   "id": "chemitox",
+   "org": "ケミトックス",
+   "area": "山梨県北杜市（窓口）",
+   "model": "振動衝撃試験機と恒温槽",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "DC〜2,600 Hz",
+    "最大24 kN。",
+    "最大搭載質量400 kg。垂直加振時に恒温恒湿槽と組み合わせ可能。"
+   ],
+   "note": "振動試験の専用窓口は山梨試験センターKAIです。立方体治具、実施場所、宇宙機向け規格と報告書の範囲を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.chemitox.co.jp/business/powerdevise/vibration-2",
+   "refs": [
+    {
+     "label": "装置仕様",
+     "url": "https://www.chemitox.co.jp/business/powerdevise/vibration-2"
+    },
+    {
+     "label": "航空宇宙分野",
+     "url": "https://www.chemitox.co.jp/business/aircraft-spacecraft/aircraft-spacecraft_standard_test"
+    },
+    {
+     "label": "窓口所在地",
+     "url": "https://www.chemitox.co.jp/company/kaisyagaiyou"
+    }
+   ],
+   "hz": [
+    0,
+    2600
+   ],
+   "kg": 400,
+   "company": "chemitox"
+  },
+  {
+   "id": "imv-kasugai",
+   "org": "IMV 春日井テストラボ",
+   "area": "愛知県春日井市",
+   "model": "J240/SA4M",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "上限2,400 Hz。下限は要照会。",
+    "正弦波24 kN、ランダム24 kN rms。",
+    "本体は径290 mm、最大400 kg。水平補助台は750 mm角、最大500 kg。"
+   ],
+   "note": "本体と補助台の最大搭載質量を別に照合します。治具を載せた状態の周波数・加速度と許容される重心位置を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://we-are-imv.com/support/info/info-test/",
+   "refs": [
+    {
+     "label": "装置仕様",
+     "url": "https://we-are-imv.com/business/testlab/equipment/item/j240-sa4m/"
+    },
+    {
+     "label": "試験所",
+     "url": "https://we-are-imv.com/business/testlab/testcenter/"
+    }
+   ],
+   "hz": [
+    null,
+    2400
+   ],
+   "kg": [
+    400,
+    500
+   ],
+   "company": "imv"
+  },
+  {
+   "id": "imv-nagoya",
+   "org": "IMV 名古屋テストラボ",
+   "area": "愛知県みよし市",
+   "model": "i260/SA7M/H12",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "上限2,600 Hz。下限は要照会。",
+    "正弦波54 kN、ランダム54 kN rms。",
+    "本体は径446 mm、最大1,000 kg。水平補助台は1,200 mm角、最大1,000 kg。"
+   ],
+   "note": "本体と補助台の最大搭載質量を別に照合します。治具を載せた状態の周波数・加速度と許容される重心位置を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://we-are-imv.com/support/info/info-test/",
+   "refs": [
+    {
+     "label": "装置仕様",
+     "url": "https://we-are-imv.com/business/testlab/equipment/item/i260-sa7m-h12/"
+    },
+    {
+     "label": "試験所",
+     "url": "https://we-are-imv.com/business/testlab/testcenter/"
+    }
+   ],
+   "hz": [
+    null,
+    2600
+   ],
+   "kg": [
+    1000,
+    1000
+   ],
+   "company": "imv"
+  },
+  {
+   "id": "imv-osaka",
+   "org": "IMV 大阪テストラボ",
+   "area": "大阪府大阪市",
+   "model": "K125LS/SA18M",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "上限2,000 Hz。下限は要照会。",
+    "正弦波125 kN、ランダム87.5 kN rms。",
+    "本体は径550 mm、最大1,000 kg。水平補助台は1,500 mm角、最大2,000 kg。"
+   ],
+   "note": "本体と補助台の最大搭載質量を別に照合します。治具を載せた状態の周波数・加速度と許容される重心位置を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://we-are-imv.com/support/info/info-test/",
+   "refs": [
+    {
+     "label": "装置仕様",
+     "url": "https://we-are-imv.com/business/testlab/equipment/item/k125ls-sa18m/"
+    },
+    {
+     "label": "試験所",
+     "url": "https://we-are-imv.com/business/testlab/testcenter/"
+    }
+   ],
+   "hz": [
+    null,
+    2000
+   ],
+   "kg": [
+    1000,
+    2000
+   ],
+   "company": "imv"
+  },
+  {
+   "id": "imv-uenohara",
+   "org": "IMV 上野原サイト高度試験センター",
+   "area": "山梨県上野原市",
+   "model": "EMK3501/EM50HAM/H20",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "上限2,000 Hz。下限は要照会。",
+    "正弦波350 kN、ランダム315 kN rms。",
+    "本体は径760 mm、最大4,500 kg。水平補助台は2,000 mm角、最大12,000 kg。"
+   ],
+   "note": "拠点紹介の機種群には最大2,000〜3,000 kgの記載もあります。個別掲載値との差があるため搭載は自動照合せず、窓口へ。",
+   "price": "見積りを依頼",
+   "contact": "https://we-are-imv.com/support/info/info-test/",
+   "refs": [
+    {
+     "label": "装置仕様",
+     "url": "https://we-are-imv.com/business/testlab/equipment/item/emk3501-em50ham-h20/"
+    },
+    {
+     "label": "試験所",
+     "url": "https://we-are-imv.com/business/testlab/testcenter/"
+    },
+    {
+     "label": "拠点の機種群",
+     "url": "https://we-are-imv.com/business/testlab/testcenter/uenohara/"
+    }
+   ],
+   "hz": [
+    null,
+    2000
+   ],
+   "company": "imv"
+  },
+  {
+   "id": "hro",
+   "org": "北海道立総合研究機構 工業試験場",
+   "area": "北海道札幌市",
+   "model": "振動試験装置 FX-26/60",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "1〜2,500 Hz。最大変位60 mm。",
+    "正弦波・ランダム26.0 kN、ショック57.2 kN。",
+    "最大搭載質量400 kg。"
+   ],
+   "note": "設備番号E0280。道内の事務所・事業所の有無で法人の料金が変わります。作業を始める前に使用時間の数え方を確認します。",
+   "price": "道内は最初の1時間16,780円、以後は毎時2,180円。道外は2倍。1時間未満は切り上げます。",
+   "contact": "https://www.hro.or.jp/equip/industrial/iri/e0280.html",
+   "refs": [
+    {
+     "label": "仕様・利用料金",
+     "url": "https://www.hro.or.jp/equip/industrial/iri/e0280.html"
+    },
+    {
+     "label": "設備使用料",
+     "url": "https://www.hro.or.jp/upload/assets/hro/support/equipment/setsubi_beppyo1_20260801.pdf#page=7"
+    },
+    {
+     "label": "道外の扱い・第3条",
+     "url": "https://www.hro.or.jp/upload/assets/hro/support/equipment/setsubi_20260801.pdf#page=1"
+    },
+    {
+     "label": "予約・使用条件",
+     "url": "https://www.hro.or.jp/hro/support/equipment/equipment.html"
+    },
+    {
+     "label": "使用時間の端数",
+     "url": "https://www.hro.or.jp/upload/assets/hro/support/equipment/setsubi_beppyo1_20260801.pdf#page=1"
+    }
+   ],
+   "step": true,
+   "hz": [
+    1,
+    2500
+   ],
+   "kg": 400,
+   "aliases": "道総研 エミック E0280",
+   "rates": [
+    [
+     "道内",
+     "時間",
+     2180,
+     14600
+    ],
+    [
+     "道外",
+     "時間",
+     4360,
+     29200
+    ]
+   ]
+  },
+  {
+   "id": "hits",
+   "org": "日立地区産業支援センター",
+   "area": "茨城県日立市",
+   "model": "温湿度・振動複合環境試験装置 VE-1031",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5〜3,000 Hz。",
+    "正弦波9.8 kN、ランダム6.86 kN。",
+    "振動発生装置は最大140 kg。恒温恒湿器は最大30 kg。"
+   ],
+   "note": "照合は振動発生装置だけの値です。21時〜翌9時の利用不可。湿度制御には純水を持参。販売行為等の利用は100%割増です。",
+   "price": "税込で毎時1,550円、4時間超は毎時390円。温湿度複合では毎時2,070円、4時間超は毎時520円。割増なしで試算。",
+   "contact": "https://www.hits.or.jp/installed-equipment/",
+   "refs": [
+    {
+     "label": "装置と槽の仕様",
+     "url": "https://www.hits.or.jp/installed-equipment/environmental-test-equipment/"
+    },
+    {
+     "label": "使用料・申込み",
+     "url": "https://www.hits.or.jp/installed-equipment/"
+    }
+   ],
+   "hz": [
+    5,
+    3000
+   ],
+   "kg": 140,
+   "after": {
+    "hours": 4,
+    "rates": [
+     390,
+     520
+    ]
+   },
+   "aliases": "IMV HITS",
+   "rates": [
+    [
+     "振動のみ",
+     "時間",
+     1550,
+     0
+    ],
+    [
+     "温湿度・振動",
+     "時間",
+     2070,
+     0
+    ]
+   ],
+   "maxHours": 12
+  },
+  {
+   "id": "saitec",
+   "org": "埼玉県産業技術総合センター",
+   "area": "埼玉県川口市",
+   "model": "振動試験機 F-26000BDH/LA26AW",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "無負荷で本体3〜2,500 Hz。振動台を使うと垂直3〜500 Hz、水平3〜2,000 Hz。",
+    "正弦波26 kN、ランダム20.8 kN rms。振幅・速度・加速度・必要加振力は最大性能の80%未満。",
+    "装置の公称最大400 kg。受付の判断には試験品・取付治具・振動台の合計300 kg以下を使います。"
+   ],
+   "note": "恒温恒湿槽での複合は垂直方向。機器利用で指導を受ける場合、毎時2,500円を加算。担当者と操作の分担を相談します。",
+   "price": "毎時、機器利用は槽なし2,270円、あり3,120円。依頼試験は槽なし4,850円、あり5,720円。税込、指導料別。",
+   "contact": "https://www.pref.saitama.lg.jp/saitec/kikiriyo/kaihokiki/hyokashiken/shindoshikenki.html",
+   "refs": [
+    {
+     "label": "装置515",
+     "url": "https://www.pref.saitama.lg.jp/saitec/kikiriyo/kaihokiki/hyokashiken/shindoshikenki.html"
+    },
+    {
+     "label": "試験条件・3ページ",
+     "url": "https://www.pref.saitama.lg.jp/documents/143350/shindou_riyou2.pdf#page=3"
+    },
+    {
+     "label": "仕様・1ページ",
+     "url": "https://www.pref.saitama.lg.jp/documents/143350/shindou_riyou2.pdf#page=1"
+    },
+    {
+     "label": "利用料・依頼料",
+     "url": "https://www.pref.saitama.lg.jp/documents/156371/saitec_reiwa7_ryokin_kai3_1_.pdf#page=1"
+    }
+   ],
+   "aliases": "SAITEC エミック 515",
+   "rates": [
+    [
+     "機器利用・槽なし",
+     "時間",
+     2270,
+     0
+    ],
+    [
+     "機器利用・槽あり",
+     "時間",
+     3120,
+     0
+    ],
+    [
+     "依頼・槽なし",
+     "時間",
+     4850,
+     0
+    ],
+    [
+     "依頼・槽あり",
+     "時間",
+     5720,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      3,
+      2500
+     ],
+     "kg": 300
+    },
+    {
+     "name": "800 mm角",
+     "axis": 0,
+     "hz": [
+      3,
+      500
+     ],
+     "kg": 300
+    },
+    {
+     "name": "800 mm角",
+     "axis": 1,
+     "hz": [
+      3,
+      2000
+     ],
+     "kg": 300
+    }
+   ],
+   "rate_modes": [
+    "設備利用",
+    "設備利用",
+    "受託",
+    "受託"
+   ]
+  },
+  {
+   "id": "kistec-l",
+   "org": "神奈川県立産業技術総合研究所",
+   "area": "神奈川県海老名市",
+   "model": "大型振動試験機 i250/SA5M",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "無負荷で5〜2,500 Hz。",
+    "正弦波40 kN、ランダム40 kN rms。",
+    "水平テーブルは1 m角。最大搭載質量500 kg。"
+   ],
+   "note": "機器使用の操作指導料は指導員1人15分あたり3,080円。減免は利用者や事業の条件があるため、必要書類と予算の残りを確認します。",
+   "price": "機器使用は毎時7,370円、依頼試験は毎時11,110円。減免前の額。",
+   "contact": "https://www.kistec.jp/connect/consult/",
+   "refs": [
+    {
+     "label": "仕様・機器使用料",
+     "url": "https://www.kistec.jp/connect/equipment/m18221008185/"
+    },
+    {
+     "label": "依頼試験料",
+     "url": "https://www.kistec.jp/connect/experiment/e165510-01/"
+    },
+    {
+     "label": "減免条件",
+     "url": "https://www.kistec.jp/connect/support/sup_intro/genmen/"
+    },
+    {
+     "label": "操作指導料",
+     "url": "https://www.kistec.jp/connect/topics/topics_18005/"
+    }
+   ],
+   "aliases": "IMV KISTEC 神奈川 E265504-01 E165510-01",
+   "hz": [
+    5,
+    2500
+   ],
+   "kg": 500,
+   "rates": [
+    [
+     "機器利用",
+     "時間",
+     7370,
+     0
+    ],
+    [
+     "依頼試験",
+     "時間",
+     11110,
+     0
+    ]
+   ],
+   "rate_modes": [
+    "設備利用",
+    "受託"
+   ]
+  },
+  {
+   "id": "kistec",
+   "org": "神奈川県立産業技術総合研究所",
+   "area": "神奈川県海老名市",
+   "model": "振動試験機 VS-2000A-140T",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "無負荷で5〜3,000 Hz。",
+    "正弦波19.6 kN、ランダム13.7 kN rms。",
+    "試料と治具の質量を伝えて照会。最大変位51 mm p-p。"
+   ],
+   "note": "利用者自身で操作可能。機器使用で指導を頼むと指導員1人15分あたり3,080円です。共振点の確認にも利用できます。",
+   "price": "機器使用は毎時5,280円、依頼試験は毎時8,690円。減免前、操作指導料は別。",
+   "contact": "https://www.kistec.jp/connect/consult/",
+   "refs": [
+    {
+     "label": "仕様・機器使用料",
+     "url": "https://www.kistec.jp/connect/equipment/l18225000458/"
+    },
+    {
+     "label": "減免条件",
+     "url": "https://www.kistec.jp/connect/support/sup_intro/genmen/"
+    },
+    {
+     "label": "依頼試験料",
+     "url": "https://www.kistec.jp/connect/experiment/e165507-01/"
+    },
+    {
+     "label": "操作指導料",
+     "url": "https://www.kistec.jp/connect/topics/topics_18005/"
+    }
+   ],
+   "aliases": "IMV KISTEC 神奈川 E265501-01",
+   "hz": [
+    5,
+    3000
+   ],
+   "rates": [
+    [
+     "機器利用",
+     "時間",
+     5280,
+     0
+    ],
+    [
+     "依頼試験",
+     "時間",
+     8690,
+     0
+    ]
+   ],
+   "rate_modes": [
+    "設備利用",
+    "受託"
+   ]
+  },
+  {
+   "id": "anritsu",
+   "org": "アンリツカスタマーサポート",
+   "area": "神奈川県厚木市",
+   "model": "3軸同時振動試験装置 TS-5000-12×10M",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "正弦波5〜100 Hz。ランダム波5〜500 Hz、拡張板を使う場合は5〜100 Hz。",
+    "正弦波40 kN、ランダム24 kN。最大加速度は標準50、拡張板使用時33 m/s²。",
+    "最大400 kg。加振台1,200 × 1,000 mm、拡張板使用時1,800 × 1,300 mm。"
+   ],
+   "note": "専任者が加振機を運転し、利用者が試験品を操作します。試験結果報告書の作成なし。加振条件と波形は紙かCSVで受領。照合は標準台の値です。",
+   "price": "3軸の立会は午前22.5万円、午後30万円、通し45万円。自主の通し30万円。単軸は別料金。税別、休日20%増。試算は平日の日中を通して利用する場合。",
+   "contact": "https://www.anritsu.com/ja-jp/anritsu-customersupport/contact-us/inquiry-examination",
+   "refs": [
+    {
+     "label": "加振台と波形",
+     "url": "https://www.anritsu.com/ja-jp/anritsu-customersupport/examination/vibration/facility"
+    },
+    {
+     "label": "料金・キャンセル",
+     "url": "https://www.anritsu.com/ja-jp/anritsu-customersupport/examination/vibration/fee"
+    },
+    {
+     "label": "利用手順",
+     "url": "https://www.anritsu.com/ja-jp/anritsu-customersupport/examination/vibration/request"
+    }
+   ],
+   "hz": [
+    [
+     5,
+     100
+    ],
+    [
+     5,
+     500
+    ]
+   ],
+   "kg": 400,
+   "aliases": "EMCセンター 多軸振動シミュレーション",
+   "rates": [
+    [
+     "3軸・立会",
+     "日",
+     450000,
+     0
+    ],
+    [
+     "3軸・自主",
+     "日",
+     300000,
+     0
+    ],
+    [
+     "単軸・立会",
+     "日",
+     300000,
+     0
+    ],
+    [
+     "単軸・自主",
+     "日",
+     200000,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "tentai-j",
+   "org": "千葉県産業支援技術研究所 天台庁舎",
+   "area": "千葉県千葉市",
+   "model": "大変位振動試験機 J240/SA4M",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5 Hzから。800 mm角の垂直台は200 Hz、400 mm角の垂直台と水平は500 Hzまで。",
+    "最大24 kNの6割まで。加速度は200 m/s²まで。正弦波とランダム波。",
+    "200 Hzまでで高さ450 mm以下なら80 kg、750 mm以下なら40 kg。500 Hzまでは30 kg、2,000 Hzまでは0.5 kg。固定治具を含みます。"
+   ],
+   "note": "リチウムイオン電池など発火性のある供試品は受け付けていません。高さは手元で確認します。立方体治具の0.5 kgは試料取付板を除く値です。",
+   "price": "毎時2,070円と機器調整費2,150円。税込、調整1回で試算。",
+   "contact": "https://www.pref.chiba.lg.jp/sanken/kikisetsubi/environmental/vibration/j240-sa4m.html",
+   "refs": [
+    {
+     "label": "供試品・治具の条件",
+     "url": "https://www.pref.chiba.lg.jp/sanken/kikisetsubi/environmental/vibration/j240-sa4m.html"
+    },
+    {
+     "label": "使用料表",
+     "url": "https://www.pref.chiba.lg.jp/sanken/kikisetsubi/documents/ryoukinhyou20260721.pdf#page=2"
+    },
+    {
+     "label": "申込みの手順",
+     "url": "https://www.pref.chiba.lg.jp/sanken/kikisetsubi/tetsuzuki.html"
+    },
+    {
+     "label": "依頼試験の別料金・機種は照会",
+     "url": "https://www.pref.chiba.lg.jp/sanken/iraishiken/documents/irai20261203.pdf#page=1"
+    }
+   ],
+   "aliases": "IMV 千葉県産技研",
+   "rates": [
+    [
+     "機器使用・調整1回",
+     "時間",
+     2070,
+     2150
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "800 mm角・高さ450 mm以下",
+     "axis": 0,
+     "hz": [
+      5,
+      200
+     ],
+     "kg": 80
+    },
+    {
+     "name": "800 mm角・高さ750 mm以下",
+     "axis": 0,
+     "hz": [
+      5,
+      200
+     ],
+     "kg": 40
+    },
+    {
+     "name": "400 mm角",
+     "axis": 0,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": 30
+    },
+    {
+     "name": "800 mm角",
+     "axis": 1,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": 30
+    },
+    {
+     "name": "立方体150 mm角",
+     "axis": null,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 0.5
+    }
+   ]
+  },
+  {
+   "id": "tentai-f",
+   "org": "千葉県産業支援技術研究所 天台庁舎",
+   "area": "千葉県千葉市",
+   "model": "振動試験機 F-1000BDH/LA-15",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5〜200 Hz。水平は10 kg以下で500 Hz、サイコロ治具は0.5 kg以下で2,000 Hzまで。",
+    "最大9.8 kNを7 kNに制限。",
+    "治具込みで40 kgまで。800 mm角の垂直・水平台あり。0.5 kgの上限は試料取付板を含みません。"
+   ],
+   "note": "恒温恒湿槽を使う複合試験は午前9時〜午後4時30分で、槽は別料金。試料が取付面から出ないか確認します。",
+   "price": "連続24時間まで毎時2,180円、超過分は毎時1,010円。機器調整費2,150円。税込、調整1回で試算。",
+   "contact": "https://www.pref.chiba.lg.jp/sanken/kikisetsubi/environmental/vibration/f-1000bdh.html",
+   "refs": [
+    {
+     "label": "航空宇宙機器などの条件",
+     "url": "https://www.pref.chiba.lg.jp/sanken/kikisetsubi/environmental/vibration/f-1000bdh.html"
+    },
+    {
+     "label": "使用料表",
+     "url": "https://www.pref.chiba.lg.jp/sanken/kikisetsubi/documents/ryoukinhyou20260721.pdf#page=2"
+    },
+    {
+     "label": "申込みの手順",
+     "url": "https://www.pref.chiba.lg.jp/sanken/kikisetsubi/tetsuzuki.html"
+    },
+    {
+     "label": "依頼試験の別料金・機種は照会",
+     "url": "https://www.pref.chiba.lg.jp/sanken/iraishiken/documents/irai20261203.pdf#page=1"
+    }
+   ],
+   "aliases": "エミック 千葉県産技研",
+   "after": {
+    "hours": 24,
+    "rates": [
+     1010
+    ]
+   },
+   "rates": [
+    [
+     "機器使用・調整1回",
+     "時間",
+     2180,
+     2150
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "800 mm角",
+     "axis": 0,
+     "hz": [
+      5,
+      200
+     ],
+     "kg": 40
+    },
+    {
+     "name": "800 mm角",
+     "axis": 1,
+     "hz": [
+      5,
+      200
+     ],
+     "kg": 40
+    },
+    {
+     "name": "800 mm角・軽い試料",
+     "axis": 1,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": 10
+    },
+    {
+     "name": "サイコロ150 mm角",
+     "axis": null,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 0.5
+    }
+   ]
+  },
+  {
+   "id": "nagano",
+   "org": "長野県工業技術総合センター 材料技術部門",
+   "area": "長野県長野市",
+   "model": "振動試験機 F-16000BDH/LA16AW",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "本体3〜3,000 Hz。水平テーブルは無負荷で3〜2,000 Hz。",
+    "正弦波16 kN、ランダム12.8 kN。",
+    "最大200 kgはテーブル・治具込み。水平の600 mm角の台は約40 kg、L型治具は約28.5 kg。"
+   ],
+   "note": "職員操作。準備や状態確認も課金対象です。水平で高さがおおむね50 cmを超えると受け付けられない場合があります。",
+   "price": "1件1時間ごとに恒温槽なし6,100円、あり7,900円。試験室を利用する時間で試算。",
+   "contact": "https://www.gitc.pref.nagano.lg.jp/cms/iraishiken.html",
+   "refs": [
+    {
+     "label": "機器情報",
+     "url": "https://www.gitc.pref.nagano.lg.jp/zairyo/zai_hoyu_details.php?no=22023700"
+    },
+    {
+     "label": "本体・治具図",
+     "url": "https://www.gitc.pref.nagano.lg.jp/zairyo/setsubi/shindou.pdf#page=1"
+    },
+    {
+     "label": "水平・時間の数え方",
+     "url": "https://www.gitc.pref.nagano.lg.jp/zairyo/setsubi/shindou.pdf#page=12"
+    },
+    {
+     "label": "依頼料・43000と43200",
+     "url": "https://www.gitc.pref.nagano.lg.jp/cms/content/files/zairyo/R8zai_irai.pdf#page=1"
+    },
+    {
+     "label": "搭載するものの範囲",
+     "url": "https://www.gitc.pref.nagano.lg.jp/zairyo/setsubi/shindou.pdf#page=3"
+    }
+   ],
+   "aliases": "エミック",
+   "rates": [
+    [
+     "依頼・恒温槽なし",
+     "時間",
+     6100,
+     0
+    ],
+    [
+     "依頼・恒温槽あり",
+     "時間",
+     7900,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      3,
+      3000
+     ],
+     "kg": 200
+    },
+    {
+     "name": "600 mm角",
+     "axis": 1,
+     "hz": [
+      3,
+      2000
+     ],
+     "kg": null
+    }
+   ],
+   "kg": 200
+  },
+  {
+   "id": "niigata",
+   "org": "新潟県工業技術総合研究所 中越技術支援センター",
+   "area": "新潟県長岡市",
+   "model": "振動試験機 F-16000BDH/LA16AW",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "本体5〜3,000 Hz。垂直テーブルは500 Hz、水平と立方体治具は2,000 Hzまで。",
+    "正弦波16 kN、ランダム12.8 kN rms。",
+    "本体は最大200 kg。取付台ごとの上限と、立方体治具で使える方向を照会。"
+   ],
+   "note": "県外居住者は原則5割増しで、減免制度あり。急ぎの試験や消耗品の負担は別に確認します。試算は通常の県内料金です。",
+   "price": "県内は貸付が毎時2,810円、依頼の振動衝撃試験は1試料1時間3,610円。",
+   "contact": "https://www.pref.niigata.lg.jp/site/iri/shien.html",
+   "refs": [
+    {
+     "label": "試験機と貸付料金",
+     "url": "https://www.pref.niigata.lg.jp/iri/ch-h-107.html"
+    },
+    {
+     "label": "貸付料・割増",
+     "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/490077.pdf#page=3"
+    },
+    {
+     "label": "依頼料・割増",
+     "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/490078.pdf#page=4"
+    }
+   ],
+   "aliases": "エミック",
+   "rates": [
+    [
+     "県内・機器貸付",
+     "時間",
+     2810,
+     0
+    ],
+    [
+     "県内・依頼1試料",
+     "時間",
+     3610,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      5,
+      3000
+     ],
+     "kg": 200
+    },
+    {
+     "name": "垂直テーブル",
+     "axis": 0,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": null
+    },
+    {
+     "name": "立方体治具",
+     "axis": null,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "水平テーブル",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null
+    }
+   ],
+   "rate_modes": [
+    "設備利用",
+    "受託"
+   ],
+   "kg": 200
+  },
+  {
+   "id": "yokkaichi",
+   "org": "エミック 四日市受託試験センター",
+   "area": "三重県四日市市",
+   "model": "大型複合環境試験装置 NES-100-550",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "本体5〜2,500 Hz。1 m角の垂直台は900 Hz、水平は2,000 Hzまで。",
+    "正弦波100 kN、ランダム100 kN rms。",
+    "本体は最大搭載質量1,000 kg。1 m角の台自体は垂直150 kg、水平161 kg。"
+   ],
+   "note": "搭載質量に台を含めるか確認。複合試験槽は幅1,500 × 高さ1,500 × 奥行1,600 mm、−70〜＋180℃、20〜98%RH。温湿度の組み合わせは照会。",
+   "price": "見積りを依頼",
+   "contact": "https://www.emic-net.co.jp/contact/contracted/",
+   "refs": [
+    {
+     "label": "四日市の設備・治具",
+     "url": "https://www.emic-net.co.jp/business/service/testing-centers/yokkaichi/"
+    }
+   ],
+   "company": "emic",
+   "mounts": [
+    {
+     "name": "本体・径550 mm",
+     "axis": 0,
+     "hz": [
+      5,
+      2500
+     ],
+     "kg": 1000
+    },
+    {
+     "name": "NVT1010-550",
+     "axis": 0,
+     "hz": [
+      5,
+      900
+     ],
+     "kg": null
+    },
+    {
+     "name": "NLTB1010",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null
+    }
+   ]
+  },
+  {
+   "id": "hamamatsu",
+   "org": "静岡県工業技術研究所 浜松工業技術支援センター",
+   "area": "静岡県浜松市",
+   "model": "耐振耐候試験機（振動試験機）i240/SA3M",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5〜2,600 Hz。",
+    "正弦波24 kN、ランダム24 kN rms。",
+    "水平加振台あり。最大400 kgに可動部重量21 kgの注記があります。"
+   ],
+   "note": "機械電子科に搭載可能な質量を確認。県の依頼試験対応表では通常の「機械器具の振動試験」は静岡本所が窓口です。",
+   "price": "機器使用は県内毎時2,900円。県内に住所・事業所のない場合は2倍。",
+   "contact": "https://www.iri.pref.shizuoka.jp/guide/",
+   "refs": [
+    {
+     "label": "仕様と機器番号",
+     "url": "https://www.iri.pref.shizuoka.jp/equipment/11522/"
+    },
+    {
+     "label": "機器使用料",
+     "url": "https://www.iri.pref.shizuoka.jp/wp/wp-content/uploads/2026/03/R8_kiki_hamamatsu.pdf#page=2"
+    },
+    {
+     "label": "県外の扱い",
+     "url": "https://www.iri.pref.shizuoka.jp/wp/wp-content/uploads/2026/03/R8_kiki_hamamatsu.pdf#page=6"
+    },
+    {
+     "label": "依頼試験対応表",
+     "url": "https://www.iri.pref.shizuoka.jp/wp/wp-content/uploads/2026/04/R8_taiouhyou_2.pdf#page=5"
+    }
+   ],
+   "hz": [
+    5,
+    2600
+   ],
+   "aliases": "IMV 15-003085",
+   "rates": [
+    [
+     "機器使用・県内",
+     "時間",
+     2900,
+     0
+    ],
+    [
+     "機器使用・県外",
+     "時間",
+     5800,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "nmiri",
+   "org": "名古屋市工業研究所",
+   "area": "愛知県名古屋市",
+   "model": "水平補助テーブル付振動試験機 A30/SA3HM",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "周波数の範囲は製品技術研究室に照会。",
+    "正弦波30 kN、ランダム30 kN rms。",
+    "鉛直と水平。試料・治具の大きさと重量を伝えて照会。"
+   ],
+   "note": "高速画像計測で伝達関数を測定できます（1測定4,100円）。ブロアーを停止する静音試験は10分間の加振が可能です。年度の初回は代表者情報が必要で原則前納。",
+   "price": "最初の1時間は正弦波8,300円、ランダム波9,600円。どちらも以後は毎時4,100円。",
+   "contact": "https://www.nmiri.city.nagoya.jp/facilities/634/",
+   "refs": [
+    {
+     "label": "仕様と問合せ先",
+     "url": "https://www.nmiri.city.nagoya.jp/facilities/634/"
+    },
+    {
+     "label": "依頼試験料・05-060〜071",
+     "url": "https://www.nmiri.city.nagoya.jp/wp-content/uploads/2026/11/commission_R81201.pdf#page=3"
+    },
+    {
+     "label": "依頼の流れ",
+     "url": "https://www.nmiri.city.nagoya.jp/tech-support/test/"
+    }
+   ],
+   "step": true,
+   "aliases": "IMV コンポジット NMIRI コンポジット部材振動特性評価解析装置",
+   "rates": [
+    [
+     "依頼・正弦波",
+     "時間",
+     4100,
+     4200
+    ],
+    [
+     "依頼・ランダム波",
+     "時間",
+     4100,
+     5500
+    ]
+   ]
+  },
+  {
+   "id": "nmiri-c",
+   "org": "名古屋市工業研究所",
+   "area": "愛知県名古屋市",
+   "model": "恒温槽付ランダム振動試験機 F-10000BDH/C",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "周波数の範囲は製品技術研究室に照会。",
+    "正弦波10 kN、ランダム8 kN rms、ショック25 kN peak。",
+    "鉛直方向。取付台と搭載上限を照会。"
+   ],
+   "note": "温度−40〜＋150℃、湿度30〜98%RHの記載があります。組み合わせ可能な条件を確認します。年度の初回は代表者情報が必要で原則前納。",
+   "price": "最初の1時間は正弦波8,300円、ランダム波9,600円。どちらも以後は毎時4,100円。振動と同時の温湿度試験は初め6,400円、以後毎時2,600円を加算。",
+   "contact": "https://www.nmiri.city.nagoya.jp/facilities/640/",
+   "refs": [
+    {
+     "label": "仕様と問合せ先",
+     "url": "https://www.nmiri.city.nagoya.jp/facilities/640/"
+    },
+    {
+     "label": "依頼試験料・05-060〜071",
+     "url": "https://www.nmiri.city.nagoya.jp/wp-content/uploads/2026/11/commission_R81201.pdf#page=3"
+    },
+    {
+     "label": "依頼の流れ",
+     "url": "https://www.nmiri.city.nagoya.jp/tech-support/test/"
+    }
+   ],
+   "step": true,
+   "axis": 0,
+   "aliases": "エミック NMIRI 複合",
+   "rates": [
+    [
+     "依頼・正弦波",
+     "時間",
+     4100,
+     4200
+    ],
+    [
+     "依頼・ランダム波",
+     "時間",
+     4100,
+     5500
+    ],
+    [
+     "依頼・正弦＋温湿度",
+     "時間",
+     6700,
+     8000
+    ],
+    [
+     "依頼・ランダム＋温湿度",
+     "時間",
+     6700,
+     9300
+    ]
+   ]
+  },
+  {
+   "id": "espec-toyota",
+   "org": "エスペック 豊田試験所",
+   "area": "愛知県豊田市",
+   "model": "温湿度・振動複合環境試験装置 T-1V & FH-40K/60 060",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "（DC）〜2,000 Hz。",
+    "最大40 kN。正弦波・ランダム波・ショック波に対応。",
+    "垂直・水平ともにテーブル600 mm角。恒温槽の内法は1,000 mm角。"
+   ],
+   "note": "温度−70〜＋150℃、湿度20〜98%RH。組み合わせられる温湿度と加振時の質量上限を照会します。見積りの希望試験所に豊田を指定します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.espec.co.jp/inquiry/trustee.php",
+   "refs": [
+    {
+     "label": "豊田の設備一覧",
+     "url": "https://www.espec.co.jp/testing-rental/test/equipment/toyota/"
+    },
+    {
+     "label": "豊田試験所",
+     "url": "https://www.espec.co.jp/testing-rental/testcenter/toyota/"
+    }
+   ],
+   "hz": [
+    0,
+    2000
+   ],
+   "aliases": "ESPEC 温湿度"
+  },
+  {
+   "id": "espec-toyota-080",
+   "org": "エスペック 豊田試験所",
+   "area": "愛知県豊田市",
+   "model": "温湿度・振動複合環境試験装置 T-1V & FH-40K/60 080",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "（DC）〜2,000 Hz。",
+    "最大40 kN。正弦波・ランダム波・ショック波に対応。",
+    "垂直・水平ともにテーブル800 mm角。恒温槽の内法は1,000 mm角。"
+   ],
+   "note": "同じ豊田試験所の060よりテーブルの1辺が200 mm長い機種です。槽は同じ内寸で、温度−70〜＋150℃、湿度20〜98%RH。試験品を載せる範囲を相談。",
+   "price": "見積りを依頼",
+   "contact": "https://www.espec.co.jp/inquiry/trustee.php",
+   "refs": [
+    {
+     "label": "豊田の設備一覧",
+     "url": "https://www.espec.co.jp/testing-rental/test/equipment/toyota/"
+    },
+    {
+     "label": "豊田試験所",
+     "url": "https://www.espec.co.jp/testing-rental/testcenter/toyota/"
+    }
+   ],
+   "hz": [
+    0,
+    2000
+   ],
+   "aliases": "ESPEC 温湿度"
+  },
+  {
+   "id": "gitec",
+   "org": "岐阜県産業技術総合センター ぎふ技術革新センター",
+   "area": "岐阜県関市",
+   "model": "振動試験機 F-100k-BEH/LA100AWW",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "無負荷で5〜2,000 Hz。",
+    "実用最大加振力は正弦波75 kN、ランダム60 kN rms。",
+    "内寸は幅1,100 × 高さ1,000 × 奥行1,100 mm、−40〜＋150℃。質量と加振方向は照会。"
+   ],
+   "note": "県内・地域企業が主対象。開放利用は報告書の発行なし。昼休みを含む占有時間を1時間単位で切り上げます。定格の60%で運転。クレーンは有資格者が操作。",
+   "price": "開放利用は毎時11,280円。",
+   "contact": "https://www.gitec.rd.pref.gifu.lg.jp/tic/",
+   "refs": [
+    {
+     "label": "機器と実用上限",
+     "url": "https://www.gitec.rd.pref.gifu.lg.jp/using/system.php?room=innovation#System_innovation14"
+    },
+    {
+     "label": "利用要領・料金",
+     "url": "https://www.gitec.rd.pref.gifu.lg.jp/files/equipment/12_open_test_room_innovation_guidelines.pdf#page=7"
+    },
+    {
+     "label": "料金の数え方・報告書",
+     "url": "https://www.gitec.rd.pref.gifu.lg.jp/files/equipment/10_testing_open_test_room_guidebook.pdf#page=4"
+    }
+   ],
+   "hz": [
+    5,
+    2000
+   ],
+   "aliases": "エミック GITEC",
+   "rates": [
+    [
+     "開放利用",
+     "時間",
+     11280,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mizunami",
+   "org": "エミック 瑞浪受託試験センター",
+   "area": "岐阜県瑞浪市",
+   "model": "大型振動試験装置 MPA3324/H1248A",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "本体5〜2,500 Hz、水平テーブルは2,000 Hzまで。",
+    "正弦波100 kN、ランダム100 kN rms。",
+    "本体は最大1,100 kg。水平の0.8 m角は1,000 kg、1.5 m角は2,000 kg。"
+   ],
+   "note": "水平テーブル本体の質量は0.8 m角が100 kg、1.5 m角は260 kg。試験品の重心位置と必要な加速度を伝え、搭載可否を相談。",
+   "price": "見積りを依頼",
+   "contact": "https://www.emic-net.co.jp/contact/contracted/",
+   "refs": [
+    {
+     "label": "瑞浪の設備・治具",
+     "url": "https://www.emic-net.co.jp/business/service/testing-centers/mizunami/"
+    }
+   ],
+   "company": "emic",
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      5,
+      2500
+     ],
+     "kg": 1100
+    },
+    {
+     "name": "ST-080・0.8 m角",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 1000
+    },
+    {
+     "name": "ST-150・1.5 m角",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 2000
+    }
+   ]
+  },
+  {
+   "id": "takaoka",
+   "org": "富山県産業技術研究開発センター ものづくり研究開発センター",
+   "area": "富山県高岡市",
+   "model": "大型振動試験機 FL-40K/100",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "5〜2,000 Hz。",
+    "正弦波40 kN。ランダムと衝撃の加振力は照会。",
+    "水平テーブルは1,500 mm角。試験品を載せられる上限は要照会。"
+   ],
+   "note": "温湿度を組み合わせると別の料金区分です。槽とテーブルの寸法の違いに注意して、サンプルの高さを伝えます。",
+   "price": "県内は初め7,430円、以後毎時2,980円。県外は初め11,140円、以後毎時4,470円。温湿度複合は別区分。",
+   "contact": "https://www.itc.pref.toyama.jp/communication.html",
+   "refs": [
+    {
+     "label": "大型機の仕様",
+     "url": "https://www.itc.pref.toyama.jp/equipment/e_data/1333h29lvtm.html"
+    },
+    {
+     "label": "材料製品試験・依頼料",
+     "url": "https://www.itc.pref.toyama.jp/ryokin_hyo/20260701_tesuuryou.pdf#page=7"
+    }
+   ],
+   "step": true,
+   "hz": [
+    5,
+    2000
+   ],
+   "aliases": "エミック 高岡",
+   "rates": [
+    [
+     "県内・大型",
+     "時間",
+     2980,
+     4450
+    ],
+    [
+     "県外・大型",
+     "時間",
+     4470,
+     6670
+    ],
+    [
+     "県内・温湿度複合大型",
+     "時間",
+     4900,
+     4460
+    ],
+    [
+     "県外・温湿度複合大型",
+     "時間",
+     7350,
+     6690
+    ]
+   ]
+  },
+  {
+   "id": "toyama",
+   "org": "富山県産業技術研究開発センター 機械電子研究所",
+   "area": "富山県富山市",
+   "model": "振動試験機 FL-16K/100",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "3〜2,000 Hz。",
+    "正弦波16 kN。ランダム、ショックにも対応。",
+    "水平テーブルまたは立方体治具を使い垂直に加振。質量上限は照会。"
+   ],
+   "note": "振動解析に高速度カメラも使えます。別の施設にある高岡の大型機とは機種が異なります。依頼料の区分と解析料を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.itc.pref.toyama.jp/communication.html",
+   "refs": [
+    {
+     "label": "機械電子研究所の仕様",
+     "url": "https://www.itc.pref.toyama.jp/equipment/e_data/jka_r01_shindou2.html"
+    },
+    {
+     "label": "手数料区分・要照会",
+     "url": "https://www.itc.pref.toyama.jp/ryokin_hyo/20260701_tesuuryou.pdf#page=7"
+    }
+   ],
+   "axis": 0,
+   "hz": [
+    3,
+    2000
+   ],
+   "aliases": "エミック"
+  },
+  {
+   "id": "ishikawa",
+   "org": "石川県工業試験場",
+   "area": "石川県金沢市",
+   "model": "複合振動試験機 J240/EM4AM",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "正弦波は垂直5〜2,400 Hz、水平テーブルは5〜1,000 Hz。",
+    "正弦波24 kN、ランダム24 kN rms。",
+    "垂直は最大400 kg。1 m角の水平テーブルは最大1,000 kg。補助台ごとの上限を照会。"
+   ],
+   "note": "恒温恒湿槽は内寸1,200 mm角、−40〜＋150℃、30〜95%RH。ランダム波の周波数上限と温湿度の組み合わせを相談。",
+   "price": "1時間の開放料は振動のみ4,350円、温湿度複合振動6,170円。担当者への事前予約が必要です。操作技術指導料がかかる場合もあります。",
+   "contact": "https://www.irii.jp/examination/",
+   "refs": [
+    {
+     "label": "機種の仕様",
+     "url": "https://www.irii.jp/examination/detail/pdf/kaihohR4_01.pdf"
+    },
+    {
+     "label": "機器一覧と時間単価",
+     "url": "https://www.irii.jp/examination/siken_inspection.html"
+    },
+    {
+     "label": "開放料金表",
+     "url": "https://www.irii.jp/irii/pdf/charge_kaihou.pdf#page=6"
+    },
+    {
+     "label": "予約状況",
+     "url": "https://www.irii.jp/examination/detail/yoyaku/fshido.htm"
+    },
+    {
+     "label": "台と治具の図面",
+     "url": "https://www.irii.jp/examination/detail/pdf/kaihohR4_01.pdf#page=4"
+    },
+    {
+     "label": "予約と操作指導",
+     "url": "https://www.irii.jp/examination/howto.html"
+    }
+   ],
+   "aliases": "IMV IRII",
+   "rates": [
+    [
+     "振動のみ",
+     "時間",
+     4350,
+     0
+    ],
+    [
+     "温湿度・振動",
+     "時間",
+     6170,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体・径290 mm",
+     "axis": 0,
+     "hz": [
+      5,
+      2400
+     ],
+     "kg": 400,
+     "wave": 0
+    },
+    {
+     "name": "1 m角・110 kg",
+     "axis": 0,
+     "hz": [
+      5,
+      350
+     ],
+     "kg": null,
+     "wave": 0
+    },
+    {
+     "name": "550 mm角・30 kg",
+     "axis": 0,
+     "hz": [
+      5,
+      600
+     ],
+     "kg": null,
+     "wave": 0
+    },
+    {
+     "name": "立方体300 mm角・20 kg",
+     "axis": null,
+     "hz": [
+      5,
+      600
+     ],
+     "kg": null,
+     "wave": 0
+    },
+    {
+     "name": "立方体150 mm角・3.5 kg",
+     "axis": null,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null,
+     "wave": 0
+    },
+    {
+     "name": "1 m角",
+     "axis": 1,
+     "hz": [
+      5,
+      1000
+     ],
+     "kg": 1000,
+     "wave": 0
+    }
+   ],
+   "kg": [
+    400,
+    1000
+   ],
+   "hz": [
+    [
+     [
+      5,
+      2400
+     ],
+     [
+      5,
+      1000
+     ]
+    ],
+    null
+   ]
+  },
+  {
+   "id": "ishikawa-a",
+   "org": "石川県工業試験場",
+   "area": "石川県金沢市",
+   "model": "計装化振動試験機 A12/SA1HAM",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "本体5〜4,500 Hz。630 mm角の垂直台は500 Hz、300 mm角の立方体治具は600 Hzまで。",
+    "正弦波12 kN、ランダム12 kN rms。",
+    "立方体治具の150 mm角は2,000 Hzまで。搭載質量の上限は照会。"
+   ],
+   "note": "周波数分析、実稼動モーダル解析や熱画像分析にも対応します。振動試験と同時に何を測るかを伝え、追加費用を確認します。",
+   "price": "開放利用は毎時4,350円。担当者への事前予約が必要です。操作技術指導料がかかる場合もあります。",
+   "contact": "https://www.irii.jp/examination/",
+   "refs": [
+    {
+     "label": "加振と分析の機能",
+     "url": "https://www.irii.jp/examination/detail/pdf/mac_51.pdf"
+    },
+    {
+     "label": "機器一覧と時間単価",
+     "url": "https://www.irii.jp/examination/siken_inspection.html"
+    },
+    {
+     "label": "開放料金表",
+     "url": "https://www.irii.jp/irii/pdf/charge_kaihou.pdf#page=6"
+    },
+    {
+     "label": "治具図面",
+     "url": "https://www.irii.jp/examination/detail/pdf/mac_51.pdf#page=2"
+    },
+    {
+     "label": "予約状況",
+     "url": "https://www.irii.jp/examination/detail/yoyaku/kshido.htm"
+    },
+    {
+     "label": "予約と操作指導",
+     "url": "https://www.irii.jp/examination/howto.html"
+    }
+   ],
+   "aliases": "IMV IRII",
+   "rates": [
+    [
+     "開放利用",
+     "時間",
+     4350,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      5,
+      4500
+     ],
+     "kg": null
+    },
+    {
+     "name": "630 mm角・30 kg",
+     "axis": 0,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": null
+    },
+    {
+     "name": "立方体300 mm角・20 kg",
+     "axis": null,
+     "hz": [
+      5,
+      600
+     ],
+     "kg": null
+    },
+    {
+     "name": "立方体150 mm角・3.5 kg",
+     "axis": null,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null
+    }
+   ]
+  },
+  {
+   "id": "shizuoka",
+   "org": "静岡県工業技術研究所 本所",
+   "area": "静岡県静岡市",
+   "model": "振動試験機 F-1000-BL-E07",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "5〜3,000 Hz。正弦波のポイントと掃引に対応。",
+    "正弦波1,000 kgf（約9.8 kN）。",
+    "最大搭載質量94 kg。テーブルは直径230 mm。"
+   ],
+   "note": "県内に住所・事業所がなければ機器使用料は2倍。依頼時は使用機種を確認。熱衝撃試験機を組み合わせて温度を変える試験は別途相談。",
+   "price": "機器使用は県内毎時2,900円。依頼試験「機械器具の振動試験」は1試料1時間3,800円。",
+   "contact": "https://www.iri.pref.shizuoka.jp/examination/",
+   "refs": [
+    {
+     "label": "仕様と使用料",
+     "url": "https://www.iri.pref.shizuoka.jp/equipment/11413/"
+    },
+    {
+     "label": "機器料金と県外規定",
+     "url": "https://www.iri.pref.shizuoka.jp/wp/wp-content/uploads/2026/03/R8_kiki_shizuoka.pdf#page=2"
+    },
+    {
+     "label": "依頼試験の担当",
+     "url": "https://www.iri.pref.shizuoka.jp/wp/wp-content/uploads/2026/04/R8_taiouhyou_2.pdf#page=5"
+    },
+    {
+     "label": "依頼料",
+     "url": "https://www.iri.pref.shizuoka.jp/wp/wp-content/uploads/2026/03/R8_irai_ryokin.pdf#page=10"
+    }
+   ],
+   "wave": 0,
+   "hz": [
+    5,
+    3000
+   ],
+   "kg": 94,
+   "aliases": "86-002701 エミック",
+   "rates": [
+    [
+     "機器使用・県内",
+     "時間",
+     2900,
+     0
+    ],
+    [
+     "機器使用・県外",
+     "時間",
+     5800,
+     0
+    ],
+    [
+     "依頼・通常1試料",
+     "時間",
+     3800,
+     0
+    ]
+   ],
+   "rate_modes": [
+    "設備利用",
+    "設備利用",
+    "受託"
+   ]
+  },
+  {
+   "id": "numazu-medium",
+   "org": "静岡県工業技術研究所 沼津工業技術支援センター",
+   "area": "静岡県沼津市",
+   "model": "振動試験機（中型）C10/SA1AM/m130LS",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "1〜2,000 Hz。",
+    "正弦波10 kN。ランダム波と衝撃波の条件は照会。",
+    "最大積載重量1,000 kg、最大変位76.2 mm p-p。"
+   ],
+   "note": "県内に住所・事業所がなければ機器使用料は2倍。 2種類の加振機があります。試験品に合わせて加振方向と取付方法を確認します。",
+   "price": "機器使用は県内毎時3,500円、県外毎時7,000円。",
+   "contact": "https://www.iri.pref.shizuoka.jp/setsubi/jka_n_r2_1.html",
+   "refs": [
+    {
+     "label": "2機種の仕様と料金",
+     "url": "https://www.iri.pref.shizuoka.jp/equipment/11699/"
+    },
+    {
+     "label": "波形・変位と担当",
+     "url": "https://www.iri.pref.shizuoka.jp/setsubi/jka_n_r2_1.html"
+    },
+    {
+     "label": "利用料・割増",
+     "url": "https://www.iri.pref.shizuoka.jp/wp/wp-content/uploads/2026/03/R8_kiki_numazu.pdf"
+    }
+   ],
+   "hz": [
+    1,
+    2000
+   ],
+   "kg": 1000,
+   "aliases": "IMV 20-003439",
+   "rates": [
+    [
+     "県内",
+     "時間",
+     3500,
+     0
+    ],
+    [
+     "県外",
+     "時間",
+     7000,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "numazu-quiet",
+   "org": "静岡県工業技術研究所 沼津工業技術支援センター",
+   "area": "静岡県沼津市",
+   "model": "振動試験機（静音小型）C10/SA1AM/m130LS",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "2〜1,000 Hz。",
+    "正弦波1.3 kN。ランダム波と衝撃波の条件は照会。",
+    "最大積載重量100 kg、最大変位51.0 mm p-p。"
+   ],
+   "note": "県内に住所・事業所がなければ機器使用料は2倍。 2種類の加振機があります。試験品に合わせて加振方向と取付方法を確認します。",
+   "price": "機器使用は県内毎時2,830円、県外毎時5,660円。",
+   "contact": "https://www.iri.pref.shizuoka.jp/setsubi/jka_n_r2_1.html",
+   "refs": [
+    {
+     "label": "2機種の仕様と料金",
+     "url": "https://www.iri.pref.shizuoka.jp/equipment/11699/"
+    },
+    {
+     "label": "波形・変位と担当",
+     "url": "https://www.iri.pref.shizuoka.jp/setsubi/jka_n_r2_1.html"
+    },
+    {
+     "label": "利用料・割増",
+     "url": "https://www.iri.pref.shizuoka.jp/wp/wp-content/uploads/2026/03/R8_kiki_numazu.pdf"
+    }
+   ],
+   "hz": [
+    2,
+    1000
+   ],
+   "kg": 100,
+   "aliases": "IMV 20-003439",
+   "rates": [
+    [
+     "県内",
+     "時間",
+     2830,
+     0
+    ],
+    [
+     "県外",
+     "時間",
+     5660,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "nagasaki",
+   "org": "長崎県工業技術センター",
+   "area": "長崎県大村市",
+   "model": "振動試験装置 i230/SA2M",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "垂直補助台で350 Hz、水平補助台で2,000 Hzまで。10 Hz未満や上限付近は要相談。",
+    "正弦波16 kN、ランダム16 kN rms。",
+    "公称300 kgに対し、仕様の80%（240 kg）まで。垂直45 kg、水平65 kgは各補助台の自重です。搭載重量に何を含めるかは施設に確認します。"
+   ],
+   "note": "利用者が操作し、縦横の切替に20〜30分かかります。加振力は試験品・治具・補助台の質量に12.8 kgを加えた値と加速度で決まります。加速度・速度・変位・搭載重量・加振力はそれぞれ仕様の80%以内です。",
+   "price": "設備使用は毎時1,430円。設置や撤収、方向切替などの準備に必要な時間も確認します。",
+   "contact": "https://www.pref.nagasaki.jp/bunrui/shigoto-sangyo/kogyo-kagakugijutsu/kogyo-kagakugijutsu/gijyutsusien/kaihousetsubi/",
+   "refs": [
+    {
+     "label": "仕様と利用条件",
+     "url": "https://www.pref.nagasaki.jp/fs/1/6/8/6/2/_/ITCN____________.pdf"
+    },
+    {
+     "label": "加振力・80%制限",
+     "url": "https://www.pref.nagasaki.jp/fs/1/6/8/6/2/_/ITCN____________.pdf#page=3"
+    },
+    {
+     "label": "使用料・12月改定",
+     "url": "https://www.pref.nagasaki.jp/fs/1/5/5/6/9/_/_________R08_04_01__.pdf"
+    },
+    {
+     "label": "利用要領",
+     "url": "https://www.pref.nagasaki.jp/uploads/2025/07/1751347611.pdf"
+    },
+    {
+     "label": "使用料の単位",
+     "url": "https://www.pref.nagasaki.jp/bunrui/shigoto-sangyo/kogyo-kagakugijutsu/kogyo-kagakugijutsu/gijyutsusien/kaihousetsubi/"
+    },
+    {
+     "label": "試験準備と記録の持ち帰り",
+     "url": "https://www.pref.nagasaki.jp/fs/1/6/8/6/2/_/ITCN____________.pdf#page=5"
+    }
+   ],
+   "aliases": "IMV 大村",
+   "mounts": [
+    {
+     "name": "補助台・自重45 kg",
+     "axis": 0,
+     "hz": [
+      null,
+      350
+     ],
+     "kg": null
+    },
+    {
+     "name": "補助台・自重65 kg",
+     "axis": 1,
+     "hz": [
+      null,
+      2000
+     ],
+     "kg": null
+    }
+   ],
+   "kg": 240,
+   "rates": [
+    [
+     "設備使用",
+     "時間",
+     1430,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "miyazaki",
+   "org": "宮崎県工業技術センター",
+   "area": "宮崎県宮崎市",
+   "model": "振動試験設備（電子関係試験器具7）",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "周波数の範囲は事前に相談。",
+    "加振力と波形の指定方法を照会。",
+    "試験品の寸法と治具を含む質量を伝えて確認。"
+   ],
+   "note": "設備の仕様を窓口に確認してください。県の休日を除く8時30分〜17時15分が原則。担当者の立ち会いか指示が必要です。使用料分の宮崎県収入証紙を申請書に貼ります。",
+   "price": "設備使用料は毎時4,650円。",
+   "contact": "https://www.pref.miyazaki.lg.jp/mitc-mfdc/shigoto/shokogyo/sentariyou/setsubiriyo.html",
+   "refs": [
+    {
+     "label": "設備・機器・料金一覧",
+     "url": "https://www.pref.miyazaki.lg.jp/mitc-mfdc/shigoto/shokogyo/sentariyou/ryokinitiran.html"
+    },
+    {
+     "label": "設備使用要綱",
+     "url": "https://www.pref.miyazaki.lg.jp/documents/114087/114087_20261113104958-1.pdf"
+    },
+    {
+     "label": "申請方法・使用料",
+     "url": "https://www.pref.miyazaki.lg.jp/mitc-mfdc/shigoto/shokogyo/sentariyou/setsubiriyo.html"
+    }
+   ],
+   "aliases": "宮崎 電子機器",
+   "rates": [
+    [
+     "設備使用",
+     "時間",
+     4650,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "kumamoto",
+   "org": "熊本県産業技術センター",
+   "area": "熊本県熊本市",
+   "model": "振動モード解析装置 V721/2-PA1000L",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "加振はDC〜4,000 Hz。測定は0〜51.2 kHz。",
+    "実験モード解析用。加振機の最大加速度は686 m/s²。加振力は照会。",
+    "テーブル直径150 mm以上。上限質量を照会。"
+   ],
+   "note": "熊本県内で事業を営むか計画中の個人・企業等が対象。操作に習熟しているかセンターでの研修が必要です。7-019と指定して事前に相談し、依頼試験の「加振試験」と区別します。",
+   "price": "機器使用は30分2,240円、60分4,490円、4時間17,950円。税込。30分単位の基本額に税を加えて丸めるため試算は省略。",
+   "contact": "https://www.kumamoto-iri.jp/ds/support/setsubi/view/7-019",
+   "refs": [
+    {
+     "label": "ものづくり室・仕様",
+     "url": "https://www.kumamoto-iri.jp/ds/support/setsubi/view/7-019"
+    },
+    {
+     "label": "料金早見表",
+     "url": "https://www.kumamoto-iri.jp/files/R8%E4%BD%BF%E7%94%A8%E6%96%99%E6%96%99%E9%87%91%E8%A1%A8%EF%BC%88%EF%BC%94%E6%9C%88%EF%BC%91%E6%97%A5%E6%96%BD%E8%A1%8C%E5%88%86%EF%BC%89.pdf?d=20260331#page=11"
+    },
+    {
+     "label": "別区分・依頼試験",
+     "url": "https://www.kumamoto-iri.jp/files/R8%E6%89%8B%E6%95%B0%E6%96%99%E6%96%99%E9%87%91%E8%A1%A8%EF%BC%88%EF%BC%94%E6%9C%88%EF%BC%91%E6%97%A5%E6%96%BD%E8%A1%8C%E5%88%86%EF%BC%89.pdf?d=20260331#page=4"
+    },
+    {
+     "label": "対象者と操作の条件",
+     "url": "https://www.kumamoto-iri.jp/support/setsubi/setsubi-outline.html"
+    }
+   ],
+   "hz": [
+    0,
+    4000
+   ],
+   "aliases": "B&K モード 固有振動"
+  },
+  {
+   "id": "kagoshima",
+   "org": "鹿児島県工業技術センター",
+   "area": "鹿児島県霧島市",
+   "model": "複合振動試験装置 i230/SA2M",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5〜3,000 Hz。",
+    "正弦波16 kN、ランダム11.2 kN rms。",
+    "最大300 kg。取付台ごとの制限を確認。"
+   ],
+   "note": "操作に習熟した人を選任し、指定外の工具と測定器具は持参します。輸送振動試験にも対応。温湿度は−40〜＋150℃、20〜98%RHで可能な組み合わせを確認してください。",
+   "price": "毎時1,090円。1時間に満たない端数は1時間として計算。",
+   "contact": "https://www.kagoshima-it.jp/guide/setsubi/",
+   "refs": [
+    {
+     "label": "仕様・機器紹介画像",
+     "url": "https://www.kagoshima-it.jp/wpo/wp-content/uploads/2026/04/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%8919.jpg"
+    },
+    {
+     "label": "主な機器",
+     "url": "https://www.kagoshima-it.jp/guide/setsubi/recent/"
+    },
+    {
+     "label": "設備使用料",
+     "url": "https://kagoshima-it.jp/pdf/shien/siyoryo.pdf#page=2"
+    },
+    {
+     "label": "利用時間の規定",
+     "url": "https://www.kagoshima-it.jp/pdf/tebiki/irai_yoryo.pdf#page=2"
+    }
+   ],
+   "hz": [
+    5,
+    3000
+   ],
+   "kg": 300,
+   "aliases": "IMV JIS Z 0232",
+   "rates": [
+    [
+     "設備使用",
+     "時間",
+     1090,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "kochi",
+   "org": "高知県工業技術センター",
+   "area": "高知県高知市",
+   "model": "振動試験装置 FH-26K/60",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "本体は1〜2,500 Hz。水平補助テーブルを使う場合は1〜2,000 Hz。",
+    "正弦波・ランダム26 kN、衝撃65 kN。",
+    "垂直は本体だけで400 kg、水平補助テーブルは600 kg。"
+   ],
+   "note": "水平補助テーブルを含む可動部の質量は131 kg。垂直の500 mm角と800 mm角の補助台や立方体治具を使うときは、治具の自重・共振・加速度の制限を確認してください。",
+   "price": "県内企業は毎時2,490円、県外企業は2倍の4,980円。税込。振動試験装置は使用料表の26番で、減額の対象外です。",
+   "contact": "https://www.pref.kochi.lg.jp/itc/item/2019jka-1/",
+   "refs": [
+    {
+     "label": "本体・水平台の仕様",
+     "url": "https://www.pref.kochi.lg.jp/itc/item/2019jka-1/"
+    },
+    {
+     "label": "使用料",
+     "url": "https://www.pref.kochi.lg.jp/_files/00151269/R8seisan_kikishiyo.pdf"
+    },
+    {
+     "label": "県外企業の料金",
+     "url": "https://www.pref.kochi.lg.jp/itc/service/fee2-2/"
+    },
+    {
+     "label": "設備利用の手順",
+     "url": "https://www.pref.kochi.lg.jp/itc/service/guide/"
+    }
+   ],
+   "aliases": "エミック 生産技術課",
+   "rates": [
+    [
+     "県内企業",
+     "時間",
+     2490,
+     0
+    ],
+    [
+     "県外企業",
+     "時間",
+     4980,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      1,
+      2500
+     ],
+     "kg": 400
+    },
+    {
+     "name": "補助テーブル",
+     "axis": 1,
+     "hz": [
+      1,
+      2000
+     ],
+     "kg": 600
+    }
+   ]
+  },
+  {
+   "id": "kagawa",
+   "org": "香川県産業技術センター",
+   "area": "香川県高松市",
+   "model": "多軸同時振動試験装置 TS-800-2H/5M",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "500 mm角の台で2〜500 Hz、235 mm角の台で2〜1,000 Hz。235 mm角では1,000 Hz以上で−12 dB/oct。",
+    "加振力8 kN。500 mm角の台に30 kg載せる場合は最大5 Gという計算例があります。正弦波やランダム波、実振動の再現に対応。",
+    "500 mm角は最大100 kgで推奨70 kgまで。235 mm角は最大70 kgで推奨50 kgまで。"
+   ],
+   "note": "3軸同時・単軸に対応。照合は最大搭載重量で行います。推奨値と区別し、仕様書の最終ページを使って加振条件を相談します。事前連絡と申請が必要です。香川県の産業振興に関する利用条件を確認してください。",
+   "price": "機器使用は毎時6,680円。税込。職員の操作指導を希望するときは1時間までごとに別途3,200円。全時間で指導を受ける場合も試算できます。",
+   "contact": "https://www.pref.kagawa.lg.jp/shigoto/kigyoshien/1028867/1010113/1010115/index.html",
+   "refs": [
+    {
+     "label": "台ごとの仕様",
+     "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/129/ts-800_siyou.pdf"
+    },
+    {
+     "label": "使用料",
+     "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/115/tebiki_shiyouryo_kogyobunya_20260401.pdf#page=2"
+    },
+    {
+     "label": "試験仕様書",
+     "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/129/ts-800_siyou.pdf#page=7"
+    },
+    {
+     "label": "指導料と申請",
+     "url": "https://www.pref.kagawa.lg.jp/shigoto/kigyoshien/1028867/1010113/1010115/index.html"
+    },
+    {
+     "label": "利用できる条件",
+     "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/117/tebiki_20260401.pdf#page=2"
+    }
+   ],
+   "aliases": "IMV 3軸 KPITC",
+   "rates": [
+    [
+     "機器のみ",
+     "時間",
+     6680,
+     0
+    ],
+    [
+     "全時間・操作指導込み",
+     "時間",
+     9880,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "500 mm角",
+     "axis": 0,
+     "hz": [
+      2,
+      500
+     ],
+     "kg": 100
+    },
+    {
+     "name": "235 mm角",
+     "axis": 0,
+     "hz": [
+      2,
+      1000
+     ],
+     "kg": 70
+    },
+    {
+     "name": "500 mm角",
+     "axis": 1,
+     "hz": [
+      2,
+      500
+     ],
+     "kg": 100
+    },
+    {
+     "name": "235 mm角",
+     "axis": 1,
+     "hz": [
+      2,
+      1000
+     ],
+     "kg": 70
+    }
+   ]
+  },
+  {
+   "id": "kagawa-s",
+   "org": "香川県産業技術センター",
+   "area": "香川県高松市",
+   "model": "衝撃試験装置 A11/EM1HAG",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "振動周波数5〜4,000 Hz。",
+    "正弦波11 kN、ランダム11 kN rms。衝撃試験ではピーク22 kN、高速度衝撃はピーク16.5 kN。",
+    "本体最大200 kg。直径210 mm。立方体治具200 mm角は自重9.5 kg、500 mm角の台は自重11 kg。"
+   ],
+   "note": "単軸の振動試験に対応。実際の取付方向や治具ごとの周波数上限は、資料末尾の試験仕様書を添えて相談します。事前連絡と申請が必要です。香川県の産業振興に関する利用条件を確認してください。",
+   "price": "機器使用は毎時2,740円。税込。職員の操作指導を希望するときは1時間までごとに別途3,200円。全時間で指導を受ける場合も試算できます。",
+   "contact": "https://www.pref.kagawa.lg.jp/shigoto/kigyoshien/1028867/1010113/1010115/index.html",
+   "refs": [
+    {
+     "label": "単軸振動への対応",
+     "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/129/a11.pdf"
+    },
+    {
+     "label": "使用料",
+     "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/115/tebiki_shiyouryo_kogyobunya_20260401.pdf#page=2"
+    },
+    {
+     "label": "振動試験仕様書",
+     "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/129/a11.pdf#page=6"
+    },
+    {
+     "label": "指導料と申請",
+     "url": "https://www.pref.kagawa.lg.jp/shigoto/kigyoshien/1028867/1010113/1010115/index.html"
+    },
+    {
+     "label": "利用できる条件",
+     "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/117/tebiki_20260401.pdf#page=2"
+    }
+   ],
+   "hz": [
+    5,
+    4000
+   ],
+   "kg": 200,
+   "aliases": "IMV 振動試験 KPITC",
+   "rates": [
+    [
+     "機器のみ",
+     "時間",
+     2740,
+     0
+    ],
+    [
+     "全時間・操作指導込み",
+     "時間",
+     5940,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hachinohe",
+   "org": "青森県産業技術センター 八戸工業研究所",
+   "area": "青森県八戸市",
+   "model": "複合環境試験装置 A45/EM5HM",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "本体は1〜2,000 Hz。1〜10 Hzの正弦波には指定のセンサーと防振機構の設定が必要です。",
+    "正弦波45 kN、ランダム45 kN rms。",
+    "本体は最大600 kg。500 mm角の標準台は500 Hz、高周波対応台は2,000 Hzが上限。"
+   ],
+   "note": "利用前に職員の説明を受け、治具の交換や固定に1〜2時間見込みます。温湿度槽との複合試験は垂直のみ。高速度衝撃の搭載質量は17.5 kgまで。",
+   "price": "温湿度指定なしは最初の1時間5,250円、以後毎時1,950円。指定ありは5,950円、以後毎時2,650円。税込。",
+   "contact": "https://www.aomori-itc.or.jp/soshiki/kougyou_hachinohe/support/vibration_test.html",
+   "refs": [
+    {
+     "label": "本体・取付台の仕様",
+     "url": "https://www.aomori-itc.or.jp/soshiki/kougyou_hachinohe/support/vibration_test.html"
+    },
+    {
+     "label": "機械使用料",
+     "url": "https://www.aomori-itc.or.jp/_files/00242196/ryokinhyo-hachi-kikai-20260401_hp.pdf"
+    },
+    {
+     "label": "利用規程",
+     "url": "https://www.aomori-itc.or.jp/_files/00235440/R7_irai-kikai_kitei.pdf"
+    },
+    {
+     "label": "利用カレンダー",
+     "url": "https://www.aomori-itc.or.jp/_files/00133241/aitc_vibeschedule.pdf"
+    }
+   ],
+   "step": true,
+   "aliases": "IMV Syn-3HA-40-V 八戸",
+   "rates": [
+    [
+     "温湿度条件なし",
+     "時間",
+     1950,
+     3300
+    ],
+    [
+     "温湿度条件あり",
+     "時間",
+     2650,
+     3300
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体・径436 mm",
+     "axis": 0,
+     "hz": [
+      1,
+      2000
+     ],
+     "kg": 600
+    },
+    {
+     "name": "標準500 mm角",
+     "axis": 0,
+     "hz": [
+      1,
+      500
+     ],
+     "kg": null
+    },
+    {
+     "name": "高周波500 mm角",
+     "axis": 0,
+     "hz": [
+      1,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "800 mm角",
+     "axis": 0,
+     "hz": [
+      1,
+      350
+     ],
+     "kg": null
+    },
+    {
+     "name": "立方体150 mm角",
+     "axis": null,
+     "hz": [
+      1,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "950 mm角",
+     "axis": 1,
+     "hz": [
+      1,
+      1250
+     ],
+     "kg": null
+    }
+   ],
+   "kg": 600
+  },
+  {
+   "id": "akita",
+   "org": "秋田県産業技術センター",
+   "area": "秋田県秋田市",
+   "model": "複合環境試験装置 EM2502",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "本体5〜2,500 Hz。垂直補助台は500 mm角で500 Hz、800 mm角で350 Hzまで。",
+    "正弦波は機器ページが80 kN、仕様書が40 kNで記載が異なります。ランダムは40 kN rms。",
+    "仕様書では本体最大600 kg。水平補助台の上限は1,250 Hz。"
+   ],
+   "note": "正弦波の加振力は要照会。温湿度槽との複合試験は垂直のみ。槽は内寸1,000 mm角、−40〜＋180℃、20〜98%RH。取り付けと治具交換も使用時間に含みます。",
+   "price": "機器使用は毎時1,720円。税込。設備リスト2026年4月1日版の211番。",
+   "contact": "https://www.aitc.pref.akita.jp/wp/equipdb/eq02023/",
+   "refs": [
+    {
+     "label": "センターの機器ページ",
+     "url": "https://www.aitc.pref.akita.jp/wp/equipdb/eq02023/"
+    },
+    {
+     "label": "メーカー仕様書",
+     "url": "https://www.aitc.pref.akita.jp/wp/doc/imv/em2502_spec.pdf"
+    },
+    {
+     "label": "機種資料",
+     "url": "https://www.aitc.pref.akita.jp/wp/wp-content/uploads/2014/10/IMV.pdf"
+    },
+    {
+     "label": "機器一覧と使用料",
+     "url": "https://www.aitc.pref.akita.jp/wp/doc/AITC_EquipList_R7.pdf#page=10"
+    },
+    {
+     "label": "料金資料の版",
+     "url": "https://www.aitc.pref.akita.jp/wp/doc/AITC_EquipList_R7.pdf#page=1"
+    }
+   ],
+   "aliases": "IMV 1250/SA5M Syn-3HA-40",
+   "rates": [
+    [
+     "設備使用",
+     "時間",
+     1720,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      5,
+      2500
+     ],
+     "kg": 600
+    },
+    {
+     "name": "TBV-500",
+     "axis": 0,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": null
+    },
+    {
+     "name": "TBV-800",
+     "axis": 0,
+     "hz": [
+      5,
+      350
+     ],
+     "kg": null
+    },
+    {
+     "name": "TBH-10",
+     "axis": 1,
+     "hz": [
+      5,
+      1250
+     ],
+     "kg": null
+    },
+    {
+     "name": "立方体200 mm角",
+     "axis": null,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null
+    }
+   ],
+   "kg": 600
+  },
+  {
+   "id": "okitama",
+   "org": "山形県工業技術センター 置賜試験場",
+   "area": "山形県米沢市",
+   "model": "振動試験装置 F-16000BDH/LA16AW",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "本体5〜2,000 Hz。水平テーブルの周波数は別途照会。",
+    "正弦波16.0 kN、ランダム12.8 kN rms。",
+    "本体最大200 kg、水平テーブル併用時600 kg。"
+   ],
+   "note": "水平テーブル併用時の無負荷最大加速度は正弦波173.9 m/s²。立体的な機器や梱包物は取り付ける姿勢を伝えます。",
+   "price": "設備使用は毎時2,940円、委託の振動試験は1試験1試料あたり5,430円。試算は設備使用のみ。設備使用の端数は1時間に切り上げ。支払いは納入通知書のみ。",
+   "contact": "https://yrit.jp/mainequipment/okitama-mechanical/",
+   "refs": [
+    {
+     "label": "単体・水平仕様",
+     "url": "https://yrit.jp/wp-content/uploads/05o-kiden35.pdf"
+    },
+    {
+     "label": "設備使用料",
+     "url": "https://yrit.jp/wp-content/uploads/cost_setsubi.pdf"
+    },
+    {
+     "label": "試験料・1940",
+     "url": "https://yrit.jp/wp-content/uploads/cost_jutaku.pdf"
+    },
+    {
+     "label": "端数処理",
+     "url": "https://yrit.jp/wp-content/uploads/cost_setsubi.pdf#page=4"
+    },
+    {
+     "label": "料金のお支払い",
+     "url": "https://yrit.jp/mainwork/fee/"
+    }
+   ],
+   "hz": [
+    [
+     [
+      5,
+      2000
+     ],
+     null
+    ],
+    [
+     [
+      5,
+      2000
+     ],
+     null
+    ]
+   ],
+   "kg": [
+    200,
+    600
+   ],
+   "aliases": "エミック 米沢 置賜",
+   "rates": [
+    [
+     "機器使用",
+     "時間",
+     2940,
+     0
+    ]
+   ],
+   "rate_modes": [
+    "設備利用"
+   ]
+  },
+  {
+   "id": "yamaguchi",
+   "org": "山口県産業技術センター",
+   "area": "山口県宇部市",
+   "model": "複合環境試験機 F-1000BDH",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "5〜2,000 Hz。",
+    "加振力9.8 kN。正弦波・ランダム・ショックに対応。",
+    "垂直テーブルは800 mm角と400 mm角。サイコロ治具150 mm角。質量上限は照会。"
+   ],
+   "note": "大型機は更新のため利用不可。掲載の小型機はF-1000BDH/LA15とVC-102DAFX(32)P2Rの組み合わせで、槽内寸は1,000 mm角、−40〜＋150℃、30〜98%RHです。",
+   "price": "県内は振動のみ毎時1,370円、恒温槽を併用すると毎時2,010円。県外は原則2倍、減免あり。",
+   "contact": "https://www.iti-yamaguchi.or.jp/equipment/",
+   "refs": [
+    {
+     "label": "振動試験機",
+     "url": "https://www.iti-yamaguchi.or.jp/equipment/190/"
+    },
+    {
+     "label": "恒温槽との併用",
+     "url": "https://www.iti-yamaguchi.or.jp/equipment/189/"
+    },
+    {
+     "label": "機器使用料",
+     "url": "https://www.iti-yamaguchi.or.jp/_files/00057332/20260701_kaihoukiki.pdf#page=2"
+    },
+    {
+     "label": "地域別の扱い",
+     "url": "https://www.iti-yamaguchi.or.jp/_files/00052948/20250401_kaihoukikiannai.pdf"
+    },
+    {
+     "label": "大型機の利用制限",
+     "url": "https://www.iti-yamaguchi.or.jp/equipment/319/"
+    }
+   ],
+   "hz": [
+    5,
+    2000
+   ],
+   "axis": 0,
+   "aliases": "エミック 小型",
+   "rates": [
+    [
+     "県内・振動",
+     "時間",
+     1370,
+     0
+    ],
+    [
+     "県内・振動＋恒温槽",
+     "時間",
+     2010,
+     0
+    ],
+    [
+     "県外・振動",
+     "時間",
+     2740,
+     0
+    ],
+    [
+     "県外・振動＋恒温槽",
+     "時間",
+     4020,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gunma-l",
+   "org": "群馬県立産業技術センター 群馬産業技術センター",
+   "area": "群馬県前橋市",
+   "model": "複合環境振動試験装置 EM2605",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "本体3〜2,600 Hz。垂直補助台は500 mm角で2,000 Hz、950 mm角で300 Hzまで。水平は1,000 Hzまで。",
+    "正弦波54 kN、ランダム54 kN rms、衝撃108 kN peak。",
+    "本体最大1,000 kg。水平の台は機器情報で1,000 mm角、テーブル図面一覧で950 mm角。"
+   ],
+   "note": "試験条件は受付フォームで相談。温湿度を組み合わせる場合は−70〜＋180℃、20〜98%RHの範囲で実施条件を確認。依頼の複合試験は初めの1時間8,600円、以後毎時6,000円。県外や特急の割増に注意。",
+   "price": "機器利用は振動のみ毎時3,300円、複合は5,550円。県外1.5倍。ピックアップは別項目。依頼試験の試算は県内の通常料金。",
+   "contact": "https://www.tec-lab.pref.gunma.jp/intro/vibration/",
+   "refs": [
+    {
+     "label": "機器情報・各テーブル",
+     "url": "https://www.tec-lab.pref.gunma.jp/kikijoho/%e8%a4%87%e5%90%88%e7%92%b0%e5%a2%83%e6%8c%af%e5%8b%95%e8%a9%a6%e9%a8%93%e8%a3%85%e7%bd%ae/"
+    },
+    {
+     "label": "テーブル図と受付",
+     "url": "https://www.tec-lab.pref.gunma.jp/intro/vibration/"
+    },
+    {
+     "label": "機器使用料",
+     "url": "https://www.tec-lab.pref.gunma.jp/setsubi-kiki-price/"
+    },
+    {
+     "label": "依頼試験料",
+     "url": "https://www.tec-lab.pref.gunma.jp/wp-content/uploads/r8_ryokin_shiken.pdf#page=2"
+    },
+    {
+     "label": "受付再開",
+     "url": "https://www.tec-lab.pref.gunma.jp/info/etc/%e5%a4%8f%e6%9c%9f%e3%81%ab%e3%81%8a%e3%81%91%e3%82%8b%e6%8c%af%e5%8b%95%e8%a9%a6%e9%a8%93%e6%a9%9f%e3%81%ae%e5%88%a9%e7%94%a8%e5%8f%97%e4%bb%98%e5%86%8d%e9%96%8b%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+    },
+    {
+     "label": "2機種の用途",
+     "url": "https://www.tec-lab.pref.gunma.jp/wp-content/uploads/2023/01/振動試験ご利用の手引き_20250131版.pdf#page=11"
+    },
+    {
+     "label": "依頼の割増",
+     "url": "https://www.tec-lab.pref.gunma.jp/wp-content/uploads/r8_ryokin_shiken.pdf#page=5"
+    }
+   ],
+   "step": true,
+   "aliases": "IMV Syn-4HW-70-VH 大型",
+   "rates": [
+    [
+     "機器・県内振動",
+     "時間",
+     3300,
+     0
+    ],
+    [
+     "機器・県外振動",
+     "時間",
+     4950,
+     0
+    ],
+    [
+     "機器・県内複合",
+     "時間",
+     5550,
+     0
+    ],
+    [
+     "機器・県外複合",
+     "時間",
+     8325,
+     0
+    ],
+    [
+     "依頼・県内複合",
+     "時間",
+     6000,
+     2600
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      3,
+      2600
+     ],
+     "kg": 1000
+    },
+    {
+     "name": "立方体200 mm角",
+     "axis": 0,
+     "hz": [
+      3,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "500 mm角",
+     "axis": 0,
+     "hz": [
+      3,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "950 mm角",
+     "axis": 0,
+     "hz": [
+      3,
+      300
+     ],
+     "kg": null
+    },
+    {
+     "name": "補助台",
+     "axis": 1,
+     "hz": [
+      3,
+      1000
+     ],
+     "kg": null
+    }
+   ],
+   "rate_modes": [
+    "設備利用",
+    "設備利用",
+    "設備利用",
+    "設備利用",
+    "受託"
+   ]
+  },
+  {
+   "id": "gunma-s",
+   "org": "群馬県立産業技術センター 群馬産業技術センター",
+   "area": "群馬県前橋市",
+   "model": "水平・垂直切替式振動試験機 J230/SA3HAG",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "本体はDC〜3,000 Hz。垂直の630 mm角は200 Hz、立方体治具は2,000 Hz。水平は2,000 Hzまで。",
+    "正弦波16 kN、ランダム16 kN rms、衝撃40 kN。",
+    "垂直300 kg、水平1,000 kg。台や治具の自重を含めた可否を照会。"
+   ],
+   "note": "常温での振動試験に対応。向き替えとテーブルの設置は職員が担当します。機器使用料一覧にはこの型番専用の料金が見当たらないため、適用する項目を個別に相談してください。",
+   "price": "適用料金を照会。複合環境振動試験装置の料金は別機種の項目です。",
+   "contact": "https://www.tec-lab.pref.gunma.jp/intro/vibration/",
+   "refs": [
+    {
+     "label": "本体と搭載質量",
+     "url": "https://www.tec-lab.pref.gunma.jp/kikijoho/%e6%b0%b4%e5%b9%b3%ef%bc%8f%e5%9e%82%e7%9b%b4%e5%88%87%e3%82%8a%e6%9b%bf%e3%81%88%e5%bc%8f%e6%8c%af%e5%8b%95%e8%a9%a6%e9%a8%93%e6%a9%9f/"
+    },
+    {
+     "label": "テーブル図と受付",
+     "url": "https://www.tec-lab.pref.gunma.jp/intro/vibration/"
+    },
+    {
+     "label": "機器使用料",
+     "url": "https://www.tec-lab.pref.gunma.jp/setsubi-kiki-price/"
+    },
+    {
+     "label": "依頼試験料",
+     "url": "https://www.tec-lab.pref.gunma.jp/wp-content/uploads/r8_ryokin_shiken.pdf#page=2"
+    },
+    {
+     "label": "受付再開",
+     "url": "https://www.tec-lab.pref.gunma.jp/info/etc/%e5%a4%8f%e6%9c%9f%e3%81%ab%e3%81%8a%e3%81%91%e3%82%8b%e6%8c%af%e5%8b%95%e8%a9%a6%e9%a8%93%e6%a9%9f%e3%81%ae%e5%88%a9%e7%94%a8%e5%8f%97%e4%bb%98%e5%86%8d%e9%96%8b%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+    },
+    {
+     "label": "2機種の用途",
+     "url": "https://www.tec-lab.pref.gunma.jp/wp-content/uploads/2023/01/振動試験ご利用の手引き_20250131版.pdf#page=11"
+    },
+    {
+     "label": "依頼の割増",
+     "url": "https://www.tec-lab.pref.gunma.jp/wp-content/uploads/r8_ryokin_shiken.pdf#page=5"
+    }
+   ],
+   "aliases": "IMV 小型",
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      0,
+      3000
+     ],
+     "kg": 300
+    },
+    {
+     "name": "630 mm角",
+     "axis": 0,
+     "hz": [
+      0,
+      200
+     ],
+     "kg": null
+    },
+    {
+     "name": "立方体200 mm角",
+     "axis": 0,
+     "hz": [
+      0,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "630 mm角",
+     "axis": 1,
+     "hz": [
+      0,
+      2000
+     ],
+     "kg": 1000
+    }
+   ],
+   "kg": [
+    300,
+    1000
+   ]
+  },
+  {
+   "id": "tochigi",
+   "org": "栃木県産業技術センター 本所",
+   "area": "栃木県宇都宮市",
+   "model": "複合環境試験装置 i250/SA5M",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "無負荷時3〜2,000 Hz。補助台ごとの上限は照会。",
+    "加振力40 kN。",
+    "最大200 kg。垂直補助台は400、600、1,000 mm角。水平加振台は1,000 mm角。"
+   ],
+   "note": "機器利用は初回の登録が必要です。依頼は温湿度指定なしで最初の1時間6,750円、以降毎時3,920円。指定ありは7,800円と5,180円です。適用機種・減免と初回費用を確かめてください。",
+   "price": "機器は温湿度指定なしで毎時3,300円、ありで4,870円。2026年4月版と2027年1月版の機器・依頼の料金を照合。",
+   "contact": "https://www.pref.tochigi.lg.jp/f52/03_equipment.html",
+   "refs": [
+    {
+     "label": "条件と機器使用料",
+     "url": "https://www.pref.tochigi.lg.jp/f52/documents/r8ryoukinn.pdf#page=21"
+    },
+    {
+     "label": "機器の課金単位",
+     "url": "https://www.pref.tochigi.lg.jp/f52/documents/r8ryoukinn.pdf#page=9"
+    },
+    {
+     "label": "依頼の手続き",
+     "url": "https://www.pref.tochigi.lg.jp/f52/04_test.html"
+    },
+    {
+     "label": "振動試験の手数料",
+     "url": "https://www.pref.tochigi.lg.jp/f52/documents/r8ryoukinn.pdf#page=36"
+    },
+    {
+     "label": "2027年1月版・機器",
+     "url": "https://www.pref.tochigi.lg.jp/f52/documents/r9ryoukinn.pdf#page=21"
+    },
+    {
+     "label": "同・依頼",
+     "url": "https://www.pref.tochigi.lg.jp/f52/documents/r9ryoukinn.pdf#page=36"
+    }
+   ],
+   "hz": [
+    3,
+    2000
+   ],
+   "kg": 200,
+   "step": true,
+   "aliases": "IMV 1G001O 機械電子技術部",
+   "rates": [
+    [
+     "機器・指定なし",
+     "時間",
+     3300,
+     0
+    ],
+    [
+     "機器・指定あり",
+     "時間",
+     4870,
+     0
+    ],
+    [
+     "依頼・指定なし",
+     "時間",
+     3920,
+     2830
+    ],
+    [
+     "依頼・指定あり",
+     "時間",
+     5180,
+     2620
+    ]
+   ],
+   "rate_modes": [
+    "設備利用",
+    "設備利用",
+    "受託",
+    "受託"
+   ]
+  },
+  {
+   "id": "utsunomiya-fh",
+   "org": "エミック 宇都宮受託試験センター",
+   "area": "栃木県宇都宮市",
+   "model": "中型複合環境試験装置 FH-35K/60 T-1V",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "本体5〜2,200 Hz、水平は2,000 Hzまで。垂直VT-080は500 Hz、VT-060は500 Hzまで。",
+    "正弦波・ランダム35 kN、衝撃87.5 kN。",
+    "本体最大400 kg。水平テーブルST-080の搭載質量は500 kg。"
+   ],
+   "note": "エスペック宇都宮試験所内。垂直・水平で温湿度を組み合わせられます。同じ加振力の別の機種と取り違えないよう、機種と取付台を指定してください。",
+   "price": "見積りを依頼",
+   "contact": "https://www.emic-net.co.jp/contact/contracted/",
+   "refs": [
+    {
+     "label": "試験設備と補助台",
+     "url": "https://emic-net.co.jp/business/service/testing-centers/utsunomiya/"
+    }
+   ],
+   "aliases": "EMIC ST-080",
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      5,
+      2200
+     ],
+     "kg": 400
+    },
+    {
+     "name": "VT-080",
+     "axis": 0,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": null
+    },
+    {
+     "name": "VT-060",
+     "axis": 0,
+     "hz": [
+      5,
+      500
+     ],
+     "kg": null
+    },
+    {
+     "name": "ST-080",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 500
+    }
+   ],
+   "kg": [
+    400,
+    500
+   ]
+  },
+  {
+   "id": "utsunomiya-fv",
+   "org": "エミック 宇都宮受託試験センター",
+   "area": "栃木県宇都宮市",
+   "model": "中型複合環境試験装置 FV-35K/100 T-1V",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "本体5〜2,000 Hz、水平は2,000 Hzまで。垂直VT-080は300 Hz、VT-054は2,000 Hzまで。",
+    "正弦波・ランダム35 kN、衝撃90 kN。",
+    "本体最大200 kg。水平テーブルST-080の搭載質量は500 kg。"
+   ],
+   "note": "エスペック宇都宮試験所内。垂直・水平で温湿度を組み合わせられます。同じ加振力の別の機種と取り違えないよう、機種と取付台を指定してください。",
+   "price": "見積りを依頼",
+   "contact": "https://www.emic-net.co.jp/contact/contracted/",
+   "refs": [
+    {
+     "label": "試験設備と補助台",
+     "url": "https://emic-net.co.jp/business/service/testing-centers/utsunomiya/"
+    }
+   ],
+   "aliases": "EMIC ST-080",
+   "mounts": [
+    {
+     "name": "本体",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 200
+    },
+    {
+     "name": "VT-080",
+     "axis": 0,
+     "hz": [
+      5,
+      300
+     ],
+     "kg": null
+    },
+    {
+     "name": "VT-054",
+     "axis": 0,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "ST-080",
+     "axis": 1,
+     "hz": [
+      5,
+      2000
+     ],
+     "kg": 500
+    }
+   ],
+   "kg": [
+    200,
+    500
+   ]
+  },
+  {
+   "id": "utsunomiya-battery",
+   "org": "エスペック とちぎバッテリー安全認証センター",
+   "area": "栃木県宇都宮市",
+   "model": "大型振動試験装置 VTS-070ES",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "5〜200 Hz。波形ごとの加速度は別途確認。",
+    "加振力を照会。最大加速度は周波数・波形ごとに確認。",
+    "治具込み500 kgまで。掲載の寸法は2,000 mm角。"
+   ],
+   "note": "電池試験の専門拠点。対象電池の種類、通電の要否、波形・振幅の指定方法と、宇宙向けの受託可否を事前に相談してください。",
+   "price": "見積りを依頼",
+   "contact": "https://www.espec.co.jp/testing-rental/testcenter/tochigi-battery/",
+   "refs": [
+    {
+     "label": "電池試験の設備表",
+     "url": "https://www.espec.co.jp/testing-rental/test/equipment/tochigi-battery/"
+    }
+   ],
+   "hz": [
+    5,
+    200
+   ],
+   "kg": 500,
+   "aliases": "ESPEC バッテリー"
+  },
+  {
+   "id": "nara",
+   "org": "奈良県工業振興センター",
+   "area": "奈良県奈良市",
+   "model": "振動試験機 F-16000BDH/SLS16",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "水平は図面でDC〜1,500 Hz。下限は制御部、上限は治具の共振で変わります。垂直は照会。",
+    "加振力16 kN。",
+    "可動部の能力線図は最大300 kg。水平は装置図面100 kg、ST使用時の能力線図1,000 kgと記載が異なるため照会。"
+   ],
+   "note": "県内企業優先。関西広域連合域内の県外企業は、原則として受付から3か月先までの水曜1日分で次回予約は利用後。依頼試験は県内限定です。",
+   "price": "機器使用は毎時4,000円。税込。",
+   "contact": "https://www.pref.nara.lg.jp/n103/28571.html",
+   "refs": [
+    {
+     "label": "開放機器119番",
+     "url": "https://www.pref.nara.lg.jp/n103/28572.html"
+    },
+    {
+     "label": "県外からの利用",
+     "url": "https://www.pref.nara.lg.jp/n103/p069018.html"
+    },
+    {
+     "label": "図面と能力線図",
+     "url": "https://www.pref.nara.lg.jp/n103/28628.html"
+    },
+    {
+     "label": "水平図・100 kg",
+     "url": "https://www.pref.nara.lg.jp/documents/7182/suiheii-.pdf"
+    },
+    {
+     "label": "水平能力線図・1,000 kg",
+     "url": "https://www.pref.nara.lg.jp/documents/7182/suihei1-.pdf"
+    },
+    {
+     "label": "可動部の能力線図",
+     "url": "https://www.pref.nara.lg.jp/documents/7182/kadoun2-.pdf"
+    }
+   ],
+   "kg": [
+    300,
+    null
+   ],
+   "hz": [
+    [
+     null,
+     [
+      0,
+      1500
+     ]
+    ],
+    [
+     null,
+     [
+      0,
+      1500
+     ]
+    ]
+   ],
+   "aliases": "エミック ST-100-16 奈良県産業振興総合センター",
+   "rates": [
+    [
+     "機器利用",
+     "時間",
+     4000,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "wakayama",
+   "org": "和歌山県工業技術センター",
+   "area": "和歌山県和歌山市",
+   "model": "振動試験機 F-16000BDH/LA16AW",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "本体DC〜3,000 Hz。垂直補助台は300 Hz、水平は2,000 Hzまで。",
+    "正弦波16 kN、ランダム12.8 kN rms、衝撃40 kN。",
+    "可動部や治具、ボルトを含めた合計で200 kgまで。補助台は600 mm角。"
+   ],
+   "note": "機器は当日現金、操作指導は毎時2,650円を加算。依頼試験は県証紙。大阪、京都、兵庫、滋賀、奈良、徳島、鳥取に住所・事務所を持つ申請者の県外加算は減免の規定があります。",
+   "price": "機器は毎時2,300円、依頼は毎時3,590円。県外は原則2割増。1時間未満切り上げ。試算は指導・前処理等なし。",
+   "contact": "https://www.wakayama-kg.jp/gyomu/kikiriyou.html",
+   "refs": [
+    {
+     "label": "機器164番と仕様",
+     "url": "https://www.wakayama-kg.jp/kiki/category/cat2/566.html"
+    },
+    {
+     "label": "機器・加算と減免",
+     "url": "https://www.wakayama-kg.jp/kiki/category/"
+    },
+    {
+     "label": "依頼の手続き",
+     "url": "https://www.wakayama-kg.jp/gyomu/shiken.html"
+    },
+    {
+     "label": "依頼の手数料",
+     "url": "https://www.wakayama-kg.jp/docs/tesuryo_26d.pdf#page=3"
+    },
+    {
+     "label": "依頼の加算と減免",
+     "url": "https://www.wakayama-kg.jp/docs/tesuryo_26d.pdf#page=6"
+    }
+   ],
+   "aliases": "エミック",
+   "rates": [
+    [
+     "機器・県内",
+     "時間",
+     2300,
+     0
+    ],
+    [
+     "機器・県外",
+     "時間",
+     2760,
+     0
+    ],
+    [
+     "依頼・県内",
+     "時間",
+     3590,
+     0
+    ],
+    [
+     "依頼・県外",
+     "時間",
+     4308,
+     0
+    ]
+   ],
+   "mounts": [
+    {
+     "name": "本体・合計質量",
+     "axis": 0,
+     "hz": [
+      0,
+      3000
+     ],
+     "kg": 200
+    },
+    {
+     "name": "600 mm角・合計質量",
+     "axis": 0,
+     "hz": [
+      0,
+      300
+     ],
+     "kg": 200
+    },
+    {
+     "name": "600 mm角・合計質量",
+     "axis": 1,
+     "hz": [
+      0,
+      2000
+     ],
+     "kg": 200
+    }
+   ],
+   "rate_modes": [
+    "設備利用",
+    "設備利用",
+    "受託",
+    "受託"
+   ]
+  },
+  {
+   "id": "kishu",
+   "org": "ラボテック・インターナショナル 紀州ラボ",
+   "area": "和歌山県和歌山市",
+   "model": "4.5型振動・衝撃試験装置",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "2 Hzから。台なしで2,600 Hz、垂直500 mm角で2,000 Hz、水平で800 Hzまで。",
+    "台なしの正弦波45 kN、ランダム45 kN rms。",
+    "台なし600 kg、垂直1,200 mm角で1,000 kg。水平は1,150 mm角。"
+   ],
+   "note": "テーブルなしは治具を装置に直接取り付けます。使用できる周波数は試験品と治具の合計質量、偏心モーメントでも変わります。",
+   "price": "1日1社の予約で、振動・衝撃は1日8時間を基準に見積りを依頼。",
+   "contact": "https://www.labotech-intl.co.jp/order/test.html",
+   "refs": [
+    {
+     "label": "紀州ラボ・4.5型の仕様",
+     "url": "https://www.labotech-intl.co.jp/environment/vibration_shock.html"
+    },
+    {
+     "label": "拠点の所在地",
+     "url": "https://www.labotech-intl.co.jp/access/index.html"
+    },
+    {
+     "label": "振動台の図面",
+     "url": "https://www.labotech-intl.co.jp/environment/pdf/4.5drawing2.pdf"
+    },
+    {
+     "label": "能力線図",
+     "url": "https://www.labotech-intl.co.jp/environment/pdf/4.5drawing.pdf"
+    }
+   ],
+   "aliases": "LABOTECH",
+   "mounts": [
+    {
+     "name": "台なし",
+     "axis": 0,
+     "hz": [
+      2,
+      2600
+     ],
+     "kg": 600
+    },
+    {
+     "name": "1,200 mm角",
+     "axis": 0,
+     "hz": [
+      2,
+      400
+     ],
+     "kg": 1000
+    },
+    {
+     "name": "800 mm角",
+     "axis": 0,
+     "hz": [
+      2,
+      350
+     ],
+     "kg": null
+    },
+    {
+     "name": "500 mm角",
+     "axis": 0,
+     "hz": [
+      2,
+      2000
+     ],
+     "kg": null
+    },
+    {
+     "name": "1,150 mm角",
+     "axis": 1,
+     "hz": [
+      2,
+      800
+     ],
+     "kg": null
+    }
+   ]
+  },
+  {
+   "id": "ehime",
+   "org": "愛媛県産業技術研究所 技術開発部",
+   "area": "愛媛県松山市",
+   "model": "複合環境試験装置 Syn-3HA-40ほか",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "1〜3,000 Hz。",
+    "正弦波16 kN、ランダム11.2 kN rms、衝撃32 kN peak。",
+    "搭載質量と試験の向きを相談。"
+   ],
+   "note": "電子・電気機器などの評価に使います。温度は−40〜＋200℃、湿度は30〜98%RH。担当者と相談して機器使用許可申請書を提出し、県の収入証紙で納めます。",
+   "price": "技術開発関係9番。県内毎時1,210円。県外は2倍で2,420円。税込。",
+   "contact": "https://www.pref.ehime.jp/page/9310.html",
+   "refs": [
+    {
+     "label": "複合試験の主要仕様",
+     "url": "https://www.pref.ehime.jp/uploaded/attachment/51417.pdf"
+    },
+    {
+     "label": "使用料・県外の扱い",
+     "url": "https://www.pref.ehime.jp/uploaded/attachment/175897.pdf"
+    },
+    {
+     "label": "技術開発部の設備一覧",
+     "url": "https://www.pref.ehime.jp/page/9332.html"
+    }
+   ],
+   "hz": [
+    1,
+    3000
+   ],
+   "aliases": "IMV",
+   "rates": [
+    [
+     "県内",
+     "時間",
+     1210,
+     0
+    ],
+    [
+     "県外",
+     "時間",
+     2420,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "koriyama",
+   "org": "福島県ハイテクプラザ 郡山本部",
+   "area": "福島県郡山市",
+   "model": "小型輸送振動試験装置 m130LS",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "2〜1,000 Hz。",
+    "最大1.3 kN。正弦波、ランダム波、衝撃波。",
+    "最大100 kg。実際の加振方向と固定方法を照会。"
+   ],
+   "note": "輸送中の振動に特化した機種。県の貸出休止案内では、輸送試験にはこの装置、輸送以外には南相馬の装置を案内しています。",
+   "price": "198番。県内毎時960円、県外は原則2倍の1,920円。減免の対象かを確認。",
+   "contact": "https://www.pref.fukushima.lg.jp/site/hightech/hightech-kikishiyou.html",
+   "refs": [
+    {
+     "label": "小型輸送振動の機器資料",
+     "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/662510.pdf"
+    },
+    {
+     "label": "機器の利用料金",
+     "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/738074.pdf#page=7"
+    },
+    {
+     "label": "別機種の休止・代替案内",
+     "url": "https://www.pref.fukushima.lg.jp/site/hightech/20261102-robotsei-vibrationtest.html"
+    }
+   ],
+   "hz": [
+    2,
+    1000
+   ],
+   "kg": 100,
+   "aliases": "ハイテクプラザ IMV JIS Z 0200 JIS Z 0232 ASTM D4728 包装 梱包",
+   "rates": [
+    [
+     "県内",
+     "時間",
+     960,
+     0
+    ],
+    [
+     "県外・原則",
+     "時間",
+     1920,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "soma-biaxial",
+   "org": "福島県ハイテクプラザ 南相馬技術支援センター",
+   "area": "福島県南相馬市",
+   "model": "二軸切替振動試験機 VTS-60ES-2/150",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "3〜200 Hz。",
+    "正弦波・ランダム波。垂直・水平とも300 kgで最大加速度49 m/s²。加振力を照会。",
+    "最大積載500 kg。テーブル1,500 mm角。"
+   ],
+   "note": "試験品を載せた状態で向きを切り替えられます。事前に電話で予約し、福島ロボットテストフィールドの使用承認申請書を提出してください。",
+   "price": "料金表37番。毎時4,450円。県外の2倍料金の対象外です。",
+   "contact": "https://www.pref.fukushima.lg.jp/site/hightech/hightech-minamisoma-riyou.html",
+   "refs": [
+    {
+     "label": "福島RTFの装置仕様",
+     "url": "https://rtf.f-rei.go.jp/wp/wp-content/uploads/2021/04/31_%E4%BA%8C%E8%BB%B8%E5%88%87%E6%9B%BF%E6%8C%AF%E5%8B%95%E8%A9%A6%E9%A8%93%E6%A9%9F.pdf#page=1"
+    },
+    {
+     "label": "設備使用料",
+     "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/738081.pdf#page=3"
+    },
+    {
+     "label": "県外割増の除外",
+     "url": "https://www.pref.fukushima.lg.jp/site/hightech/hightech-kikishiyou.html"
+    },
+    {
+     "label": "郡山の代替案内",
+     "url": "https://www.pref.fukushima.lg.jp/site/hightech/20261102-robotsei-vibrationtest.html"
+    }
+   ],
+   "hz": [
+    3,
+    200
+   ],
+   "kg": 500,
+   "aliases": "エミック 福島ロボットテストフィールド RTF 輸送",
+   "rates": [
+    [
+     "機器使用",
+     "時間",
+     4450,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "soma-single",
+   "org": "福島県ハイテクプラザ 南相馬技術支援センター",
+   "area": "福島県南相馬市",
+   "model": "単軸振動試験機 FC-080K/60",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "DC〜2,000 Hz。台別の上限を照会。",
+    "正弦波35 kN、ランダム35 kN rms、衝撃87.5 kN。",
+    "最大積載500 kg。垂直補助台は700 mm角と500 mm角、立方体治具は300 mm角と150 mm角。"
+   ],
+   "note": "福島ロボットテストフィールド内で、恒温恒湿槽を組み合わせた試験にも対応。水平加振時の条件、併用料金と申請書を先に確認してください。",
+   "price": "料金表38番。毎時4,310円。県外の2倍料金の対象外。試算に40番の複合試験用の槽は含みません。",
+   "contact": "https://www.pref.fukushima.lg.jp/site/hightech/hightech-minamisoma-riyou.html",
+   "refs": [
+    {
+     "label": "福島RTFの装置仕様",
+     "url": "https://rtf.f-rei.go.jp/wp/wp-content/uploads/2021/04/32_%E5%8D%98%E8%BB%B8%E6%8C%AF%E5%8B%95%E8%A9%A6%E9%A8%93%E6%A9%9F.pdf#page=1"
+    },
+    {
+     "label": "設備使用料",
+     "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/738081.pdf#page=3"
+    },
+    {
+     "label": "県外割増の除外",
+     "url": "https://www.pref.fukushima.lg.jp/site/hightech/hightech-kikishiyou.html"
+    },
+    {
+     "label": "郡山の代替案内",
+     "url": "https://www.pref.fukushima.lg.jp/site/hightech/20261102-robotsei-vibrationtest.html"
+    }
+   ],
+   "hz": [
+    0,
+    2000
+   ],
+   "kg": 500,
+   "aliases": "エミック 福島ロボットテストフィールド RTF",
+   "rates": [
+    [
+     "機器使用",
+     "時間",
+     4310,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "octo",
+   "org": "オクト産業 評価センター",
+   "area": "福島県本宮市",
+   "model": "製品・梱包品の振動評価",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "JIS C 60068-2-6など、対象規格と周波数を照会。",
+    "正弦波の加振条件と、他の波形への対応は相談。",
+    "試験品と梱包を含めた寸法や質量を連絡。"
+   ],
+   "note": "製品梱包状態での振動試験を掲載。自社規格や個別の条件を相談できます。規格番号と報告書の要件を伝え、認定が必要な場合はその範囲も確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.octo.co.jp/fukushima.html",
+   "refs": [
+    {
+     "label": "製品評価試験・規格",
+     "url": "https://www.octo.co.jp/evaluation.html"
+    }
+   ],
+   "aliases": "OCTO 電池 輸送 包装"
+  }
+ ]
+}

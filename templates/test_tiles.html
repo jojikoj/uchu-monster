@@ -1,0 +1,8 @@
+  <div class="test-tiles">
+  {% for lab in testing.values() %}
+    <a href="{{ base }}/{{ lab.path }}" class="field-link">
+      <img width="{{ lab.img.w }}" height="{{ lab.img.h }}" src="{{ base }}/static/img/labs/{{ lab.key }}-small.webp" loading="lazy" alt="{{ lab.img.caption }}" style="object-position:{{ lab.img.position }}">
+      <span><small>{{ lab.subject }}　{{ lab.count }}件</small><strong>{{ "試験品の寸法から探す" if loop.first else "周波数と搭載質量から探す" }} <i>→</i></strong></span>
+    </a>
+  {% endfor %}
+  </div>

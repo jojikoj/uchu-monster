@@ -210,3 +210,14 @@
   .print-selection .paper-field { margin-top:6mm; border-top:1px solid #a4afbf; }
   .print-selection .paper-field p:first-child { font-weight:750; font-size:12pt; }
 }
+
+.test-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.test-tiles .field-link strong { font-size:clamp(.96rem,1.45vw,1.17rem); }
+.test-tiles small { font-size:.85rem; }
+@media (max-width:720px) {
+  .test-tiles { grid-template-columns:1fr; gap:11px; }
+  .test-tiles .field-link { min-height:90px; }
+}
+.test-choice { margin-bottom:32px; }
+.test-choice + h2.grp { margin-bottom:18px; }
+#find-companies { scroll-margin-top:74px; }
