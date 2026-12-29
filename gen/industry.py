@@ -126,7 +126,7 @@ def collection(title: str, path: str, entries) -> list[dict]:
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}]
 
 
-def search_data(companies, guides, proc, jnext, sites, launches, products, contracts) -> None:
+def search_data(companies, guides, proc, jnext, sites, launches, products, contracts, selections) -> None:
     """静的な公開情報だけを格納。検索語や比較対象をサーバーに送らない。"""
     rows = []
 
@@ -144,6 +144,8 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
     for c in companies:
         hint = c["office"]["area"] + " ・ " if c["office"] else ""
         add("企業", c["name"], "kigyo/#" + c["id"], hint + "、".join(c["products"][:2]), c["keywords"])
+    for f in selections.values():
+        add("選定表", f["short"], f["path"], f["focus"], "選定 比較 仕様 見積り " + f["search"])
     for p in products:
         add("製品・加工", p["name"], "products/#p-" + p["id"],
             " ・ ".join((p["brand"], p["kind"], p["use"])), p["keywords"])

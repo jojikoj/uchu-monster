@@ -15,7 +15,12 @@
 {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
 {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
 <meta property="og:locale" content="ja_JP">
-{% if g is defined and g.img is defined and (g.img.kind == 'diagram' or g.img.file) %}
+{% if field is defined %}
+<meta property="og:image" content="{{ base }}/static/img/selection/{{ field.key }}.webp">
+<meta property="og:image:width" content="{{ field.img.w }}">
+<meta property="og:image:height" content="{{ field.img.h }}">
+<meta property="og:image:alt" content="{{ field.img.caption }}">
+{% elif g is defined and g.img is defined and (g.img.kind == 'diagram' or g.img.file) %}
 <meta property="og:image" content="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}">
 <meta property="og:image:width" content="{{ g.img.w or 1440 }}">
 <meta property="og:image:alt" content="{{ g.img.caption or h1 }}">
@@ -35,6 +40,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <link rel="stylesheet" href="{{ base }}/static/site.css?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ base }}/static/portal.css?v={{ asset_v }}">
+{% if path.startswith('products/') or not path %}<link rel="stylesheet" href="{{ base }}/static/selection.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith(('launches/', 'kengaku/')) %}<link rel="stylesheet" href="{{ base }}/static/travel.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/results/' %}<link rel="stylesheet" href="{{ base }}/static/results.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith('guide/') %}<link rel="stylesheet" href="{{ base }}/static/guides.css?v={{ asset_v }}">{% endif %}
@@ -139,7 +145,9 @@ gtag('config','{{ ga_id }}');
 {% endif %}
 <script src="{{ base }}/static/portal.js?v={{ asset_v }}" defer></script>
 {% if path.startswith('guide/') %}<script src="{{ base }}/static/guides.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if path.startswith('products/') %}<script src="{{ base }}/static/inquiry.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if comps is defined or path == 'products/' %}<script src="{{ base }}/static/directory.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if field is defined %}<script src="{{ base }}/static/selection.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'launches/' %}<script src="{{ base }}/static/launches.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'nyusatsu/results/' %}<script src="{{ base }}/static/results.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if proc is defined %}<script src="{{ base }}/static/bids.js?v={{ asset_v }}" defer></script>{% endif %}

@@ -44,6 +44,11 @@
     for (const item of cards) item.card.hidden = !visible.has(item);
     for (const chip of chips) chip.setAttribute("aria-pressed", String(cat === chip.dataset.cfCat));
     if (category) category.value = cat;
+    if (productMode) {
+      const guide = one(".field-context");
+      guide.hidden = !cat;
+      all("[data-field-link]", guide).forEach(link => { link.hidden = link.dataset.fieldLink !== cat; });
+    }
     info.textContent = hits.length + unit + (hits.length > limit ? "中 " + limit + unit + "を表示" : "を表示");
     empty.hidden = hits.length !== 0;
     more.hidden = showAll.hidden = hits.length <= limit;
@@ -77,7 +82,8 @@
   });
   function reveal() {
     const id = location.hash.slice(1);
-    const item = cards.find(c => c.card.id === id);
+    const request = productMode && id.startsWith("request-p-");
+    const item = cards.find(c => c.card.id === (request ? id.slice(8) : id));
     if (id.startsWith("compare=")) {
       render();
       openExample(id.slice(8).split("+"), query);
@@ -92,6 +98,7 @@
       requestAnimationFrame(() => {
         item.card.scrollIntoView({block:"center", behavior:"instant"});
         item.card.focus({preventScroll:true});
+        if (request && !sheet.open) one("[data-ask-product]", item.card).click();
       });
     } else render();
     bounced = true;
@@ -160,24 +167,8 @@
     const note = one("[data-rfq-status]"), drafts = new Map();
     const link = one("[data-rfq-contact]"), save = one("[data-rfq-save]"), copy = one("[data-rfq-copy]");
     function model({name,card}) {
-      const brand = text(card, "[data-brand]");
-      const production = card.dataset.route === "製品";
-      const ask = production ? "現在の供給可否と、該当する仕様書の版をお知らせいただけますか。" :
-        "公開事例を拝見しました。類似の用途について、新規のご相談が可能か教えていただけますか。";
-      return [
-        "件名　" + name + "についてのご相談",
-        "", brand + "　ご担当者様", "", "［会社名・部署・氏名］と申します。",
-        "下記の条件で" + (production ? "製品の採用" : "製作・技術相談") + "を検討しています。",
-        ask, "",
-        (production ? "対象製品　" : "参考事例　") + name,
-        "参照資料　" + href(card, "[data-evidence]"),
-        "用途・使用環境　［例　地上での評価、温度範囲］",
-        "数量　［試作・評価用と量産分を区別］",
-        "希望納期　［時期］",
-        "確認したいこと　" + text(card, "[data-ask]"),
-        "", "ご対応が可能でしたら、概算費用と納期、提出可能な検査記録、見積りに必要な追加情報をお知らせください。",
-        "よろしくお願いいたします。"
-      ].join("\n");
+      return Uchu.inquiry.compose({name, brand:text(card, "[data-brand]"), kind:card.dataset.route,
+        source:href(card, "[data-evidence]"), ask:text(card, "[data-ask]")});
     }
     function controls() { save.disabled = copy.disabled = !draft.value.trim(); }
     function loadDraft() {
@@ -230,18 +221,7 @@
       drafts.delete(select.value);
       loadDraft();
     });
-    copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(draft.value); note.textContent = "コピーしました。"; }
-      catch { draft.focus(); draft.select(); note.textContent = "選択した文面をコピーしてください。"; }
-    });
-    save.addEventListener("click", () => {
-      const link = el("a");
-      link.href = URL.createObjectURL(new Blob(["\ufeff", draft.value], {type:"text/plain;charset=utf-8"}));
-      link.download = "uchu-" + select.value + ".txt";
-      document.body.append(link); link.click(); link.remove();
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-      note.textContent = "保存用ファイルを作成しました。";
-    });
+    Uchu.inquiry.actions({copy,save,draft,note,select});
     return refresh;
   }
   const updateInquiry = productMode ? prepareInquiry() : () => {};
@@ -290,24 +270,28 @@
     wrapper.scrollTop = wrapper.scrollLeft = 0;
   }
   let previous = null;
-  function showCompare(trigger) {
+  function showCompare(trigger, inquiry = false) {
     diff.checked = false;
     comparison();
     sheet._returnTo = trigger;
     sheet.showModal();
     one(".sheet-body", sheet).scrollTop = 0;
-    track(event + "compare", {items_count: chosen.size});
+    if (inquiry) one("[data-rfq-start]").click();
+    else track(event + "compare", {items_count: chosen.size});
   }
-  function openExample(ids, trigger) {
+  function openExample(ids, trigger, inquiry = false) {
     if (sheet.open || !ids.length || ids.length > maximum || new Set(ids).size !== ids.length) return;
     const entries = ids.map(id => cards.find(x => x.card.id === id));
     if (entries.some(x => !x)) return;
-    if (chosen.size) previous = new Map(chosen);
+    if (chosen.size || inquiry) previous = new Map(chosen);
     chosen.clear();
     for (const item of entries) chosen.set(item.card.id, item);
-    setPicked();
-    showCompare(trigger);
+    // 個別の下書きでは背面の比較リストを切り替えない。
+    if (!inquiry) setPicked();
+    showCompare(trigger, inquiry);
   }
+  for (const item of cards) one("[data-ask-product]", item.card)?.addEventListener("click", e =>
+    openExample([item.card.id], e.currentTarget, true));
   sheet.addEventListener("close", () => {
     if (previous) {
       chosen.clear();
@@ -315,7 +299,7 @@
       previous = null;
       setPicked();
     }
-    if (location.hash.startsWith("#compare=")) history.replaceState(history.state, "", location.pathname + location.search);
+    if (/^#(compare=|request-p-)/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
   });
   all("[data-example]").forEach(button => button.addEventListener("click", () =>
     openExample(button.dataset.example.split(" "), button)));

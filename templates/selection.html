@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<header class="page-head field-title">
+  <div>
+    <a class="kicker" href="{{ base }}/products/#by-field">PRODUCTS　/　{{ field.label }}</a>
+    <h1>{{ h1 }}</h1>
+    <p class="lead-field">{{ field.lead }}</p>
+    <div class="field-meta">
+      <a href="#models">{{ field.firms }}社の製品・事例{{ field.count }}件 ↓</a>
+      <a href="#bench">条件を照合 ↓</a>
+      <time datetime="{{ field.checked }}">{{ field.checked|replace('-', '/') }} 資料確認</time>
+    </div>
+  </div>
+  <figure class="field-photo">
+    <img src="{{ base }}/static/img/selection/{{ field.key }}.webp" alt="{{ field.img.caption }}"
+         width="{{ field.img.w }}" height="{{ field.img.h }}" style="object-position:{{ field.img.position }}" fetchpriority="high">
+    <figcaption>参考写真　{{ field.img.caption }} <a href="{{ field.img.url }}">{{ field.img.credit }} ↗</a></figcaption>
+  </figure>
+</header>
+<div class="section field-sections">
+  <section id="bench" class="bench" aria-labelledby="bench-title">
+    <div class="bench-title">
+      <h2 id="bench-title">{{ field.focus }}</h2>
+      <button type="button" class="reset-link js-only" data-field-reset>入力例に戻す</button>
+    </div>
+    <div class="bench-live js-only" data-bench="{{ field.calc }}" data-code="{{ field.key }}">
+      <div class="field-conditions">
+        {% for x in field.inputs %}
+        <label><span>{{ x.label }}</span>
+          <span class="measure"><input inputmode="{{ 'text' if x.min < 0 else 'decimal' }}" type="text" autocomplete="off"
+            maxlength="20" value="{{ x.value }}" data-start="{{ x.value }}" data-min="{{ x.min }}" data-max="{{ x.max }}"
+            aria-label="{{ x.label }}（{{ x.unit }}）"><b>{{ x.unit }}</b></span>
+        </label>
+        {% endfor %}
+        <p class="bench-error" role="alert" hidden></p>
+      </div>
+      <div class="bench-results" role="status" aria-atomic="true">
+        {% for r in field.rules %}
+        <div data-bounds='{{ r.limits|tojson }}' class="bench-case">
+          <div><a href="#model-{{ r.id }}">{{ r.short }} ↓</a><b></b></div>
+          <p></p>
+        </div>
+        {% else %}
+        <div class="bench-case arithmetic"><div><span>{{ '加工後の概算質量' if field.calc == 'mass' else '深さ ÷ 穴径' }}</span><b></b></div><p></p></div>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="bench-example"><strong>計算例</strong>　{{ field.example }}</p>
+    <p class="bench-note">{{ field.basis }}</p>
+    <div class="bench-links">
+      <b>数値の出典</b>
+      {% for x in field.evidence_items|unique(attribute='url') %}<a href="{{ x.url }}">{{ 'JAXA 適用データ・シート（表3）' if field.key == 'radio' else x.brand }}{% if field.evidence_items|map(attribute='url')|unique|list|length > 1 %}「{{ x.name }}」{% endif %} ↗</a>{% endfor %}
+    </div>
+    <div class="bench-footer js-only">
+      {% if field.compare %}<a href="{{ base }}/products/#compare=p-{{ field.compare|join('+p-') }}" class="soft-btn">全仕様の比較表を開く →</a>{% endif %}
+      <button type="button" class="soft-btn" data-field-ask>入力条件で問い合わせ文を作る</button>
+      <button type="button" class="sub-link" data-field-print>条件と結果を印刷</button>
+      <small>入力値は端末内だけで計算します。</small>
+    </div>
+    <div class="paper-field">
+      <p data-field-paper></p>
+      <p>照合した条件は公開仕様の一部です。搭載の可否や見積金額は各社にご確認ください。</p>
+      <p>UCHU　{{ title }}<br>{{ canonical }}　／　{{ field.checked }} 資料確認</p>
+    </div>
+  </section>
+
+  <dialog class="sheet selection-request" aria-labelledby="selection-request-header">
+    <div class="sheet-top">
+      <h2 id="selection-request-header">問い合わせ文の下書き</h2>
+      <button class="sheet-close" type="button" data-close aria-label="下書きを閉じる">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="inquiry">
+        <p>選定表に入力した条件を使います。範囲を外れる場合は代替品や仕様変更についてお尋ねください。</p>
+        <label>製品・事例と宛先
+          <select data-template>
+          {% for x in field.evidence_items %}
+            <option value="p-{{ x.id }}" data-name="{{ x.name }}" data-brand="{{ x.brand }}" data-source="{{ x.url }}"
+                    data-kind="{{ x.kind }}" data-ask="{{ x.ask }}" data-url="{{ x.contact or (base ~ '/kigyo/#' ~ x.company) }}"
+                    data-label="{{ x.brand }}の{{ '窓口を開く ↗' if x.contact else '企業情報を開く →' }}">{{ x.name }} ｜ {{ x.brand }}</option>
+          {% endfor %}
+          </select>
+        </label>
+        <label>件名と本文<textarea data-draft rows="9" maxlength="12000" autocomplete="off" spellcheck="false"></textarea></label>
+        <div class="inquiry-head">
+          <button type="button" class="soft-btn" data-clip>全文をコピー</button>
+          <button type="button" class="soft-btn" data-file>テキスト保存</button>
+          <button type="button" class="reset-link" data-revert>書き直す</button>
+        </div>
+        <div role="status"></div>
+        <p>［ ］と宛先、数値を確認してからご利用ください。本文はページ内で編集し、企業には送信しません。ページを離れる前に保存してください。</p>
+        <a data-receiver href="{{ base }}/kigyo/" target="_blank" rel="noopener noreferrer">相談先を開く ↗</a>
+      </div>
+    </div>
+  </dialog>
+  <nav class="section-picker" aria-label="製品の区分" id="models">
+    {% for c in field.chapters %}<a href="#part-{{ loop.index }}">{{ c.title }} <small>{{ c.ids|length }}件</small> ↓</a>{% endfor %}
+    {% if field.cases %}<a href="#related-awards">JAXAの契約例 ↓</a>{% endif %}
+  </nav>
+  {% for c in field.chapters %}
+  <section class="field-group" id="part-{{ loop.index }}">
+    <div class="field-group-title">
+      <h2>{{ c.title }}</h2>
+      {% for pair in c.sets %}<a class="sub-link js-only" href="{{ base }}/products/#compare=p-{{ pair.ids|join('+p-') }}">{{ pair.label }}を比較 →</a>{% endfor %}
+    </div>
+    <p>{{ c.body }}</p>
+    <div class="spec-list">
+      {% for p in c.entries %}
+      <article id="model-{{ p.id }}" class="spec-row" tabindex="-1">
+        <div>
+          <small>{{ p.kind }}</small>
+          <h3><a href="{{ base }}/products/#p-{{ p.id }}">{{ p.name }} →</a></h3>
+          <a class="spec-maker" href="{{ base }}/kigyo/#{{ p.company }}">{{ p.brand }}</a>
+          <p>{{ p.use }}</p>
+        </div>
+        <div>
+          <dl>
+            {% for k, v in p.specs.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+          </dl>
+          {% if p.note %}<p class="field-caution">{{ p.note }}</p>{% endif %}
+        </div>
+        <div class="spec-action">
+          <b>見積り前の確認</b>
+          <p>{{ p.ask }}</p>
+          <div>
+            <a href="{{ p.url }}">公式資料 ↗</a>
+            {% if p.reference %}<a href="{{ p.reference }}">関連資料 ↗</a>{% endif %}
+            {% if p.contact %}<a href="{{ p.contact }}">企業窓口 ↗</a>{% endif %}
+          </div>
+          <a class="js-only" href="{{ base }}/products/#request-p-{{ p.id }}">問い合わせ文を作る →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="field-tip"><b>発注前に</b>{{ c.ask }}</p>
+  </section>
+  {% endfor %}
+
+  {% if field.cases %}
+  <section class="field-group" id="related-awards">
+    <h2>関連するJAXAの契約例</h2>
+    <p>2026年度の競争入札から、同じ分野の取引を抜粋しました。金額は各契約の総額です。上に挙げた型式の納入や単価を示すものではありません。</p>
+    <div class="field-awards">
+    {% for x in field.cases %}
+      <a href="{{ base }}/nyusatsu/results/#record-{{ x.id }}"><span>{{ x.work }}</span><span>{{ x.party }}</span><b>{{ x.amount }} →</b></a>
+    {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <aside class="field-tail">
+    <h2>次に確認すること</h2>
+    <a href="{{ base }}/guide/{{ field.related.slug }}/">{{ field.related.h1 }} →</a>
+    <a href="{{ base }}/products/">全分野の製品・加工事例を比較する →</a>
+    <p>掲載内容は各社の公表資料と、特定の計画での事例を区別して記載しています。条件の照合は記載した仕様の一部に限ります。個別案件への適合、調達の可否、価格、納期は提供元にお尋ねください。</p>
+    <p><a href="{{ base }}/about/">UCHU編集部の方針と訂正窓口</a>　／　<a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASAの画像利用指針 ↗</a></p>
+  </aside>
+  <div class="field-more">
+  {% for k in field.others %}{{ m.field_link(catalog.selection[k]) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}

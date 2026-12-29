@@ -110,6 +110,16 @@
 </section>
 {% endif %}
 
+<section class="block field-home">
+  {{ m.sec_head('PRODUCTS', '条件から選ぶ宇宙部品・加工技術', base ~ '/products/', '全' ~ catalog.total ~ '件を比較') }}
+  <div class="field-tiles">
+    {% for k in ['power', 'body', 'radio', 'electronic', 'process', 'optics'] %}{{ m.field_link(catalog.selection[k]) }}{% endfor %}
+  </div>
+  <div class="action-row field-remainder">
+    {% for k in ['motion', 'material', 'instrument'] %}<a class="sub-link" href="{{ base }}/products/{{ k }}/">{{ catalog.groups[k] }}の選定表 →</a>{% endfor %}
+  </div>
+</section>
+
 {% if guides %}
 <section class="block">
   {{ m.sec_head('GUIDE', '宇宙産業 参入ガイド', base ~ '/guide/', 'すべて見る') }}

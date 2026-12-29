@@ -274,3 +274,13 @@
 </ol>
 {% endif %}
 {%- endmacro %}
+
+{% macro field_link(f, detail=False) -%}
+<a class="field-link" href="{{ base }}/{{ f.path }}"{% if detail %} data-field-link="{{ f.key }}"{% endif %}>
+  <img src="{{ base }}/static/img/selection/{{ f.key }}-small.webp" alt=""
+       width="{{ f.img.w }}" height="{{ f.img.h }}" style="object-position:{{ f.img.position }}" loading="lazy" decoding="async">
+  <span><small>{{ f.label }}　{{ f.count }}件</small><strong>{{ f.h1 }} <i aria-hidden="true">→</i></strong>
+    {% if detail %}<span>{{ f.focus }}</span>{% endif %}
+  </span>
+</a>
+{%- endmacro %}

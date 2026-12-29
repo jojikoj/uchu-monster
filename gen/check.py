@@ -86,8 +86,20 @@ def main() -> int:
             if re.search(r"(?<![A-Za-z])" + re.escape(bad) + r"(?![A-Za-z])", re.sub(r"<[^>]+>", " ", body)):
                 errs.append(f"{rel}: 本文に「{bad}」")
         for j in p.ld:
-            try: json.loads(j)
-            except Exception as e: errs.append(f"{rel}: 構造化データが壊れている {e}")
+            try:
+                ld = json.loads(j)
+            except ValueError as e:
+                errs.append(f"{rel}: 構造化データが壊れている {e}")
+                continue
+            if isinstance(ld, dict) and ld.get("@type") == "CollectionPage":
+                listing = ld["mainEntity"]
+                entries = listing["itemListElement"]
+                if ld.get("url") != p.canon or listing["numberOfItems"] != len(entries):
+                    errs.append(f"{rel}: 一覧の件数・URLを確認してください")
+                for i, entry in enumerate(entries, 1):
+                    if entry.get("position") != i or not entry.get("name") or not entry["url"].startswith(base + "/"):
+                        errs.append(f"{rel}: リスト項目の番号・名前・URLを確認してください")
+                    references.append((rel, entry["url"]))
     search = dist / "static" / "search.json"
     for entry in json.loads(search.read_text(encoding="utf-8")):
         url = entry[2]
