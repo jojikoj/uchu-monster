@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2026-12-29",
-  "hash": "e62c1ff2b3788ab86b8e4db8d0425bbbc793030d"
+  "hash": "5f161a30c3c8d04076d52ca798247834c596ad4c"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-29",
@@ -61,7 +61,7 @@
  },
  "https://uchu.monster/guide/satellite-image-archive/": {
   "date": "2026-12-29",
-  "hash": "909069ba72dca9e78248ba7b65a4c32bcf896340"
+  "hash": "f7092400db03690324e7cc16740a0276f0850400"
  },
  "https://uchu.monster/guide/satellite-interface-standard/": {
   "date": "2026-12-29",
@@ -205,6 +205,42 @@
  },
  "https://uchu.monster/products/": {
   "date": "2026-12-29",
-  "hash": "44d4670b089a77992489498e31fa782768f0ef6d"
+  "hash": "87ec590736b972000ab01986fbd34a77fddc75be"
+ },
+ "https://uchu.monster/products/body/": {
+  "date": "2026-12-29",
+  "hash": "88077381ab8fe86523f48c62d93db2494b610037"
+ },
+ "https://uchu.monster/products/electronic/": {
+  "date": "2026-12-29",
+  "hash": "4ca1db41aadceda0f23db07452a4ab15ed33aba9"
+ },
+ "https://uchu.monster/products/instrument/": {
+  "date": "2026-12-29",
+  "hash": "d59cbb5c38a7ab046c66cf9e3d39825649cff383"
+ },
+ "https://uchu.monster/products/material/": {
+  "date": "2026-12-29",
+  "hash": "9a94e4f9ea084501cd7e4cbac4c8e28606f3a2b6"
+ },
+ "https://uchu.monster/products/motion/": {
+  "date": "2026-12-29",
+  "hash": "59a4c79e90d7ac506aa8a20b094bc172bc6d0ca9"
+ },
+ "https://uchu.monster/products/optics/": {
+  "date": "2026-12-29",
+  "hash": "ccbe861c3fb17991902f8da4c6c90ff25abff405"
+ },
+ "https://uchu.monster/products/power/": {
+  "date": "2026-12-29",
+  "hash": "7f4c5f8341cf2a8ccf142919761e85da36b4b7b0"
+ },
+ "https://uchu.monster/products/process/": {
+  "date": "2026-12-29",
+  "hash": "ce5bf1d462c12efe5632deac6f037a5c488254b9"
+ },
+ "https://uchu.monster/products/radio/": {
+  "date": "2026-12-29",
+  "hash": "c69ea26b3a7b3871b0c4388b0818ae6015bfe361"
  }
 }

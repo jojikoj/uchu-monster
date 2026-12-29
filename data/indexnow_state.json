@@ -1,5 +1,5 @@
 {
- "https://uchu.monster/": "624c6adc5c28b8a3f272f128e4cc4559569144ae",
+ "https://uchu.monster/": "1486ddd49f3d65a7fb900b492159d11c54b00669",
  "https://uchu.monster/about/": "604d71278b0ddacd55d85e4c4393adff917ff21b",
  "https://uchu.monster/guide/": "5af13a36ab43f0089d741358d41c2bc43f54fc85",
  "https://uchu.monster/guide/apex-ocean-glint/": "878441fd092745b498c764197ce05b991746d7e2",
@@ -14,7 +14,7 @@
  "https://uchu.monster/guide/mmx-camera-test/": "07ccf49e4f79db565a44d9c98785cfa55ede9784",
  "https://uchu.monster/guide/orbital-services-debris/": "d90a1f5fcdac8f7de2a6651ac34b7bdf558d33a6",
  "https://uchu.monster/guide/outgas-data/": "73b857550d42cbfb8fa5bdab6d32d843d78107af",
- "https://uchu.monster/guide/satellite-image-archive/": "909069ba72dca9e78248ba7b65a4c32bcf896340",
+ "https://uchu.monster/guide/satellite-image-archive/": "f7092400db03690324e7cc16740a0276f0850400",
  "https://uchu.monster/guide/satellite-interface-standard/": "4234d0187eebd4647b7d0fa0978c0fccb80da73d",
  "https://uchu.monster/guide/satellite-mass-production/": "f1e48f773f818c1d972600c9fe355b634028e48a",
  "https://uchu.monster/guide/satellite-parts-comparison/": "e292fef9fbc9f9dfcfb8eb9a5d3a10380d26d18a",
@@ -50,5 +50,14 @@
  "https://uchu.monster/launches/kairos-f4/": "38c1f855811da10730bb71f80807e3b86c14a01a",
  "https://uchu.monster/nyusatsu/": "206e06c0468aed2db2b1a537d09807183db24e82",
  "https://uchu.monster/nyusatsu/results/": "6bc36c5ab83d847ff75548c563d4d8e5d99dd8fe",
- "https://uchu.monster/products/": "44d4670b089a77992489498e31fa782768f0ef6d"
+ "https://uchu.monster/products/": "87ec590736b972000ab01986fbd34a77fddc75be",
+ "https://uchu.monster/products/body/": "88077381ab8fe86523f48c62d93db2494b610037",
+ "https://uchu.monster/products/electronic/": "4ca1db41aadceda0f23db07452a4ab15ed33aba9",
+ "https://uchu.monster/products/instrument/": "d59cbb5c38a7ab046c66cf9e3d39825649cff383",
+ "https://uchu.monster/products/material/": "9a94e4f9ea084501cd7e4cbac4c8e28606f3a2b6",
+ "https://uchu.monster/products/motion/": "59a4c79e90d7ac506aa8a20b094bc172bc6d0ca9",
+ "https://uchu.monster/products/optics/": "ccbe861c3fb17991902f8da4c6c90ff25abff405",
+ "https://uchu.monster/products/power/": "7f4c5f8341cf2a8ccf142919761e85da36b4b7b0",
+ "https://uchu.monster/products/process/": "ce5bf1d462c12efe5632deac6f037a5c488254b9",
+ "https://uchu.monster/products/radio/": "c69ea26b3a7b3871b0c4388b0818ae6015bfe361"
 }
