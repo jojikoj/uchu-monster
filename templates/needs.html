@@ -34,10 +34,11 @@
       </label>
       <label>企業・団体
         <select data-need-buyer><option value="">全{{ op.buyers|length }}社・団体</option>
-          {% for buyer, count in op.buyers.items() %}<option value="{{ buyer }}">{{ buyer }}（{{ count }}）</option>{% endfor %}
+          {% for buyer, count in op.buyers.items() %}<option value="{{ buyer }}"{% if buyer in op.directory %} data-id="{{ op.directory[buyer] }}"{% endif %}>{{ buyer }}（{{ count }}）</option>{% endfor %}
         </select>
       </label>
     </div>
+    <button type="button" data-buyer-clear class="selected-filter" hidden></button>
     <div class="filter-row" role="group" aria-label="条件をすべて満たす項目に絞る">
       {% for f in op.flag_options %}<button class="chip" type="button" data-condition="{{ f.id }}" aria-pressed="false">{{ f.name }} <span>{{ f.count }}</span></button>{% endfor %}
     </div>
@@ -61,6 +62,7 @@
   {% for x in op.rows %}
     <article class="need" tabindex="-1" id="need-{{ x.id }}" data-code="{{ x.id }}" data-buyer="{{ x.buyer }}" data-source="{{ x.source }}" data-search="{{ x.search }}"
       data-field="{{ x.field }}" data-process="{{ x.tags|join('') }}" data-flags="{{ x.flags|join('') }}" data-date="{{ x.entry.when }}">
+      {% if x.anchor %}<span id="buyer-{{ x.anchor }}" class="need-anchor"></span>{% endif %}
       {% if loop.changed(x.source) %}<span id="source-{{ x.source }}" class="need-anchor"></span>{% endif %}
       <div class="need-top"><a href="#need-{{ x.id }}">{{ x.label }}</a><span>{{ x.field }}</span></div>
       <p class="need-buyer">{{ x.buyer }}</p>

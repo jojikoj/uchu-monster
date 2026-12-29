@@ -795,6 +795,107 @@
    "label": "太陽光発電の購入前相談",
    "note": "法人向けフォーム。宇宙用3接合型シートの製品名を記入し、対応の可否を確認。",
    "url": "https://cgi.jp.sharp/business/contact/solar/"
+  },
+  "letara": {
+   "kind": "product",
+   "label": "仕様・価格・協業の相談",
+   "note": "推進機の仕様や価格、パートナーシップについての相談先です。",
+   "url": "https://www.letaranext.com/ja-jp/contact",
+   "checked": "2026-12-30",
+   "also": [
+    "partner"
+   ]
+  },
+  "mjolnir": {
+   "kind": "product",
+   "label": "無溶接タンクの見積り",
+   "note": "容量や寸法は仕様表で確認できます。見積りの相談はContactから。",
+   "url": "https://mjolnir-sw.com/#contact",
+   "checked": "2026-12-30"
+  },
+  "iwaya": {
+   "kind": "partner",
+   "label": "気球事業の共創・参加",
+   "note": "OPEN UNIVERSE PROJECTでの技術・製品開発やサービス開発の案内です。",
+   "url": "https://open-universe-project.jp/co-creation/",
+   "checked": "2026-12-30"
+  },
+  "aspina": {
+   "kind": "product",
+   "label": "モーター・関連製品の相談",
+   "note": "新規の引き合い、試作品、カスタマイズなど、モーターと関連製品の相談先です。",
+   "url": "https://jp.aspina-group.com/ja/contact/contact.html",
+   "checked": "2026-12-30"
+  },
+  "kaga-sangyo": {
+   "kind": "product",
+   "label": "航空宇宙の部品・品質相談",
+   "note": "航空宇宙事業の全般、材料・部品、品質保証で用件を分けて選べます。",
+   "url": "https://www.kagasangyo.co.jp/contact/",
+   "checked": "2026-12-30"
+  },
+  "shinmaywa": {
+   "kind": "offer",
+   "label": "新規取引の提案",
+   "note": "資材調達部門の専用案内。対象事業を選んで提案します。関心や需要がある場合に連絡があります。",
+   "url": "https://www.shinmaywa.co.jp/sustainability/esg/society/newbusiness.html",
+   "checked": "2026-12-30"
+  },
+  "honda": {
+   "kind": "sourcing",
+   "label": "間接材調達の相談",
+   "note": "設備や治具、外部への研究開発委託を含む取引窓口です。ロケットの部品募集とは限りません。",
+   "url": "https://global.honda/jp/procurement/",
+   "checked": "2026-12-30"
+  },
+  "sony": {
+   "kind": "procedure",
+   "label": "製造拠点との取引手順",
+   "note": "提案の受付先は各国の製造拠点の調達部門です。グループの標準手順を確認できます。",
+   "url": "https://www.sony.com/ja/SonyInfo/procurementinfo/flowchart.html",
+   "checked": "2026-12-30"
+  },
+  "ale": {
+   "kind": "general",
+   "label": "その他の問い合わせ",
+   "note": "ページ下部の「その他のお問い合わせ」を確認。報道向けの宛先は取材用です。",
+   "url": "https://star-ale.com/news/",
+   "checked": "2026-12-30"
+  },
+  "synspective": {
+   "kind": "general",
+   "label": "公式問い合わせページ",
+   "note": "SARデータや各サービスの公式サイトにある問い合わせ先です。",
+   "url": "https://www.synspective.com/jp/contact/",
+   "checked": "2026-12-30"
+  },
+  "japan-space-imaging": {
+   "kind": "buy",
+   "label": "衛星画像の注文手順",
+   "note": "光学・SAR画像や解析サービスの概算費用を掲載。見積りには対象面積や利用者などの情報が必要です。",
+   "url": "https://www.jsicorp.jp/satellite_image/search_buy/order.html",
+   "checked": "2026-12-30"
+  },
+  "toyota": {
+   "kind": "policy",
+   "label": "グリーン調達などの方針",
+   "note": "全社の調達ガイドラインを参照できます。月面車向けの新規取引先を募るページではありません。",
+   "url": "https://global.toyota/jp/sustainability/report/policies_guidelines/",
+   "checked": "2026-12-30"
+  },
+  "tpm": {
+   "kind": "general",
+   "label": "公式問い合わせページ",
+   "note": "加工や特殊工程については、よくある質問も参照できます。",
+   "url": "https://www.tpm-tamagawa.com/contact/",
+   "checked": "2026-12-30"
+  },
+  "meira": {
+   "kind": "product",
+   "label": "航空・宇宙製品の相談",
+   "note": "事業別のフォームから、航空・宇宙向けの問い合わせを選べます。",
+   "url": "https://www.meira.co.jp/form_kouku/",
+   "checked": "2026-12-30"
   }
  }
 }

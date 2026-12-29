@@ -45,7 +45,7 @@ keywords: 町工場 参入 営業 顧客 取引 展示会 初商談 記入例 �
 
 [J-SPARC](https://aerospacebiz.jaxa.jp/solution/j-sparc/outline/)は、JAXAと民間事業者などが共創し、宇宙に関わる事業の創出を目指す取り組みです。利用できる機会と意見交換の方法は、[JAXA新事業促進部の案内](https://aerospacebiz.jaxa.jp/co-creation/)を参照してください。
 
-技術の売り込み先と共同開発の相手では、連絡する部署が変わります。[17社の窓口と最初の文面の例](/guide/space-supplier-contacts/)を見て、提案を受け付けているか確認します。
+技術の売り込み先と共同開発の相手では、連絡する部署が変わります。[23社の窓口と最初の文面の例](/guide/space-supplier-contacts/)を見て、提案を受け付けているか確認します。
 
 ## 面談で決めてから帰ること
 

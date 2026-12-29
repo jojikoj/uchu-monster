@@ -48,6 +48,19 @@
   "s": "試作・少量",
   "n": "秘密保持契約後に開示"
  },
+ "directory": {
+  "インターステラテクノロジズ": "interstellar",
+  "Letara": "letara",
+  "MJOLNIR SPACEWORKS": "mjolnir",
+  "岩谷技研": "iwaya",
+  "アークエッジ・スペース": "arkedge",
+  "多摩川精機": "tamagawa-seiki",
+  "多摩川パーツマニュファクチャリング": "tpm",
+  "加賀産業": "kaga-sangyo",
+  "メイラ": "meira",
+  "シナノケンシ（ASPINA）": "aspina",
+  "三菱重工業": "mhi"
+ },
  "aliases": {
   "インターステラテクノロジズ": "IST Interstellar Technologies",
   "Letara": "レタラ",

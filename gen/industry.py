@@ -18,7 +18,7 @@ PREFS = ("北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 
          "奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 "
          "熊本県 大分県 宮崎県 鹿児島県 沖縄県").split()
 ROUTE_TYPES = {"product": "製品・サービスの相談", "test": "試験・設備の相談", "offer": "技術・製品の提案", "partner": "共同研究・支援", "policy": "調達方針",
-               "procedure": "取引開始手続き", "general": "一般問い合わせ"}
+               "procedure": "取引開始手続き", "sourcing": "間接材の調達相談", "buy": "購入手順・概算費用", "general": "一般問い合わせ"}
 
 
 def directory() -> dict:
@@ -37,8 +37,11 @@ def directory() -> dict:
             ids.add(key)
             loc = locations["offices"].get(key)
             area = loc["area"] if loc else ""
+            if loc:
+                loc.setdefault("checked", locations["checked"])
             contact = contacts["contacts"].get(key)
             if contact:
+                contact.setdefault("checked", contacts["checked"])
                 contact["kinds"] = [contact["kind"], *contact.get("also", [])]
                 contact["type"] = " ".join(ROUTE_TYPES[k] for k in contact["kinds"])
                 if len(set(contact["kinds"])) != len(contact["kinds"]) or not contact["url"].startswith("https://"):
@@ -46,7 +49,7 @@ def directory() -> dict:
             c.update(office=loc, prefectures=[pref for pref in PREFS if any(city.startswith(pref) for city in area.split("・"))], contact=contact,
                      checked=c.get("checked", data["checked"]))
             c["fields"] = " ".join(names[t] for t in c["categories"])
-            c["keywords"] = " ".join(filter(None, [c["name"], c.get("name_en"), area,
+            c["keywords"] = " ".join(filter(None, [c["name"], c.get("name_en"), c.get("aliases"), area,
                                      " ".join(c["products"]), c["what"], c["fields"],
                                      " ".join([contact["label"], contact["type"], contact["note"]]) if contact else ""]))
             companies.append(c)
@@ -56,8 +59,12 @@ def directory() -> dict:
     for cat in categories:
         members = [x for x in companies if cat["id"] in x["categories"]]
         cat.update(members=members, n=len(members), brief=editors[cat["id"]])
+    def check_dates(kind):
+        dates = sorted({x[kind]["checked"] for x in companies if x[kind]})
+        return "〜".join([dates[0], dates[-1]]) if len(dates) > 1 else "".join(dates)
+
     return dict(companies=companies, total=len(companies), cats=categories, names=names,
-                office_date=locations["checked"], contact_date=contacts["checked"],
+                office_date=check_dates("office"), contact_date=check_dates("contact"),
                 contact_types=ROUTE_TYPES, prefs=PREFS,
                 offers=sum(1 for x in companies if x["contact"] and "offer" in x["contact"]["kinds"]))
 

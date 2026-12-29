@@ -166,7 +166,7 @@
 {%- endmacro %}
 
 {% macro company_card(x, cat_name, hx='h3') -%}
-<article class="company-card" id="{{ x.id }}" tabindex="-1" data-cat="{{ x.categories|join(' ') }}" data-area="{{ x.prefectures|join(' ') }}" data-route="{{ x.contact.kinds | join(' ') if x.contact else '' }}" data-type="{{ x.contact.type if x.contact else '' }}" data-checked="{{ x.checked }}">
+<article class="company-card" id="{{ x.id }}" tabindex="-1" data-cat="{{ x.categories|join(' ') }}" data-area="{{ x.prefectures|join(' ') }}" data-route="{{ x.contact.kinds | join(' ') if x.contact else '' }}{% if x.needs %} buyer{% endif %}" data-type="{{ x.contact.type if x.contact else '' }}" data-checked="{{ x.checked }}" data-alias="{{ x.aliases or '' }}">
   <div class="company-head">
     <div class="company-main">
       <{{ hx }} class="company-name"><a href="#{{ x.id }}">{{ x.name }}</a></{{ hx }}>
@@ -186,6 +186,12 @@
   {% if x.contracts %}<div class="related-products"><b>JAXAとの契約例</b>
     {% for r in x.contracts %}<a href="{{ base }}/nyusatsu/results/#record-{{ r.id }}">{{ r.work }} →</a>{% endfor %}
   </div>{% endif %}
+  {% if x.needs %}
+  <div class="buyer-needs">
+    <a href="{{ base }}/nyusatsu/needs/#buyer-{{ x.id }}">公開ニーズ{{ x.needs.count }}件を見る →</a>
+    <span>{% if x.needs.organizer %}{% if x.needs.regions != '長野' %}{{ x.needs.regions }}の資料を掲載。{% endif %}長野の商談会は事務局を通してください。買い手への直接連絡はできません。{% else %}{{ x.needs.regions }}の交流会。申込条件は主催者の案内をご確認ください。{% endif %}</span>
+  </div>
+  {% endif %}
   {% if x.contact %}
   <div class="contact-line contact-{{ x.contact.kind }}">
     <a href="{{ x.contact.url }}">{{ x.contact.label }} ↗</a>
@@ -197,7 +203,7 @@
     <details class="company-sources">
       <summary>根拠・確認日</summary>
       <ul>{% for source in x.sources %}<li><a href="{{ source.url }}">{{ source.title }}</a></li>{% endfor %}</ul>
-      <p>事業内容は{{ x.checked | replace('-', '/') }}確認</p>
+      <p>事業内容は{{ x.checked | replace('-', '/') }}確認{% if x.office and x.office.checked != x.checked %}<br>所在地は{{ x.office.checked | replace('-', '/') }}確認{% endif %}{% if x.contact and x.contact.checked != x.checked %}<br>窓口は{{ x.contact.checked | replace('-', '/') }}確認{% endif %}</p>
     </details>
   </div>
 </article>

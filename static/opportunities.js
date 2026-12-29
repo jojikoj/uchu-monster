@@ -41,7 +41,12 @@
   const panel = one("[data-need-pages]"), clip = one("[data-need-clipboard]"), sheetBody = one(".sheet-body", dlg);
   const inputLabels = ["対応できる工程と設備", "外注範囲・品質記録", "試作数と納期の目安", "事務局に確認すること"];
 
+  const clearBuyer = one("[data-buyer-clear]");
+  clearBuyer.addEventListener("click", () => { buyer.value = ""; filter(); buyer.focus(); });
   function render(reveal) {
+    clearBuyer.hidden = !buyer.value;
+    clearBuyer.textContent = "買い手　" + buyer.value;
+    clearBuyer.setAttribute("aria-label", buyer.value + "の絞り込みを解除");
     const raw = q.value.normalize("NFKC").replace(/[‐‑‒–—－]/g, "-");
     const ref = raw.match(/(?:^|北海道|長野|\s)([1-9])-([0-9]{1,2}|[A-Fa-f])(?=$|\s)/);
     const words = terms(ref ? raw.replace(ref[1] + "-" + ref[2], " ") : raw);
@@ -62,7 +67,7 @@
     allRows.hidden = hits.length - visible.size <= step;
   }
   function clearFragment() {
-    if (/^#(source-|need-|plan=)/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
+    if (/^#(buyer-|source-|need-|plan=)/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
   }
   function filter() { limit = step; clearFragment(); render(); }
   function reset() {
@@ -214,6 +219,15 @@
   function reveal() {
     const hash = location.hash.slice(1);
     if (hash.startsWith("plan=")) { preset(hash.slice(5).split("+"), one("[data-need-show]")); return; }
+    if (hash.startsWith("buyer-")) {
+      const opt = [...buyer.options].find(o => o.dataset.id === hash.slice(6));
+      if (opt) {
+        reset(); buyer.value = opt.value; render();
+        one("#find-needs").scrollIntoView({block:"start",behavior:"instant"});
+        buyer.focus({preventScroll:true});
+      }
+      return;
+    }
     if (hash.startsWith("source-") && [...region.options].some(o => o.value === hash.slice(7))) {
       reset(); region.value = hash.slice(7); render();
       one("#find-needs").scrollIntoView({block:"start",behavior:"instant"}); return;
