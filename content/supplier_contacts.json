@@ -789,6 +789,12 @@
    "label": "位置情報サービスの相談",
    "note": "問い合わせ先でLBS事業の項目を選べます。",
    "url": "https://poc-dc.com/contact/"
+  },
+  "sharp": {
+   "kind": "product",
+   "label": "太陽光発電の購入前相談",
+   "note": "法人向けフォーム。宇宙用3接合型シートの製品名を記入し、対応の可否を確認。",
+   "url": "https://cgi.jp.sharp/business/contact/solar/"
   }
  }
 }

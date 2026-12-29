@@ -19,6 +19,7 @@
   period.addEventListener("change", updateGraph);
   updateGraph();
   const q = one("[data-award-q]"), band = one("[data-award-band]"), sort = one("[data-award-sort]");
+  const month = one("[data-award-month]");
   const list = one(".record-list"), rows = all(".record", list).map((card, index) => ({
     card, index, key:norm(card.textContent + " " + card.dataset.price + " " + card.id.split("-")[1]),
     price:Number(card.dataset.price)
@@ -29,7 +30,7 @@
   function render() {
     const words = terms(q.value);
     const hits = rows.filter(({card, key}) => (!cat || card.dataset.cat === cat) &&
-      (!band.value || band.value === card.dataset.band) && match(key, words));
+      (!band.value || band.value === card.dataset.band) && (!month.value || month.value === card.dataset.month) && match(key, words));
     if (sort.value) hits.sort((a,b) => (a.price - b.price) * (sort.value === "small" ? 1 : -1) || a.index - b.index);
     const visible = hits.slice(0, limit);
     for (const item of rows) item.card.hidden = !visible.includes(item);
@@ -43,11 +44,11 @@
     more.textContent = "次の" + Math.max(0, Math.min(page, hits.length - limit)) + "例を表示";
     return visible;
   }
-  function clear() { q.value = sort.value = band.value = cat = ""; limit = page; }
+  function clear() { q.value = sort.value = band.value = month.value = cat = ""; limit = page; }
   function filter() { limit = page; render(); }
   for (const chip of chips) chip.addEventListener("click", () => { cat = chip.dataset.awardCat; filter(); });
   q.addEventListener("input", filter);
-  for (const select of [sort, band]) select.addEventListener("change", filter);
+  for (const select of [sort, band, month]) select.addEventListener("change", filter);
   one("[data-award-reset]").addEventListener("click", () => { clear(); render(); q.focus(); });
   for (const button of [more,every]) button.addEventListener("click", () => {
     const start = limit;

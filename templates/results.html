@@ -7,7 +7,7 @@
   <span class="kicker">CONTRACTS　/　2026.04 – 10</span>
   <h1>{{ h1 }}</h1>
   <p class="page-sub">JAXAが公表した物品・役務の競争入札で、誰がどんな仕事をいくらで受けたか。2026年4月1日〜10月30日の金額分布と、契約先{{ a.parties }}社・団体の事例{{ a.total }}件を調べられます。</p>
-  <div class="directory-jumps"><a href="#examples">業務・契約先を探す ↓</a><a href="#scope">集計方法と原典 ↓</a><a href="{{ base }}/nyusatsu/">期限前の案件を見る →</a></div>
+  <div class="directory-jumps"><a href="#examples">業務・契約先を探す ↓</a><a href="{{ base }}/nyusatsu/statistics/">5年の比較とCSV →</a><a href="#scope">集計方法と原典 ↓</a><a href="{{ base }}/nyusatsu/">期限前の案件を見る →</a></div>
 </header>
 <div class="section contract-results" data-contracts>
   <section class="contract-overview">
@@ -34,13 +34,14 @@
   </section>
   <section id="examples" class="award-list">
     <h2>業務と契約先を探す <span class="head-count">{{ a.total }}例</span></h2>
-    <p>集計対象から作業内容を読み取れる事例を選びました。上のグラフの契約月にかかわらず、4〜10月の全期間を検索できます。<a href="#read">金額の読み方 ↓</a></p>
+    <p>集計対象から作業内容を読み取れる事例を選びました。グラフとは別に、契約月や金額帯を指定できます。<a href="#read">金額の読み方 ↓</a></p>
     <div class="finder js-only" role="search" aria-label="契約例の絞り込み">
       <div class="finder-fields">
         <label class="finder-text">業務・契約先・原表の番号
           <span class="search-box">{{ m.search_icon() }}<input type="search" data-award-q placeholder="例　治具、コネクタ、映像" maxlength="120" autocomplete="off"></span>
         </label>
         <label>金額帯<select data-award-band><option value="">すべて</option>{% for k in a.labels %}<option value="{{ loop.index0 }}">{{ k }}</option>{% endfor %}</select></label>
+        <label>契約月<select data-award-month><option value="">4〜10月</option>{% for month in range(4,11) %}<option value="{{ month }}">{{ month }}月</option>{% endfor %}</select></label>
         <label>並び順<select data-award-sort><option value="">契約日の新しい順</option><option value="small">金額の低い順</option><option value="large">金額の高い順</option></select></label>
       </div>
       <div class="filter-row"><button class="chip" data-award-cat="" aria-pressed="true" type="button">すべて</button>
@@ -78,8 +79,9 @@
   <section class="contracts-text" id="scope">
     <h2>集計方法と出典</h2>
     <p><a href="{{ a.index }}">JAXAの契約情報</a>のうち、{{ a.checked|replace('-', '/') }}に閲覧した<a href="{{ a.url }}#page=4">2026年度の公表PDF</a>を使用。様式3-3のNo.1〜{{ a.rows }}（PDFの4〜65ページ）に限りました。公共工事と随意契約は対象外です。</p>
-    <p>まず備考に「変更契約」とある{{ a.change }}行を除き、残りから「単価契約」の{{ a.unit }}行、金額0円の{{ a.zero }}行を除きました。金額は原表の円表示をそのまま使い、税額の加減や年換算をしていません。中央値は小さい順に並べた中央の金額で、偶数行の場合は中央2行の平均です。</p>
+    <p>まず備考に「変更契約」とある{{ a.change }}行を除き、残りから「単価契約」の{{ a.unit }}行、金額0円の{{ a.zero }}行を除きました。金額は原表の円表示をそのまま使い、税額の加減や年換算をしていません。中央値は小さい順に並べた中央の金額で、偶数行の場合は中央2行の平均です。<a href="{{ base }}/nyusatsu/statistics/#method">過去5年の集計手順と公表の時期</a>も確認できます。</p>
     <p>事例一覧で条件を変えても、金額分布は上の契約月だけで集計します。事例の業務名と分類は公表された件名をもとに編集部が整理しました。企業ページの製品・加工事例は各社が個別に公開したもので、公表資料に型番の記載がない場合は納入品を特定していません。原表の番号は入札管理番号とは別の通し番号です。公表資料は更新されるため、ページが移動した場合は原表の番号や契約先で検索してください。</p>
+    <p>2026年12月29日訂正　8月の中央値に生じた0.5円の端数を反映し、10,115,991円から10,115,991.5円に修正しました。全期間の中央値は変わりません。</p>
     <div class="directory-jumps"><a href="{{ base }}/guide/jaxa-nyusatsu/">入札資格と公告の読み方 →</a><a href="{{ base }}/guide/space-entry-cost/">自社の試作原価を計算する →</a></div>
   </section>
 </div>

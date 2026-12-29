@@ -151,6 +151,8 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
             " ・ ".join((p["brand"], p["kind"], p["use"])), p["keywords"])
     add("契約実績", "JAXAの契約実績と金額", "nyusatsu/results/", "2026年4〜10月 ・ 物品と役務",
         "落札 結果 契約実績 契約金額 調達 受注 企業 調べる 価格")
+    add("契約実績", "JAXAの契約金額を5年比較", "nyusatsu/statistics/", "月別の中央値・金額帯・CSV",
+        "2022 2023 2024 2025 2026 宇宙 入札 調達 統計 推移 過去 受注件数 価格 役務 データ")
     for x in contracts["examples"]:
         add("契約実績", x["work"], "nyusatsu/results/#record-" + str(x["id"]),
             " ・ ".join([x["date"], x["party"], x["amount"]]), x["label"] + " JAXA 契約金額 契約実績 調達結果 " + str(x["price"]))

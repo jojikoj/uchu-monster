@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="{{ base }}/static/portal.css?v={{ asset_v }}">
 {% if path.startswith('products/') or not path %}<link rel="stylesheet" href="{{ base }}/static/selection.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith(('launches/', 'kengaku/')) %}<link rel="stylesheet" href="{{ base }}/static/travel.css?v={{ asset_v }}">{% endif %}
+{% if path == 'nyusatsu/statistics/' %}<link rel="stylesheet" href="{{ base }}/static/contract-stats.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/results/' %}<link rel="stylesheet" href="{{ base }}/static/results.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith('guide/') %}<link rel="stylesheet" href="{{ base }}/static/guides.css?v={{ asset_v }}">{% endif %}
 <link rel="alternate" type="text/calendar" title="日本のロケット打ち上げ（カレンダー）" href="{{ base }}/calendar/japan.ics">
@@ -70,14 +71,14 @@ gtag('config','{{ ga_id }}');
       <span class="side-name">{{ site_name }}</span>
       <span class="side-tag">宇宙産業ポータル</span>
     </a>
-    <button class="site-trigger js-only" type="button" data-search-open>{{ m.search_icon() }}サイト内検索<kbd>/</kbd></button>
+    <button class="site-trigger js-only" type="button" aria-label="サイト内検索" aria-keyshortcuts="/" data-search-open>{{ m.search_icon() }}サイト内検索<kbd>/</kbd></button>
     <a class="side-tagbtn" href="webcal://{{ base | replace('https://', '') | replace('http://', '') }}/calendar/japan.ics" title="日本の打ち上げ予定をカレンダーのアプリに追加">カレンダーに追加</a>
     <nav class="side-nav" aria-label="サイト内の主な場所">
       <a href="{{ base }}/" class="{{ 'on' if path == '' }}">ホーム</a>
       {% if has_kigyo %}<a href="{{ base }}/kigyo/" class="{{ 'on' if path.startswith('kigyo') }}">企業データベース</a>
       <a href="{{ base }}/products/" class="{{ 'on' if path.startswith('products') }}">製品・加工事例</a>{% endif %}
       <a href="{{ base }}/nyusatsu/" class="{{ 'on' if path == 'nyusatsu/' }}">入札・公募</a>
-      <a href="{{ base }}/nyusatsu/results/" class="{{ 'on' if path == 'nyusatsu/results/' }}">契約実績と金額</a>
+      <a href="{{ base }}/nyusatsu/results/" class="{{ 'on' if path in ('nyusatsu/results/', 'nyusatsu/statistics/') }}">契約実績と金額</a>
       {% if has_guides %}<a href="{{ base }}/guide/" class="{{ 'on' if path.startswith('guide') }}">参入ガイド</a>{% endif %}
       <a href="{{ base }}/launches/" class="{{ 'on' if path == 'launches/' }}">打ち上げ予定</a>
       <a href="{{ base }}/launches/japan/" class="{{ 'on' if path.startswith('launches/') and path != 'launches/' }}">日本の打ち上げ</a>
@@ -149,6 +150,7 @@ gtag('config','{{ ga_id }}');
 {% if comps is defined or path == 'products/' %}<script src="{{ base }}/static/directory.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if field is defined %}<script src="{{ base }}/static/selection.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'launches/' %}<script src="{{ base }}/static/launches.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if path == 'nyusatsu/statistics/' %}<script src="{{ base }}/static/contract-stats.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'nyusatsu/results/' %}<script src="{{ base }}/static/results.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if proc is defined %}<script src="{{ base }}/static/bids.js?v={{ asset_v }}" defer></script>{% endif %}
 <script src="{{ base }}/static/site.js?v={{ asset_v }}" defer></script>

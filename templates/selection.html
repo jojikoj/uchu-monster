@@ -51,10 +51,11 @@
     <div class="bench-links">
       <b>数値の出典</b>
       {% for x in field.evidence_items|unique(attribute='url') %}<a href="{{ x.url }}">{{ 'JAXA 適用データ・シート（表3）' if field.key == 'radio' else x.brand }}{% if field.evidence_items|map(attribute='url')|unique|list|length > 1 %}「{{ x.name }}」{% endif %} ↗</a>{% endfor %}
+      {% if field.key == "radio" %}<a href="{{ field.evidence_items[0].reference }}">JAXA 個別仕様書（寸法・定格） ↗</a>{% endif %}
     </div>
     <div class="bench-footer js-only">
-      {% if field.compare %}<a href="{{ base }}/products/#compare=p-{{ field.compare|join('+p-') }}" class="soft-btn">全仕様の比較表を開く →</a>{% endif %}
-      <button type="button" class="soft-btn" data-field-ask>入力条件で問い合わせ文を作る</button>
+      {% if field.compare %}<a href="{{ base }}/products/#compare=p-{{ field.compare|join('+p-') }}" class="soft-btn">この{{ field.compare|length }}件の仕様を比較 →</a>{% endif %}
+      <button type="button" class="soft-btn" data-field-ask>{{ '入力条件' if field.calc == 'ranges' else '試算結果' }}で問い合わせ文を作る{% if field.evidence_items|length > 1 %}（{{ field.evidence_items|length }}件から選択）{% endif %}</button>
       <button type="button" class="sub-link" data-field-print>条件と結果を印刷</button>
       <small>入力値は端末内だけで計算します。</small>
     </div>
@@ -72,7 +73,7 @@
     </div>
     <div class="sheet-body">
       <div class="inquiry">
-        <p>選定表に入力した条件を使います。範囲を外れる場合は代替品や仕様変更についてお尋ねください。</p>
+        <p>{% if field.calc == 'ranges' %}入力条件を宛先ごとに反映します。範囲を外れた場合は代替案を尋ねる文面になります。{% else %}入力条件と試算結果を反映した下書きです。実際の材料や加工条件を補ってください。{% endif %}{% if field.key == "power" %} シャープの依頼内容は512文字以内です。{% endif %}</p>
         <label>製品・事例と宛先
           <select data-template>
           {% for x in field.evidence_items %}
@@ -124,11 +125,15 @@
           <b>見積り前の確認</b>
           <p>{{ p.ask }}</p>
           <div>
-            <a href="{{ p.url }}">公式資料 ↗</a>
-            {% if p.reference %}<a href="{{ p.reference }}">関連資料 ↗</a>{% endif %}
+            <a href="{{ p.url }}">{{ p.url_label or "公式資料" }} ↗</a>
+            {% if p.reference %}<a href="{{ p.reference }}">{{ p.reference_label or "関連資料" }} ↗</a>{% endif %}
             {% if p.contact %}<a href="{{ p.contact }}">企業窓口 ↗</a>{% endif %}
           </div>
-          <a class="js-only" href="{{ base }}/products/#request-p-{{ p.id }}">問い合わせ文を作る →</a>
+          {% if p.id in field.evidence %}
+          <button type="button" class="js-only request-here" data-use-model="p-{{ p.id }}">{{ "入力条件" if field.calc == "ranges" else "試算結果" }}でこの{{ '製品' if p.kind == '製品' else '事例' }}の相談文を作る</button>
+          {% else %}
+          <a class="js-only" href="{{ base }}/products/#request-p-{{ p.id }}">一覧でこの{{ '製品' if p.kind == '製品' else '事例' }}の相談文を作る →</a>
+          {% endif %}
         </div>
       </article>
       {% endfor %}
