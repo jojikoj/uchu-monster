@@ -79,6 +79,7 @@
 
 <section class="block">
   {{ m.sec_head('TENDERS', '締切が近い入札・公募', base ~ '/nyusatsu/', '入札・公募をすべて見る') }}
+  {{ m.source_notice(proc.feeds, true) }}
   {% if proc.open %}
   <p class="block-lead">確認できた手続きの期限が近い順に掲載しています。交付や事前申請が先に締め切られる場合があります。</p>
   <div class="grid grid-4" data-bid-preview>{% for r in proc.open %}{{ m.proc_card(r, compact=true, initially_hidden=loop.index > 4) }}{% endfor %}</div>

@@ -28,7 +28,7 @@ from datetime import date, datetime, timezone
 
 import requests
 
-from . import config
+from . import config, tender_sources
 
 ERA = {"令和": 2018, "平成": 1988}
 
@@ -196,20 +196,44 @@ KKJ_EXCLUDE = ("消火ホース", "スーパーロケット", "ロケットス�
 KKJ_SKIP_ORGS = ("宇宙航空研究開発機構",)  # JAXA は自前のページから取る
 
 
+def read_kkj_xml(url: str) -> ET.Element:
+    """官公需の検索結果XMLだけを読む。異常時は応答本文を保存・表示しない。"""
+    with requests.get(url, timeout=(10, 45), verify=str(config.KKJ_CA_BUNDLE), stream=True,
+                      headers={"User-Agent": config.USER_AGENT, "Accept": "application/xml, text/xml"}) as r:
+        r.raise_for_status()
+        mime = r.headers.get("Content-Type", "").split(";")[0].strip().lower()
+        if mime not in ("application/xml", "text/xml"):
+            raise ValueError("XML形式の応答ではありません")
+        payload = bytearray()
+        for part in r.iter_content(65536):
+            if len(payload) + len(part) > 32 * 1024 * 1024:
+                raise ValueError("応答が上限を超えました")
+            payload.extend(part)
+    # 検索結果はResults/SearchResultsの形式。正常な0件をエラーと混同しない。
+    if b"<!DOCTYPE" in payload.upper() or b"<!ENTITY" in payload.upper():
+        raise ValueError("対象外の文書です")
+    root = ET.fromstring(payload)
+    results = root.find("./SearchResults")
+    if root.tag != "Results" or results is None:
+        raise ValueError("検索結果の構造を確認できません")
+    hits = (results.findtext("SearchHits") or "").strip()
+    if not hits.isdecimal() or bool(int(hits)) != (results.find("SearchResult") is not None):
+        raise ValueError("検索結果の件数を確認できません")
+    return root
+
+
 def fetch_kkj(since: str) -> tuple[list[dict], list[str]]:
     seen, errors = {}, []
     for q in KKJ_QUERIES:
         url = config.KKJ_API + "?" + urllib.parse.urlencode(
             {"Query": q, "Count": 500, "CFT_Issue_Date": f"{since}/"})
         try:
-            r = requests.get(url, timeout=60, verify=str(config.KKJ_CA_BUNDLE),
-                             headers={"User-Agent": config.USER_AGENT})
-            r.raise_for_status()
-            root = ET.fromstring(r.content)
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"kkj[{q}]: {type(e).__name__}: {e}")
-            continue
-        for sr in root.findall(".//SearchResult"):
+            root = read_kkj_xml(url)
+        except (requests.RequestException, ET.ParseError, ValueError) as e:
+            # 無効な応答のまま残りのキーワードを連続照会しない。
+            errors.append(f"kkj[{q}]: {type(e).__name__}（検索結果XMLの取得を中断）")
+            break
+        for sr in root.findall("./SearchResults/SearchResult"):
             name = (sr.findtext("ProjectName") or "").strip()
             org = (sr.findtext("OrganizationName") or "").strip()
             key = (sr.findtext("Key") or "").strip()
@@ -244,6 +268,7 @@ def main() -> int:
     status = _load("status.json", {})
     store = _load("procurement.json", {"items": {}})
     items: dict = store.get("items", {})
+    previous = tender_sources.source_history(status.get("procurement") or {}, items)
     now = _now()
     errors = []
 
@@ -269,11 +294,14 @@ def main() -> int:
 
     _save("procurement.json", {"generated_at": now, "items": items})
     status["procurement"] = {"checked_at": now, "ok": not errors, "errors": errors,
+                             "sources": tender_sources.record(previous, now, e1, e2),
                              "jaxa": len(got_jaxa), "kkj": len(got_kkj), "added": added}
     _save("status.json", status)
     print(f"procurement: jaxa={len(got_jaxa)} kkj={len(got_kkj)} added={added} errors={len(errors)}")
     for e in errors:
         print("  ", e, file=sys.stderr)
+    if errors:
+        print("::warning::一部の入札情報を取得できませんでした。掲載時は取得元別の最終成功時刻を確認してください。")
     return 0 if (got_jaxa or got_kkj) else 1
 
 

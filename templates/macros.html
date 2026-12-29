@@ -116,7 +116,7 @@
       {% if r.url %}<a href="{{ r.url }}" rel="noopener" data-bid-link>{% if r.portal %}調達ポータルで検索{% elif '.pdf' in r.url | lower %}公告原文（PDF）{% else %}発注元の資料{% endif %} ↗</a>
       {% elif r.expired_link %}<span>元の掲載先は公開終了</span><a href="https://www.kkj.go.jp/">官公需情報ポータルで探す ↗</a>
       {% else %}<a href="https://www.kkj.go.jp/">官公需情報ポータルで探す ↗</a>{% endif %}
-      {% if r.kkj %}<a href="{{ r.kkj }}">官公需の公告データ（XML）↗</a>{% endif %}
+      {% if r.kkj and proc.feeds.xml_ok %}<a href="{{ r.kkj }}">官公需の公告データ（XML）↗</a>{% endif %}
       {% if r.calendar %}<a href="{{ base }}/{{ r.calendar }}" data-bid-cal download>カレンダーに保存（.ics）</a>{% endif %}
       {% if r.state in ['open','check','follow'] %}<a href="{{ base }}/guide/jaxa-nyusatsu/#worksheet">応募の準備シート →</a>{% endif %}
       {% if r.reviewed %}<span>{{ r.reviewed|replace('-', '/') }} 照合</span>{% endif %}
@@ -300,3 +300,13 @@
   </span>
 </a>
 {%- endmacro %}
+
+{% macro source_notice(feeds, short=false) %}
+{% if feeds.stale %}
+<div class="feed-note" role="note">
+  <strong>一部の新着公告を取得できていません</strong>
+  {% for row in feeds.stale %}<span>{{ row.title }}は{% if row.timestamp %}<time datetime="{{ row.timestamp }}">{{ row.label }}</time>（日本時間）までに取得した情報を掲載しています。{% else %}前回までの情報を掲載しています。{% endif %}</span>{% endfor %}
+  {% if short %}<a href="{{ base }}/nyusatsu/#sources">取得状況と出典 →</a>{% else %}<span>応募前に発注機関の案内で追加・訂正や取り消しをご確認ください。</span>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}
