@@ -9,6 +9,7 @@
   /kengaku/<射場>/       射場ごとの見学ガイド（見学場・駐車場・号機ごとの決まり）
   /nyusatsu/            宇宙関連の入札・公募（JAXA の参加者確認公募ほか）
   /nyusatsu/results/    JAXAの契約実績・金額分布と事例
+  /nyusatsu/statistics/ 同期間の5年比較と集計CSV
   /kigyo/              企業検索・窓口・比較
   /products/           型番・事例の検索と比較、分野ごとの選定表
   /guide/              参入・技術・調達のガイド
@@ -29,7 +30,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import awards, bids, config, industry, selection
+from . import awards, bids, config, contract_stats, industry, selection
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -525,6 +526,15 @@ class Site:
                     proc=proc, proc_time=self.proc_time(status),
                     jsonld=industry.collection("宇宙関連の入札・公募", "nyusatsu/",
                         ((r["name"], "nyusatsu/#bid-" + r["id"]) for r in proc["rows"])), **common)
+
+        stats = contract_stats.load(contracts)
+        contract_stats.write(stats)
+        self.render("contract_stats.html", contract_stats.PATH,
+                    title=f"JAXAの契約金額を5年比較｜物品・役務の月別中央値とCSV（2022〜2026年）｜{config.SITE_NAME}",
+                    description=stats["description"], h1="JAXAの契約金額は4月とその後でどう違う？",
+                    crumbs=[("ホーム", ""), ("入札・公募", "nyusatsu/"), ("契約実績と金額", "nyusatsu/results/"),
+                            ("5年の比較", contract_stats.PATH)],
+                    jsonld=[contract_stats.schema(stats)], stats=stats, **common)
 
         self.render("results.html", "nyusatsu/results/",
                     title=f"JAXAの契約実績・金額を調べる｜2026年4〜10月の物品・役務、{contracts['total']}例｜{config.SITE_NAME}",

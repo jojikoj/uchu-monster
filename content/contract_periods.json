@@ -1,0 +1,1002 @@
+{
+ "2022": {
+  "url": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2022nendo.pdf",
+  "pages": [
+   6,
+   71
+  ],
+  "high": 1119,
+  "periods": {
+   "all": {
+    "count": 499,
+    "median": 7081800,
+    "bands": [
+     120,
+     87,
+     95,
+     117,
+     26,
+     28,
+     26
+    ],
+    "rows": 1119,
+    "change": 396,
+    "unit": 221,
+    "zero": 2,
+    "negative": 1,
+    "comprehensive": 24
+   },
+   "to_sep": {
+    "count": 440,
+    "median": 7254500,
+    "bands": [
+     103,
+     78,
+     82,
+     104,
+     22,
+     26,
+     25
+    ],
+    "rows": 985,
+    "change": 337,
+    "unit": 205,
+    "zero": 2,
+    "negative": 1,
+    "comprehensive": 20
+   },
+   "non_april": {
+    "count": 271,
+    "median": 4884933,
+    "bands": [
+     79,
+     61,
+     57,
+     50,
+     10,
+     6,
+     8
+    ],
+    "rows": 625,
+    "change": 309,
+    "unit": 45,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 8
+   },
+   "4": {
+    "count": 228,
+    "median": 11038500,
+    "bands": [
+     41,
+     26,
+     38,
+     67,
+     16,
+     22,
+     18
+    ],
+    "rows": 494,
+    "change": 87,
+    "unit": 176,
+    "zero": 2,
+    "negative": 1,
+    "comprehensive": 16
+   },
+   "5": {
+    "count": 16,
+    "median": 3800500,
+    "bands": [
+     5,
+     6,
+     2,
+     1,
+     0,
+     2,
+     0
+    ],
+    "rows": 60,
+    "change": 38,
+    "unit": 6,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 0
+   },
+   "6": {
+    "count": 42,
+    "median": 4297150,
+    "bands": [
+     14,
+     10,
+     7,
+     8,
+     2,
+     0,
+     1
+    ],
+    "rows": 103,
+    "change": 53,
+    "unit": 8,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 0
+   },
+   "7": {
+    "count": 56,
+    "median": 5500000,
+    "bands": [
+     10,
+     14,
+     22,
+     8,
+     2,
+     0,
+     0
+    ],
+    "rows": 106,
+    "change": 44,
+    "unit": 6,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 1
+   },
+   "8": {
+    "count": 43,
+    "median": 5610000,
+    "bands": [
+     10,
+     10,
+     7,
+     8,
+     1,
+     1,
+     6
+    ],
+    "rows": 97,
+    "change": 53,
+    "unit": 1,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 0
+   },
+   "9": {
+    "count": 55,
+    "median": 3860336,
+    "bands": [
+     23,
+     12,
+     6,
+     12,
+     1,
+     1,
+     0
+    ],
+    "rows": 125,
+    "change": 62,
+    "unit": 8,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 3
+   },
+   "10": {
+    "count": 59,
+    "median": 5967500,
+    "bands": [
+     17,
+     9,
+     13,
+     13,
+     4,
+     2,
+     1
+    ],
+    "rows": 134,
+    "change": 59,
+    "unit": 16,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 4
+   }
+  }
+ },
+ "2023": {
+  "url": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2023nendo.pdf",
+  "pages": [
+   5,
+   65
+  ],
+  "high": 1122,
+  "periods": {
+   "all": {
+    "count": 503,
+    "median": 6853000,
+    "bands": [
+     113,
+     96,
+     97,
+     112,
+     30,
+     35,
+     20
+    ],
+    "rows": 1119,
+    "change": 406,
+    "unit": 209,
+    "zero": 0,
+    "negative": 1,
+    "comprehensive": 24
+   },
+   "to_sep": {
+    "count": 452,
+    "median": 7187400,
+    "bands": [
+     102,
+     79,
+     89,
+     101,
+     29,
+     33,
+     19
+    ],
+    "rows": 986,
+    "change": 339,
+    "unit": 194,
+    "zero": 0,
+    "negative": 1,
+    "comprehensive": 23
+   },
+   "non_april": {
+    "count": 275,
+    "median": 4730000,
+    "bands": [
+     76,
+     74,
+     58,
+     45,
+     6,
+     8,
+     8
+    ],
+    "rows": 671,
+    "change": 333,
+    "unit": 62,
+    "zero": 0,
+    "negative": 1,
+    "comprehensive": 10
+   },
+   "4": {
+    "count": 228,
+    "median": 12023000,
+    "bands": [
+     37,
+     22,
+     39,
+     67,
+     24,
+     27,
+     12
+    ],
+    "rows": 448,
+    "change": 73,
+    "unit": 147,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 14
+   },
+   "5": {
+    "count": 21,
+    "median": 6023160,
+    "bands": [
+     6,
+     4,
+     9,
+     2,
+     0,
+     0,
+     0
+    ],
+    "rows": 85,
+    "change": 46,
+    "unit": 18,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 0
+   },
+   "6": {
+    "count": 49,
+    "median": 4224000,
+    "bands": [
+     17,
+     12,
+     8,
+     7,
+     0,
+     3,
+     2
+    ],
+    "rows": 107,
+    "change": 56,
+    "unit": 2,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 2
+   },
+   "7": {
+    "count": 52,
+    "median": 4438500,
+    "bands": [
+     17,
+     13,
+     12,
+     5,
+     0,
+     1,
+     4
+    ],
+    "rows": 106,
+    "change": 50,
+    "unit": 4,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 3
+   },
+   "8": {
+    "count": 36,
+    "median": 6325000,
+    "bands": [
+     8,
+     8,
+     8,
+     9,
+     3,
+     0,
+     0
+    ],
+    "rows": 87,
+    "change": 46,
+    "unit": 4,
+    "zero": 0,
+    "negative": 1,
+    "comprehensive": 2
+   },
+   "9": {
+    "count": 66,
+    "median": 4723400,
+    "bands": [
+     17,
+     20,
+     13,
+     11,
+     2,
+     2,
+     1
+    ],
+    "rows": 153,
+    "change": 68,
+    "unit": 19,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 2
+   },
+   "10": {
+    "count": 51,
+    "median": 4840000,
+    "bands": [
+     11,
+     17,
+     8,
+     11,
+     1,
+     2,
+     1
+    ],
+    "rows": 133,
+    "change": 67,
+    "unit": 15,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 1
+   }
+  }
+ },
+ "2024": {
+  "url": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2024nendo.pdf",
+  "pages": [
+   9,
+   82
+  ],
+  "high": 1257,
+  "periods": {
+   "all": {
+    "count": 580,
+    "median": 8109200,
+    "bands": [
+     117,
+     79,
+     122,
+     152,
+     42,
+     25,
+     43
+    ],
+    "rows": 1257,
+    "change": 453,
+    "unit": 224,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 27
+   },
+   "to_sep": {
+    "count": 489,
+    "median": 8800000,
+    "bands": [
+     97,
+     64,
+     100,
+     125,
+     39,
+     25,
+     39
+    ],
+    "rows": 1093,
+    "change": 398,
+    "unit": 206,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 24
+   },
+   "non_april": {
+    "count": 356,
+    "median": 6600000,
+    "bands": [
+     80,
+     57,
+     87,
+     90,
+     19,
+     5,
+     18
+    ],
+    "rows": 772,
+    "change": 351,
+    "unit": 65,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 12
+   },
+   "4": {
+    "count": 224,
+    "median": 12298000,
+    "bands": [
+     37,
+     22,
+     35,
+     62,
+     23,
+     20,
+     25
+    ],
+    "rows": 485,
+    "change": 102,
+    "unit": 159,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 15
+   },
+   "5": {
+    "count": 18,
+    "median": 4930000,
+    "bands": [
+     4,
+     5,
+     5,
+     2,
+     2,
+     0,
+     0
+    ],
+    "rows": 95,
+    "change": 60,
+    "unit": 17,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 0
+   },
+   "6": {
+    "count": 48,
+    "median": 7155500,
+    "bands": [
+     8,
+     6,
+     15,
+     9,
+     4,
+     0,
+     6
+    ],
+    "rows": 115,
+    "change": 59,
+    "unit": 8,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 2
+   },
+   "7": {
+    "count": 44,
+    "median": 5065500,
+    "bands": [
+     14,
+     8,
+     8,
+     8,
+     2,
+     0,
+     4
+    ],
+    "rows": 95,
+    "change": 42,
+    "unit": 9,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 1
+   },
+   "8": {
+    "count": 62,
+    "median": 6473500,
+    "bands": [
+     11,
+     12,
+     16,
+     17,
+     2,
+     3,
+     1
+    ],
+    "rows": 120,
+    "change": 55,
+    "unit": 3,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 2
+   },
+   "9": {
+    "count": 93,
+    "median": 6798000,
+    "bands": [
+     23,
+     11,
+     21,
+     27,
+     6,
+     2,
+     3
+    ],
+    "rows": 183,
+    "change": 80,
+    "unit": 10,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 4
+   },
+   "10": {
+    "count": 91,
+    "median": 6763680,
+    "bands": [
+     20,
+     15,
+     22,
+     27,
+     3,
+     0,
+     4
+    ],
+    "rows": 164,
+    "change": 55,
+    "unit": 18,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 3
+   }
+  }
+ },
+ "2025": {
+  "url": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2025nendo.pdf",
+  "pages": [
+   6,
+   69
+  ],
+  "high": 1269,
+  "periods": {
+   "all": {
+    "count": 507,
+    "median": 9944471,
+    "bands": [
+     90,
+     71,
+     95,
+     129,
+     40,
+     39,
+     43
+    ],
+    "rows": 1269,
+    "change": 520,
+    "unit": 238,
+    "zero": 3,
+    "negative": 1,
+    "comprehensive": 32
+   },
+   "to_sep": {
+    "count": 445,
+    "median": 10340000,
+    "bands": [
+     80,
+     60,
+     79,
+     109,
+     37,
+     37,
+     43
+    ],
+    "rows": 1122,
+    "change": 452,
+    "unit": 221,
+    "zero": 3,
+    "negative": 1,
+    "comprehensive": 31
+   },
+   "non_april": {
+    "count": 246,
+    "median": 6435000,
+    "bands": [
+     55,
+     49,
+     59,
+     57,
+     14,
+     9,
+     3
+    ],
+    "rows": 643,
+    "change": 351,
+    "unit": 43,
+    "zero": 3,
+    "negative": 0,
+    "comprehensive": 7
+   },
+   "4": {
+    "count": 261,
+    "median": 16764000,
+    "bands": [
+     35,
+     22,
+     36,
+     72,
+     26,
+     30,
+     40
+    ],
+    "rows": 626,
+    "change": 169,
+    "unit": 195,
+    "zero": 0,
+    "negative": 1,
+    "comprehensive": 25
+   },
+   "5": {
+    "count": 21,
+    "median": 8222500,
+    "bands": [
+     4,
+     4,
+     6,
+     5,
+     0,
+     1,
+     1
+    ],
+    "rows": 95,
+    "change": 69,
+    "unit": 4,
+    "zero": 1,
+    "negative": 0,
+    "comprehensive": 2
+   },
+   "6": {
+    "count": 36,
+    "median": 5412000,
+    "bands": [
+     10,
+     8,
+     5,
+     7,
+     3,
+     2,
+     1
+    ],
+    "rows": 91,
+    "change": 43,
+    "unit": 12,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 1
+   },
+   "7": {
+    "count": 48,
+    "median": 6435000,
+    "bands": [
+     13,
+     6,
+     17,
+     8,
+     3,
+     1,
+     0
+    ],
+    "rows": 117,
+    "change": 65,
+    "unit": 4,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 1
+   },
+   "8": {
+    "count": 34,
+    "median": 4614500,
+    "bands": [
+     7,
+     12,
+     5,
+     5,
+     2,
+     2,
+     1
+    ],
+    "rows": 86,
+    "change": 49,
+    "unit": 2,
+    "zero": 1,
+    "negative": 0,
+    "comprehensive": 0
+   },
+   "9": {
+    "count": 45,
+    "median": 6630800,
+    "bands": [
+     11,
+     8,
+     10,
+     12,
+     3,
+     1,
+     0
+    ],
+    "rows": 107,
+    "change": 57,
+    "unit": 4,
+    "zero": 1,
+    "negative": 0,
+    "comprehensive": 2
+   },
+   "10": {
+    "count": 62,
+    "median": 7260176,
+    "bands": [
+     10,
+     11,
+     16,
+     20,
+     3,
+     2,
+     0
+    ],
+    "rows": 147,
+    "change": 68,
+    "unit": 17,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 1
+   }
+  }
+ },
+ "2026": {
+  "url": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2026nendo.pdf",
+  "pages": [
+   4,
+   65
+  ],
+  "high": 1039,
+  "periods": {
+   "all": {
+    "count": 306,
+    "median": 11134800,
+    "bands": [
+     30,
+     37,
+     74,
+     88,
+     30,
+     24,
+     23
+    ],
+    "rows": 1039,
+    "change": 517,
+    "unit": 211,
+    "zero": 5,
+    "negative": 0,
+    "comprehensive": 26
+   },
+   "to_sep": {
+    "count": 273,
+    "median": 13241316,
+    "bands": [
+     29,
+     29,
+     59,
+     81,
+     30,
+     23,
+     22
+    ],
+    "rows": 879,
+    "change": 412,
+    "unit": 190,
+    "zero": 4,
+    "negative": 0,
+    "comprehensive": 26
+   },
+   "non_april": {
+    "count": 150,
+    "median": 7832500,
+    "bands": [
+     14,
+     25,
+     53,
+     40,
+     10,
+     5,
+     3
+    ],
+    "rows": 581,
+    "change": 383,
+    "unit": 44,
+    "zero": 4,
+    "negative": 0,
+    "comprehensive": 5
+   },
+   "4": {
+    "count": 156,
+    "median": 17259000,
+    "bands": [
+     16,
+     12,
+     21,
+     48,
+     20,
+     19,
+     20
+    ],
+    "rows": 458,
+    "change": 134,
+    "unit": 167,
+    "zero": 1,
+    "negative": 0,
+    "comprehensive": 21
+   },
+   "5": {
+    "count": 11,
+    "median": 7865000,
+    "bands": [
+     1,
+     0,
+     6,
+     0,
+     3,
+     1,
+     0
+    ],
+    "rows": 83,
+    "change": 67,
+    "unit": 5,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 1
+   },
+   "6": {
+    "count": 20,
+    "median": 5465900,
+    "bands": [
+     2,
+     6,
+     7,
+     3,
+     2,
+     0,
+     0
+    ],
+    "rows": 84,
+    "change": 59,
+    "unit": 5,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 0
+   },
+   "7": {
+    "count": 29,
+    "median": 9460000,
+    "bands": [
+     4,
+     2,
+     10,
+     11,
+     1,
+     1,
+     0
+    ],
+    "rows": 107,
+    "change": 71,
+    "unit": 5,
+    "zero": 2,
+    "negative": 0,
+    "comprehensive": 2
+   },
+   "8": {
+    "count": 22,
+    "median": 10115991.5,
+    "bands": [
+     2,
+     4,
+     5,
+     7,
+     1,
+     2,
+     1
+    ],
+    "rows": 63,
+    "change": 37,
+    "unit": 4,
+    "zero": 0,
+    "negative": 0,
+    "comprehensive": 0
+   },
+   "9": {
+    "count": 35,
+    "median": 9874568,
+    "bands": [
+     4,
+     5,
+     10,
+     12,
+     3,
+     0,
+     1
+    ],
+    "rows": 84,
+    "change": 44,
+    "unit": 4,
+    "zero": 1,
+    "negative": 0,
+    "comprehensive": 2
+   },
+   "10": {
+    "count": 33,
+    "median": 6809000,
+    "bands": [
+     1,
+     8,
+     15,
+     7,
+     0,
+     1,
+     1
+    ],
+    "rows": 160,
+    "change": 105,
+    "unit": 21,
+    "zero": 1,
+    "negative": 0,
+    "comprehensive": 0
+   }
+  }
+ }
+}

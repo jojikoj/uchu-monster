@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block main %}
+{% set years = stats.years %}
+<header class="page-head stats-intro">
+  <span class="kicker">CONTRACT DATA　/　2022 – 2026</span>
+  <h1>{{ h1 }}</h1>
+  <p class="page-sub">JAXAが公表した物品・役務の競争入札では、2026年4月の契約金額の中央値は<strong>1,725万9,000円</strong>。5月1日〜10月30日は<strong>783万2,500円</strong>でした。2022年からの5年すべてで、4月の中央値がその後の期間を上回りました。</p>
+  <div class="directory-jumps"><a href="#distribution">金額帯で比較 ↓</a><a href="#download">集計CSVを入手 ↓</a><a href="#method">原表と集計手順 ↓</a><a href="{{ base }}/nyusatsu/results/#examples">契約先を調べる →</a></div>
+</header>
+<div class="section stats-data">
+  <section class="stats-panel" aria-labelledby="annual">
+    <div class="stats-actions">
+      <div><h2 id="annual">同じ期間で5年を比べる</h2>
+        <p>備考が「－」で金額が正の行を集計。2026年は公表分の速報値です。</p>
+      </div>
+      <div class="js-only">
+        <label>契約日<select data-stats-period>{% for key,label in stats.periods.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+        <button type="button" class="soft-btn" data-stats-print>表を印刷</button>
+      </div>
+    </div>
+    {% for k,label in stats.periods.items() %}
+    {% set limit = namespace(value=0) %}
+    {% for yr,values in years.items() %}{% if values.periods[k].median > limit.value %}{% set limit.value = values.periods[k].median %}{% endif %}{% endfor %}
+    <div data-stats-summary="{{ k }}"{% if k != "all" %} hidden{% endif %}>
+      <table class="stats-grid">
+        <caption>各年の{{ label }}<span>棒の長さは、選んだ期間で最も高い中央値を100%とした割合です。</span></caption>
+        <thead><tr><th scope="col">契約年</th><th scope="col">対象<span>行数</span></th><th scope="col">契約金額の中央値</th><th scope="col">1,000万<span>円未満</span></th></tr></thead>
+        <tbody>
+        {% for year,detail in years.items() %}
+        {% set v = detail.periods[k] %}
+        <tr>
+          <th scope="row">{{ year }}年</th>
+          <td>{{ v.count }}行</td>
+          <td><div class="stats-bar"><div aria-hidden="true"><i style="width:{{ (100 * v.median / limit.value)|round(2) }}%"></i></div><b>{{ "{:,}".format(v.median) }}円</b></div></td>
+          <td><span>{{ v.below }}行</span> {{ v.ratio }}%</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endfor %}
+    <div role="status" class="stats-announce" data-stats-read></div>
+    <p class="stats-source">出典　<a href="#method">JAXAの契約情報（様式3-3）</a>をUCHU編集部が集計。資料確認日 {{ stats.checked|replace('-', '/') }}<span>10月は各年とも30日まで。</span></p>
+    <noscript><p>月別の集計は<a href="#download">CSV</a>でも確認できます。</p></noscript>
+  </section>
+  <section class="stats-findings">
+    <h2>1,000万円未満の仕事を探すなら、4月の後も見る</h2>
+    <p>2026年に集計した306行のうち、156行が4月に集中しています。ただし、1,000万円未満の割合は4月が156行中49行（31.4%）、5月1日〜10月30日が150行中92行（61.3%）です。契約行数の多い月だけを見ると、小さな金額帯の仕事を見落とします。</p>
+    <p>たとえば、<a href="{{ base }}/nyusatsu/results/#record-805">測位衛星に関する解析ツールの開発</a>は、7月10日に公告され、9月3日に993万800円で契約されました。グラフの月は契約を結んだ月です。これから応募する仕事は<a href="{{ base }}/nyusatsu/">公告と参加締切</a>から探してください。</p>
+    <aside>
+      <h3>2025年と2026年を比べるときの注意点</h3>
+      <p>JAXAは<a href="https://stage.tksc.jaxa.jp/compe/file/kiteikaisei2.pdf#page=1">2025年11月1日に調達の金額基準を変更</a>しました。少額随意契約の基準は、財産の買い入れで160万円から300万円、その他の役務等で100万円から200万円になりました。</p>
+      <p><a href="https://stage.tksc.jaxa.jp/compe/zui/kijun.pdf#page=2">契約事務実施要領第69条</a>の少額の区分は実施予定額で決まり、<a href="https://stage.tksc.jaxa.jp/compe/zui/kijun.pdf#page=3">第200条の公表対象</a>から外れます。契約金額だけで公表の対象かどうかは判定できません。表の行数の増減から、発注総数や市場規模の変化を結論づけることもできません。</p>
+    </aside>
+  </section>
+  <section id="distribution" class="stats-panel">
+    <div class="stats-actions">
+      <div><h2>どの金額帯に何行あるか</h2>
+        <p>各年の<span data-stats-label>{{ stats.periods.all }}</span>に結ばれた契約を、同じ金額帯で集計しています。</p>
+      </div>
+      <label class="js-only">契約日<select data-stats-period>{% for key,label in stats.periods.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+    </div>
+    {% for k,label in stats.periods.items() %}
+    <div data-stats-bands="{{ k }}"{% if k != "all" %} hidden{% endif %}>
+      <table class="stats-bands" aria-label="{{ label }}の契約金額別の行数">
+        <thead><tr><th scope="col">契約額<span>（円）</span></th>{% for year in years %}<th scope="col">{{ year }}<span>年</span></th>{% endfor %}</tr></thead>
+        <tbody>{% for band in stats.labels %}
+          {% set idx = loop.index0 %}
+          <tr><th scope="row">{{ band|replace('円','')|replace('〜','〜<wbr>')|safe }}</th>
+          {% for year,data in years.items() %}{% set v = data.periods[k] %}
+          <td{% if v.bands[idx] == v.bands|max %} class="most"{% endif %}>{{ v.bands[idx] }}</td>
+          {% endfor %}</tr>
+        {% endfor %}</tbody>
+        <tfoot>
+          <tr><th scope="row">対象行数</th>{% for year,values in years.items() %}<td>{{ values.periods[k].count }}</td>{% endfor %}</tr>
+        </tfoot>
+      </table>
+      <p class="stats-source">各年で最多の金額帯を<strong>青の太字</strong>で示します。範囲の下限は含み、上限は含みません。</p>
+      <details class="stats-procedure">
+        <summary>価格評価と総合評価の内訳</summary>
+        <table class="stats-bands" aria-label="{{ label }}の評価方式別の行数">
+          <thead><tr><th scope="col">方式</th>{% for year in years %}<th scope="col">{{ year }}<span>年</span></th>{% endfor %}</tr></thead>
+          <tbody>{% for key,title in [('price','価格評価'),('comprehensive','総合評価')] %}
+            <tr><th scope="row">{{ title }}</th>{% for year,a in years.items() %}<td>{{ a.periods[k][key] }}</td>{% endfor %}</tr>
+          {% endfor %}</tbody>
+        </table>
+      </details>
+    </div>
+    {% endfor %}
+  </section>
+  <div class="stats-print-only">出典　JAXA「契約情報」各年度版 様式3-3をUCHU編集部が集計。{{ stats.checked|replace('-', '/') }}時点。2025年11月に金額基準の変更あり。2026年分は速報値。<br>{{ canonical }}</div>
+  <section class="stats-download" id="download">
+    <h2>契約金額と行数の集計表をダウンロード</h2>
+    <p>年と期間ごとに、集計前の行数、除外した行数、中央値、金額帯・評価方式ごとの行数と原表URLを収録。表計算ソフトで開けるCSV（UTF-8、BOM付き）です。</p>
+    <div>{% for f in stats.files %}
+      <a href="{{ base }}/{{ f.url }}" download><b>{{ f.title }} CSVを保存 ↓</b><span>{{ f.rows }}行　{% if loop.first %}各年の4月〜10月の7か月分{% else %}各年の4〜10月、4〜9月、5〜10月{% endif %}</span></a>
+    {% endfor %}</div>
+    <p>期間別の3区分には同じ契約が含まれます。区分をまたいで行数を足すと重複します。月別の中央値を平均しても、全期間の中央値は求められません。</p>
+  </section>
+  <section id="method" class="stats-findings">
+    <h2>元の5,803行をどう集計したか</h2>
+    <p><a href="{{ contracts.index }}">JAXAが公表した契約情報</a>のうち、物品・役務等の競争入札を掲載する様式3-3を使いました。各年4月1日から10月30日までに締結された、確認時点の公表分です。年度の最初から最後までを含む統計ではありません。</p>
+    <p>変更・単価契約の両方に当たる行は、先に変更契約として除きます。残った単価契約を除き、備考が「－」で契約金額が正の行を残すと{{ "{:,}".format(stats.stats.count) }}行です。同じ調達の機器と保守が別行に載った場合も1行ずつ数えています。</p>
+    <table class="stats-bands method-table" aria-label="確認した原表と集計対象外にした行数">
+      <thead><tr><th scope="col">年度別PDF</th><th scope="col">原表</th><th scope="col">変更</th><th scope="col">単価</th><th scope="col">0円以下</th><th scope="col">対象</th></tr></thead>
+      <tbody>{% for year,d in years.items() %}{% set v = d.periods.all %}
+        <tr><th scope="row"><a href="{{ d.url }}#page={{ d.pages[0] }}">{{ year }}年 ↗<span>p.{{ d.pages|join('〜') }}</span></a></th><td>{{ "{:,}".format(v.rows) }}</td><td>{{ v.change }}</td><td>{{ v.unit }}</td><td>{{ v.zero + v.negative }}</td><td>{{ v.count }}</td></tr>
+      {% endfor %}</tbody>
+      <tfoot><tr><th scope="row">合計</th><td>{{ "{:,}".format(stats.stats.rows) }}</td><td>{{ "{:,}".format(stats.stats.change) }}</td><td>{{ "{:,}".format(stats.stats.unit) }}</td><td>{{ stats.stats.zero + stats.stats.negative }}</td><td>{{ "{:,}".format(stats.stats.count) }}</td></tr></tfoot>
+    </table>
+    <p>通し番号には欠番があります。たとえば2023年は<a href="{{ years['2023'].url }}#page=58">No.984の次が987</a>です。番号の最大値を件数とせず、PDFを表とテキストの2通りで読み、契約日・金額・備考を照合しました。PDFページは資料確認時点の位置です。差し替え後は様式番号と契約日で探してください。</p>
+    <p>金額は円表示のまま集計し、税、物価、契約期間を調整していません。中央値は、各期間の契約額を小さい順に並べた中央の額です。偶数行では中央の2行を平均し、0.5円単位を残します。割合は小数第2位を四捨五入しました。</p>
+    <p>JAXAは契約日の翌日から原則72日以内、4月分は93日以内に公表すると定めています。確認日には2026年10月末の一部は公表期限を迎えていません。10月を含めずに比較するには、期間を「4月1日〜9月30日」に切り替えます。</p>
+    <div class="directory-jumps"><a href="#annual">期間を変える ↑</a><a href="{{ base }}/nyusatsu/results/">直近の契約先と仕事を見る →</a><a href="{{ base }}/guide/jaxa-nyusatsu/">入札の参加条件を読む →</a></div>
+  </section>
+</div>
+{% endblock %}
