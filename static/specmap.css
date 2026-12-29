@@ -1,0 +1,154 @@
+/* 同じ単位に換算した3条件で絞り込む、型式数の多い分野の選定表。 */
+.with-map, .spec-results { display:block; min-width:0; }
+.with-map .field-conditions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 18px; }
+.with-map .bench-error { grid-column:1/-1; }
+.spec-controls, .matrix-action, .chart-key {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px;
+}
+.spec-controls { padding:15px 0 11px; font-size:.83rem; font-weight:600; }
+.spec-controls p { margin:0 auto 0 0; font-size:.9rem; line-height:1.5; }
+.spec-controls strong { color:var(--accent-ink); font-size:1.12rem; }
+.scope-check { display:inline-flex;align-items:center;gap:5px;cursor:pointer; min-height:38px; }
+.scope-check input, .matrix input { width:17px; height:17px; accent-color:var(--accent); margin:0; cursor:pointer; flex:none; }
+.rank { min-width:0; max-width:100%; }
+.rank select { height:37px; border:1px solid var(--line-strong); background:var(--surface); padding:0 6px; border-radius:8px; color:var(--text); font:inherit; max-width:100%; text-overflow:ellipsis; }
+.matrix-panel { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(327px,1fr); align-items:start; gap:18px; }
+.matrix-panel > *, .matrix-action { min-width:0; }
+.matrix-wrap { overflow:auto; max-height:364px; border-radius:12px; border:1px solid var(--line-strong); }
+.matrix { width:100%; border-collapse:separate; border-spacing:0; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.45; font-size:.88rem; }
+.matrix :is(th,td) { padding:8px; vertical-align:middle; text-align:right; border-bottom:1px solid var(--line); }
+.matrix th { text-align:left; }
+.matrix th:first-child, .matrix td:first-child { padding:0; width:44px; text-align:center; }
+.matrix thead th { position:sticky; top:0; z-index:1; background:#f1f5fe; font-size:.78rem; font-weight:700; color:#34476e; line-height:1.4; }
+.matrix thead th:nth-child(n+3) { text-align:right; }
+.matrix :is(th,td):last-child { padding-right:13px; }
+.matrix label { display:flex; align-items:center; justify-content:center; min-height:44px; cursor:pointer; }
+.matrix a { display:block; font-size:.89rem; line-height:1.55; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; font-weight:750; }
+.matrix small, .matrix em { display:block; color:var(--text-2); font-size:.71rem; line-height:1.5; font-weight:550; }
+.matrix em { display:none; }
+.matrix thead small { font-weight:500; color:#526586; }
+.matrix tbody tr:last-child > * { border:none; }
+.matrix tr.plot-focus, .matrix tbody tr:hover { background:#f4f8ff; }
+.matrix .spec-picked { box-shadow:inset 3px 0 var(--accent); background:#ebf2ff; }
+.matrix .over, .matrix .over small { color:#a02438; font-weight:700; }
+.matrix .over small { white-space:normal; overflow-wrap:anywhere; }
+.with-map [data-none-fit] { color:#843140; line-height:1.55; font-size:.86rem; margin:0 0 9px; }
+.matrix-action { gap:5px 13px; margin-top:12px; }
+.matrix-action [data-spec-compare] { background:var(--accent); color:#fff; min-height:40px; padding:8px 13px; font-size:.86rem; border:1px solid var(--accent); }
+.matrix-action [data-spec-compare]:hover { background:var(--accent-ink); text-decoration:underline; }
+.matrix-action [data-spec-compare][aria-disabled=true] { background:#eff3fa; border-color:#e5ebf6; color:#465a7a; cursor:default; text-decoration:none; }
+.matrix-action button { cursor:pointer; background:none; border:0; padding:7px 1px; min-height:40px; }
+.matrix-help { font-size:.77rem; color:var(--text-2); margin:5px 0 0; line-height:1.65; overflow-wrap:anywhere; }
+.scatter { background:#f7f9fe; border:1px solid var(--line); border-radius:12px; color:var(--ink); }
+.scatter summary { cursor:pointer; padding:12px 14px; font-size:.91rem; font-weight:700; line-height:1.6; }
+.scatter summary span { margin-left:8px; font-size:.77rem; color:var(--text-2); font-weight:500; }
+.chart-body { padding:0 15px 13px; font-variant-numeric:tabular-nums; }
+.chart-key { margin-bottom:12px; font-size:.74rem; color:#425779; gap:3px 11px; }
+.chart-key span:first-child { color:#1446c6; font-weight:700; }
+.scatter-y, .scatter-x { font-size:.75rem; color:#394f74; font-weight:650; line-height:1.55; }
+.chart-shell { padding:14px 9px 22px 47px; }
+.scatter-frame { position:relative; height:183px; background:#fff; border:1px solid #cfdaef; isolation:isolate; }
+.scatter-frame .match-zone { top:0; left:0; background:#e4eeff; border-right:1.4px dashed #617dde; border-bottom:1.4px dashed #617dde; position:absolute; }
+.axis-y, .axis-x { position:absolute; pointer-events:none; color:#495d7d; font-size:.69rem; z-index:0; }
+.axis-y { left:0; right:0; border-bottom:1px solid #526fae29; }
+.axis-x { top:0; bottom:0; border-left:1px solid #526fae29; }
+.axis-y span, .axis-x span { position:absolute; width:max-content; white-space:nowrap; line-height:1.35; }
+.axis-y span { right:calc(100% + 7px); transform:translateY(-50%); }
+.axis-x span { top:calc(100% + 4px); transform:translateX(-50%); }
+.scatter-x { text-align:center; margin:3px 0 8px; padding-left:33px; }
+.plot-dot {
+  width:19px; height:19px; border-radius:50%; cursor:pointer; border:0; padding:0; background:none; display:grid; place-items:center;
+  position:absolute; transform:translate(-50%,50%); z-index:1; touch-action:manipulation;
+}
+.plot-dot::after { content:""; border-radius:50%; display:block; background:#fff; width:8px; height:8px; border:1.7px solid #647ba3; }
+.plot-dot.is-fit { z-index:2; }
+.plot-dot.is-fit::after { border:1.5px solid #fff; width:11px; height:11px; background:#1d50e1; box-shadow:0 0 0 1px #123aad; }
+.plot-dot[aria-pressed="true"],.plot-dot:hover { z-index:3; }
+.plot-dot[aria-pressed="true"]::after,.plot-dot:hover::after { outline:3px solid #2141a0; outline-offset:3px; }
+.plot-footer { display:flex; justify-content:space-between; gap:3px 8px; flex-wrap:wrap; background:#fff; border-radius:8px; border:1px solid #dbe4f7; padding:8px 10px; }
+.plot-steps { display:flex; align-items:center; justify-content:center; gap:7px; font-size:.74rem; color:var(--text-2); }
+.plot-steps button { display:grid; place-items:center; border-radius:9px; border:1px solid #bdcffd; width:38px; height:38px; font-size:1rem; color:var(--accent-ink); background:#f6f9ff; cursor:pointer; }
+.plot-steps button:hover { background:#e3edff; }
+.plot-steps span { min-width:4ch; text-align:center; }
+.plot-note { display:grid; flex:1 1 175px; font-size:.79rem; line-height:1.6; color:var(--text-2); }
+.plot-note a { font-weight:750; line-height:1.6; }
+.cross-model .directory-jumps { margin:13px 0 0; }
+.cross-model p { line-height:1.85; }
+[data-code="drive"] .matrix small { letter-spacing:0; }
+@media (max-width:1220px) {
+  .matrix-panel { grid-template-columns:minmax(0,1fr); gap:13px; }
+  .matrix-panel .scatter { width:100%; }
+  .scatter-frame { height:217px; }
+}
+@media (max-width:760px) {
+  .rank select { font-size:16px; height:41px; }
+  .matrix { font-size:.83rem; }
+  .matrix-wrap { max-height:390px; }
+  .matrix a { font-size:.82rem; }
+  .matrix :is(th,td) { padding:7px 5px; }
+  .matrix :is(th,td):last-child { padding-right:7px; }
+  .matrix thead th { font-size:.74rem; }
+  .matrix th:first-child,.matrix td:first-child { width:34px; }
+  .with-map .field-conditions { gap:8px; }
+  .with-map .field-conditions label { font-size:.79rem; }
+  .with-map .measure b { margin-right:6px; font-size:.79rem; }
+  .with-map .measure input { padding:10px 5px 10px 8px; font-size:16px; }
+  .spec-controls { padding:0 0 10px; gap:2px 10px; }
+  .spec-controls p { width:100%; }
+  .spec-controls label { font-size:.8rem; }
+  .spec-controls .rank { margin-left:auto; }
+  .scatter-frame { height:174px; }
+  .chart-shell { padding-left:39px; }
+  .axis-x,.axis-y { font-size:.64rem; }
+}
+@media (max-width:540px) {
+  .with-map .field-conditions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .with-map .field-conditions > label:first-child { grid-column:1/-1; }
+  .matrix { font-size:.8rem; }
+  .matrix :is(th,td) { padding-inline:3px; }
+  .matrix small { font-size:.66rem; }
+  .matrix thead th { font-size:.68rem; line-height:1.5; }
+  .matrix tbody th { width:30%; }
+  .plot-steps { width:100%; justify-content:space-between; }
+  .plot-steps button { width:54px; height:40px; }
+  .matrix-action { gap:0 12px; }
+  .matrix-action [data-spec-compare] { font-size:.8rem; padding-inline:9px; }
+  .matrix-action button { font-size:.81rem; }
+  .chart-body { padding:0 9px 11px; }
+  .scatter summary { font-size:.85rem; padding-inline:9px; }
+  .rank select { font-size:.88rem; }
+}
+@media (max-width:385px) {
+  .matrix th:first-child, .matrix td:first-child { width:30px; }
+  .matrix :is(th,td) { padding-inline:2px; }
+  .matrix :is(td,th):last-child { padding-right:4px; }
+  .matrix tbody th { width:29%; }
+  .matrix td[data-reading] { white-space:nowrap; }
+  .matrix .over small { max-width:6.2em; margin-left:auto; white-space:normal; line-height:1.3; }
+  .matrix thead th:nth-child(3) { min-width:58px; }
+  .matrix thead th:last-child { min-width:34px; }
+  .matrix th:nth-child(2) { padding-left:3px; }
+  .matrix td[data-reading] { font-size:.74rem; }
+  .matrix small { font-size:.63rem; }
+  .matrix a { font-size:.76rem; }
+  .axis-x span, .axis-y span { font-size:.61rem; letter-spacing:-.02em; }
+  .spec-controls .rank { flex:1 1 100%; }
+  .rank select { width:100%; font-size:16px; }
+  .chart-key { gap:2px 6px; }
+  .matrix thead th { font-size:.64rem; }
+}
+@media print {
+  .print-selection .matrix-panel { display:block; }
+  .print-selection .matrix-wrap { max-height:none; overflow:visible; border:0; border-radius:0; }
+  .print-selection .matrix { font-size:9pt; }
+  .print-selection .matrix tr { break-inside:avoid; }
+  .print-selection .matrix em { display:inline; margin-left:4px; }
+  .print-selection .matrix small { display:inline; margin-left:4px; font-size:8pt; }
+  .print-selection .matrix th:first-child,.print-selection .matrix td:first-child,
+  .print-selection .scatter,.print-selection .matrix-action,.print-selection .matrix-help,
+  .print-selection .spec-controls label { display:none!important; }
+  .print-selection .matrix thead th { font-size:9pt; position:static; }
+  .print-selection .matrix :is(th,td) { padding:2px 5px; }
+  .print-selection .spec-controls { padding:1mm 0; }
+  .print-selection .matrix a { font-size:9pt; }
+}

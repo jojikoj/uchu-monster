@@ -10,6 +10,7 @@
     unit: b.nextElementSibling.textContent, min: Number(b.dataset.min), max: Number(b.dataset.max)
   }));
   const cards = all(".bench-case", bench);
+  const matrix = bench.classList.contains("with-map") ? Uchu.specMap(bench) : null;
   const err = one(".bench-error", bench);
   const nf = new Intl.NumberFormat("ja-JP", {maximumFractionDigits: 6});
   const f = (n) => n !== 0 && Math.abs(n) < 0.000001 ? n.toExponential(3) : nf.format(n);
@@ -82,7 +83,8 @@
     one(".bench-results",bench).hidden = !!error;
     one("[data-field-paper]").textContent = error || criteria.map((c,i) => c.label+" "+f(a[i])+c.unit).join("　／　");
     if (error) return;
-    if (bench.dataset.bench === "ranges") cards.forEach(card => compare(card,a));
+    if (matrix) matrix.update(a);
+    else if (bench.dataset.bench === "ranges") cards.forEach(card => compare(card,a));
     else if (bench.dataset.bench === "mass") {
       show(cards[0],"amount",f((x-y)*2.57)+" g",f(x-y)+" cm³ × 2.57 g/cm³。除いた分は約"+f(y*2.57)+" g");
     } else if (bench.dataset.bench === "aspect") {
@@ -101,6 +103,7 @@
   }
   one("[data-field-reset]").addEventListener("click", () => {
     for (const box of boxes) box.value=box.dataset.start;
+    matrix?.reset();
     calc();
     boxes[0].focus({preventScroll:true});
     boxes[0].select();
@@ -143,6 +146,7 @@
       return;
     }
     if (trigger.dataset.useModel) select.value = trigger.dataset.useModel;
+    else if (matrix) select.value = "p-" + matrix.preferred();
     criteriaText = one("[data-field-paper]").textContent;
     if (bench.dataset.bench !== "ranges") {
       criteriaText += "\n参考計算　" + one("span",cards[0]).textContent + " " + one("b",cards[0]).textContent +

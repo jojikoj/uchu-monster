@@ -73,6 +73,26 @@ class SelectionTest(unittest.TestCase):
                 actual.append(all(fits))
             self.assertEqual(actual, expected[page["key"]])
 
+    def test_comparison_points(self):
+        fields = self.prepare()
+        for key, expected in [("wheel", ["arw-0-35", "mpc-micro"]),
+                              ("drive", ["asp-28d3", "asp-42d1", "asp-42d2"])]:
+            f = fields[key]
+            fits = [r["id"] for r in f["rules"] if all(
+                (lo is None or lo <= x["value"]) and (hi is None or x["value"] <= hi)
+                for (lo, hi), x in zip(r["limits"], f["inputs"]))]
+            self.assertEqual(fits, expected)
+            self.assertEqual(set(f["evidence"]), {r["id"] for r in f["rules"]})
+
+    def test_one_configuration_per_row(self):
+        # TYPE Sの質量は5N·m·s時の公表値。別仕様の10N·m·sを代入しない。
+        data = industry.read("product_selection")
+        r = next(x for x in data["fields"]["wheel"]["rules"] if x["id"] == "mpc-s")
+        r["limits"][0][1] = 10
+        with patch.object(selection.industry, "read", return_value=data):
+            with self.assertRaisesRegex(ValueError, "条件の数値"):
+                self.prepare()
+
     def test_mounting_thickness_source(self):
         catalog = deepcopy(self.catalog)
         adapter = next(p for p in catalog["rows"] if p["id"] == "ha81-01")

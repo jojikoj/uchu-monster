@@ -1538,6 +1538,37 @@
    ],
    "checked": "2026-12-30",
    "aliases": "H3 締結部品 ねじ"
+  },
+  {
+   "id": "npm",
+   "name": "マブチモーターNPMハイテク",
+   "name_en": "Mabuchi Motor NPM High-Tech Co., Ltd.",
+   "categories": [
+    "component"
+   ],
+   "what": "宇宙用モーターやエンコーダーを輸入販売。米国CDA InterCorpのモーターは、軸やギアなどの仕様を用途に合わせて相談できます。",
+   "products": [
+    "宇宙用ステッピングモーター",
+    "モータードライバー",
+    "回転角を測るエンコーダー"
+   ],
+   "url": "https://npm-ht.co.jp/",
+   "sources": [
+    {
+     "title": "宇宙用途の取扱製品とメーカー",
+     "url": "https://npm-ht.co.jp/products/application/aerospace"
+    },
+    {
+     "title": "CDA製品の型番と資料",
+     "url": "https://npm-ht.co.jp/products/147"
+    },
+    {
+     "title": "会社概要と取扱メーカー",
+     "url": "https://npm-ht.co.jp/company"
+    }
+   ],
+   "aliases": "CDA インターコープ シーディーエー モータ NPMハイテクノロジーズ 輸入販売",
+   "checked": "2026-12-30"
   }
  ]
 }

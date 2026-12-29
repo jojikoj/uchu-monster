@@ -569,7 +569,7 @@ class Site:
         if comps:
             self.render("products.html", "products/",
                         title=f"宇宙部品・加工事例の比較｜衛星の推進機、構体、電源など{catalog['total']}件｜{config.SITE_NAME}",
-                        description=(f"国内{catalog['makers']}社の宇宙関連製品と加工・採用事例を型番、用途、仕様で検索。"
+                        description=(f"国内のメーカーや取扱会社{catalog['makers']}社の宇宙関連製品と加工・採用事例を型番、用途、仕様で検索。"
                                      "推進機の推力と電力、電源の出力などを最大4件ずつ比較。出典と見積り前の確認事項も掲載。"),
                         h1="宇宙部品・加工事例", crumbs=[("ホーム", ""), ("宇宙部品・加工事例", "products/")],
                         jsonld=industry.collection("宇宙部品・加工事例", "products/",

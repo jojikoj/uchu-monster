@@ -896,6 +896,13 @@
    "note": "事業別のフォームから、航空・宇宙向けの問い合わせを選べます。",
    "url": "https://www.meira.co.jp/form_kouku/",
    "checked": "2026-12-30"
+  },
+  "npm": {
+   "kind": "product",
+   "label": "輸入製品の相談",
+   "url": "https://npm-ht.co.jp/company",
+   "note": "会社案内に製品の問い合わせ先があります。仕様や試作の相談は、メーカー名と用途を添えてください。",
+   "checked": "2026-12-30"
   }
  }
 }

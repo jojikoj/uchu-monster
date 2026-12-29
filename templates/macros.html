@@ -179,8 +179,15 @@
   <p class="company-what">{{ x.what }}</p>
   {% if x.products %}<ul class="company-products">{% for p in x.products %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
   {% if x.catalog %}
-  <div class="related-products"><b>仕様・事例を開く</b>
+  <div class="related-products">{% if x.catalog|length > 5 %}
+    <b>仕様・事例 {{ x.catalog|length }}件</b>
+    {% for p in x.catalog|unique(attribute="group") %}
+    <a class="company-field" href="{{ base }}/products/{{ p.group }}/">{{ p.label }}の選定表 →</a>
+    {% endfor %}
+    <details class="all-models"><summary>全{{ x.catalog|length }}件の型式・事例を見る</summary>
+    {% else %}<b>仕様・事例を開く</b>{% endif %}
     {% for p in x.catalog %}<a href="{{ base }}/products/#p-{{ p.id }}">{{ p.name }} →</a>{% endfor %}
+    {% if x.catalog|length > 5 %}</details>{% endif %}
   </div>
   {% endif %}
   {% if x.contracts %}<div class="related-products"><b>JAXAとの契約例</b>

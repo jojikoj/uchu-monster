@@ -18,7 +18,9 @@
       .replace(/[‐‑‒–—－]/g, "-")
       .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
       .replace(/(\d)\.0+(?!\d)/g, "$1")
-      .replace(/[\s・/|｜\-()（）]/g, "")
+      // 空白を挟んで並ぶ数値は別の仕様。NEMA17 と 0.237Nm が連結しないようにする。
+      .replace(/(\d)\s+(?=\d)/g, "$1、")
+      .replace(/[\s・·⋅/|｜\-()（）]/g, "")
       .replace(/(^|[^0-9])\.|\.(?![0-9])/g, "$1")
       .replace(/ネジ/g, "螺子").replace(/バネ/g, "発条").replace(/発條/g, "発条")
       .replace(/打チ?上ゲ|打上/g, "打上").replace(/見積リ|見積モリ/g, "見積")
@@ -28,8 +30,8 @@
   function terms(query) {
     return query.trim().normalize("NFKC")
       .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
-      .replace(/\b(PBR|SAPJ|ASXB|MBF|HA|TA|MTX|NZ|CWS)\s+(?=\d)/gi,"$1")
-      .replace(/(\d)\s+(?=(?:mm|cm|mAh|V|Ω|g|kg|W|MHz|GHz|mN)\b)/gi,"$1")
+      .replace(/\b(PBR|SAPJ|ASXB|MBF|HA|TA|MTX|NZ|CWS|ARW)\s+(?=\d)/gi,"$1")
+      .replace(/(\d)\s+(?=(?:mm|cm|mAh|V|Ω|g|kg|W|MHz|GHz|mN|mNm|Nmm|Nms|Nm)\b)/gi,"$1")
       .split(/[\s、，,]+/).map(norm)
       .map(t => t === "宇宙部品" ? "部品" : t === "衛星部品" ? "衛星 部品" : t)
       .flatMap(t => t.split(" ")).filter(Boolean);

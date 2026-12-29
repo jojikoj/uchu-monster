@@ -90,17 +90,19 @@ def catalog(companies: list[dict]) -> dict:
         entry.update(brand=maker["name"], brand_en=maker.get("name_en", ""), label=group, area=maker["office"],
                      prefectures=maker["prefectures"], checked=entry.get("checked", source["checked"]))
         entry["summary"] = "、".join(k + " " + v for k, v in specs.items())
-        entry["keywords"] = " ".join(filter(None, [maker["name"], maker.get("name_en"), group, entry["kind"],
+        entry["keywords"] = " ".join(filter(None, [maker["name"], maker.get("name_en"), entry.get("aliases"), group, entry["kind"],
                                      entry["use"], entry["summary"], entry["note"] if "note" in entry else "",
                                      maker["office"]["area"] if maker["office"] else "", "宇宙 部品"]))
         by_id[key] = entry
         rows.append(entry)
-        maker["catalog"].append({"name": entry["name"], "id": key})
+        maker["catalog"].append({"name": entry["name"], "id": key, "group": entry["group"], "label": group})
+        entry.setdefault("aliases", "")
         maker["keywords"] += " " + entry["name"]
     for label, *ids in source["examples"]:
         if not 2 <= len(ids) <= 4 or len(set(ids)) != len(ids):
             raise ValueError("比較例を確認してください " + label)
-        examples.append(dict(label=label, ids=ids, names=[by_id[j]["name"] for j in ids]))
+        examples.append(dict(label=label, ids=ids, names=[by_id[j]["name"] for j in ids],
+                             groups=list(dict.fromkeys(by_id[j]["group"] for j in ids))))
     return dict(rows=rows, examples=examples, groups=source["groups"], total=len(rows), checked=source["checked"],
                 makers=sum(bool(c["catalog"]) for c in companies),
                 prefs=[p for p in PREFS if any(p in r["prefectures"] for r in rows)])

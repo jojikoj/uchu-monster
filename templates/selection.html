@@ -9,7 +9,7 @@
     <div class="field-meta">
       <a href="#models">{{ field.firms }}社の製品・事例{{ field.count }}件 ↓</a>
       <a href="#bench">条件を照合 ↓</a>
-      <time datetime="{{ field.checked }}">{{ field.checked|replace('-', '/') }} 資料確認</time>
+      <time datetime="{{ field.last_checked }}">{{ field.checked|replace('-', '/') }}{% if field.last_checked != field.checked %}〜{{ field.last_checked|replace('-', '/') }}{% endif %} 資料確認</time>
     </div>
   </div>
   <figure class="field-photo">
@@ -24,7 +24,7 @@
       <h2 id="bench-title">{{ field.focus }}</h2>
       <button type="button" class="reset-link js-only" data-field-reset>入力例に戻す</button>
     </div>
-    <div class="bench-live js-only" data-bench="{{ field.calc }}" data-code="{{ field.key }}">
+    <div class="bench-live js-only{% if field.columns %} with-map{% endif %}" data-bench="{{ field.calc }}" data-code="{{ field.key }}">
       <div class="field-conditions">
         {% for x in field.inputs %}
         <label><span>{{ x.label }}</span>
@@ -35,6 +35,9 @@
         {% endfor %}
         <p class="bench-error" role="alert" hidden></p>
       </div>
+      {% if field.columns %}
+      {% include "spec_table.html" %}
+      {% else %}
       <div class="bench-results" role="status" aria-atomic="true">
         {% for r in field.rules %}
         <div data-bounds='{{ r.limits|tojson }}' class="bench-case">
@@ -45,12 +48,17 @@
         <div class="bench-case arithmetic"><div><span>{{ '加工後の概算質量' if field.calc == 'mass' else '深さ ÷ 穴径' }}</span><b></b></div><p></p></div>
         {% endfor %}
       </div>
+      {% endif %}
     </div>
     <p class="bench-example"><strong>計算例</strong>　{{ field.example }}</p>
     <p class="bench-note">{{ field.basis }}</p>
     <div class="bench-links">
       <b>数値の出典</b>
+      {% if field.sources %}
+      {% for label, href in field.sources %}<a href="{{ href }}">{{ label }} ↗</a>{% endfor %}
+      {% else %}
       {% for x in field.evidence_items|unique(attribute='url') %}<a href="{{ x.url }}">{{ 'JAXA 適用データ・シート（表3）' if field.key == 'radio' else x.brand }}{% if field.evidence_items|map(attribute='url')|unique|list|length > 1 %}「{{ x.name }}」{% endif %} ↗</a>{% endfor %}
+      {% endif %}
       {% if field.key == "radio" %}<a href="{{ field.evidence_items[0].reference }}">JAXA 個別仕様書（寸法・定格） ↗</a>{% endif %}
     </div>
     <div class="bench-footer js-only">
@@ -62,7 +70,7 @@
     <div class="paper-field">
       <p data-field-paper></p>
       <p>照合した条件は公開仕様の一部です。搭載の可否や見積金額は各社にご確認ください。</p>
-      <p>UCHU　{{ title }}<br>{{ canonical }}　／　{{ field.checked }} 資料確認</p>
+      <p>UCHU　{{ title }}<br>{{ canonical }}　／　{{ field.checked }}{% if field.last_checked != field.checked %}〜{{ field.last_checked }}{% endif %} 資料確認</p>
     </div>
   </section>
 
@@ -95,6 +103,15 @@
       </div>
     </div>
   </dialog>
+  {% if field.cross %}{% set c = field.cross %}
+  <section class="field-group cross-model">
+    <h2>{{ c.title }}</h2><p>{{ c.body }}</p>
+    <div class="directory-jumps">
+      <a class="sub-link" href="{{ base }}/products/{{ c.product.group }}/#model-{{ c.product.id }}">{{ c.product.name }}の仕様 →</a>
+      <a class="sub-link" href="{{ base }}/products/#compare=p-{{ c.compare|join('+p-') }}">3機種の仕様を比較 →</a>
+    </div>
+  </section>
+  {% endif %}
   <nav class="section-picker" aria-label="製品の区分" id="models">
     {% for c in field.chapters %}<a href="#part-{{ loop.index }}">{{ c.title }} <small>{{ c.ids|length }}件</small> ↓</a>{% endfor %}
     {% if field.cases %}<a href="#related-awards">JAXAの契約例 ↓</a>{% endif %}
@@ -129,6 +146,7 @@
             {% if p.reference %}<a href="{{ p.reference }}">{{ p.reference_label or "関連資料" }} ↗</a>{% endif %}
             {% if p.contact %}<a href="{{ p.contact }}">企業窓口 ↗</a>{% endif %}
           </div>
+          {% if field.columns %}<a href="#bench" class="back-to-plot js-only">↑ 入力した条件に戻る</a>{% endif %}
           {% if p.id in field.evidence %}
           <button type="button" class="js-only request-here" data-use-model="p-{{ p.id }}">{{ "入力条件" if field.calc == "ranges" else "試算結果" }}でこの{{ '製品' if p.kind == '製品' else '事例' }}の相談文を作る</button>
           {% else %}

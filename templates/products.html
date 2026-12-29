@@ -5,9 +5,11 @@
   <div>
     <span class="kicker">PRODUCTS</span>
     <h1>{{ h1 }} <span class="head-count">{{ catalog.total }}件</span></h1>
-    <p class="page-sub">国内{{ catalog.makers }}社の型番・技術を検索。最大4件を比較し、製品ごとに問い合わせ文を作れます。</p>
+    <p class="page-sub">国内のメーカー・取扱会社など{{ catalog.makers }}社の型番・技術を検索。最大4件を比較し、製品ごとに問い合わせ文を作れます。</p>
     <div class="directory-jumps">
       <a href="#by-field">分野別の選定表を見る ↓</a>
+      <a href="{{ base }}/products/wheel/">ホイールを角運動量で選ぶ →</a>
+      <a href="{{ base }}/products/drive/">モーターをトルクで選ぶ →</a>
       <a href="{{ base }}/kigyo/">企業から探す →</a>
       <a href="{{ base }}/guide/satellite-parts-comparison/">仕様表の読み方 →</a>
       <a href="{{ base }}/guide/jaxa-certified-parts/">JAXAの認定を調べる →</a>
@@ -44,16 +46,18 @@
   <div class="field-context js-only" hidden>
     {% for f in catalog.selection.values() %}{{ m.field_link(f, True) }}{% endfor %}
   </div>
-  <nav class="pair-links js-only" aria-label="比較表の例">
+  <div class="product-presets js-only">
+  <nav class="pair-links" aria-label="比較表の例">
     <strong>すぐに比較</strong>
-    {% for e in catalog.examples %}<button type="button" aria-label="{{ e.names|join('と') }}を比較" data-example="p-{{ e.ids|join(' p-') }}">{{ e.label }} <span aria-hidden="true">↗</span></button>{% endfor %}
+    {% for e in catalog.examples %}<button type="button" data-groups="{{ e.groups|join(' ') }}" aria-label="{{ e.names|join('と') }}を比較" data-example="p-{{ e.ids|join(' p-') }}">{{ e.label }} <span aria-hidden="true">↗</span></button>{% endfor %}
   </nav>
-  <div class="mobile-pair js-only">
-    <label for="pair-select">比較例</label>
+  <div class="mobile-pair">
+    <label for="pair-select">比較例<span data-pair-total></span></label>
     <select id="pair-select" data-pair>
-      {% for e in catalog.examples %}<option value="p-{{ e.ids|join(' p-') }}">{{ e.label }}</option>{% endfor %}
+      {% for e in catalog.examples %}<option data-groups="{{ e.groups|join(' ') }}" value="p-{{ e.ids|join(' p-') }}">{{ e.label }}</option>{% endfor %}
     </select>
     <button class="soft-btn" type="button" data-open-pair>表を開く</button>
+  </div>
   </div>
   <section class="comparison-index">
     <h2 class="grp">比較する製品を選ぶ</h2>
@@ -79,7 +83,7 @@
   </div>
   <div class="company-grid">
     {% for p in catalog.rows %}
-    <article class="company-card product-card" id="p-{{ p.id }}" tabindex="-1" data-cat="{{ p.group }}" data-area="{{ p.prefectures|join(' ') }}" data-route="{{ p.kind }}" data-checked="{{ p.checked }}" data-en="{{ p.brand_en }}">
+    <article class="company-card product-card" id="p-{{ p.id }}" tabindex="-1" data-cat="{{ p.group }}" data-area="{{ p.prefectures|join(' ') }}" data-route="{{ p.kind }}" data-checked="{{ p.checked }}" data-en="{{ p.brand_en }}" data-alias="{{ p.aliases }}">
       <div class="card-meta"><span class="pill{% if p.kind != '製品' %} ghost{% endif %}">{{ p.kind }}</span><a class="product-group" href="{{ base }}/products/{{ p.group }}/#model-{{ p.id }}">{{ p.label }}の選定表 →</a></div>
       <div class="company-head">
         <h3 class="company-name"><a href="#p-{{ p.id }}">{{ p.name }}</a></h3>
@@ -114,7 +118,7 @@
   <section class="sec directory-notes" id="product-help">
     <h2 class="grp">掲載区分の見方</h2>
     <p><strong>製品</strong>は型番やシリーズごとに公表された仕様、<strong>開発・採用例</strong>は特定の計画や機器での事例、<strong>加工技術</strong>は企業が紹介する加工方法や加工例です。事例に書かれた数値は、そのときの条件に限ります。</p>
-    <p>価格、在庫、販売の継続、個別の用途への適合は各社にご相談ください。所在地は企業の本社や拠点です。窓口は製品専用とは限りません。企業一覧に掲載したJAXAとの契約例には、型番まで公表されていないものがあります。比較結果はリンク、CSV、印刷で保存できます。</p>
+    <p>掲載企業には海外製品の国内取扱会社も含みます。価格、在庫、販売の継続、個別の用途への適合は各社にご相談ください。所在地は企業の本社や拠点です。窓口は製品専用とは限りません。企業一覧に掲載したJAXAとの契約例には、型番まで公表されていないものがあります。比較結果はリンク、CSV、印刷で保存できます。</p>
     <div class="directory-jumps"><a href="{{ base }}/guide/space-startup-approach/#worksheet">商談シートを作る →</a><a href="{{ base }}/about/">編集方針と訂正の連絡先 →</a></div>
   </section>
 </div>
