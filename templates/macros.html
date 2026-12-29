@@ -235,14 +235,15 @@
 </a>
 {%- endmacro %}
 {% macro visit_due(p) -%}
-{% if p.visit_due %}{% set d = p.visit_due %}
-<div class="visit-due" data-visit-until="{{ d.end }}">
+{% for d in p.visit_entries if not d.operator or path.startswith('kengaku/') %}
+<div class="visit-due" data-visit-until="{{ d.expires }}"{% if d.operator %} data-operator{% endif %}>
   <a href="{{ d.url }}">{{ d.label }} ↗</a>
   <strong><time datetime="{{ d.end }}">{{ d.when }}</time> 締切</strong>
   <span data-visit-passed{% if not d.passed %} hidden{% endif %}>申込期限を過ぎました</span>
-  {% if not d.passed %}<a class="save-date" href="{{ base }}/{{ d.file }}" data-visit-file download>申込期限を保存（.ics）</a>{% endif %}
+  {% if not d.passed and not p.changed %}<a class="save-date" href="{{ base }}/{{ d.file }}" data-visit-file aria-label="{{ p.name }} {{ d.label }}の期限を保存（.ics）" download>申込期限を保存（.ics）</a>{% endif %}
+  {% if d.note %}<span>{{ d.note }}</span>{% endif %}
 </div>
-{% endif %}
+{% endfor %}
 {%- endmacro %}
 
 {% macro visit_summary(p, show_title=True) -%}
@@ -255,14 +256,16 @@
   </div>
   {% if p.changed %}<p class="small">{{ p.changed_note }}</p>{% endif %}
   <strong class="visit-date"><time datetime="{{ p.window_start }}">{{ p.when_date }}</time> <span>{{ p.when_time }}</span></strong>
+  <p class="visit-backup">予備期間　{{ p.reserve }}</p>
   {% endif %}
   <p>{{ v.summary }}</p>
   {% if v.note and not show_title %}<p>{{ v.note }}</p>{% endif %}
   {{ visit_due(p) }}
   <div class="directory-jumps">
     {% if not p.visit_due or v.url != p.visit_due.url %}<a href="{{ v.url }}">{{ v.label }} ↗</a>{% endif %}
-    {% if not show_title %}<a href="{{ base }}/kengaku/{{ p.site }}/#spots">駐車場と見学場所 →</a>
-    {% else %}<a href="{{ base }}/launches/{{ p.slug }}/">予備期間と中継 →</a>{% endif %}
+    {% if not show_title %}<a href="{{ base }}/kengaku/{{ p.site }}/#spots">駐車場と見学場所 →</a><a href="{{ base }}/kengaku/{{ p.site }}/#budget">料金・旅費を試算 →</a>
+    {% else %}<a href="{{ base }}/launches/{{ p.slug }}/">公式発表と中継 →</a>
+    {% if p.flight_file %}<a href="{{ base }}/{{ p.flight_file }}" download aria-label="{{ p.name }}の打ち上げ予定を保存（.ics）">打ち上げ予定を保存（.ics）</a>{% endif %}{% endif %}
   </div>
 </div>
 {%- endmacro %}

@@ -4,7 +4,7 @@
 <header class="page-head">
   <span class="kicker">LAUNCH　/　{{ p.slug|upper }}</span>
   <h1>{{ h1 }}</h1>
-  <div class="directory-jumps">{% if site and not p.past %}<a href="#visiting">見学の条件 ↓</a>{% endif %}<a href="#stream">中継・延期情報 ↓</a><a href="{{ base }}/launches/japan/">日本の打ち上げ一覧 →</a></div>
+  <div class="directory-jumps">{% if p.flight_file %}<a href="{{ base }}/{{ p.flight_file }}" download>この号機の予定を保存（.ics）</a>{% endif %}{% if site and not p.past %}<a href="#visiting">見学の条件 ↓</a>{% endif %}<a href="#stream">中継・延期情報 ↓</a><a href="{{ base }}/launches/japan/">日本の打ち上げ一覧 →</a></div>
 </header>
 
 <div class="section">

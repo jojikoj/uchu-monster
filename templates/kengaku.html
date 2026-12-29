@@ -4,8 +4,10 @@
 {{ m.page_head(h1, '種子島・串本と那智勝浦・内之浦の見学方法を、打ち上げごとに確認できます。日時は日本時間です。') }}
 
 <div class="section">
+{% if board %}<div class="directory-jumps board-jumps"><a href="#travel-dates">旅行日と打ち上げ日を照合 ↓</a><a href="#visit-places">料金・見学条件を比べる ↓</a></div>{% endif %}
 {{ m.japan_timeline(jnext) }}
-<div class="viewing-grid" style="margin-top:25px">
+{% include "trip_calendar.html" %}
+<div id="visit-places" class="viewing-grid" style="margin-top:25px">
 {% for key in ['tanegashima', 'kii', 'uchinoura'] %}
 {% set s = sites[key] %}
 {% call m.site_card(key, s, photos[key], (base ~ '/kengaku/' ~ key ~ '/'), s.h1 ~ 'を見る', 'h2') %}

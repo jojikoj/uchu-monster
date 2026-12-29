@@ -187,7 +187,7 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
                       *(x["name"] for x in p["payload"])]))
     for s in sites.values():
         add("見学", s["h1"], "kengaku/" + s["slug"] + "/", s["town"], " ".join(
-            [s["rockets"], s["lead"], "駐車場 見学 ツアー 予約", *(x["name"] for x in s["spots"]),
+            [s["rockets"], s["lead"], s.get("keywords", ""), "駐車場 見学 ツアー 予約 日程", *(x["name"] for x in s["spots"]),
              *(x.get("old") or "" for x in s["spots"]), *(p["when"] + p["name"] for p in jnext if p["site"] == s["slug"])]))
     for x in launches:
         if x.get("page") or not x.get("id"):

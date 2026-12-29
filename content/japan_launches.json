@@ -1,10 +1,10 @@
 {
  "_note": "日本のロケット打ち上げの公式情報。日付・時刻・場所・搭載物は、打ち上げ実施者・政府機関・射場の自治体の公式ページで確かめたものだけを書く。確かめられないことは書かない（null）。LL2（Launch Library 2）の値とは別に持ち、表示はこちらを優先する。ll2_id が見つからないときは、ll2_match を LL2 の name に照らし、延期の記録を結びつけるのに使う。",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "pages": [
   {
    "slug": "h3-f11",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "name": "H3ロケット11号機",
    "name_short": "H3 11号機",
    "rocket": "H3ロケット",
@@ -89,11 +89,12 @@
     "note": "当選は11号機の打ち上げに限り有効です。延期でも再抽選はありません。1月11日は施設案内バスツアーが運休し、宇宙科学技術館は打ち上げの2時間後から開館予定です。"
    },
    "ll2_id": "21561fba-dc41-41b3-9d18-e13339fc3396",
-   "reserve_until": "2027-02-28T23:59:59+09:00"
+   "reserve_until": "2027-02-28T23:59:59+09:00",
+   "reserve_from": "2027-01-12"
   },
   {
    "slug": "kairos-f4",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "name": "カイロスロケット4号機",
    "name_short": "カイロス4号機",
    "rocket": "カイロスロケット",
@@ -155,11 +156,12 @@
     "note": "1月15日までの延期発表と1月16日以降の発表では、応援会の開催と払い戻しの扱いが変わります。"
    },
    "ll2_id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
-   "reserve_until": "2027-03-31T23:59:59+09:00"
+   "reserve_until": "2027-03-31T23:59:59+09:00",
+   "reserve_from": "2027-01-23"
   },
   {
    "slug": "epsilon-f7",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "name": "イプシロンロケット7号機",
    "name_short": "イプシロン7号機",
    "rocket": "イプシロンロケット",
@@ -214,23 +216,33 @@
    ],
    "approximate": true,
    "viewing": {
-    "summary": "発射台の見える宮原ロケット見学場は有料の事前申込制。指定駐車場からバスに乗ります。",
-    "short": "事前申込制。肝付町民向けには別枠あり",
-    "label": "一般枠の申込先を確認",
+    "summary": "宮原ロケット見学場の一般枠は先着順。指定駐車場からのバスは1人7,500円、鹿児島中央駅発着は15,000円です。定員に達した時点で受け付けを終えます。",
+    "short": "一般枠は1/15までに支払い。町民枠は別申込",
+    "label": "肝付町の見学方法を確認",
     "url": "https://kimotsuki-town.jp/soshiki/spase/5/1/6881.html",
-    "note": "町民枠は2026年12月1日時点で肝付町に住所がある人が対象で、約100人まで無料です。",
+    "note": "町民枠は2026年12月1日時点で肝付町に住所がある人が対象で、約100人が無料です。一般枠とは申込先が異なります。",
     "deadline": {
-     "label": "肝付町民枠の応募必着",
+     "label": "肝付町民枠の応募（必着）",
      "end": "2027-01-08T17:00:00+09:00",
      "url": "https://kimotsuki-town.jp/soshiki/spase/5/1/6882.html"
-    }
+    },
+    "other_deadlines": [
+     {
+      "key": "bus",
+      "label": "一般枠の予約・支払い",
+      "end": "2027-01-15",
+      "url": "https://va.apollon.nta.co.jp/epsilon_f7_visitor/tour",
+      "note": "時刻の記載なし。先着順で、定員に達し次第終了します。"
+     }
+    ]
    },
    "ll2_id": "cb0c27fd-496c-4f74-aa04-9c0e5af33e3c",
-   "reserve_until": "2027-03-31T23:59:59+09:00"
+   "reserve_until": "2027-03-31T23:59:59+09:00",
+   "reserve_from": "2027-02-02"
   },
   {
    "slug": "h3-f12",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "name": "H3ロケット12号機",
    "name_short": "H3 12号機",
    "rocket": "H3ロケット",
@@ -299,10 +311,21 @@
      "label": "コスモテック展望公園の抽選申込",
      "end": "2027-01-15T23:59:00+09:00",
      "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f12/Viewing-Area.html"
-    }
+    },
+    "other_deadlines": [
+     {
+      "key": "bus",
+      "label": "ツアーバス用の駐車申請",
+      "end": "2027-01-15T23:59:00+09:00",
+      "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f12/Tour-Bus.html",
+      "note": "ツアーバス事業者向けの先着枠です。",
+      "operator": true
+     }
+    ]
    },
    "ll2_id": "2cbdca30-7ede-47c3-bc09-61edc815dfb8",
-   "reserve_until": "2027-03-31T23:59:59+09:00"
+   "reserve_until": "2027-03-31T23:59:59+09:00",
+   "reserve_from": "2027-02-28"
   }
  ],
  "undated": [

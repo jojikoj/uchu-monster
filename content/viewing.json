@@ -1,16 +1,16 @@
 {
  "_note": "射場ごとの見学案内。自治体・打ち上げ事業者・その委託先の公式ページで確かめたことだけを書く。号機ごとに変わる決まりは号機名を添える。確認日を必ず出す。",
- "checked": "2026-11-29",
+ "checked": "2026-12-30",
  "sites": {
   "tanegashima": {
    "slug": "tanegashima",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "name": "種子島宇宙センター",
    "town": "鹿児島県熊毛郡南種子町",
    "rockets": "H3ロケット",
    "title": "種子島のロケット打ち上げ見学｜H3の予定とコスモテック展望公園の抽選・駐車場",
    "h1": "種子島のロケット打ち上げ見学",
-   "lead": "南種子町の見学場は4か所。コスモテック展望公園は号機ごとの事前抽選です。ほかの3か所は予約なしで見学できます。",
+   "lead": "南種子町の見学場4か所のうち、コスモテック展望公園は号機ごとに抽選です。ほかの3か所は予約不要です。",
    "renames": [
     [
      "長谷公園",
@@ -119,6 +119,42 @@
     {
      "title": "南種子町「H3ロケット12号機の交通規制」",
      "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f12/Traffic-Regulations.html"
+    },
+    {
+     "title": "種子屋久高速船の運賃・時刻表",
+     "url": "https://www.tykousoku.jp/fare_time/index.html"
+    },
+    {
+     "title": "コスモライン「プリンセスわかさ」2027年1〜3月の運休日",
+     "url": "https://cosmoline.jp/1512"
+    },
+    {
+     "title": "鹿児島空港の種子島行き月間時刻表（翌月分）",
+     "url": "https://www.koj-ab.co.jp/flight/monthly/tne_d_n.html"
+    },
+    {
+     "title": "さんまりん観光 中央本線の時刻表（2027年3月末まで、PDF）",
+     "url": "https://global-think.co.jp/pdf/timetable_rosen_20260401.pdf"
+    },
+    {
+     "title": "種子島観光協会「路線バス」",
+     "url": "https://tanekan.jp/scheduled-bus/"
+    },
+    {
+     "title": "南種子町「のるーと南種子」町内・空港エリアの予約方法",
+     "url": "http://www.town.minamitane.kagoshima.jp/life/noroute.html"
+    },
+    {
+     "title": "南種子町 のるーと南種子 空港線（1月5日〜31日、PDF）",
+     "url": "http://www.town.minamitane.kagoshima.jp/assets/files/pdf/kikaku/kuukou20270105.pdf"
+    },
+    {
+     "title": "南種子町 のるーと南種子 空港線（2月、PDF）",
+     "url": "http://www.town.minamitane.kagoshima.jp/assets/files/pdf/kikaku/kuukou20270201.pdf"
+    },
+    {
+     "title": "内閣府「国民の祝日について」",
+     "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
     }
    ],
    "access": {
@@ -132,11 +168,40 @@
      "title": "南種子町「ロケット打ち上げ見学場」（見学場マップ）",
      "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocketkengaku.html"
     }
+   },
+   "keywords": "日帰り 前泊 フェリー プリンセスわかさ トッピー 高速船 路線バス 乗合 空港 西之表港 のるーと 出発 当選 当選番号 朝 交通規制 料金",
+   "budget": {
+    "title": "種子島までの高速船はいくら？",
+    "children": "小学生",
+    "component": "鹿児島港と西之表港の高速船代",
+    "help": "大人は中学生以上。小学生は半額です。未就学児は大人1人につき1人まで、席を使わなければ無料。席を使う未就学児は小学生に含めてください。",
+    "note": "片道は片道分だけ、往復割引は7日間有効です。交通費欄には高速船代以外の移動費を入れます。空席や割引の適用は船会社で確認してください。",
+    "ref": {
+     "title": "種子屋久高速船の運賃・時刻表",
+     "url": "https://www.tykousoku.jp/fare_time/index.html"
+    },
+    "lines": [
+     {
+      "label": "往復割引（7日間有効）",
+      "adult": 22200,
+      "child": 11100
+     },
+     {
+      "label": "片道",
+      "adult": 12000,
+      "child": 6000
+     },
+     {
+      "label": "片道券を往復分購入",
+      "adult": 24000,
+      "child": 12000
+     }
+    ]
    }
   },
   "kii": {
    "slug": "kii",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "name": "スペースポート紀伊",
    "town": "和歌山県東牟婁郡串本町",
    "rockets": "カイロスロケット",
@@ -192,22 +257,59 @@
      "title": "那智勝浦町「カイロスロケット4号機 警戒区域図」（PDF）",
      "url": "https://www.town.nachikatsuura.wakayama.jp/div/kikaku/pdf/kikaku/rocket/keikaikuiki_4gouki.pdf"
     }
-   ]
+   ],
+   "keywords": "入場料 料金 支払い 払い戻し 特別見学席 延期 チケット パークアンドライド 串本 那智勝浦 白浜駅",
+   "description": "串本・那智勝浦の公式見学会は事前予約制です。家族の入場料と延期後に再購入する場合の金額を計算し、駅からの行き方や駐車場の条件を確認できます。",
+   "budget": {
+    "title": "入場券は家族でいくら？",
+    "children": "3歳〜小学生",
+    "component": "応援会の入場券代",
+    "help": "大人は中学生以上です。3歳未満は無料のため人数に含めません。特別見学席は那智勝浦のみです。",
+    "note": "交通費や駐車料金、購入手数料は含めていません。延期後の応援会に参加する場合は入場券を買い直します。",
+    "ref": {
+     "title": "公式応援サイトのチケット案内",
+     "url": "https://wakayama-rocket.com/"
+    },
+    "lines": [
+     {
+      "label": "一般入場券",
+      "adult": 3000,
+      "child": 1500
+     },
+     {
+      "label": "特別見学席",
+      "adult": 11000,
+      "child": 9500
+     },
+     {
+      "label": "延期後の入場券（1/22の券を購入済み）",
+      "short": "延期後（元の券を購入済み）",
+      "adult": 1500,
+      "child": 750
+     },
+     {
+      "label": "延期後の入場券（1/22の券を未購入）",
+      "short": "延期後（元の券を未購入）",
+      "adult": 2000,
+      "child": 1000
+     }
+    ]
+   }
   },
   "uchinoura": {
    "slug": "uchinoura",
    "name": "内之浦宇宙空間観測所",
    "town": "鹿児島県肝属郡肝付町",
    "rockets": "イプシロンSロケット",
-   "title": "イプシロン7号機の見学｜内之浦の申込方法・駐車場・町民枠",
+   "title": "イプシロン7号機の見学｜内之浦の料金・申込期限とバスの集合時刻",
    "h1": "内之浦でイプシロン7号機を見学するには",
-   "lead": "発射台が見える宮原ロケット見学場は事前申込制です。一般枠は有料で、指定駐車場からシャトルバスで入ります。会場に自家用車で直接乗り入れることはできません。",
+   "lead": "射点が見える宮原ロケット見学場は事前申込制です。一般枠は指定駐車場発と鹿児島中央駅発のバスを選べます。会場への自家用車の乗り入れはできません。",
    "spots": [
     {
      "name": "IHIスペースポート内之浦",
      "old": "宮原ロケット見学場",
      "entry": "一般枠は日本旅行の専用サイトで事前に申し込みます。",
-     "parking": "指定駐車場からバス",
+     "parking": "指定駐車場または鹿児島中央駅からバス",
      "note": "射点が見える会場です。ふるさと納税で申し込める枠もあります。"
     },
     {
@@ -247,9 +349,25 @@
     {
      "title": "JAXA イプシロンロケット7号機の特設サイト",
      "url": "https://fanfun.jaxa.jp/countdown/epsilon7/index.html"
+    },
+    {
+     "title": "日本旅行「イプシロンロケット7号機」受付と取消条件",
+     "url": "https://va.apollon.nta.co.jp/epsilon_f7_visitor/joho?MODE=top"
+    },
+    {
+     "title": "日本旅行の来場予約・料金",
+     "url": "https://va.apollon.nta.co.jp/epsilon_f7_visitor/tour"
+    },
+    {
+     "title": "日本旅行 臨時駐車場とバスの日程表（PDF）",
+     "url": "https://va.apollon.nta.co.jp/epsilon_f7_visitor/files/itinerary_no1_1221.pdf"
+    },
+    {
+     "title": "日本旅行 鹿児島中央駅発着の日程表（PDF）",
+     "url": "https://va.apollon.nta.co.jp/epsilon_f7_visitor/files/itinerary_no2_1221.pdf"
     }
    ],
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "booking": {
     "title": "肝付町の見学・駐車場案内と日本旅行の申込サイトへのリンク",
     "url": "https://kimotsuki-town.jp/soshiki/spase/5/1/6881.html"
@@ -258,7 +376,32 @@
     "title": "肝付町民限定の申し込みと条件",
     "url": "https://kimotsuki-town.jp/soshiki/spase/5/1/6882.html"
    },
-   "resident_until": "2027-01-08T17:00:00+09:00"
+   "resident_until": "2027-01-08T17:00:00+09:00",
+   "description": "内之浦の一般向けには駐車場発と鹿児島中央駅発のバスがあります。料金や集合・帰着時刻、町民限定の無料枠との違い、延期時の払い戻しを確認できます。",
+   "keywords": "バス 見学料 料金 締切 有料 鹿児島中央駅 パークアンドライド 肝付町文化センター 一般 町民 支払い 集合時間 日本旅行 駐車場",
+   "budget": {
+    "title": "宮原ロケット見学場までのバス代は？",
+    "children": "小学生",
+    "component": "一般向けの通常プラン代",
+    "help": "中学生以上と小学生は同額です。膝上で席を使わない未就学児は無料のため人数に含めません。",
+    "note": "2月1日出発の通常プランです。交通費欄には集合場所までの移動費などを入力します。昼食は各自で用意します。",
+    "ref": {
+     "title": "日本旅行の来場予約・料金",
+     "url": "https://va.apollon.nta.co.jp/epsilon_f7_visitor/tour"
+    },
+    "lines": [
+     {
+      "label": "臨時駐車場＋バス",
+      "adult": 7500,
+      "child": 7500
+     },
+     {
+      "label": "鹿児島中央駅発着バス",
+      "adult": 15000,
+      "child": 15000
+     }
+    ]
+   }
   }
  }
 }
