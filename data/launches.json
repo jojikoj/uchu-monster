@@ -1,65 +1,7 @@
 {
  "count": 200,
- "generated_at": "2026-12-29T18:35:06+00:00",
+ "generated_at": "2026-12-29T23:41:34+00:00",
  "items": [
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
-   "image_credit": "SpaceX",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/ussf494"
-    }
-   ],
-   "last_updated": "2026-12-29T16:54:25Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "USSF-494",
-   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
-   "mission_type": "Government/Top Secret",
-   "name": "Falcon 9 Block 5 | USSF-494",
-   "net": "2026-12-30T01:28:11Z",
-   "net_precision": "Second",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "Go",
-   "status_name": "Go for Launch",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX USSF-494",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=uIQvVStUl_k"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=kHD2ATjdk3g"
-    },
-    {
-     "source": "x.com",
-     "title": "USSF-494 Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld"
-    }
-   ],
-   "window_end": "2026-12-30T05:20:00Z",
-   "window_start": "2026-12-30T01:20:00Z"
-  },
   {
    "country": "USA",
    "fail_reason": "",
@@ -145,6 +87,58 @@
    "window_start": "2027-01-10T23:00:00Z"
   },
   {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "cde8d0ac-6b26-4da7-8c96-58666b0ab26d",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241024165956.jpg",
+   "image_credit": "SpaceX",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/nrol159"
+    }
+   ],
+   "last_updated": "2026-12-29T20:33:23Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "NROL-159",
+   "mission_description": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+   "mission_type": "Government/Top Secret",
+   "name": "Falcon 9 Block 5 | NROL-159",
+   "net": "2027-01-12T18:20:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": true,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX NROL-159",
+     "type": "Official Webcast",
+     "url": "https://www.youtube.com/watch?v=ebi99gdATvY"
+    },
+    {
+     "source": "x.com",
+     "title": "NROL-159 Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2LPVyKPjVJqlvv"
+    }
+   ],
+   "window_end": "2027-01-12T18:50:00Z",
+   "window_start": "2027-01-12T18:20:00Z"
+  },
+  {
    "country": "CHN",
    "fail_reason": "",
    "id": "2827cda3-4066-4607-a3f5-2baac564cafd",
@@ -185,7 +179,7 @@
    "image_license": "Unknown",
    "image_license_url": "",
    "info_urls": [],
-   "last_updated": "2026-12-18T14:58:50Z",
+   "last_updated": "2026-12-29T19:38:39Z",
    "location": "Cape Canaveral SFS, FL, USA",
    "mission": "Starliner-1",
    "mission_description": "Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program. Due to problems with the Starliner spacecraft's RCS attitude control system during the Crew Flight Test mission in 2024, this mission has been re-scoped to not carry a crew by NASA. It will instead deliver necessary cargo to the orbital laboratory and allow in-flight validation of the system upgrades implemented following the Crew Flight Test mission.",
@@ -201,8 +195,8 @@
    "provider_country": "USA",
    "rocket": "Atlas V N22",
    "rocket_family": "Atlas",
-   "status": "TBC",
-   "status_name": "To Be Confirmed",
+   "status": "Go",
+   "status_name": "Go for Launch",
    "upcoming": true,
    "vid_urls": [],
    "window_end": "2027-01-19T19:35:00Z",
@@ -429,6 +423,64 @@
    "status_name": "To Be Determined",
    "upcoming": true,
    "vid_urls": [],
+   "window_end": "2027-01-31T00:00:00Z",
+   "window_start": "2027-01-31T00:00:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
+   "image_credit": "SpaceX",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/ussf494"
+    }
+   ],
+   "last_updated": "2026-12-29T23:17:13Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "USSF-494",
+   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
+   "mission_type": "Government/Top Secret",
+   "name": "Falcon 9 Block 5 | USSF-494",
+   "net": "2027-01-31T00:00:00Z",
+   "net_precision": "Month",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "TBD",
+   "status_name": "To Be Determined",
+   "upcoming": true,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX USSF-494",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=uIQvVStUl_k"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=kHD2ATjdk3g"
+    },
+    {
+     "source": "x.com",
+     "title": "USSF-494 Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld"
+    }
+   ],
    "window_end": "2027-01-31T00:00:00Z",
    "window_start": "2027-01-31T00:00:00Z"
   },
@@ -3242,38 +3294,6 @@
    "provider_country": "USA",
    "rocket": "Falcon 9 Block 5",
    "rocket_family": "Falcon",
-   "status": "TBD",
-   "status_name": "To Be Determined",
-   "upcoming": true,
-   "vid_urls": [],
-   "window_end": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z"
-  },
-  {
-   "country": "GUF",
-   "fail_reason": "",
-   "id": "b40ee62a-db10-4eb0-bb00-2cfbf6d2a3eb",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/maia_rocket_in__image_20251205133047.jpeg",
-   "image_credit": "MaiaSpace",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [],
-   "last_updated": "2026-07-29T14:36:31Z",
-   "location": "Guiana Space Centre, French Guiana",
-   "mission": "Demo Flight",
-   "mission_description": "First launch of MaiaSpace’s Maia launch vehicle",
-   "mission_type": "Test Flight",
-   "name": "Maia | Demo Flight",
-   "net": "2027-12-31T00:00:00Z",
-   "net_precision": "Year Half 2",
-   "orbit": "Low Earth Orbit",
-   "pad": "Soyuz Launch Complex",
-   "pad_lat": "5.3019",
-   "pad_lon": "-52.8346",
-   "provider": "MaiaSpace",
-   "provider_country": "FRA",
-   "rocket": "Maia",
-   "rocket_family": "",
    "status": "TBD",
    "status_name": "To Be Determined",
    "upcoming": true,
