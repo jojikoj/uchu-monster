@@ -30,17 +30,25 @@
       const limits = hi === null ? f(lo) + c.unit + "以上" :
         lo === null ? f(hi) + c.unit + "以下" : f(lo) + "〜" + f(hi) + c.unit;
       const name = c.label + " " + limits;
-      const shortage = (bench.dataset.code === "optics" && i === 1) || bench.dataset.code === "body";
+      const code = bench.dataset.code;
+      const budget = (code === "optics" && i === 1) || code === "body" || (code === "motion" && !full);
+      const required = (c.unit === "g" ? (code === "body" ? "参考質量" : "質量") : c.unit === "W" ? "公表電力" : "長さ");
       if (lo !== null && n < lo) {
-        if (shortage) fail.push((c.unit === "g" ? "質量" : "長さ") + f(lo) + c.unit + "。上限を" + f(lo-n) + c.unit + "超過");
+        if (budget) fail.push(required + f(lo) + c.unit + "。上限を" + f(lo-n) + c.unit + "超過");
+        else if (code === "electronic" && i === 1) fail.push("対応下限" + f(lo) + "℃を" + f(lo-n) + "℃下回る");
         else fail.push(c.label + "の下限" + f(lo) + c.unit + "まで" + f(lo-n) + c.unit + "不足");
       }
-      else if (hi !== null && n > hi) fail.push(c.label + "の上限" + f(hi) + c.unit + "を" + f(n-hi) + c.unit + "超過");
+      else if (hi !== null && n > hi) fail.push((code === "electronic" && i === 2 ? "対応上限" : c.label + "の上限") + f(hi) + c.unit + "を" + f(n-hi) + c.unit + "超過");
       else if (full && n < full) {
         part = true;
         pass.push(f(lo) + c.unit + "の動作点を含む。最大推力の条件には" + f(full-n) + c.unit + "不足");
       } else if (full) pass.push(f(lo) + "〜" + f(full) + c.unit + "の記載範囲をカバー");
-      else if (lo === null || hi === null) {
+      else if (budget) {
+        const diff = n - lo;
+        pass.push(required + f(lo) + c.unit + (diff ? "（上限まで" + f(diff) + c.unit + "）" : "（上限と同じ）"));
+      } else if (code === "electronic" && i > 0) {
+        pass.push((i === 1 ? "対応下限" + f(lo) : "対応上限" + f(hi)) + "℃");
+      } else if (lo === null || hi === null) {
         const diff = Math.abs(n - (lo ?? hi));
         pass.push(name + (diff === 0 ? "（境界値）" : "（差 " + f(diff) + c.unit + "）"));
       } else pass.push(name);
@@ -58,6 +66,10 @@
       return n;
     });
     const [x,y] = a;
+    if (!error && bench.dataset.code === "electronic" && a[1] > a[2]) {
+      error = "最低温度が最高温度を超えています。両方の値を確認してください。";
+      for (const box of boxes.slice(1)) box.setAttribute("aria-invalid","true");
+    }
     if (!error && bench.dataset.bench === "mass" && y > x) {
       error = "取り除く体積が加工前の体積を超えています。";
       boxes[1].setAttribute("aria-invalid","true");
@@ -110,7 +122,9 @@
     const item = select.selectedOptions[0].dataset;
     const relevant = all("[data-bounds]",bench).filter(row => one("a",row).hash === "#model-" + select.value.slice(2));
     const outside = relevant.length && relevant.every(row => row.dataset.result === "out");
+    const partial = relevant.length && relevant.every(row => row.dataset.result === "some");
     const request = outside ? "公開仕様の範囲を外れる条件があります。代替案や調整できる点についてご相談できますか。" :
+      partial ? "配分できる電力が公開仕様の一部の動作点に限られます。この条件での対応範囲をお知らせいただけますか。" :
       "上記条件で使えるか、追加で必要な確認事項を教えていただけますか。";
     current = select.value + "|" + criteriaText;
     draft.value = drafts.get(current) ?? Uchu.inquiry.compose({
@@ -122,16 +136,25 @@
     copy.disabled = save.disabled = !draft.value.trim();
     note.textContent = drafts.has(current) ? "同じ入力条件で編集した文面を表示しています。" : "";
   }
-  open.addEventListener("click", () => {
+  function ask(trigger) {
     calc();
-    if (!err.hidden) return;
+    if (!err.hidden) {
+      one('[aria-invalid="true"]',bench)?.focus();
+      return;
+    }
+    if (trigger.dataset.useModel) select.value = trigger.dataset.useModel;
     criteriaText = one("[data-field-paper]").textContent;
+    if (bench.dataset.bench !== "ranges") {
+      criteriaText += "\n参考計算　" + one("span",cards[0]).textContent + " " + one("b",cards[0]).textContent +
+        "（" + one("p",cards[0]).textContent + "）";
+    }
     refresh();
-    panel._returnTo = open;
+    panel._returnTo = trigger;
     panel.showModal();
     one(".sheet-body",panel).scrollTop=0;
     track("spec_inquiry_open",{category:bench.dataset.code});
-  });
+  }
+  for (const trigger of [open,...all("[data-use-model]")]) trigger.addEventListener("click", () => ask(trigger));
   draft.addEventListener("input", () => {
     drafts.set(current,draft.value);
     note.textContent = "";

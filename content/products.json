@@ -205,7 +205,8 @@
    },
    "ask": "奥行きの参考寸法と端子を含めた取付図、現在の供給状況",
    "url": "https://newsroom.gs-yuasa.com/news-release/153",
-   "contact": "https://www.gs-yuasa.com/gyt/jp/inquiry/"
+   "contact": "https://www.gs-yuasa.com/gyt/jp/inquiry/",
+   "note": "高さは端子までの寸法で、スタッドボルト部を除きます。"
   },
   {
    "id": "asxb3800",
@@ -220,7 +221,9 @@
     "質量": "2,100g",
     "寸法": "191×86×94mm（長さ×幅×高さ）",
     "電力量": "259.2Wh",
-    "推奨使用電圧": "24〜32.8V"
+    "推奨使用電圧": "24〜32.8V",
+    "充電時の使用温度": "0〜＋60℃",
+    "放電時の使用温度": "−40〜＋60℃"
    },
    "ask": "容量を測った条件、搭載機器との接続、試験成績書の範囲",
    "url": "https://www.astrex-space.com/products/asxb3800/",
@@ -239,7 +242,9 @@
     "質量": "630g",
     "寸法": "103×84×54mm（長さ×幅×高さ）",
     "電力量": "69.1Wh（参考値）",
-    "推奨使用電圧": "9.0〜12.3V"
+    "推奨使用電圧": "9.0〜12.3V",
+    "充電時の使用温度": "0〜＋60℃",
+    "放電時の使用温度": "−40〜＋60℃"
    },
    "ask": "容量を測った条件、搭載機器との接続、試験成績書の範囲",
    "url": "https://www.astrex-space.com/products/asxb2300/",
@@ -259,7 +264,9 @@
     "セル変換効率": "平均31％（AM0、25℃）"
    },
    "ask": "必要なシート寸法、封止と放射線試験の条件",
-   "url": "https://jp.sharp/business/solar/ifdesign/"
+   "url": "https://jp.sharp/business/solar/ifdesign/",
+   "contact": "https://cgi.jp.sharp/business/contact/solar/",
+   "note": "宇宙用3接合型シートの値です。窓口は法人向け太陽光発電の購入前相談で、依頼内容は512文字以内です。"
   },
   {
    "id": "sharp-glass",
@@ -274,7 +281,9 @@
     "セル変換効率": "平均31％（AM0、25℃）"
    },
    "ask": "表面保護材と実装時の曲げ条件",
-   "url": "https://jp.sharp/business/solar/ifdesign/"
+   "url": "https://jp.sharp/business/solar/ifdesign/",
+   "contact": "https://cgi.jp.sharp/business/contact/solar/",
+   "note": "宇宙用3接合型シートの値です。窓口は法人向け太陽光発電の購入前相談で、依頼内容は512文字以内です。"
   },
   {
    "id": "slim-sheet",
@@ -384,10 +393,12 @@
     "公称インピーダンス": "50Ω"
    },
    "ask": "実機のパネル厚と取付穴、挿入損失の保証範囲",
-   "url": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qts/q_level_1/QA_2060_H403A.pdf#page=6",
-   "note": "板厚は適用データ・シートの表3。搭載用と評価用の区分を相談。",
-   "reference": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/ads/a_level_1/AA_2060_H403C.pdf#page=9",
-   "contact": "https://www.waka-product.com/contact/"
+   "url": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/ads/a_level_1/AA_2060_H403C.pdf#page=9",
+   "note": "板厚は適用データ・シートの表3、寸法Aと定格は個別仕様書の表1・2。信号損失の扱いは別途確認。",
+   "reference": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qts/q_level_1/QA_2060_H403A.pdf#page=6",
+   "contact": "https://www.waka-product.com/contact/",
+   "url_label": "板厚・表3",
+   "reference_label": "寸法・定格"
   },
   {
    "id": "ha81-02",
@@ -403,10 +414,12 @@
     "公称インピーダンス": "50Ω"
    },
    "ask": "実機のパネル厚と取付穴、挿入損失の保証範囲",
-   "url": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qts/q_level_1/QA_2060_H403A.pdf#page=6",
-   "note": "板厚は適用データ・シートの表3。搭載用と評価用の区分を相談。",
-   "reference": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/ads/a_level_1/AA_2060_H403C.pdf#page=9",
-   "contact": "https://www.waka-product.com/contact/"
+   "url": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/ads/a_level_1/AA_2060_H403C.pdf#page=9",
+   "note": "板厚は適用データ・シートの表3、寸法Aと定格は個別仕様書の表1・2。信号損失の扱いは別途確認。",
+   "reference": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qts/q_level_1/QA_2060_H403A.pdf#page=6",
+   "contact": "https://www.waka-product.com/contact/",
+   "url_label": "板厚・表3",
+   "reference_label": "寸法・定格"
   },
   {
    "id": "junkosha-multi",
@@ -436,11 +449,13 @@
     "公称周波数": "41〜100MHz",
     "動作温度範囲": "−45〜＋125℃",
     "寸法": "15.8×15.8×3.3mm",
-    "周波数許容偏差": "±15ppm"
+    "周波数許容偏差": "±15ppm",
+    "消費電流": "40mA"
    },
-   "ask": "指定周波数の正式な認定番号と有効期限",
+   "ask": "指定周波数の認定番号と有効期限、出力方式、電源電圧と消費電流の測定条件",
    "url": "https://www.ndk.com/jp/products/application/space/space.html",
-   "contact": "https://www.ndk.com/jp/contact/"
+   "contact": "https://www.ndk.com/jp/contact/",
+   "note": "メーカーの一覧では出力方式を確認できません。CMOS出力の製品と接続条件を照合してください。"
   },
   {
    "id": "nz2520sha",
@@ -897,7 +912,7 @@
     "加工方法": "FDM方式の3D造形",
     "事例寸法": "直径200×450mmほか"
    },
-   "ask": "試作と実機で異なる条件、造形方向と検査方法",
+   "ask": "直径が内径か外径か、試作と実機で異なる条件、造形方向と検査方法",
    "url": "https://www.yasojima.co.jp/field-aerospace/duct/",
    "note": "メーカーの掲載写真は試作品。",
    "contact": "https://www.yasojima.co.jp/contact/"
@@ -1163,11 +1178,11 @@
     "観測偏波": "垂直・水平から一方または両方",
     "積分時間": "1・10・100・1,000ms",
     "輝度温度": "3〜1,200K",
-    "電源": "AC100〜240V または DC12〜24V",
+    "電源": "主要諸元ではAC100〜240VまたはDC12〜24V",
     "外形": "700 × 270 × 270mm（突起部を除く）"
    },
    "ask": "発注時に選ぶ帯域と偏波、利用する電源、校正条件",
-   "note": "周波数の帯域と偏波は発注時に選択します。機器を搭載できるかは別に確認してください。",
+   "note": "直流の上限はメーカーの主要諸元で24V、同じページのPRポイントで32Vと記載が異なります。帯域や偏波とあわせて適用仕様を確認してください。",
    "url": "https://elecs.co.jp/product/dsu_rad/",
    "contact": "https://elecs.co.jp/inquiry/"
   },
@@ -1184,7 +1199,7 @@
     "風速の例": "0.01〜25.0m/s（0975-00）、0.01〜50.0m/s（0975-10）"
    },
    "ask": "同時計測する点数、プローブごとの風速範囲と応答時間、校正費用",
-   "note": "風速範囲はプローブの仕様です。JAXAの契約例にある風速計の型式とは照合できません。",
+   "note": "0975-00と0975-10は風速用です。風温・湿度も測るときは別のプローブを確認します。JAXAの契約例の型式は未確認です。",
    "url": "https://www.kanomax.co.jp/product/detail6803/",
    "contact": "https://www.kanomax.co.jp/contact/"
   },

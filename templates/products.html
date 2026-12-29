@@ -94,8 +94,8 @@
       <div class="product-ask"><b>見積り前に確認</b><span data-ask>{{ p.ask }}</span></div>
       <div class="quick-request" id="request-p-{{ p.id }}"><button class="js-only" type="button" data-ask-product>問い合わせ文を作る</button></div>
       <div class="company-links">
-        <a class="card-link" data-evidence href="{{ p.url }}">公式資料 ↗</a>
-        {% if p.reference %}<a data-alt href="{{ p.reference }}">関連資料 ↗</a>{% endif %}
+        <a class="card-link" data-evidence href="{{ p.url }}">{{ p.url_label or "公式資料" }} ↗</a>
+        {% if p.reference %}<a data-alt href="{{ p.reference }}">{{ p.reference_label or "関連資料" }} ↗</a>{% endif %}
         {% if p.contact %}<a data-contact href="{{ p.contact }}">企業窓口 ↗</a>{% endif %}
         <small>{{ p.checked|replace('-', '/') }}確認</small>
       </div>

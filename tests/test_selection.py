@@ -73,6 +73,21 @@ class SelectionTest(unittest.TestCase):
                 actual.append(all(fits))
             self.assertEqual(actual, expected[page["key"]])
 
+    def test_mounting_thickness_source(self):
+        catalog = deepcopy(self.catalog)
+        adapter = next(p for p in catalog["rows"] if p["id"] == "ha81-01")
+        adapter["url"], adapter["reference"] = adapter["reference"], adapter["url"]
+        with self.assertRaisesRegex(ValueError, "参照先"):
+            self.prepare(catalog)
+
+    def test_extreme_temperatures(self):
+        data = industry.read("product_selection")
+        f = data["fields"]["electronic"]
+        f["inputs"][2]["value"] = -55
+        with patch.object(selection.industry, "read", return_value=data):
+            with self.assertRaisesRegex(ValueError, "最低温度"):
+                self.prepare()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,12 +12,20 @@ def _check_inputs(f, products):
     """数値欄や照合条件の記述漏れを公開前に検出する。"""
     key = f["key"]
     mode, fields, rules = f["calc"], f["inputs"], f["rules"]
-    if mode not in ("mass", "aspect", "ranges") or not 1 <= len(fields) <= 2:
+    if mode not in ("mass", "aspect", "ranges") or not 1 <= len(fields) <= 3:
         raise ValueError("選定表の方式・項目数 " + key)
     if any(not math.isfinite(x["value"]) or not x["min"] <= x["value"] <= x["max"] for x in fields):
         raise ValueError("初期条件 " + key)
     if not f["evidence"] or any(products[pk]["specs"] != specs for pk, specs in f["evidence"].items()):
         raise ValueError("仕様変更につき選定表の数値と根拠を再確認 " + key)
+    if key == "electronic":
+        if len(fields) != 3 or fields[1]["value"] > fields[2]["value"]:
+            raise ValueError("最低温度と最高温度 " + key)
+    if key == "radio":
+        for pk in f["evidence"]:
+            if not products[pk]["url"].endswith("/AA_2060_H403C.pdf#page=9") or not products[pk].get(
+                    "reference", "").endswith("/QA_2060_H403A.pdf#page=6"):
+                raise ValueError("取付板厚と寸法の参照先を照合してください")
     if mode == "ranges":
         if not rules or len(f["axis"]) != len(fields):
             raise ValueError("照合する表の列 " + key)
@@ -75,5 +83,6 @@ def schema(f):
     entries = ((p["name"], path + "#model-" + p["id"]) for c in f["chapters"] for p in c["entries"])
     ld = industry.collection(f["h1"], path, entries)
     ld[0].update(description=f["lead"], image=f"{config.SITE_BASE_URL}/static/img/selection/{f['key']}.webp",
-                 citation=list(dict.fromkeys(p["url"] for c in f["chapters"] for p in c["entries"])))
+                 citation=list(dict.fromkeys(u for c in f["chapters"] for p in c["entries"]
+                                             for u in (p["url"], p.get("reference")) if u)))
     return ld

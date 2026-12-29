@@ -109,7 +109,12 @@
 .spec-row .field-caution { font-size:.81rem; }
 .spec-action b { font-size:.78rem; color:var(--text-2); }
 .spec-action > div { gap:4px 12px; margin:9px 0; }
-.spec-action a { font-size:.82rem; font-weight:700; }
+.spec-action a, .request-here { font-size:.82rem; font-weight:700; }
+.request-here { border:0; text-align:left; background:none; color:var(--accent-ink); padding:6px 0; cursor:pointer; }
+.request-here:hover { text-decoration:underline; }
+@media (min-width:340px) and (max-width:780px) {
+  [data-code="electronic"] .field-conditions label:first-child { grid-column:1/-1; }
+}
 .field-group .field-tip { font-size:.88rem; margin:12px 0 0; }
 .field-tip b { margin-right:12px; color:var(--text); }
 .field-awards a { display:grid; grid-template-columns:1.7fr 1fr auto; gap:6px 15px; padding:17px 20px; font-size:.92rem; }
