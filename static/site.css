@@ -737,3 +737,5 @@ main > section.block:nth-of-type(even) { background: var(--surface-2); border-bl
 .page-photo.guide-cover-photo .credit { position: static; display: block; max-width: none; color: var(--text-2); background: transparent; padding: 8px 0 0; font-size: .78rem; line-height: 1.65; white-space: normal; overflow: visible; text-overflow: clip; }
 .page-photo.guide-cover-photo .credit a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
 .page-photo.guide-cover-photo .credit a:hover { color: var(--accent); }
+
+.net-wait { display:block; color:var(--amber); font-size:.83rem; font-weight:700; }

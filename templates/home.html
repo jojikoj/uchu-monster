@@ -42,7 +42,7 @@
   <div class="today-head">
     <span class="live-dot" aria-hidden="true"></span>
     <h2 class="today-title" id="today-h">今日の宇宙</h2>
-    <span class="today-date">{{ today_date }}</span>
+    <span class="today-date" data-local-today>{{ schedule.label }}</span>
     <a class="today-more" href="{{ base }}/launches/">打ち上げ予定 →</a>
     <a class="today-more" href="{{ base }}/launches/japan/">日本の打ち上げ →</a>
   </div>
@@ -60,8 +60,8 @@
     </article>
     {% endif %}
     <div class="today-stats">
-      <a class="today-stat" href="{{ base }}/launches/"><span class="today-stat-n">{{ today | length }}</span><span class="today-stat-l">今日の打ち上げ</span></a>
-      <a class="today-stat" href="{{ base }}/launches/"><span class="today-stat-n">{{ week_count }}</span><span class="today-stat-l">7日以内の打ち上げ</span></a>
+      <a class="today-stat" href="{{ base }}/launches/#today"><span class="today-stat-n" data-daily-count>{{ schedule.plans|length + schedule.done|length }}</span><span class="today-stat-l">今日の打ち上げ</span></a>
+      <a class="today-stat" href="{{ base }}/launches/#week"><span class="today-stat-n" data-week-count>{{ week_count }}</span><span class="today-stat-l">7日間の予定</span></a>
       <a class="today-stat" href="{{ base }}/nyusatsu/"><span class="today-stat-n" data-open-count>{{ proc.open | length }}</span><span class="today-stat-l">期限前の入札・公募</span></a>
     </div>
     <div class="today-results">
@@ -76,6 +76,7 @@
     </div>
   </div>
 </section>
+<script type="application/json" id="day-counts">{{ schedule.data|tojson }}</script>
 
 <section class="block">
   {{ m.sec_head('TENDERS', '締切が近い入札・公募', base ~ '/nyusatsu/', '入札・公募をすべて見る') }}
@@ -153,7 +154,7 @@
 {% endif %}
 
 <section class="block">
-  {{ m.sec_head('LAUNCHES', '次の日本の打ち上げ・今週の世界の打ち上げ（日本時間）', base ~ '/launches/', '打ち上げ予定をすべて見る') }}
+  {{ m.sec_head('LAUNCHES', '日本の予定と世界の直近7日間（日本時間）', base ~ '/launches/', '打ち上げ予定をすべて見る') }}
   {% if jnext or this_week %}
   <div class="grid grid-4">
   {% for p in jnext %}{{ m.jp_card(p, viewing, eager=loop.first) }}

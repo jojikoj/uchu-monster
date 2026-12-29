@@ -36,20 +36,40 @@
 
 {# 世界の打ち上げ1件（旧サイトの打ち上げカード） #}
 {% macro launch_card(x) -%}
-<article id="launch-{{ x.id }}" tabindex="-1" data-region="{{ x.region }}" data-provider="{{ x.provider or '' }}" data-rocket="{{ (x.name or '').split(' | ')[0] }}" class="card launch-card{% if x.is_japan %} is-jp{% endif %}">
+<article id="launch-{{ x.id }}" tabindex="-1" data-region="{{ x.region }}" data-provider="{{ x.provider or '' }}" data-rocket="{{ (x.name or '').split(' | ')[0] }}" {% if x.day %}data-day="{{ x.day }}" data-time="{{ x.display_time }}" data-flight-name="{{ x.short_name }}" data-mission="{{ x.mission_ja }}" data-state="{{ x.status_label }}" data-place="{{ x.site_ja }}" data-window="{{ x.window_text or '' }}" data-target="{{ x.target or '' }}" data-until="{{ x.until or '' }}"{% endif %} class="card launch-card{% if x.is_japan %} is-jp{% endif %}">
   {{ launch_photo(x.img, x.img_credit, x.rocket_name) }}
   <div class="card-body">
     <div class="card-meta">{{ status(x.status_label, x.status_class) }}{% if x.is_japan %}<span class="pill">日本</span>{% endif %}</div>
     <h3 class="card-title">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</h3>
     <div class="launch-net">
       <span class="net-abs">{{ x.when }}</span>
+      {% if x.target %}<span class="net-wait" data-waiting {% if not x.awaiting %}hidden{% endif %}>予定経過・結果を確認中</span>{% endif %}
     </div>
     <dl class="launch-specs">
+      {% if x.window_text %}<dt>時間帯</dt><dd>{{ x.window_text }}</dd>{% endif %}
       <dt>搭載物</dt><dd>{{ x.mission_ja }}{% if x.mission_type_ja and '未定' not in x.mission_ja and '未発表' not in x.mission_ja %} <span class="dim">（{{ x.mission_type_ja }}）</span>{% endif %}</dd>
       {% if x.provider_ja %}<dt>事業者</dt><dd>{{ x.provider_ja }}</dd>{% endif %}
       {% if x.site_ja %}<dt>射場</dt><dd>{{ x.site_ja }}</dd>{% endif %}
     </dl>
-    {% if x.upcoming and x.vid_urls %}<p class="card-live">▶ 中継：{% for v in x.vid_urls[:2] %}<a href="{{ v.url }}" rel="noopener nofollow">{{ v.source or '配信' }}</a>{% if not loop.last %}・{% endif %}{% endfor %}</p>{% endif %}
+    {% if path == 'launches/' %}
+    {% if x.vid_urls %}<div class="card-live">{% for v in x.vid_urls %}<a href="{{ v.url }}" rel="noopener nofollow"{% if v.official %} class="day-live" data-official{% endif %}{% if v.title %} title="{{ v.title }}"{% endif %}>{{ v.label }}（{{ v.host }}）↗</a>{% endfor %}</div>{% endif %}
+    {% if x.source_url or x.single_ics or x.page %}
+    <div class="flight-links">
+      {% if x.page %}<a data-source href="{{ base }}/launches/{{ x.page }}/">日時・見学・中継 →</a>
+      {% elif x.source_url %}<a data-source href="{{ x.source_url.url }}" rel="noopener nofollow">公式情報 ↗</a>{% endif %}
+      {% if x.single_ics %}<a data-flight-ics href="{{ base }}/{{ x.single_ics }}" download>予定を保存（.ics）</a>{% endif %}
+    </div>
+    {% endif %}
+    {% if x.past_times %}
+    <details class="flight-history">
+      <summary>予定の変更履歴（{{ x.past_times|length }}時点）</summary>
+      <p>UCHUで確認した日時とその時点の予定です。時刻は日本時間です。</p>
+      <ol>{% for step in x.past_times %}<li><time datetime="{{ step.stamp }}">{{ step.seen }}</time><span>{{ step.when }}</span></li>{% endfor %}</ol>
+    </details>
+    {% endif %}
+    {% else %}
+    <p class="card-links"><a href="{{ base }}/launches/#launch-{{ x.id }}" class="card-link">予定の詳細{% if x.official_stream %}・公式配信{% elif x.vid_urls %}・中継{% endif %} →</a></p>
+    {% endif %}
   </div>
 </article>
 {%- endmacro %}
