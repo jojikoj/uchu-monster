@@ -8,6 +8,7 @@
   <div class="directory-jumps"><a href="{{ base }}/nyusatsu/needs/">公開ニーズ{{ business.needs.count }}件を探す →</a><a href="{{ base }}/nyusatsu/matching/">商談会の参加条件と締切 →</a><a href="{{ base }}/nyusatsu/results/">過去の契約先と金額を調べる →</a><a href="{{ base }}/nyusatsu/statistics/">5年分の金額を比べる →</a></div>
 </header>
 <div class="section bids" data-bids>
+  {{ m.source_notice(proc.feeds) }}
   <div class="finder js-only" role="search" aria-label="案件の絞り込み" id="find-bids">
     <div class="finder-fields">
       <label class="finder-text">案件名・資格・管理番号<span class="search-box">{{ m.search_icon() }}<input data-bid-q type="search" placeholder="例　衛星、役務、JEM" maxlength="120" autocomplete="off"></span></label>
@@ -48,14 +49,21 @@
     <p>JAXAが契約を予定している相手のほかに、業務を実施できる会社があるかを確認する手続きです。応募する会社は、資格と案件ごとの要件を満たすことが分かる資料を提出します。仕様書や業務概要書の交付期限も先に確認してください。</p>
     <p><a href="{{ base }}/guide/jem-sfcb-review/">「きぼう」の案件で、審査の支援実績をどのように確認するか</a></p>
   </section>
-  <section class="sec">
+  <section class="sec" id="sources">
     <h2 class="grp">掲載の範囲と出典</h2>
+    <div class="feed-grid">
+    {% for feed in proc.feeds.rows %}
+      <div class="feed-status">
+        <strong>{{ feed.title }}</strong><span class="{{ 'is-ok' if feed.ok else 'on-hold' }}">{{ '取得済み' if feed.ok else '更新待ち' }}</span>
+        <p class="updated">最終取得　{% if feed.timestamp %}<time datetime="{{ feed.timestamp }}">{{ feed.label }}</time>（日本時間）{% else %}確認中{% endif %}</p>
+      </div>
+    {% endfor %}
+    </div>
     <ul>
       <li><a href="https://stage.tksc.jaxa.jp/compe/index_j.html">JAXAの契約・調達情報</a>から、参加者確認公募、企画競争、技術提案、コンピュータ関連の調達、情報提供要請などを収集します。別途公開される一般競争入札はJAXAの「入札情報公開システム」でもご確認ください。</li>
       <li>官公庁や大学は中小企業庁の<a href="https://www.kkj.go.jp/">官公需情報ポータルサイト</a>で「宇宙」「衛星データ」「ロケット」などの語を検索して掲載しています。調達ポータルへ移動したら、案件番号か件名で原文を探せます。</li>
       <li>分類は件名を基に付けています。自動で取得できた提出期限に加え、編集部で公告を照合した案件には確認日と手続きの要点を掲載しています。掲載件数には履歴も含みます。</li>
     </ul>
-    <p class="updated">データ取得　{{ proc_time }}</p>
   </section>
 </div>
 {% endblock %}

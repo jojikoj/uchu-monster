@@ -586,3 +586,14 @@ body:has(.compare-sheet[open]) .compare-bar { display:none; }
   .product-presets .mobile-pair label span { display:block; font-size:.69rem; text-align:center; }
   .product-presets .mobile-pair { overflow:clip; overflow-clip-margin:4px; }
 }
+
+/* 更新が止まった取得元と正常なものを分ける */
+.feed-note { font-size:.9rem; border-left:4px solid var(--amber); background:#fff5e3; color:#623e0f; padding:13px 18px; border-radius:0 12px 12px 0; margin-bottom:18px; line-height:1.75; }
+.feed-note strong { display:block; font-weight:800; }
+.feed-note a { font-weight:700; text-decoration:underline; text-underline-offset:.2em; }
+.feed-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px; margin:12px 0 22px; }
+.feed-status { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:16px; border-radius:14px; border:1px solid var(--line); background:var(--surface); }
+.feed-status span { font-size:.82rem; padding:3px 8px; border-radius:6px; font-weight:750; }
+.feed-status .on-hold { background:var(--amber-soft); color:#714201; }
+.feed-status .is-ok { background:var(--teal-soft); color:#006556; }
+.feed-status .updated { margin:0; flex-basis:100%; padding:0; color:var(--text-2); }

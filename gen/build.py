@@ -30,7 +30,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import awards, bids, config, contract_stats, industry, labs, opportunities, selection, visits
+from . import awards, bids, config, contract_stats, industry, labs, opportunities, selection, tender_sources, visits
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -396,7 +396,9 @@ class Site:
         jp = load(config.CONTENT_DIR / "japan_launches.json")
         viewing = load(config.CONTENT_DIR / "viewing.json")
         rhist = load(config.CONTENT_DIR / "rocket_history.json")
-        proc = prepare_procurement(load(config.DATA_DIR / "procurement.json", {"items": {}})["items"], self.now)
+        notices = load(config.DATA_DIR / "procurement.json", {"items": {}})["items"]
+        proc = prepare_procurement(notices, self.now)
+        proc["feeds"] = tender_sources.summarize(status, notices, self.now)
 
         bids.write_calendars(proc, self.now, self._ics_esc)
         business = opportunities.prepare(self.now)
@@ -524,7 +526,7 @@ class Site:
                     description=self.proc_desc(proc),
                     h1="宇宙関連の入札・公募",
                     crumbs=[("ホーム", ""), ("宇宙関連の入札・公募", "nyusatsu/")],
-                    proc=proc, proc_time=self.proc_time(status),
+                    proc=proc,
                     jsonld=industry.collection("宇宙関連の入札・公募", "nyusatsu/",
                         ((r["name"], "nyusatsu/#bid-" + r["id"]) for r in proc["rows"])), **common)
 
@@ -726,10 +728,6 @@ class Site:
         return (f"JAXAや官公庁・大学の宇宙関連の入札・公募を日本時間で掲載。期限前は{len(proc['open'])}件、"
                 f"締切の確認が必要なものは{len(proc['check'])}件。発注機関・分野で絞り、参加者確認公募の資格、"
                 "説明書の交付、参加連絡、提出の順に原文を確認できます。")
-
-    def proc_time(self, status) -> str:
-        t = parse_iso((status.get("procurement") or {}).get("checked_at"))
-        return f"{jst_date(t)} {jst_time(t)}" if t else "不明"
 
     # --- 構造化データ ---------------------------------------------------
     def ld_org(self) -> dict:
