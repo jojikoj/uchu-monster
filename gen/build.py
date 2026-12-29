@@ -30,7 +30,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import awards, bids, config, contract_stats, industry, selection
+from . import awards, bids, config, contract_stats, industry, labs, selection
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -388,6 +388,7 @@ class Site:
         contracts = awards.load(comps)
         topics = industry.connect_guides(guides)
         catalog["selection"] = selection.prepare(catalog, guides, contracts)
+        testing = labs.prepare(comps, guides)
         self.has_kigyo = bool(comps)
         self.has_guides = bool(guides)
         if d.exists():
@@ -450,8 +451,8 @@ class Site:
         jnext.sort(key=lambda p: p["ws"])
 
         photos = load(config.CONTENT_DIR / "photos.json", {"sites": {}})["sites"]
-        common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts)
-        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"])
+        common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts, testing=testing)
+        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"], testing)
 
         # トップ
         week_end = self.now + timedelta(days=7)
@@ -569,6 +570,11 @@ class Site:
                             h1=f["h1"], description=f["lead"], field=f,
                             crumbs=[("ホーム", ""), ("宇宙部品・加工事例", "products/"), (f["label"], f["path"])],
                             jsonld=selection.schema(f), **common)
+            for lab in testing.values():
+                self.render("labs.html", lab["path"], title=lab["title"] + "｜" + config.SITE_NAME,
+                            h1=lab["h1"], description=lab["description"], lab=lab,
+                            crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/"), ("試験・評価", "kigyo/test/"),
+                                    (lab["subject"], lab["path"])], jsonld=labs.schema(lab), **common)
             self.render("kigyo.html", "kigyo/",
                         title=f"宇宙企業データベース｜日本の宇宙関連企業{len(comps)}社（ロケット・衛星・部品・データ）",
                         description=(f"日本の宇宙産業に関わる{len(comps)}社を、打ち上げ・衛星・部品と素材・試験と評価・地上設備・衛星データ・探査の7分野に分けて紹介。"
@@ -581,10 +587,16 @@ class Site:
                     continue
                 names = "・".join(x["name"] for x in c["members"][:4])
                 kdesc = f"宇宙の{c['name']}に関わる日本の企業{len(c['members'])}社（{names}など）。各社が宇宙で何をしているか、主な製品と公式サイトを、公式の発表で確かめて載せています。"
+                heading = f"{c['name']}の宇宙企業"
+                headline = f"宇宙の{c['name']}の企業一覧（{len(c['members'])}社）｜宇宙企業データベース"
+                if c["id"] == "test":
+                    heading = "宇宙の試験設備と評価会社"
+                    headline = f"熱真空・振動試験の設備と料金、試験・評価の企業{len(c['members'])}社｜" + config.SITE_NAME
+                    kdesc = ("衛星や宇宙部品の試験先を選ぶ。国内で利用を相談できる"
+                             f"熱真空試験{testing['thermal-vacuum']['count']}件と振動試験{testing['vibration']['count']}件の設備・サービスに加え、"
+                             f"試験と評価に関わる企業{len(c['members'])}社の実績と窓口を掲載。")
                 self.render("kigyo_cat.html", f"kigyo/{c['id']}/",
-                            title=f"宇宙の{c['name']}の企業一覧（{len(c['members'])}社）｜宇宙企業データベース",
-                            description=kdesc,
-                            h1=f"{c['name']}の宇宙企業",
+                            title=headline, description=kdesc, h1=heading,
                             jsonld=directory_schema(c["name"], f"kigyo/{c['id']}/", c["members"]),
                             crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/"), (c["name"], f"kigyo/{c['id']}/")],
                             cat=c, comps=c["members"], cats=kc, cat_name=cat_name, kigyo=kigyo,

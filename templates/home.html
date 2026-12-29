@@ -121,6 +121,11 @@
   </div>
 </section>
 
+<section class="block lab-home">
+  {{ m.sec_head('TESTING', '試験設備・料金を比べる', base ~ '/guide/satellite-test-facilities/', '依頼前の準備と費用') }}
+  {% include "test_tiles.html" %}
+</section>
+
 {% if guides %}
 <section class="block">
   {{ m.sec_head('GUIDE', '宇宙産業 参入ガイド', base ~ '/guide/', 'すべて見る') }}

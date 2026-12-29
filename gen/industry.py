@@ -126,7 +126,7 @@ def collection(title: str, path: str, entries) -> list[dict]:
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}]
 
 
-def search_data(companies, guides, proc, jnext, sites, launches, products, contracts, selections) -> None:
+def search_data(companies, guides, proc, jnext, sites, launches, products, contracts, selections, testing) -> None:
     """静的な公開情報だけを格納。検索語や比較対象をサーバーに送らない。"""
     rows = []
 
@@ -144,6 +144,11 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
     for c in companies:
         hint = c["office"]["area"] + " ・ " if c["office"] else ""
         add("企業", c["name"], "kigyo/#" + c["id"], hint + "、".join(c["products"][:2]), c["keywords"])
+    for lab in testing.values():
+        add("試験設備", lab["short"], lab["path"], f'{lab["count"]}件 ・ 料金・仕様・受付状況', lab["aliases"])
+        for x in lab["rows"]:
+            add("試験設備", x["model"] + "｜" + x["org"], lab["path"] + "#lab-" + x["id"],
+                lab["subject"] + " ・ " + x["area"] + " ・ " + " / ".join(x["types"]), x["search"])
     for f in selections.values():
         add("選定表", f["short"], f["path"], f["focus"], "選定 比較 仕様 見積り " + f["search"])
     for p in products:

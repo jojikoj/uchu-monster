@@ -1,28 +1,31 @@
 {% set product_mode = path == "products/" %}
+{% set with_request = product_mode or lab is defined %}
   <div class="compare-bar" data-compare-bar hidden>
     <div><strong data-compare-count aria-live="polite"></strong><span data-compare-names></span></div>
     <button type="button" data-compare-clear>解除</button>
     <button type="button" data-compare-show>比較する →</button>
   </div>
   <dialog class="sheet compare-sheet" aria-labelledby="comparison-title">
-    <div class="sheet-top"><h2 id="comparison-title">{{ '製品・加工事例の比較' if product_mode else '企業の比較' }}</h2><button type="button" class="sheet-close" data-close aria-label="比較を閉じる" autofocus>×</button></div>
+    <div class="sheet-top"><h2 id="comparison-title">{{ (lab.subject ~ 'の比較') if lab is defined else ('製品・加工事例の比較' if product_mode else '企業の比較') }}</h2><button type="button" class="sheet-close" data-close aria-label="比較を閉じる" autofocus>×</button></div>
     <div class="sheet-body">
-      <p class="sheet-sub">{% if product_mode %}「—」は当サイトに記載がない項目です。試験条件と適用範囲は各社の資料でご確認ください。{% else %}所在地は確認した本社・拠点です。工場の場所や受注の可否は各社にご確認ください。{% endif %}</p>
+      <p class="sheet-sub">{% if lab is defined %}公表値の一部を照合します。試験の可否と総額は窓口へ。共有リンクは設備の組み合わせのみを含みます。{% elif product_mode %}「—」は当サイトに記載がない項目です。試験条件と適用範囲は各社の資料でご確認ください。{% else %}所在地は確認した本社・拠点です。工場の場所や受注の可否は各社にご確認ください。{% endif %}</p>
       <div class="compare-settings toolbar">
         <label><input type="checkbox" data-diff> 違いだけ表示</label>
+        <label class="choose-layout"><input type="checkbox" data-stack> 縦に並べる</label>
         <button type="button" class="reset-link" data-share aria-label="比較表のリンクをコピー">リンクをコピー</button>
-        {% if product_mode %}<button type="button" class="reset-link" data-rfq-toggle aria-controls="inquiry" aria-expanded="false">問い合わせ文を作る</button>{% endif %}
+        {% if with_request %}<button type="button" class="reset-link" data-rfq-toggle aria-controls="inquiry" aria-expanded="false">問い合わせ文を作る</button>{% endif %}
+        <select data-compare-jump aria-label="比較する項目に移動"></select>
         <span role="status" data-share-status></span>
         <input type="text" aria-label="比較表のリンク" readonly data-share-url hidden>
       </div>
-      {% if product_mode %}
+      {% if with_request %}
       <section id="inquiry" class="inquiry js-only" hidden aria-label="問い合わせ文の下書き">
         <div class="inquiry-head">
           <h3>問い合わせ文の下書き</h3>
           <button type="button" class="reset-link" data-rfq-back>比較表に戻る ↑</button>
         </div>
         <p>選んだ1件だけを文面に入れます。［ ］を編集し、宛先と条件を確認してからお使いください。</p>
-        <label>相談する製品・事例<select data-rfq-choice></select></label>
+        <label>相談する{{ '設備・サービス' if lab is defined else '製品・事例' }}<select data-rfq-choice></select></label>
         <label>件名と本文<textarea rows="11" data-rfq-message autocomplete="off" spellcheck="false" autocorrect="off" maxlength="4000"></textarea></label>
         <div class="inquiry-head">
           <button type="button" class="soft-btn" data-rfq-copy>全文をコピー</button>
@@ -35,11 +38,15 @@
       </section>
       {% endif %}
       <div data-compare-table role="region" aria-label="比較表。右側が見えない場合は横へスクロール" tabindex="0"></div>
+      {% if lab is defined %}
+      <p class="compare-question"><strong>見積りを頼む前に</strong>　同じ試験条件と計測点数、治具の持込、報告書の有無を伝えます。設置や片付けを含めた占有時間と、立会いの要否もご確認ください。</p>
+      {% else %}
       <p class="compare-question"><strong>問い合わせ前にそろえる条件</strong><br>用途、図面の版、材質、数量、納期、検査記録を決めておくと、見積りの範囲を比べやすくなります。</p>
+      {% endif %}
       <div class="sheet-buttons">
         <button type="button" class="soft-btn" data-compare-csv>全項目をCSVで保存</button>
         <button type="button" class="soft-btn" data-print>印刷・PDF保存</button>
-        {% if product_mode %}<button type="button" class="reset-link" data-rfq-start>問い合わせ文を作る ↑</button>
+        {% if with_request %}<button type="button" class="reset-link" data-rfq-start>問い合わせ文を作る ↑</button>
         {% else %}<a href="{{ base }}/guide/space-startup-approach/#worksheet">商談に持参する資料を作る →</a>{% endif %}
       </div>
     </div>

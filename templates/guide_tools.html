@@ -7,6 +7,7 @@
 
 {% macro render(tool) -%}
 {% if tool == 'facilities' %}
+<div class="lab-jumps">{% for test in testing.values() %}<a href="{{ base }}/{{ test.path }}">{{ test.subject }}の設備・サービス{{ test.count }}件を比較 →</a>{% endfor %}</div>
 <div id="facilities" class="lab-filter js-only" data-lab-filter>
   <div class="filter-row" aria-label="希望する試験">
     {% for v in ["すべて", "熱真空", "振動", "両方"] %}<button type="button" class="chip" data-lab-kind="{{ v }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ v }}</button>{% endfor %}

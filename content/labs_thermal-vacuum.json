@@ -1,0 +1,814 @@
+{
+ "checked": "2026-12-30",
+ "img": {
+  "w": 1200,
+  "h": 800,
+  "caption": "熱真空槽に据え付けた地球観測衛星PACEの海色観測装置。米国のNASAゴダード宇宙飛行センターで撮影。",
+  "position": "50% 58%",
+  "url": "https://images.nasa.gov/details/GSFC_20220817_PACE_065600",
+  "credit": "NASA / Katie Mellos"
+ },
+ "subject": "熱真空試験",
+ "short": "熱真空試験の依頼先と料金",
+ "kicker": "THERMAL VACUUM",
+ "h1": "熱真空試験の依頼先を探す",
+ "intro": "衛星部品の外形が決まっていれば、NECスペーステクノロジー、アストレックス、SMFLレンタルの公表寸法と照合できます。装置を借りる場合は、北海道大学や福井県の時間料金、名古屋大学の1日料金も比べられます。",
+ "ex": "北大、つくば、ペルチェ",
+ "inputs": [
+  [
+   "幅",
+   "mm",
+   300
+  ],
+  [
+   "奥行",
+   "mm",
+   240
+  ],
+  [
+   "高さ",
+   "mm",
+   200
+  ]
+ ],
+ "labels": [
+  "供試体と槽",
+  "温度",
+  "圧力"
+ ],
+ "help": "試験する品物（供試体）の3辺を、幅・奥行・高さの順で入力。槽の内径やプレートの寸法しかない設備は「個別照会」に残します。",
+ "example": [
+  "nec",
+  "astrex",
+  "smfl"
+ ],
+ "exname": "供試体の寸法を掲載する3社",
+ "guide": "ベーキングや真空中の材料選び",
+ "related": "outgas-data",
+ "aliases": "宇宙 衛星 部品 試験設備 試験所 環境試験 熱真空 真空熱 真空チャンバー スペースチャンバ TVAC 熱平衡 試験費用 依頼先 料金 外注 レンタル 貸出 到達圧力 目標圧力 温度制御 熱制御 Pa パスカル トル Torr 換算 ベースプレート 真空度 ケルビン 供試体質量",
+ "holds": [
+  {
+   "name": "JAXA筑波・8mφスペースチャンバ",
+   "reason": "2025年に退役。過去の仕様は閲覧できます。",
+   "source": "https://shiken.jaxa.jp/facility/spaceChamber8m.html"
+  },
+  {
+   "name": "国立天文台・大型真空チャンバ",
+   "reason": "2026年2月1日のお知らせでは、SOLAR-Cのため当面は原則利用できません。例外は個別相談です。",
+   "source": "https://atc.mtk.nao.ac.jp/commonuse/spacechamber/"
+  },
+  {
+   "name": "明星電気",
+   "reason": "振動衝撃試験装置と小型スペースチャンバを使う受託試験は、受付停止と案内されています。",
+   "source": "https://www.meisei.co.jp/products/products_category/facility/testing_work"
+  }
+ ],
+ "learn": [
+  [
+   "幅300 × 奥行240 × 高さ200 mmの部品は？",
+   "アストレックスの上限は幅250 × 奥行320 × 高さ250 mm。幅は50 mm超えますが、水平方向に90度回せる場合は、幅240 × 奥行300 × 高さ200 mmになり3辺とも上限内です。残る幅は合計10 mm。配線の取り回しや固定部を含めて使えるかを確認します。",
+   "astrex"
+  ],
+  [
+   "マイナス70℃まで冷やせるか知りたいときは？",
+   "横浜のYHHの資料で−70℃はチラーの値です。試験品の温度は発熱量や固定方法でも変わります。試験品のどこを何℃にし、その状態で何時間動かすかを伝えると、施設側が判断しやすくなります。",
+   "yhh"
+  ],
+  [
+   "料金表の1時間は、試験品を冷やす時間だけ？",
+   "福井県では準備も課金される場合があります。試験品を取り付け、空気を抜き、温度を安定させ、試験後に取り外すまで、どこが有料になるかを確認します。1時間未満の端数の扱いも見積りに効きます。",
+   "fukui"
+  ],
+  [
+   "1×10⁻⁵ Torrは1×10⁻⁵ Paと同じ？",
+   "1×10⁻⁵ Torrは約1.33×10⁻³ Paです。圧力は数値が小さいほど真空の度合いが高くなります。試験仕様が1×10⁻⁴ Pa以下なら、1×10⁻⁵ Torrまでという公表値だけでは要件を確認できません。試験品を入れ、加熱・通電した状態での圧力も尋ねてください。",
+   "kyutech-pett"
+  ]
+ ],
+ "rows": [
+  {
+   "id": "nec",
+   "org": "NECスペーステクノロジー",
+   "area": "東京都府中市（窓口）",
+   "model": "機器向け熱真空試験",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "供試体の幅 × 奥行 × 高さを6通り掲載。うち2通りはシュラウドあり。",
+    "表面の目標温度と測温位置を伝えて相談。",
+    "最大到達真空度 1.33×10⁻⁴ Pa。サイズ別の条件は要照会。"
+   ],
+   "note": "向きと希望時期を添えて相談。配線や取付部の余裕と、希望温度で使える寸法を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://contact.nec.com/http-www.necspace.co.jp_tb_root_contact/",
+   "refs": [
+    {
+     "label": "供試体6区分",
+     "url": "https://group.nec/space-technologies/ja/services/thermal-vacuum-test"
+    },
+    {
+     "label": "窓口所在地",
+     "url": "https://group.nec/space-technologies/ja/about/corporate/profile"
+    }
+   ],
+   "sizes": [
+    [
+     1500,
+     1500,
+     500
+    ],
+    [
+     900,
+     900,
+     500
+    ],
+    [
+     500,
+     500,
+     250
+    ],
+    [
+     600,
+     700,
+     600
+    ],
+    [
+     800,
+     1200,
+     600,
+     "シュラウドあり"
+    ],
+    [
+     600,
+     1100,
+     650,
+     "シュラウドあり"
+    ]
+   ],
+   "company": "nec-space",
+   "pressure": [
+    0.000133,
+    "Pa"
+   ]
+  },
+  {
+   "id": "astrex",
+   "org": "アストレックス",
+   "area": "兵庫県神戸市（窓口）",
+   "model": "ペルチェ式熱真空試験",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "槽の内径1,000 mm、長さ1,800 mm。下の寸法は供試体の上限。",
+    "温調パネル −50〜＋70℃が目安。",
+    "到達圧力 1×10⁻³ Pa以下。"
+   ],
+   "note": "部品の発熱を事前に伝えます。必要に応じたベーキングと熱電対の貸出条件も確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.astrex-space.com/contact/",
+   "refs": [
+    {
+     "label": "設備仕様",
+     "url": "https://www.astrex-space.com/service/thermal-vacuum-testing-service/"
+    },
+    {
+     "label": "窓口所在地",
+     "url": "https://www.astrex-space.com/company/"
+    }
+   ],
+   "sizes": [
+    [
+     250,
+     320,
+     250
+    ]
+   ],
+   "company": "astrex",
+   "pressure": [
+    0.001,
+    "Pa"
+   ],
+   "temperature": [
+    -50,
+    70,
+    "温調パネルの目安"
+   ]
+  },
+  {
+   "id": "smfl",
+   "org": "SMFLレンタル",
+   "area": "実施場所は協力先に照会",
+   "model": "協働先のスペースチャンバ",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "容器の内径1,500 mm、円筒部1,800 mm。供試体は約60 kg、内部熱負荷は最大20 W。",
+    "ベースプレート −100〜＋100℃。シュラウド100 K以下。",
+    "到達圧力 5.0×10⁻⁵ Pa、5時間以内。"
+   ],
+   "note": "協力先の公開例です。利用場所、発熱量、計測器や測定者を手配する範囲を照会します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.smfl-r.co.jp/measure/solutions/aero_space/thermal_vacuum_test/",
+   "refs": [
+    {
+     "label": "協働先の仕様例",
+     "url": "https://www.smfl-r.co.jp/measure/solutions/aero_space/thermal_vacuum_test/"
+    }
+   ],
+   "sizes": [
+    [
+     600,
+     600,
+     600
+    ]
+   ],
+   "aliases": "",
+   "pressure": [
+    5e-05,
+    "Pa"
+   ],
+   "temperature": [
+    -100,
+    100,
+    "ベースプレート"
+   ]
+  },
+  {
+   "id": "ssc",
+   "org": "JAXA筑波宇宙センター",
+   "area": "茨城県つくば市",
+   "model": "小型衛星用チャンバ",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "供試体100 kg以内。ベースプレート600 × 600 mm。搬入口は直径1,300 mm。",
+    "プレート −100〜＋100℃。シュラウド胴部は100 K以下、扉側と鏡側はより高温。",
+    "供試体なしで1.3×10⁻⁵ Pa以下。排気時間5時間。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象です。マニュアル7ページの収容空間とプレートの固定位置を照合。試験品の張り出しも図に含めます。",
+   "price": "見積りを依頼",
+   "contact": "https://www.orixrentec.jp/service/jaxa_test/index.html",
+   "refs": [
+    {
+     "label": "設備一覧",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    },
+    {
+     "label": "主要性能・収容条件",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/5.GAM-05047-0B_SSC_.pdf#page=6"
+    },
+    {
+     "label": "収容空間とプレート",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/5.GAM-05047-0B_SSC_.pdf#page=7"
+    }
+   ],
+   "aliases": "AES エイ・イー・エス オリックス レンテック",
+   "pressure": [
+    1.3e-05,
+    "Pa"
+   ],
+   "temperature": [
+    -100,
+    100,
+    "ベースプレート"
+   ],
+   "load": [
+    100,
+    "供試体"
+   ]
+  },
+  {
+   "id": "1m",
+   "org": "JAXA筑波宇宙センター",
+   "area": "茨城県つくば市",
+   "model": "1mφスペースチャンバ",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "シュラウド使用時は径1,000 × 長さ1,380 mm。取り外し時は径1,280 × 長さ3,200 mmですが常温試験に限ります。",
+    "極低温運転でシュラウド胴部は100 K以下。扉側と鏡側はより高温。",
+    "1.3×10⁻³ Pa以下。JAXAでは排気4時間以内、利用マニュアルでは冷却込みで約6時間。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象です。シュラウド使用の有無で長さが変わります。支持具と配線の占有空間を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.orixrentec.jp/service/jaxa_test/index.html",
+   "refs": [
+    {
+     "label": "JAXA仕様",
+     "url": "https://shiken.jaxa.jp/facility/spaceChamber1m.html"
+    },
+    {
+     "label": "利用マニュアル",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/05/4.GCA-2013027-0D_1m.pdf#page=8"
+    },
+    {
+     "label": "法人の条件",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    },
+    {
+     "label": "排気と冷却",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/05/4.GCA-2013027-0D_1m.pdf#page=7"
+    }
+   ],
+   "aliases": "AES エイ・イー・エス オリックス レンテック",
+   "pressure": [
+    0.0013,
+    "Pa"
+   ]
+  },
+  {
+   "id": "6m",
+   "org": "JAXA筑波宇宙センター",
+   "area": "茨城県つくば市",
+   "model": "6mφ放射計スペースチャンバ",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "収容空間は径6 m、長さ8 m。搬入口は幅6 m、高さ5.1 m。搬入時は治具込み4,000 kgまで。",
+    "シュラウドは100 K以下、または常温〜60℃。",
+    "マニュアル上の到達圧力は1.33×10⁻⁵ Pa以下。8時間以内は試験品・支持架台なしなどの条件で運用圧力1.33×10⁻⁴ Pa以下に達する目安。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象です。観測機器など防振機能が必要な場合の候補。搬入姿勢と設置後の向きを照合します。",
+   "price": "見積りを依頼",
+   "contact": "https://www.orixrentec.jp/service/jaxa_test/index.html",
+   "refs": [
+    {
+     "label": "JAXA仕様",
+     "url": "https://shiken.jaxa.jp/facility/radiomaterSpaceChamber6m.html"
+    },
+    {
+     "label": "利用マニュアル",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/3.GCA-02015-0J_6m_.pdf#page=10"
+    },
+    {
+     "label": "法人の条件",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    },
+    {
+     "label": "搬入と支持台",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/3.GCA-02015-0J_6m_.pdf#page=14"
+    }
+   ],
+   "aliases": "AES エイ・イー・エス オリックス レンテック",
+   "pressure": [
+    1.33e-05,
+    "Pa"
+   ],
+   "load": [
+    4000,
+    "治具込み搬入上限"
+   ]
+  },
+  {
+   "id": "13m",
+   "org": "JAXA筑波宇宙センター",
+   "area": "茨城県つくば市",
+   "model": "13mφスペースチャンバ",
+   "types": [
+    "運転者付き"
+   ],
+   "info": [
+    "シュラウド内の収容空間は径13 m、長さ16 m。熱真空試験用の台車は治具込みで最大5,000 kg。",
+    "液体窒素の循環時はシュラウド100 K以下。",
+    "JAXA概要は1.33×10⁻⁵ Pa以下、排気24時間以内。利用マニュアルは試験品・支持機構なし、光源オフなどで1.3×10⁻⁵ Pa以下に約30時間以内。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象。台車は設備使用分の注記を確認。赤外照射用IR台車の最大30,000 kgは質量の照合に使いません。",
+   "price": "見積りを依頼",
+   "contact": "https://www.orixrentec.jp/service/jaxa_test/index.html",
+   "refs": [
+    {
+     "label": "JAXA仕様",
+     "url": "https://shiken.jaxa.jp/facility/spaceChamber13m.html"
+    },
+    {
+     "label": "利用マニュアル",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/05/1.GCA-02008-0V_13%EF%BD%8D.pdf#page=11"
+    },
+    {
+     "label": "法人の条件",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    },
+    {
+     "label": "支持機構・台車の質量",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/05/1.GCA-02008-0V_13%EF%BD%8D.pdf#page=18"
+    },
+    {
+     "label": "IR台車",
+     "url": "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/05/1.GCA-02008-0V_13%EF%BD%8D.pdf#page=20"
+    }
+   ],
+   "aliases": "AES エイ・イー・エス オリックス レンテック",
+   "load": [
+    5000,
+    "熱真空試験用台車・治具込み"
+   ]
+  },
+  {
+   "id": "kyutech-small",
+   "org": "九州工業大学 超小型衛星試験センター",
+   "area": "福岡県北九州市",
+   "model": "小型真空チャンバー",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "槽の内径310 mm、長さ400 mm。試験可能サイズは15 × 15 × 30 cm。軸順は個別に照会。",
+    "液体窒素シュラウド付き。温度の制御点は要照会。",
+    "一般料金表では到達圧力1.0×10⁻⁵ Pa。"
+   ],
+   "note": "直径245 mmの上下を平らにした断面で、高さ190 mm、平らな面の幅155 mmです。30 cmの辺を置く向きを相談します。 自社操作は申請と習熟の認定が必要です。",
+   "price": "機器15,000円／日、準備30,000円。試算は成果譲渡料3万円／日を含み、操作依頼は1名あたり4.5万円／日を加算。事前相談・消耗品等は別。 2025年版の一般料金表で試算。",
+   "contact": "https://kyutech-cent.net/guidance_j.html",
+   "refs": [
+    {
+     "label": "構造図・仕様",
+     "url": "https://kyutech-cent.net/pdf/small-chamber_JPN.pdf#page=3"
+    },
+    {
+     "label": "料金表",
+     "url": "https://kyutech-cent.net/pdf/ryokin01_2025.pdf"
+    },
+    {
+     "label": "設備一覧",
+     "url": "https://kyutech-cent.net/activity_j.html"
+    },
+    {
+     "label": "利用要項",
+     "url": "https://kyutech-cent.net/pdf/2026/guidelines.pdf"
+    },
+    {
+     "label": "断面写真",
+     "url": "https://kyutech-cent.net/pdf/small-chamber_JPN.pdf#page=6"
+    }
+   ],
+   "aliases": "九工大 九州工大 CENT",
+   "rates": [
+    [
+     "一般・操作を依頼",
+     "日",
+     90000,
+     30000
+    ],
+    [
+     "一般・自社操作",
+     "日",
+     45000,
+     30000
+    ]
+   ],
+   "rate_modes": [
+    "受託",
+    "設備利用"
+   ],
+   "pressure": [
+    1e-05,
+    "Pa"
+   ]
+  },
+  {
+   "id": "kyutech-large",
+   "org": "九州工業大学 超小型衛星試験センター",
+   "area": "福岡県北九州市",
+   "model": "大型真空チャンバー",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "槽の内径1,700 mm、長さ1,700 mm。シュラウド内径は図面・料金表で1,500 mm、仕様表は150 mmのため実寸を照会。",
+    "設備一覧は−150〜＋150℃。測温位置を確認。",
+    "設備一覧は1×10⁻⁵ Torr以下、料金表は1.0×10⁻⁵ Pa、仕様書は無負荷で1×10⁻⁶ Pa。値と条件に差があります。"
+   ],
+   "note": "治具を含む有効範囲と、試験品を入れた状態での圧力を確認します。 自社操作は申請と習熟の認定が必要です。",
+   "price": "機器20,000円／日、準備50,000円。試算は成果譲渡料3万円／日を含み、操作依頼は1名あたり4.5万円／日を加算。事前相談・消耗品等は別。 2025年版の一般料金表で試算。",
+   "contact": "https://kyutech-cent.net/guidance_j.html",
+   "refs": [
+    {
+     "label": "チャンバー仕様",
+     "url": "https://kyutech-cent.net/pdf/large_chamber_JPN.pdf#page=3"
+    },
+    {
+     "label": "料金表",
+     "url": "https://kyutech-cent.net/pdf/ryokin01_2025.pdf"
+    },
+    {
+     "label": "設備一覧",
+     "url": "https://kyutech-cent.net/activity_j.html"
+    },
+    {
+     "label": "利用要項",
+     "url": "https://kyutech-cent.net/pdf/2026/guidelines.pdf"
+    },
+    {
+     "label": "内径図",
+     "url": "https://kyutech-cent.net/pdf/large_chamber_JPN.pdf#page=11"
+    }
+   ],
+   "aliases": "九工大 九州工大 CENT",
+   "rates": [
+    [
+     "一般・操作を依頼",
+     "日",
+     95000,
+     50000
+    ],
+    [
+     "一般・自社操作",
+     "日",
+     50000,
+     50000
+    ]
+   ],
+   "rate_modes": [
+    "受託",
+    "設備利用"
+   ],
+   "temperature": [
+    -150,
+    150,
+    "設備一覧・制御点は照会"
+   ]
+  },
+  {
+   "id": "kyutech-pett",
+   "org": "九州工業大学 超小型衛星試験センター",
+   "area": "福岡県北九州市",
+   "model": "ペルチェ真空チャンバー",
+   "types": [
+    "受託",
+    "設備利用"
+   ],
+   "info": [
+    "槽の内径540 mm、長さ480 mm。カバーは径270 × 長さ220 × 高さ230 mm、底板は153 × 128 mm。",
+    "設備一覧は−60〜＋80℃。",
+    "設備一覧は1×10⁻⁵ Torr以下。"
+   ],
+   "note": "PeTTの底板と固定方法を確認します。大型・小型のチャンバーとは別に料金を照会します。 自社操作は申請と習熟の認定が必要です。",
+   "price": "見積りを依頼",
+   "contact": "https://kyutech-cent.net/guidance_j.html",
+   "refs": [
+    {
+     "label": "PeTT仕様",
+     "url": "https://kyutech-cent.net/pdf/PeTT-chamber_JPN_v4.pdf#page=3"
+    },
+    {
+     "label": "設備一覧",
+     "url": "https://kyutech-cent.net/activity_j.html"
+    },
+    {
+     "label": "利用要項",
+     "url": "https://kyutech-cent.net/pdf/2026/guidelines.pdf"
+    }
+   ],
+   "aliases": "九工大 九州工大 CENT",
+   "pressure": [
+    1e-05,
+    "Torr"
+   ],
+   "temperature": [
+    -60,
+    80,
+    "設備一覧・制御点は照会"
+   ]
+  },
+  {
+   "id": "hokudai",
+   "org": "北海道大学",
+   "area": "北海道札幌市",
+   "model": "スペースチャンバー AP-100278",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "菅製作所 AV240-000J。供試体の寸法は照会。",
+    "温度範囲と制御点は要照会。",
+    "必要圧力と排気時間を照会。"
+   ],
+   "note": "利用登録と初回講習の希望日を先に相談します。予約時間に準備・片付けをどう含めるかも確認します。",
+   "price": "学外の一般企業は3,900円／時間、初回講習17,600円。税込。技術相談は別。",
+   "contact": "https://www.gfc.hokudai.ac.jp/system/openfacility",
+   "refs": [
+    {
+     "label": "装置・料金",
+     "url": "https://www.gfc.hokudai.ac.jp/apparatus_list/detail/?item_id=1486"
+    },
+    {
+     "label": "学外料金",
+     "url": "https://www.gfc.hokudai.ac.jp/system/of_images/20260701_OFryoukin_out.pdf#page=7"
+    },
+    {
+     "label": "申請方法",
+     "url": "https://www.gfc.hokudai.ac.jp/wp-content/uploads/2026/08/All_HowtoUse_20250701v3.pdf#page=9"
+    }
+   ],
+   "aliases": "北大 オープンファシリティ",
+   "rates": [
+    [
+     "企業・初回講習1回込み",
+     "時間",
+     3900,
+     17600
+    ],
+    [
+     "企業・講習済み",
+     "時間",
+     3900,
+     0
+    ],
+    [
+     "他大学・公的機関・講習済み",
+     "時間",
+     3000,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "fukui",
+   "org": "福井県工業技術センター",
+   "area": "福井県福井市",
+   "model": "ヘリウム冷凍式試験機",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "真空容器の内径1,600 mm。端子はD-SUB、BNC、SMAなど。",
+    "冷凍機7台と5方向のハロゲンランプ。",
+    "真空度 10⁻⁴ Pa以下。"
+   ],
+   "note": "試験機を使う時間は1時間未満の端数を切り上げ。予冷と試験後の復帰にかかる時間も見込みます。",
+   "price": "県内5,600円、県外11,200円／時間（税込）。県内の住所・事業所の有無で区分。準備時間も確認。",
+   "contact": "https://www.fklab.fukui.fukui.jp/kougi/machines/list/00817.html",
+   "refs": [
+    {
+     "label": "設備仕様",
+     "url": "https://www.fklab.fukui.fukui.jp/kougi/foip/sp/dl/spf.pdf#page=5"
+    },
+    {
+     "label": "利用条件",
+     "url": "https://www.fklab.fukui.fukui.jp/kougi/dl/r08siyou_tesuryo.pdf#page=2"
+    },
+    {
+     "label": "料金",
+     "url": "https://www.fklab.fukui.fukui.jp/kougi/dl/r08siyou_tesuryo.pdf#page=4"
+    }
+   ],
+   "rates": [
+    [
+     "県内",
+     "時間",
+     5600,
+     0
+    ],
+    [
+     "県外",
+     "時間",
+     11200,
+     0
+    ]
+   ],
+   "pressure": [
+    0.0001,
+    "Pa"
+   ]
+  },
+  {
+   "id": "nagoya",
+   "org": "名古屋大学 宇宙開発利用推進室",
+   "area": "愛知県名古屋市",
+   "model": "冷凍機式熱真空試験装置",
+   "types": [
+    "設備利用"
+   ],
+   "info": [
+    "温度計測20チャンネル。Dsub・SMA・BNCの端子が使えます。",
+    "装置の温度制御範囲 −80〜＋80℃。",
+    "到達真空度 5×10⁻⁵ Pa。"
+   ],
+   "note": "操作説明の後は利用者が操作します。同じ施設にある常温の真空試験装置と区別して予約します。",
+   "price": "38,800円／日。学外にも開放。税、1日の利用時間は要照会。",
+   "contact": "https://coso.isee.nagoya-u.ac.jp/sero/pdf/poster_equip.pdf",
+   "refs": [
+    {
+     "label": "仕様・料金",
+     "url": "https://coso.isee.nagoya-u.ac.jp/sero/equip-dtl/dtl-equip01.html"
+    }
+   ],
+   "aliases": "名大 SERO",
+   "rates": [
+    [
+     "機器使用料",
+     "日",
+     38800,
+     0
+    ]
+   ],
+   "pressure": [
+    5e-05,
+    "Pa"
+   ],
+   "temperature": [
+    -80,
+    80,
+    "装置の温度制御範囲"
+   ]
+  },
+  {
+   "id": "yhh",
+   "org": "オービタルエンジニアリング",
+   "area": "神奈川県横浜市",
+   "model": "本牧 YHHの熱真空チェンバ",
+   "types": [
+    "受託"
+   ],
+   "info": [
+    "内径1 m × 長さ1 m。熱電対約80チャンネル、光ファイバー4チャンネル。",
+    "冷却チラー −70〜＋60℃。液体窒素シュラウド付き。",
+    "到達圧力と試験中の圧力は要照会。"
+   ],
+   "note": "管理元の次世代宇宙システム技術研究組合が載せた仕様です。実際に使う設備と必要な信号線を確認します。",
+   "price": "見積りを依頼",
+   "contact": "https://tech.orbital-e.co.jp/%e3%81%8a%e5%95%8f%e5%90%88%e3%81%9b/",
+   "refs": [
+    {
+     "label": "試験サービス",
+     "url": "https://tech.orbital-e.co.jp/technology/%E6%A4%9C%E6%9F%BB%E3%83%BB%E8%A9%A6%E9%A8%93/"
+    },
+    {
+     "label": "管理元の設備",
+     "url": "https://nestra.space/?page_id=206"
+    },
+    {
+     "label": "本牧ラボ",
+     "url": "https://tech.orbital-e.co.jp/company/"
+    }
+   ],
+   "company": "orbital-engineering",
+   "aliases": "NeSTRA 受託"
+  },
+  {
+   "id": "orix",
+   "org": "オリックス・レンテック",
+   "area": "自社などに設置",
+   "model": "モバイル型 PA-007929-02",
+   "types": [
+    "レンタル"
+   ],
+   "info": [
+    "内径650 mm。2段式恒温板の最大寸法は幅450 × 高さ400 mm。",
+    "シュラウドなし。別の温度制御装置と組み合わせます。",
+    "真空到達度 1.3×10⁻⁴ Pa。"
+   ],
+   "note": "外部循環温度制御装置UNISTAT905との組み合わせでは三相200Vが2系統必要です。搬入設置の条件も確認します。",
+   "price": "本体1か月の基準額2,740,000円。1〜5日は35％で959,000円（税別の概算）。温度制御装置と送料は別に確認。",
+   "contact": "https://catalog.orixrentec.jp/measuring_instrument_rental/detail.html?id=80277900",
+   "refs": [
+    {
+     "label": "型番・現行料金",
+     "url": "https://catalog.orixrentec.jp/measuring_instrument_rental/detail.html?id=80277900"
+    }
+   ],
+   "aliases": "ORIX バキュームプロダクツ 80277900",
+   "pressure": [
+    0.00013,
+    "Pa"
+   ]
+  },
+  {
+   "id": "aes-b",
+   "org": "エイ・イー・エス",
+   "area": "実施場所は個別に照会",
+   "model": "超小型真空チャンバB",
+   "types": [
+    "利用相談"
+   ],
+   "info": [
+    "内径約450 mm。対象は300 mm角程度の材料や小型機器。高さは個別に照会。",
+    "プレートで供試体温度を調節。熱電対接続用に20チャンネル。",
+    "1.3×10⁻³ Pa程度。"
+   ],
+   "note": "AESとの取引実績や紹介がある法人が対象です。筑波の利用案内にある「その他供用施設等」の設備です。試験品の高さと発熱、搬入先をAESに確認してください。",
+   "price": "見積りを依頼",
+   "contact": "https://www.aes.co.jp/tksc_utilization/",
+   "refs": [
+    {
+     "label": "AES設備案内",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    },
+    {
+     "label": "追加のお知らせ",
+     "url": "https://www.aes.co.jp/news/news202607-1/"
+    }
+   ],
+   "aliases": "AES 筑波 オリックス"
+  }
+ ]
+}

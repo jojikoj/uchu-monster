@@ -456,3 +456,101 @@ body:has(.compare-sheet[open]) .compare-bar { display:none; }
   .inquiry .soft-btn { font-size:.8rem; padding:9px; }
 }
 @media print { .inquiry { display:none!important; } }
+
+/* 小さな画面では項目ごとの表示に切り替えられる。印刷時だけ通常の表に戻す。 */
+.compare-key { display:none; }
+@media screen {
+  [data-compare-table].comparison-rows { max-height:none; overflow:visible; border:0; }
+  .comparison-rows .compare-table,
+  .comparison-rows :is(thead,tbody,tr) { display:block; width:100%; text-align:left; }
+  .comparison-rows .compare-table tr > :is(th,td) {
+    position:static; display:block; width:100%; min-width:0; max-width:none; border:0;
+    font-size:.9rem; line-height:1.65; padding:10px 13px; background:var(--surface);
+  }
+  .comparison-rows .compare-table tr > :first-child {
+    position:sticky; top:-1px; z-index:2; padding:7px 13px; font-weight:750;
+    font-size:.87rem; color:var(--accent-ink); background:var(--accent-soft); border-radius:8px;
+  }
+  .comparison-rows .compare-table tr > :nth-child(n + 3) { border-top:1px solid var(--line); }
+  .comparison-rows .compare-table tr { margin:0 0 7px; }
+  .comparison-rows .compare-table thead th:not(:first-child) {
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+    color:var(--text); gap:10px; padding:7px 10px;
+  }
+  .comparison-rows thead .compare-key {
+    display:inline-block; width:23px; height:23px; background:var(--accent-soft); font-size:.82rem;
+    font-variant-numeric:tabular-nums; line-height:23px; color:var(--accent-ink); text-align:center; border-radius:50%;
+  }
+  .comparison-rows tbody .compare-key {
+    display:block; font-weight:700; font-size:.8rem; color:var(--accent-ink); margin:0 0 3px;
+  }
+  .comparison-rows .compare-table thead button { margin:0; min-height:36px; padding:0 5px; }
+}
+@media (min-width:961px) and (max-height:850px) {
+  .sidebar { padding:18px; gap:12px; }
+  .side-nav a { padding:8px 12px; }
+}
+@media (min-width:961px) and (max-height:695px) {
+  .sidebar { gap:9px; }
+  .side-nav a { padding:6px 11px; }
+}
+
+/* 同じ候補を一覧と詳細の両方で扱い、チェック状態や入力値を維持。 */
+.compare-settings select {
+  color:var(--accent-ink); padding:5px 7px; background:var(--surface);
+  border:1px solid #c1cfe8; border-radius:7px; min-height:35px; max-width:min(100%,250px); font-size:.85rem;
+}
+.quick-facts, .quick-details { display:none; }
+.brief-toggle, .quick-details {
+  color:var(--accent-ink); font-size:.81rem; line-height:1.35; font-weight:700;
+  cursor:pointer; border:1px solid #c1cfe8; background:var(--surface); padding:6px 10px; min-height:36px; border-radius:9px;
+}
+.quick-details { border-color:transparent; }
+.brief-toggle::before { content:""; display:inline-block; width:12px; height:2px; box-shadow:0 4px currentColor,0 -4px currentColor; vertical-align:4px; background:currentColor; margin-right:7px; }
+.brief-toggle[aria-pressed=true]::before { width:5px; height:5px; vertical-align:6px; margin-right:14px; box-shadow:7px 0 currentColor,0 7px currentColor,7px 7px currentColor; }
+:is(.brief-toggle,.quick-details):hover { background:var(--accent-soft); }
+@media screen {
+  .directory .compact.company-grid { grid-template-columns:1fr; gap:7px; }
+  .compact .quick-details { display:block; }
+  .compact .company-card:not(.expanded,[hidden]) {
+    display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.42fr) auto auto;
+    gap:4px 14px; align-items:center; padding:12px 16px; box-shadow:none; border-radius:12px;
+  }
+  .compact .company-card:not(.expanded).picked { box-shadow:0 0 0 1px var(--accent); }
+  .compact .company-card:not(.expanded) > :not(.company-head,.quick-facts,.quick-details,.lab-check),
+  .compact .company-card:not(.expanded) .company-en { display:none; }
+  .compact .company-card:not(.expanded) .quick-facts { display:grid; grid-column:2; grid-row:1; gap:2px; font-size:.83rem; line-height:1.65; color:var(--text-2); overflow-wrap:anywhere; }
+  .quick-facts span:first-child { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+  .compact .company-card:not(.expanded) .company-head { display:contents; }
+  .compact .company-card:not(.expanded) .company-head > :first-child { grid-row:1; grid-column:1; }
+  .compact .company-card:not(.expanded) .company-name { font-size:1rem; line-height:1.5; overflow-wrap:anywhere; }
+  .compact .company-card:not(.expanded) .choose { grid-column:4; grid-row:1; }
+  .compact .company-card:not(.expanded) .quick-details { grid-column:3; grid-row:1; }
+  .compact .company-card:not(.expanded) .lab-check { grid-column:1/-1; padding:5px 10px; }
+  .compact .company-card.expanded .quick-details { align-self:flex-start; background:var(--surface-2); }
+  .compact .company-card.expanded { border-color:var(--accent); }
+}
+@media screen and (max-width:800px) {
+  .compact .company-card:not(.expanded,[hidden]) { grid-template-columns:minmax(0,1fr) auto; padding:12px; gap:6px 9px; }
+  .compact .company-card:not(.expanded) .company-head > :first-child { grid-column:1; }
+  .compact .company-card:not(.expanded) .choose { grid-column:2; grid-row:1; font-size:.8rem; }
+  .compact .company-card:not(.expanded) .quick-details { grid-column:2; grid-row:2; }
+  .compact .company-card:not(.expanded) .quick-facts { grid-column:1; grid-row:2; gap:4px; }
+  .compact .company-card:not(.expanded) .lab-brand { font-size:.8rem; margin:0 0 2px; }
+  .compare-settings select { margin:4px 0; min-height:38px; font-size:16px; width:100%; max-width:none; }
+  .quick-details { min-height:40px; }
+  .result-line .brief-toggle { padding:6px 8px; }
+  .directory .result-line { row-gap:6px; }
+}
+@media screen and (max-width:550px) {
+  .directory .result-line { column-gap:9px; }
+  .directory .result-title { font-size:.9rem; }
+  .directory .result-line .reset-link { font-size:.79rem; }
+}
+@media screen and (max-width:360px) {
+  .directory .result-title { flex-basis:100%; }
+  .directory .result-line .reset-link { margin-left:0; }
+}
+@media screen and (max-width:960px) {
+  .directory :is(.company-card,.finder) { scroll-margin-top:70px; }
+}

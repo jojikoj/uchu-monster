@@ -6,15 +6,28 @@
     <span class="kicker">{{ cat.en if cat else 'DATABASE' }}</span>
     <h1>{{ h1 }} <span class="head-count">{{ comps|length }}社</span></h1>
     <p class="page-sub">{% if cat %}{{ cat.desc }}{% else %}技術や所在地から取引先を検索。最大3社の製品・実績・窓口を並べて比較できます。{% endif %}</p>
+    {% if cat and cat.id == 'test' %}
+    <div class="directory-jumps">
+      <a href="#find-companies">試験・評価の企業を探す ↓</a>
+      <a href="{{ base }}/guide/satellite-test-facilities/">依頼する前に確認する費用 →</a>
+    </div>
+    {% else %}
     <div class="directory-jumps">
       <a href="{{ base }}/products/">型番・仕様から探す →</a>
-      <a href="{{ base }}/guide/satellite-test-facilities/">試験設備・料金を比べる →</a>
+      {% for test in testing.values() %}<a href="{{ base }}/{{ test.path }}">{{ test.subject }}の設備と料金 →</a>{% endfor %}
     </div>
+    {% endif %}
   </div>
   {% if cat %}<figure class="section-cover">{{ m.cat_image(cat, true) }}</figure>{% endif %}
 </header>
 
 <div class="section directory" id="proposals" data-company-filter>
+  {% if cat and cat.id == 'test' %}
+  <section class="test-choice" aria-label="試験設備の比較">
+    {% include "test_tiles.html" %}
+  </section>
+  <h2 class="grp">試験・評価の企業一覧</h2>
+  {% endif %}
   <div class="finder js-only" role="search" aria-label="企業の絞り込み" id="find-companies">
     <div class="finder-fields">
       <label class="finder-text">会社名・製品・技術

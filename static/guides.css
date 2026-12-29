@@ -170,3 +170,6 @@
   .proposal-paper dt { font-weight:700; border-right:1px solid #9eacc9; }
   .proposal-paper footer { color:#495570; font-size:8pt; text-align:right; }
 }
+
+.lab-jumps { display:flex; flex-wrap:wrap; gap:8px 16px; margin:15px 0; line-height:1.55; }
+.lab-jumps a { color:var(--accent-ink); font-size:.91rem; font-weight:700; }

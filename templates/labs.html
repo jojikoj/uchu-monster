@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% set thermal = lab.key == "thermal-vacuum" %}
+{% set other = testing["vibration" if thermal else "thermal-vacuum"] %}
+{% block main %}
+<header class="page-head field-title lab-head">
+  <div>
+    <a class="kicker" href="{{ base }}/kigyo/test/">TESTING　/　{{ lab.kicker }}</a>
+    <h1>{{ h1 }}</h1>
+    <p class="lead-field">{{ lab.intro }}</p>
+    <div class="field-meta">
+      <a href="#labs">国内の設備・サービス{{ lab.count }}件 ↓</a>
+      <a href="#service-notice">休止・制限 ↓</a>
+      <time datetime="{{ lab.checked }}">{{ lab.checked|replace('-', '/') }} 資料確認</time>
+    </div>
+  </div>
+  <figure class="field-photo">
+    <img src="{{ base }}/static/img/labs/{{ lab.key }}.webp" alt="{{ lab.img.caption }}" fetchpriority="high"
+         width="{{ lab.img.w }}" height="{{ lab.img.h }}" style="object-position:{{ lab.img.position }}">
+    <figcaption>参考写真　{{ lab.img.caption }} <a href="{{ lab.img.url }}">{{ lab.img.credit }} ↗</a></figcaption>
+  </figure>
+</header>
+<div class="section directory lab-directory" data-company-filter data-labs="{{ lab.key }}">
+  <nav class="lab-nav" aria-label="試験の種類">
+    <div>{% for item in testing.values() %}<a href="{{ base }}/{{ item.path }}"{% if item.key == lab.key %} aria-current="page"{% endif %}>{{ item.subject }}</a>{% endfor %}</div>
+    <a class="sub-link" href="{{ base }}/guide/satellite-test-facilities/">外注と自社操作の費用を比べる →</a>
+  </nav>
+  <div id="find-labs" class="finder js-only" role="search" aria-label="試験先の絞り込み">
+    <div class="finder-fields">
+      <label class="finder-text">施設・機種・試験の条件
+        <span class="search-box">{{ m.search_icon() }}<input type="search" data-cf-q autocomplete="off" maxlength="120" aria-label="試験設備を検索" placeholder="例　{{ lab.ex }}"></span>
+      </label>
+      <label>設備・窓口の地域
+        <select data-cf-area><option value="">すべての地域</option>{% for p in lab.places %}<option>{{ p }}</option>{% endfor %}</select>
+      </label>
+      <label>利用方法
+        <select data-cf-route><option value="">すべて</option>{% for s in lab.modes %}<option>{{ s }}</option>{% endfor %}</select>
+      </label>
+    </div>
+    <div class="lab-filter-line">
+      <strong>{{ '試験品の寸法' if thermal else '周波数・搭載質量' }}を照合</strong>
+      <button type="button" class="reset-link" data-lab-sample>入力例を試す</button>
+      <button type="button" class="reset-link" data-lab-reset>数値を消す</button>
+    </div>
+    <div class="lab-inputs {{ 'dimensions' if thermal else 'vibrations' }}">
+      {% for title,unit,demo in lab.inputs %}
+      <label>{{ title }}
+        <span><input type="text" inputmode="decimal" data-number data-demo="{{ demo }}" aria-label="{{ title }}（{{ unit }}）" placeholder="{{ demo }}" maxlength="15" autocomplete="off"><b>{{ unit }}</b></span>
+      </label>
+      {% endfor %}
+      {% if thermal %}
+      <label class="lab-choice"><input type="checkbox" data-turn> 幅と奥行を入れ替えてもよい</label>
+      {% else %}
+      <label>波形<select data-wave><option>正弦波</option><option>ランダム波</option></select></label>
+      <label>搭載の向き<select data-direction><option>垂直</option><option>水平</option></select></label>
+      {% endif %}
+    </div>
+    <p class="lab-help">{{ lab.help }} <a href="#how-to">照合方法 ↓</a></p>
+    {% if thermal %}
+    <details class="heat-limits">
+      <summary>到達圧力・温度・質量を指定 <span data-extra-count></span></summary>
+      <div class="lab-inputs limits">
+        <label>到達圧力の上限<span><input type="text" data-limit="pressure" aria-label="到達圧力の上限" placeholder="0.0001" maxlength="22" autocomplete="off"></span></label>
+        <label>圧力の単位<select data-p-unit><option>Pa</option><option>Torr</option></select></label>
+        <label>最低温度<span><input type="text" data-limit="low" aria-label="最低温度" placeholder="−50" maxlength="12" autocomplete="off"></span></label>
+        <label>最高温度<span><input type="text" data-limit="high" aria-label="最高温度" placeholder="70" maxlength="12" autocomplete="off"></span></label>
+        <label>温度の単位<select data-t-unit><option>℃</option><option>K</option></select></label>
+        <label>試験品の質量<span><input type="text" data-limit="mass" aria-label="試験品の質量" inputmode="decimal" placeholder="50" maxlength="12" autocomplete="off"><b>kg</b></span></label>
+      </div>
+      <p data-converted role="status" hidden></p>
+      <p class="lab-help">必要な項目だけ指定できます。圧力は「1e-4」も入力可。照合に使える公表値は圧力{{ lab.criteria.pressure }}件、温調板または装置の温度{{ lab.criteria.temperature }}件、質量{{ lab.criteria.load }}件です。試験中の圧力や試験品の温度は窓口に確認してください。</p>
+    </details>
+    {% endif %}
+    <p data-fit-count role="status" hidden></p>
+    <p data-lab-error class="lab-error" role="alert" hidden></p>
+    <div class="lab-choices">
+      <label><input type="checkbox" data-fit-only disabled>入力値が範囲内の候補だけ</label>
+      <label><input type="checkbox" data-with-rates>料金掲載のみ（{{ lab.cost_count }}件）</label>
+      <label><input type="checkbox" data-pricing>試算できるもの（{{ lab.rated }}件）</label>
+    </div>
+    <div class="lab-estimator" data-cost-form hidden>
+      <strong>料金の目安を一覧に表示</strong>
+      {% for quantity,u,start in [('有料時間','時間',4),('予約日数','日',1)] %}
+      <label>{{ quantity }} <span><input data-quantity="{{ u }}" inputmode="numeric" aria-label="{{ quantity }}" type="text" maxlength="5" autocomplete="off" value="{{ start }}" data-default="{{ start }}"><b>{{ u }}</b></span></label>
+      {% endfor %}
+      <p>時間料金には有料時間、日額には予約日数を使います。利用方法で絞ると、その方法で試算できる設備だけが残ります。施設ごとに地域などの料金区分を選んでください。試験全体の見積額は、同じ作業範囲にそろえて比較します。</p>
+      <p class="lab-error" role="alert" data-price-error hidden></p>
+    </div>
+  </div>
+  <div id="labs" class="result-line">
+    <h2 class="result-title" data-cf-result role="status">{{ lab.count }}件</h2>
+    <button class="reset-link js-only" data-cf-reset type="button">条件をクリア</button>
+    <button type="button" class="sub-link js-only" data-example="lab-{{ lab.example|join(' lab-') }}">{{ lab.exname }}を比較 →</button>
+  </div>
+  <p class="lab-warning"><strong>仕様の範囲内でも、実施の可否は個別相談です。</strong>{% if thermal %} 装置の温度・到達圧力は試験品を入れた時の保証値とは異なります。{% else %} 試験機単体の周波数や搭載上限を使います。取付台別の記載がある機種では、入力した周波数と質量を台ごとに照合します。{% endif %} <a href="#how-to">詳しく読む ↓</a></p>
+  <div class="empty-panel" data-cf-empty hidden>
+    <strong>条件に合う設備がありません。</strong>
+    <p>絞り込みを減らすと、寸法や仕様を個別に相談できる窓口も表示されます。</p>
+    <button type="button" class="soft-btn" data-cf-reset>条件をすべて外す</button>
+    <button type="button" class="soft-btn" data-cf-search>企業・記事も探す</button>
+  </div>
+  <div class="company-grid lab-grid">
+    {% for x in lab.rows %}
+    <article id="lab-{{ x.id }}" class="company-card lab-card" tabindex="-1"
+      data-area="{{ x.pref }}" data-route="{{ x.types|join(' ') }}" data-checked="{{ lab.checked }}"
+      data-alias="{{ x.aliases or '' }}" data-quoted="{{ '1' if x.quoted else '0' }}" data-spec='{{ x.specs|tojson }}'>
+      <div class="company-head">
+        <div>
+          <p class="lab-brand" data-brand>{{ x.org }}</p>
+          <h3 class="company-name"><a href="#lab-{{ x.id }}">{{ x.model }}</a></h3>
+        </div>
+        <button type="button" class="choose js-only" data-choose aria-pressed="false" aria-label="{{ x.name }}を比較">＋ 比較</button>
+      </div>
+      <div class="card-meta"><span data-location>{{ x.area }}</span>{% for t in x.types %}<span class="pill">{{ t }}</span>{% endfor %}</div>
+      <p class="lab-check" data-assess hidden></p>
+      <dl class="lab-facts">
+        {% for name in lab.labels %}
+        <div><dt>{{ name }}</dt><dd>{{ x.info[loop.index0] }}
+          {% if loop.first and x.size_text %}
+          <ul class="lab-dims" aria-label="供試体の幅 × 奥行 × 高さ">{% for size in x.size_text %}<li>{{ size }}</li>{% endfor %}</ul>
+          {% endif %}
+        </dd></div>
+        {% endfor %}
+        <div><dt>利用料金</dt><dd>{{ x.price }}</dd></div>
+      </dl>
+      {% if x.mounts %}
+      <details class="mounts">
+        <summary>取付台ごとの上限を見る（{{ x.mounts|length }}区分）</summary>
+        <ul>{% for y in x.mounts %}
+          <li><b>{{ '垂直' if y.axis == 0 else ('水平' if y.axis == 1 else '方向は照会') }}・{{ y.name }}</b>
+          <span>{{ '正弦波　' if y.wave is defined and y.wave == 0 else ('ランダム　' if y.wave is defined else '') }}{{ y.range }}{% if y.kg %} ／ {{ "{:,}".format(y.kg) }} kg{% endif %}</span></li>
+        {% endfor %}</ul>
+      </details>
+      {% endif %}
+      {% if x.rates %}
+      <div class="lab-price js-only" data-price-box hidden>
+        <label>試算する料金区分
+          <select data-cost-choice aria-label="{{ x.name }}の試算区分">{% for r in x.rates %}<option>{{ r[0] }}</option>{% endfor %}</select>
+        </label>
+        <output data-total></output>
+      </div>
+      {% endif %}
+      <p data-ask>{{ x.note }}</p>
+      <div class="lab-foot">
+        <div class="lab-sources">
+          {% for r in x.refs %}<a data-ref href="{{ r.url }}">{{ r.label }} ↗</a>{% endfor %}
+          {% if x.company %}<a class="lab-firm" href="{{ base }}/kigyo/#{{ x.company }}">企業情報 →</a>{% endif %}
+        </div>
+        <div class="lab-actions"><a class="action-link" href="{{ x.contact }}" data-contact>{{ '試験の相談先' if x.org == 'JAXA筑波宇宙センター' else '公式の利用案内' }} ↗</a>
+          <button type="button" class="reset-link js-only" data-ask-product>問い合わせ文を作る</button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="more-row js-only"><button type="button" class="soft-btn" data-cf-more hidden>続きを表示</button><button class="reset-link" type="button" data-cf-all hidden>全件表示</button><a class="sub-link" href="#find-labs">条件を変える ↑</a></div>
+  {% include "compare.html" %}
+  <section class="lab-explain" id="how-to">
+    <h2>試験先を決める前に</h2>
+    {% for q,a,ref in lab.learn %}
+    <div><h3>{{ q }}</h3><p>{{ a }} <a href="#lab-{{ ref }}">{{ lab.by_id[ref].org }}の仕様 ↑</a></p></div>
+    {% endfor %}
+    <div>
+      <h3>数値の照合と料金の考え方</h3>
+      {% if thermal %}
+      <p>公表された供試体の幅・奥行・高さと入力した3辺を比較します。90度の向き変更を選んでも、高さは固定します。シュラウドは試験品を囲む温度調節用の壁です。取り付け金具や配線のすき間は自動判定に含みません。</p>
+      <p>圧力は公表値が指定した上限以下かを比較します。無負荷での到達圧力と、試験中に維持できる圧力は異なります。資料の数字に差がある九工大の大型機と筑波の13 m設備、概数のみの設備は圧力を自動照合しません。</p>
+      <p>温度はパネル・ベースプレート、または装置の温度制御範囲の掲載値が対象です。シュラウドやチラーの温度は除外します。質量は6 m設備と13 m設備では治具も含め、13 mでは熱真空試験用の台車の値を使います。空欄にした項目は照合しません。</p>
+      <p>換算には1 Torr ＝ 101,325 ÷ 760 Pa、摂氏温度 ＝ ケルビン温度 − 273.15を使います。<a href="https://unit.aist.go.jp/riem/pv-std/information.html">産総研の圧力換算表 ↗</a>　<a href="https://www.nist.gov/ncnr/neutron-instruments/sample-environment/sample-mounting/reference-tables">NISTの温度換算表 ↗</a></p>
+      {% else %}
+      <p>入力した各数値を機器の公表範囲と照合します。波形別・方向別の記載がある場合に該当する値を選び、それ以外は機器の代表値を使います。取付台別に照合できる機種では、結果に対象の台を表示します。方向が公表されていない治具は数値が合っていても個別照会とします。掲載の台に条件が合わない場合も、他の取り付け方は個別にご照会ください。加振力、試験品の高さ、取付面との干渉、同時に実現できるか、規格への適合は個別に確認してください。公設試には電子機器や包装貨物などを想定した装置も含みます。</p>
+      {% endif %}
+      <p>金額は料金表にある項目の小計です。利用資格や割増・減免、税区分、操作の分担、準備・消耗品・報告書は施設ごとに異なります。試算では時間料金・日額と選択した準備料などを計上します。{% if not thermal %}広島県西部の機器利用は4時間以内1回、依頼試験は1件を想定します。日立地区産業支援センターでは4時間、千葉県のF-1000BDHでは連続24時間を超えた分に、それぞれの超過単価を適用します。{% endif %}</p>
+      <p>各行は公式資料で区分できる装置やサービスの単位です。同じ窓口の別の装置、協力先の設備を使うサービスも含みます。掲載件数は実機の台数や施設数とは異なります。「窓口」は問い合わせ先の所在地です。</p>
+      <p>九州工業大学で自社操作を希望するときは、<a href="https://kyutech-cent.net/pdf/2026/guidelines.pdf">取扱要項第3条</a>に従い、使用申請とセンター長による習熟の確認が必要です。試算は一般向け料金表を使用し、操作を頼む場合は1日8時間・1名を想定します。現行額・税、直前の延期や<a href="https://kyutech-cent.net/pdf/2026/cancell-policy.pdf">取り消しの条件</a>も確認してください。</p>
+      <p>JAXA筑波の一般利用は、<a href="https://www.aes.co.jp/tksc_utilization/">エイ・イー・エスの取引条件</a>を満たす取引実績または紹介のある法人が対象です。予約は<a href="https://www.orixrentec.jp/service/jaxa_test/index.html">オリックス・レンテック</a>へ。</p>
+      <p>入力値はこの端末で照合します。共有リンクには選んだ設備の組み合わせだけを含めます。CSVと印刷には表示時の照合結果・試算を含むため、社外に渡す前に内容を確認してください。</p>
+    </div>
+  </section>
+  <section class="lab-explain" id="service-notice">
+    <h2>受付の休止や利用制限がある設備</h2>
+    <p>次の設備は比較対象に含めていません。最新の受付状況は各窓口で確認してください。</p>
+    {% for h in lab.holds %}
+    <div><h3><a href="{{ h.source }}">{{ h.name }} ↗</a></h3><p>{{ h.reason }}</p>
+      {% if h.options %}<div class="lab-sources">{% for key in h.options %}<a href="#lab-{{ key }}">{{ lab.by_id[key].model }} ↑</a>{% endfor %}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  <nav class="action-row" aria-label="続けて調べる">
+    <a class="action-link" href="{{ base }}/{{ other.path }}">{{ other.subject }}も比較する →</a>
+    <a class="sub-link" href="{{ base }}/guide/{{ lab.related }}/">{{ lab.guide }} →</a>
+    <a class="sub-link" href="{{ base }}/guide/satellite-test-facilities/#worksheet">試験の相談シートを作る →</a>
+  </nav>
+</div>
+{% endblock %}

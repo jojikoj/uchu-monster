@@ -5,7 +5,9 @@
   const root = one("[data-company-filter]");
   if (!root) return;
   const productMode = root.hasAttribute("data-products"), maximum = productMode ? 4 : 3;
-  const unit = productMode ? "件" : "社", event = productMode ? "product_" : "company_";
+  const lab = root.hasAttribute("data-labs") ? Uchu.labs : null;
+  const hasInquiry = productMode || !!lab;
+  const unit = hasInquiry ? "件" : "社", event = lab ? "lab_" : productMode ? "product_" : "company_";
   const diff = one("[data-diff]"), shared = one("[data-share-url]"), status = one("[data-share-status]");
   const query = one("[data-cf-q]"), region = one("[data-cf-area]"), route = one("[data-cf-route]");
   const category = one("[data-category]");
@@ -17,6 +19,7 @@
   const cards = all(".company-card", root).map(card => {
     const name = text(card, ".company-name"), english = text(card, ".company-en");
     const pick = one("[data-choose]", card);
+    if (lab) return lab.item(card, name, pick);
     if (productMode) {
       const specs = new Map(all(".product-specs dt", card).map(dt => [dt.textContent, dt.nextElementSibling.textContent]));
       const key = norm([name, card.dataset.en, text(card, ".product-brand"), text(card, ".product-group"),
@@ -31,16 +34,64 @@
     return {card, key, name, area, products, fields, note, contact, pick};
   });
   let cat = "", limit = 12, lastCount = 0;
+  const list = one(".company-grid", root);
+  const brief = el("button", "一覧表示", "brief-toggle js-only");
+  brief.type = "button";
+  brief.setAttribute("aria-pressed","false");
+  brief.setAttribute("aria-label","一覧表示に切り替える");
+  info.after(brief);
+  let compact = false, assembled = false;
+  function showDetails(x,on) {
+    x.card.classList.toggle("expanded", on);
+    x.toggle.textContent = on ? "閉じる ↑" : "詳細 ↓";
+    x.toggle.setAttribute("aria-label", x.name + (on ? "の詳細を閉じる" : "の詳細を開く"));
+    x.toggle.setAttribute("aria-expanded",String(on));
+  }
+  function prepareRows() {
+    for (const x of cards) {
+      const card = x.card, summary = el("div", "", "quick-facts");
+      if (lab) {
+        const use = el("span", [x.office,x.mode].join("　"));
+        const fee = el("span", x.specs[3][1]);
+        x.quickFee = fee;
+        summary.append(use, fee);
+      } else if (productMode) {
+        summary.append(el("span",text(card,".product-brand a")), el("span", text(card,"[data-usage]")));
+      } else {
+        summary.append(el("span", [x.area, x.fields.join("・")].filter(Boolean).join("　")),
+          el("span", x.products.slice(0,3).join("、") || x.note));
+      }
+      const toggle = el("button", "", "quick-details");
+      toggle.type = "button";
+      x.toggle = toggle;
+      toggle.addEventListener("click", () => showDetails(x, !card.classList.contains("expanded")));
+      one(".company-head",card).after(summary, toggle);
+      showDetails(x,false);
+    }
+    assembled = true;
+  }
+  brief.addEventListener("click", () => {
+    if (!assembled) prepareRows();
+    compact = !compact;
+    list.classList.toggle("compact", compact);
+    brief.setAttribute("aria-pressed",String(compact));
+    brief.textContent = compact ? "カード表示" : "一覧表示";
+    brief.setAttribute("aria-label", brief.textContent + "に切り替える");
+    render();
+    track(event + "layout", {view: compact ? "list" : "cards"});
+  });
 
   function render() {
     const words = terms(query.value);
-    const hits = cards.filter(({card, key}) => {
+    let hits = cards.filter(({card, key}) => {
       const data = card.dataset;
       return (!cat || data.cat.split(" ").includes(cat)) &&
         (!region.value || data.area.split(" ").includes(region.value)) &&
         (!route.value || data.route.split(" ").includes(route.value)) && match(key, words);
     });
-    const seen = hits.slice(0, limit), visible = new Set(seen);
+    if (lab) hits = lab.filter(cards, hits);
+    const shown = compact ? cards.length : limit;
+    const seen = hits.slice(0, shown), visible = new Set(seen);
     for (const item of cards) item.card.hidden = !visible.has(item);
     for (const chip of chips) chip.setAttribute("aria-pressed", String(cat === chip.dataset.cfCat));
     if (category) category.value = cat;
@@ -49,15 +100,16 @@
       guide.hidden = !cat;
       all("[data-field-link]", guide).forEach(link => { link.hidden = link.dataset.fieldLink !== cat; });
     }
-    info.textContent = hits.length + unit + (hits.length > limit ? "中 " + limit + unit + "を表示" : "を表示");
+    info.textContent = hits.length + unit + (hits.length > shown ? "中 " + shown + unit + "を表示" : "を表示");
     empty.hidden = hits.length !== 0;
-    more.hidden = showAll.hidden = hits.length <= limit;
+    more.hidden = showAll.hidden = hits.length <= shown;
     more.textContent = "次の" + Math.min(12, Math.max(0, hits.length - limit)) + unit + "を表示";
     lastCount = hits.length;
     return hits;
   }
   function refilter() { limit = 12; render(); }
-  function reset() { query.value = region.value = route.value = cat = ""; limit = 12; }
+  function reset() { query.value = region.value = route.value = cat = ""; limit = 12; lab?.clear(cards); }
+  lab?.listen(refilter);
   query.addEventListener("input", refilter);
   [region, route].forEach(s => s.addEventListener("change", refilter));
   category?.addEventListener("change", () => { cat = category.value; refilter(); });
@@ -95,8 +147,9 @@
         limit = Math.max(12, (1 + Math.floor(cards.indexOf(item) / 12)) * 12);
         render();
       }
+      if (compact) showDetails(item,true);
       requestAnimationFrame(() => {
-        item.card.scrollIntoView({block:"center", behavior:"instant"});
+        item.card.scrollIntoView({block: item.card.clientHeight > innerHeight * .8 ? "start" : "center", behavior:"instant"});
         item.card.focus({preventScroll:true});
         if (request && !sheet.open) one("[data-ask-product]", item.card).click();
       });
@@ -142,6 +195,7 @@
   }
   function records() {
     const selected = [...chosen.values()];
+    if (lab) return selected.map(lab.record);
     if (!productMode) return selected.map(details);
     const specNames = [...new Set(selected.flatMap(c => Array.from(c.specs.keys())))];
     const hasAlt = selected.some(c => href(c.card, "[data-alt]"));
@@ -166,7 +220,9 @@
     const select = one("[data-rfq-choice]"), draft = one("[data-rfq-message]");
     const note = one("[data-rfq-status]"), drafts = new Map();
     const link = one("[data-rfq-contact]"), save = one("[data-rfq-save]"), copy = one("[data-rfq-copy]");
-    function model({name,card}) {
+    function model(item) {
+      if (lab) return lab.compose(item);
+      const {name,card} = item;
       return Uchu.inquiry.compose({name, brand:text(card, "[data-brand]"), kind:card.dataset.route,
         source:href(card, "[data-evidence]"), ask:text(card, "[data-ask]")});
     }
@@ -174,9 +230,11 @@
     function loadDraft() {
       const item = chosen.get(select.value);
       if (!item) return;
-      draft.value = drafts.get(select.value) ?? model(item);
+      const saved = drafts.get(select.value);
+      draft.value = saved?.value ?? model(item);
       draft.scrollTop = 0;
-      note.textContent = "";
+      note.textContent = lab && saved && saved.original !== model(item)
+        ? "条件が変わりました。編集した文面を残しています。今の条件で作り直すには「この文面を初期化」を選んでください。" : "";
       controls();
       const url = href(item.card, "[data-contact]");
       link.href = url || href(item.card, "[data-brand]");
@@ -203,7 +261,7 @@
         refresh(); select.focus({preventScroll: true});
         const body = one(".sheet-body", sheet);
         body.scrollTop += panel.getBoundingClientRect().top - body.getBoundingClientRect().top - 10;
-        track("product_inquiry_open");
+        track(event + "inquiry_open");
       }
     }
     select.addEventListener("change", loadDraft);
@@ -212,7 +270,8 @@
     one("[data-rfq-back]").addEventListener("click", () => { show(false); toggle.focus(); one(".sheet-body", sheet).scrollTop = 0; });
     sheet.addEventListener("close", () => show(false));
     draft.addEventListener("input", () => {
-      drafts.set(select.value, draft.value);
+      const original = drafts.get(select.value)?.original ?? model(chosen.get(select.value));
+      drafts.set(select.value, {original, value:draft.value});
       note.textContent = "";
       controls();
     });
@@ -224,7 +283,27 @@
     Uchu.inquiry.actions({copy,save,draft,note,select});
     return refresh;
   }
-  const updateInquiry = productMode ? prepareInquiry() : () => {};
+  const updateInquiry = hasInquiry ? prepareInquiry() : () => {};
+  const stack = one("[data-stack]"), area = one("[data-compare-table]");
+  const jump = one("[data-compare-jump]");
+  jump.addEventListener("change", () => {
+    if (!jump.value) return;
+    const target = area.querySelector("tr[data-index='" + jump.value + "']");
+    if (target) {
+      const scroller = area.scrollHeight > area.clientHeight + 2 ? area : one(".sheet-body",sheet);
+      const sticky = stack.checked ? 12 : area.querySelector("thead").offsetHeight;
+      scroller.scrollTop += target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - sticky - 5;
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+    }
+    jump.selectedIndex = 0;
+  });
+  function orient() {
+    area.classList.toggle("comparison-rows", stack.checked);
+    area.setAttribute("aria-label", stack.checked ? "項目ごとに縦に並べた比較表" : "比較表。右側が見えない場合は横へスクロール");
+    area.scrollTop = area.scrollLeft = 0;
+  }
+  stack.addEventListener("change", orient);
   function comparison() {
     updateInquiry();
     status.textContent = "";
@@ -233,11 +312,16 @@
     if (diff.disabled) diff.checked = false;
     const table = el("table", "", "compare-table"), data = records();
     table.dataset.count = data.length;
+    const repeats = data.map(c => data.filter(d => d[0][1] === c[0][1]).length > 1);
+    const names = data.map((c,i) => (lab && repeats[i] ? c[1][1] + "　" : "") + c[0][1]);
     table.append(el("caption", "選択した" + data.length + unit + "の比較", "visually-hidden"));
     const head = table.createTHead(), body = table.createTBody();
+    jump.replaceChildren(new Option("項目に移動 ↓",""));
     data[0].forEach(([title], n) => {
       if (n && diff.checked && data.every(c => c[n][1] === data[0][n][1] && c[n][2] === data[0][n][2])) return;
       const row = (n ? body : head).insertRow();
+      row.dataset.index = n;
+      if (n) jump.append(new Option(title, n));
       const label = el("th", title);
       label.scope = n ? "row" : "col";
       row.append(label);
@@ -249,7 +333,10 @@
           const a = el("a", value);
           a.href = url;
           cell.append(a);
-        } else cell.textContent = value;
+        } else cell.textContent = n ? value : names[i];
+        const short = el("span", (i+1) + (n ? "　" + names[i] : ""), "compare-key");
+        short.setAttribute("aria-hidden", "true");
+        cell.prepend(short);
         if (!n) {
           const b = el("button", "外す", "reset-link"), selected = [...chosen.values()][i];
           b.type = "button";
@@ -265,13 +352,13 @@
         row.append(cell);
       }
     });
-    const wrapper = one("[data-compare-table]");
-    wrapper.replaceChildren(table);
-    wrapper.scrollTop = wrapper.scrollLeft = 0;
+    area.replaceChildren(table);
+    orient();
   }
   let previous = null;
   function showCompare(trigger, inquiry = false) {
     diff.checked = false;
+    stack.checked = chosen.size > 2 && matchMedia("(max-width: 710px)").matches;
     comparison();
     sheet._returnTo = trigger;
     sheet.showModal();
@@ -283,7 +370,7 @@
     if (sheet.open || !ids.length || ids.length > maximum || new Set(ids).size !== ids.length) return;
     const entries = ids.map(id => cards.find(x => x.card.id === id));
     if (entries.some(x => !x)) return;
-    if (chosen.size || inquiry) previous = new Map(chosen);
+    if (chosen.size || inquiry || lab && trigger.hasAttribute("data-example")) previous = new Map(chosen);
     chosen.clear();
     for (const item of entries) chosen.set(item.card.id, item);
     // 個別の下書きでは背面の比較リストを切り替えない。
@@ -332,7 +419,8 @@
         if (label !== "公式サイト") record[label] = value;
         if (url) record[label + " URL"] = url;
       }
-      if (!productMode) record["事業の出典一覧"] = all(".company-sources a", item.card).map(a => a.href).join(" ");
+      if (lab) record["全出典"] = all("[data-ref]", item.card).map(a => a.href).join(" ");
+      if (!hasInquiry) record["事業の出典一覧"] = all(".company-sources a", item.card).map(a => a.href).join(" ");
       return record;
     });
     const keys = [...new Set(rows.flatMap(row => Object.keys(row)))];
@@ -340,7 +428,7 @@
     const csv = [keys, ...rows.map(r => keys.map(k => r[k]))].map(line => line.map(quote).join(",")).join("\r\n");
     const a = el("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + csv + "\r\n"], {type:"text/csv;charset=utf-8"}));
-    a.download = productMode ? "uchu-products.csv" : "uchu-companies.csv";
+    a.download = lab ? "uchu-" + root.dataset.labs + ".csv" : productMode ? "uchu-products.csv" : "uchu-companies.csv";
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     track(event + "export", {items_count: chosen.size});
