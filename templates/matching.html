@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% from "op_header.html" import state with context %}
+{% block main %}
+{% include "op_header.html" %}
+<div class="section opportunities">
+  <nav class="meeting-list" id="meetings" aria-label="相談や提案の方法を選ぶ">
+    {% for e in op.events %}
+    <a href="#{{ e.id }}" class="meeting-item">
+      <span class="meet-label">{{ e.city }}　{{ e.type }} <i aria-hidden="true">↓</i></span>
+      <strong>{{ e.who }}</strong>
+      <span class="meet-mode">{{ e.mode }}</span>
+      <span class="match-date">{{ state(e.first) }}<time datetime="{{ e.first.start.isoformat() if e.first.timed else e.first.on }}">{{ e.first.when|replace("2027年","") }}</time></span>
+    </a>
+    {% endfor %}
+  </nav>
+  <aside class="op-notice">
+    <p><strong>申込前に公式案内で空きと変更を確認してください。</strong>定員や選考があります。時刻の記載がない日は終日予定として保存します。深夜まで申し込めるとは限りません。</p>
+    <p>カレンダーに追加した予定は自動更新されません。リンク先での申込・提出が別途必要です。</p>
+  </aside>
+  {% for e in op.events %}
+  <article id="{{ e.id }}" class="match-panel">
+    <div class="match-head">
+      <div>
+        <p class="meet-label">{{ e.city }}　／　{{ e.mode }}</p>
+        <h2>{{ e.title }}</h2>
+      </div>
+      {% if e.count %}<a href="{{ base }}/nyusatsu/needs/#source-{{ e.id }}" class="soft-btn">公開ニーズ{{ e.count }}件 →</a>{% endif %}
+    </div>
+    <p class="match-intro">{{ e.intro }}</p>
+    <div class="match-body">
+      <div>
+        <dl class="match-details">
+          <dt>参加条件</dt><dd>{{ e.access }}</dd>
+          <dt>会場・方法</dt><dd>{{ e.place }}</dd>
+          <dt>{{ '掲載元' if e.id == 'jgoodtech' else '主催' }}</dt><dd>{{ e.host }}</dd>
+        </dl>
+        <p class="match-caution"><strong>注意点</strong>　{{ e.caveat }}</p>
+        <p><strong>提案の準備</strong>　{{ e.tip }}</p>
+      </div>
+      <div>
+        <h3>手続きと日程 <small>日本時間</small></h3>
+        <ol class="meeting-times">
+          {% for t in e.times %}
+          <li id="step-{{ e.id }}-{{ t.id }}">
+            <div class="match-date">{{ state(t) }}<time datetime="{{ t.start.isoformat() if t.timed else t.on }}">{{ t.day }}{% if t.timed %} <b>{{ t.clock }}</b>{% elif t.deadline %} <small>時刻の明記なし</small>{% endif %}</time></div>
+            <strong>{{ t.label }}</strong>
+            <p>{{ t.desc }}</p>
+            {% if t.calendar %}<a href="{{ base }}/{{ t.calendar }}" download class="sub-link" data-meet-save aria-label="{{ e.label }}・{{ t.label }}をカレンダーに追加">＋ カレンダーに追加</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+    <footer class="match-links">
+      {% for label, url in e.links %}<a href="{{ url }}" class="{{ 'action-link' if loop.first else 'sub-link' }}" rel="noopener" target="_blank">{{ label }} ↗</a>{% endfor %}
+      <a class="reset-link" href="#meetings">日程一覧へ ↑</a>
+    </footer>
+  </article>
+  {% endfor %}
+  <div class="action-row">
+    <a class="action-link" href="{{ base }}/nyusatsu/needs/">公開ニーズから提案シートを作る →</a>
+    <a class="sub-link" href="{{ base }}/guide/space-supplier-contacts/">常設の調達窓口を調べる →</a>
+    <a class="sub-link" href="{{ base }}/nyusatsu/">官公庁などの入札・公募を調べる →</a>
+  </div>
+</div>
+{% endblock %}

@@ -13,6 +13,7 @@
     </div>
     {% else %}
     <div class="directory-jumps">
+      <a href="{{ base }}/nyusatsu/needs/">企業が探す技術を見る →</a>
       <a href="{{ base }}/products/">型番・仕様から探す →</a>
       {% for test in testing.values() %}<a href="{{ base }}/{{ test.path }}">{{ test.subject }}の設備と料金 →</a>{% endfor %}
     </div>

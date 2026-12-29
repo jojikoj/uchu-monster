@@ -1,0 +1,186 @@
+/* 公開概要と商談会。期限と出典は小さい画面でも隠さない。 */
+.opportunities { line-height:1.75; overflow-wrap:anywhere; font-size:.93rem; }
+.opportunities :is(h2,h3,p,dl,dd) { margin:0; }
+.opportunities :is(h2,h3) { font-family:var(--font-head); font-weight:900; line-height:1.5; text-wrap:pretty; }
+.opportunities h2:not(.result-title) { font-size:1.38rem; }
+.opportunities h3 { font-size:1.12rem; }
+.opportunities :is(.field-link,.match-panel,.meeting-item,.need,.case-grid > article,.op-method) {
+  border:1px solid var(--line); background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--sh-1);
+}
+.opportunities :is(.op-method,.read-needs,#find-needs,.need,[id]) { scroll-margin-top:14px; }
+.opportunities :is(.need,.match-panel):target { border-color:#738fdb; box-shadow:0 0 0 3px #2f5fe023; }
+.opportunities .result-title { font-family:var(--font); }
+.opportunities .sub-link, .opportunities .action-link { line-height:1.6; }
+.opportunities a:hover { text-decoration:underline; text-underline-offset:3px; }
+.op-head .lead-field { max-width:48em; text-wrap:pretty; }
+.op-deadlines, .need-grid, .meeting-list, .case-grid, .match-body, .plan-notes {
+  display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.op-deadlines { gap:12px; margin:3px 0 13px; }
+.op-deadlines a { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 12px; padding:10px 14px; color:var(--text); background:var(--accent-soft); border-radius:12px; font-size:.85rem; }
+.op-deadlines strong, .op-deadlines time, .op-note a, .op-method a, .need-actions a, .case-grid a { color:var(--accent-ink); font-weight:700; }
+.match-date, .need-top, .need-actions, .need-tags, .match-head, .match-links, .case-grid article > div, .plan-links { display:flex; flex-wrap:wrap; gap:7px 12px; align-items:center; }
+.match-date { gap:6px; font-size:.84rem; font-weight:700; line-height:1.55; }
+.match-date b { white-space:nowrap; }
+.match-date small { color:var(--text-2); font-size:.75rem; }
+.match-state { flex:none; font-size:.74rem; background:var(--teal-soft); color:#096356; font-weight:700; padding:3px 7px; border-radius:6px; }
+.match-state[data-time-state="past"] { color:#43536d; background:#e6eaf1; }
+.match-state[data-time-state="current"] { color:#734716; background:var(--amber-soft); }
+.opportunities .finder { margin-bottom:12px; }
+.opportunities .finder-fields { display:grid; grid-template-columns:1.55fr 1.08fr .84fr .84fr 1.13fr; gap:10px; }
+.opportunities .finder-fields select { font-size:16px; padding-inline:6px; }
+.opportunities .filter-row { gap:7px; }
+.opportunities .filter-row .chip { padding:7px 11px; font-size:.8rem; }
+.opportunities .filter-row .chip span { font-weight:600; margin-left:3px; display:inline-block; }
+.opportunities .rule-note { margin:10px 0 0; color:var(--text-2); font-size:.8rem; }
+.op-note, .op-notice, .sheet-notice { color:var(--text-2); font-size:.86rem; line-height:1.8; }
+.op-note { margin-top:10px; }
+.op-note strong, .op-notice strong { color:var(--text); }
+.opportunities .result-line { margin:14px 0; }
+.need-grid { grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:15px; }
+.need { display:flex; flex-direction:column; position:relative; gap:9px; padding:18px 19px 15px; min-width:0; }
+.need-anchor { position:absolute; top:0; }
+.need-grid .picked { border-color:#7e9eec; box-shadow:0 0 0 1px #7e9eec; }
+.need-top { justify-content:space-between; gap:5px; font-size:.78rem; font-weight:700; line-height:1.6; color:var(--text-2); }
+.need-top a { color:var(--accent-ink); background:var(--accent-soft); padding:3px 10px; border-radius:6px; font-variant-numeric:tabular-nums; }
+.need .need-buyer { color:var(--text-2); font-size:.85rem; font-weight:700; margin-bottom:-7px; }
+.need-tags { gap:5px; }
+.need-tags:empty { display:none; }
+.need-tags span { font-size:.74rem; line-height:1.6; font-weight:700; border-radius:5px; padding:2px 7px; background:#e2f6f2; color:#096157; }
+.need-fact, .need-tip { line-height:1.8; font-size:.89rem; }
+.need-fact { flex:1; }
+.need-tip { padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text-2); font-size:.84rem; }
+.need-tip strong { color:var(--accent-ink); font-size:.78rem; }
+.need-actions { gap:5px 12px; }
+.need-actions a, .case-grid a { font-size:.8rem; display:inline-flex; align-items:center; min-height:38px; }
+.need-actions .soft-btn { margin-left:auto; font-size:.82rem; padding:7px 10px; }
+.need-actions .soft-btn[aria-pressed="true"] { background:var(--accent); color:white; border-color:var(--accent); }
+.need-actions .soft-btn:disabled { background:#f0f2f8; color:var(--text-2); border-color:transparent; cursor:default; }
+.has-picked .need { scroll-margin-bottom:110px; }
+.opportunities .more-row { justify-content:center; margin-bottom:24px; }
+.read-needs, .op-method { margin-top:34px; }
+.case-grid article, .op-method { padding:20px; }
+.case-grid article { display:flex; flex-direction:column; gap:10px; }
+.case-grid p { flex:1; }
+.case-grid p, .op-method p, .op-method li { font-size:.91rem; line-height:1.9; color:var(--text-2); }
+.case-grid button { font-size:.81rem; padding:7px 12px; margin-left:auto; }
+.op-method p { margin-top:.85em; }
+.op-method ul { padding-left:1.5em; }
+.op-method li + li { margin-top:7px; }
+.meeting-list { grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:16px; gap:12px; }
+.meeting-list .meeting-item { color:var(--text); display:flex; flex-direction:column; gap:7px; padding:16px 15px; min-width:0; }
+.meeting-list .meeting-item:hover { border-color:#a5b9e9; text-decoration:none; box-shadow:var(--sh-2); }
+.meeting-item .meet-label { display:flex; justify-content:space-between; gap:5px; }
+.meeting-item strong { text-wrap:balance; font:900 1.06rem/1.55 var(--font-head); flex:1; }
+.meet-label, .meeting-item i { color:var(--accent-ink); font-size:.86rem; font-style:normal; font-weight:700; line-height:1.6; }
+.meet-mode { color:var(--text-2); font-size:.82rem; }
+.meeting-item .match-date { padding-top:10px; border-top:1px solid var(--line); font-size:.82rem; }
+.match-panel { margin-top:26px; padding:24px; }
+.match-head { justify-content:space-between; gap:10px 20px; margin-bottom:12px; }
+.match-head h2 { margin-top:3px; }
+.match-intro { font-size:1rem; }
+.match-body { gap:34px; margin-top:22px; }
+.match-body > div > p { margin-top:18px; }
+.match-details dt { font-size:.84rem; color:var(--accent-ink); font-weight:700; margin:14px 0 3px; }
+.match-details dt:first-child { margin:0 0 4px; }
+.match-body .match-caution { background:#fffaee; color:#6e4818; padding:13px 15px; border-radius:10px; font-size:.88rem; }
+.match-body h3 small { font-size:.79rem; color:var(--text-2); font-family:var(--font); font-weight:500; margin-left:4px; }
+.meeting-times { margin:13px 0 0 5px; padding:0; list-style:none; }
+.meeting-times > li { position:relative; border-left:2px solid #d9e5fc; padding:0 0 20px 19px; }
+.meeting-times > li:last-child { padding-bottom:0; border-color:transparent; }
+.meeting-times > li::before { content:""; position:absolute; width:10px; height:10px; top:8px; left:-6px; background:var(--accent); border-radius:50%; }
+.meeting-times > li:has([data-time-state="past"])::before { background:#8594ab; }
+.meeting-times strong { display:block; margin:6px 0 1px; font-size:.97rem; }
+.meeting-times p { font-size:.88rem; line-height:1.8; color:var(--text-2); }
+.meeting-times a.sub-link { display:inline-block; padding-bottom:0; font-size:.8rem; }
+.match-links { padding-top:15px; margin-top:20px; border-top:1px solid var(--line); gap:6px 18px; }
+.match-links .reset-link { margin-left:auto; }
+.need-sheet { max-width:840px; }
+.need-sheet .sheet-buttons { gap:6px 14px; margin:12px 0; }
+.need-sheet .sheet-buttons button { font-size:.85rem; }
+.need-sheet [role="status"] { color:var(--accent-ink); font-size:.82rem; }
+.need-sheet textarea { width:100%; display:block; font:400 16px/1.55 var(--font); color:var(--text); margin:5px 0 0; padding:8px; border:1px solid #bdc9dd; border-radius:8px; resize:vertical; }
+.plan-page { padding:16px; border-radius:12px; margin-top:14px; border:1px solid var(--line); font-size:.9rem; }
+.plan-page p, .plan-page h3 { margin-bottom:7px; }
+.plan-links { gap:6px 15px; margin-bottom:13px; }
+.plan-deadline { font-size:.85rem; color:var(--text-2); }
+.plan-notes { gap:12px; font-size:.85rem; font-weight:700; }
+.plan-print { display:none; }
+@media (min-width:1450px) {
+  .need-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:1270px) {
+  .opportunities .finder-fields { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .opportunities .finder-fields .finder-text { grid-column:1/-1; }
+  .meeting-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .match-panel { padding:20px; }
+}
+@media (max-width:1000px) {
+  .opportunities :is(.op-method,.read-needs,#find-needs,.need,[id]) { scroll-margin-top:74px; }
+  .match-body { gap:20px; }
+}
+@media (max-width:760px) {
+  .op-deadlines, .case-grid, .match-body { grid-template-columns:1fr; }
+  .op-deadlines { gap:6px; }
+  .opportunities .finder-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .opportunities .filter-row { gap:6px; margin-top:12px; }
+  .opportunities .filter-row .chip { padding:6px 9px; font-size:.76rem; }
+  .case-grid article, .op-method { padding:15px; }
+  .match-panel { padding:16px; }
+  .meeting-list { gap:9px; }
+  .meeting-list .meeting-item { padding:12px; }
+  .match-intro { font-size:.95rem; }
+  .match-body { gap:18px; margin-top:16px; }
+  .opportunities h2:not(.result-title) { font-size:1.21rem; }
+  .opportunities h3 { font-size:1.07rem; }
+}
+@media (max-width:600px) {
+  .meeting-list, .plan-notes { grid-template-columns:1fr; }
+  .op-head .field-photo img { max-height:128px; }
+  .matching-head .field-photo img { object-position:50% 16%!important; }
+  .needs-head .field-photo img { object-position:50% 26%!important; }
+  .meeting-list .meeting-item { padding:12px 14px; gap:4px; }
+  .meeting-item .match-date { margin-top:3px; padding-top:7px; }
+  .op-deadlines a { gap:5px; padding:8px 11px; font-size:.8rem; }
+  .op-deadlines a .match-date { font-size:.78rem; }
+  .opportunities .result-line .sub-link { margin-left:0; }
+  .opportunities .result-line { row-gap:0; }
+  .opportunities .rule-note { font-size:.77rem; }
+  .need { padding:14px; gap:8px; }
+  .need-actions { gap:4px 10px; }
+  .case-grid button { margin-left:0; }
+  .opportunities .more-row { gap:7px 16px; }
+  .match-panel { padding:14px; }
+  .match-panel .match-links { flex-direction:column; align-items:flex-start; }
+  .match-links .reset-link { margin:0; }
+  .sheet-notice, .op-note, .op-notice { font-size:.82rem; }
+  .plan-page { padding:11px; }
+  .need-sheet .sheet-buttons { gap:5px 10px; }
+  .need-sheet .sheet-buttons button { font-size:.8rem; padding:7px; }
+  .opportunities .compare-bar [data-compare-show] { font-size:.8rem; }
+}
+@media (max-width:365px) {
+  .need-actions .soft-btn { margin:0; width:100%; }
+  .opportunities .compare-bar { gap:6px; padding-inline:9px; }
+  .opportunities .compare-bar [data-compare-show] { font-size:.76rem; padding-inline:6px; }
+  .opportunities .compare-bar strong { font-size:.79rem; }
+}
+@page { size:A4; margin:13mm 13mm 12mm; }
+@media print {
+  .opportunities .match-panel, .opportunities .need, .opportunities .op-method, .opportunities .case-grid article { box-shadow:none; border-radius:3mm; break-inside:avoid; }
+  .opportunities .need-grid, .opportunities .match-body { grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm; }
+  .meeting-list, .op-deadlines, .match-links, .meeting-times a, .sheet-buttons, .plan-page textarea { display:none!important; }
+  .opportunities .read-needs, .opportunities .op-method { break-before:page; }
+  .match-panel { break-before:page; }
+  .plan-page { padding:2mm 0; margin-top:3mm; border:0; }
+  .plan-page + .plan-page { break-before:page; }
+  .plan-page + .plan-page::before { content:"UCHU　／　提案準備シート　　　社内検討用"; display:block; color:var(--text-2); border-bottom:1px solid var(--line); padding-bottom:2.5mm; margin-bottom:4mm; font-size:10pt; font-weight:700; }
+  .plan-page p { margin-bottom:2.5mm; }
+  .plan-page .plan-links { margin:4mm 0; }
+  .plan-page .plan-notes label { font-size:10.5pt; }
+  .plan-page h3 { font-size:14pt; }
+  .plan-page :is(h3,p,label) { break-inside:avoid; }
+  .plan-notes { grid-template-columns:1fr; gap:4mm; }
+  .plan-print { white-space:pre-wrap; overflow-wrap:anywhere; display:block; margin-top:2mm; min-height:27mm; border:1px solid #a2b1c9; border-radius:2mm; padding:2mm; font-size:10pt; font-weight:400; }
+  .plan-links a:last-child::after { content:"  " attr(href); font-size:9pt; }
+}
