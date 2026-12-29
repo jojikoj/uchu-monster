@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2026-12-30",
-  "hash": "145bbbf862c716ddf6cfa90a067cb889885cc698"
+  "hash": "6fab5aa59fbbf95b4d8b2bea352941d71aa3ab4a"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-30",
@@ -9,7 +9,7 @@
  },
  "https://uchu.monster/guide/": {
   "date": "2026-12-30",
-  "hash": "369008d7ae7a5f24fb4c15b6ce772a769a3e29e3"
+  "hash": "5a42f0880ce7c2b2586e97db23cfe9a96f23b512"
  },
  "https://uchu.monster/guide/apex-ocean-glint/": {
   "date": "2026-12-30",
@@ -105,11 +105,11 @@
  },
  "https://uchu.monster/guide/space-startup-approach/": {
   "date": "2026-12-30",
-  "hash": "5504e9f75d8e4bce829781ca00f921ffa96b522c"
+  "hash": "da34c39ffa9d6e69a33640a7e4321ac073de6ad0"
  },
  "https://uchu.monster/guide/space-supplier-contacts/": {
   "date": "2026-12-30",
-  "hash": "fa7ee8345e3ea33879c36be4ecc0c47f0319de3a"
+  "hash": "aaf87ef67a3567b00d39f4a68513221cc3f6ca17"
  },
  "https://uchu.monster/guide/terra-image-handover/": {
   "date": "2026-12-30",
@@ -141,35 +141,35 @@
  },
  "https://uchu.monster/kigyo/": {
   "date": "2026-12-30",
-  "hash": "3826578d376da1c3386349a1561444b762140596"
+  "hash": "ffcab4f49d790a5d6a149e5ff7edcdc921b9509d"
  },
  "https://uchu.monster/kigyo/component/": {
   "date": "2026-12-30",
-  "hash": "cae6001cb8172806d4da0b6492b1383fe286a006"
+  "hash": "d99adef8d5153d77f507fb3dd175d82c42e727e5"
  },
  "https://uchu.monster/kigyo/exploration/": {
   "date": "2026-12-30",
-  "hash": "3cc2029150a3c49537112862c10e99d0db46af08"
+  "hash": "9a7a01b5b3cb94f468ed5b1f5c83c0092d6416d4"
  },
  "https://uchu.monster/kigyo/ground/": {
   "date": "2026-12-30",
-  "hash": "f434c33d85aea466685f1d2aef538a13d2a094eb"
+  "hash": "30d661c35420cb41e429853fbcc09476e44750a0"
  },
  "https://uchu.monster/kigyo/launch/": {
   "date": "2026-12-30",
-  "hash": "23508141c217d6cb69252e30bfd781c92ac3f414"
+  "hash": "c1166c4eacc59e0ca355a39638abc52377627a5a"
  },
  "https://uchu.monster/kigyo/satellite/": {
   "date": "2026-12-30",
-  "hash": "487eed7248591893e668649e463e6f9dc4234c94"
+  "hash": "f8fa687c6f93fd6c05d89c60ff65e56d94dabcc3"
  },
  "https://uchu.monster/kigyo/service/": {
   "date": "2026-12-30",
-  "hash": "f45a2c1f6a75b30cb35f649a2d33f13dda38ec9a"
+  "hash": "ed4f455d21f56c07e9bf411347bf8c200ac24e64"
  },
  "https://uchu.monster/kigyo/test/": {
   "date": "2026-12-30",
-  "hash": "1099670403ab4d2fb632fc2ca47b80dcf3cb2cea"
+  "hash": "a2ebd60772a75a0df38956820a259501899049a6"
  },
  "https://uchu.monster/kigyo/test/thermal-vacuum/": {
   "date": "2026-12-30",
@@ -205,7 +205,7 @@
  },
  "https://uchu.monster/nyusatsu/": {
   "date": "2026-12-30",
-  "hash": "2fd120363ac4166872db51575ac54d3f5753daa3"
+  "hash": "b65eb73653d6cfc17bcb94e60cba82f5e25d420f"
  },
  "https://uchu.monster/nyusatsu/matching/": {
   "date": "2026-12-30",
@@ -213,7 +213,7 @@
  },
  "https://uchu.monster/nyusatsu/needs/": {
   "date": "2026-12-30",
-  "hash": "23fb783cfd7ccf72ad8740851540d52c112d6454"
+  "hash": "53532366593bef1d6b75194c8fb68820d7288221"
  },
  "https://uchu.monster/nyusatsu/results/": {
   "date": "2026-12-30",
