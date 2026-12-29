@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+{% set a = contracts %}
+{% set all = a.summary.all %}
+<header class="page-head contract-head">
+  <span class="kicker">CONTRACTS　/　2026.04 – 10</span>
+  <h1>{{ h1 }}</h1>
+  <p class="page-sub">JAXAが公表した物品・役務の競争入札で、誰がどんな仕事をいくらで受けたか。2026年4月1日〜10月30日の金額分布と、契約先{{ a.parties }}社・団体の事例{{ a.total }}件を調べられます。</p>
+  <div class="directory-jumps"><a href="#examples">業務・契約先を探す ↓</a><a href="#scope">集計方法と原典 ↓</a><a href="{{ base }}/nyusatsu/">期限前の案件を見る →</a></div>
+</header>
+<div class="section contract-results" data-contracts>
+  <section class="contract-overview">
+    <div class="contract-summary">
+      <h2>どの金額帯が多いか</h2>
+      <p>公表資料の{{ "{:,}".format(a.rows) }}行のうち、備考欄が「－」で金額が正の{{ all.count }}行を集計しました。1,000万円未満は{{ a.below }}行です。</p>
+      <label class="js-only period">契約月
+        <select data-period>{% for k, item in a.summary.items() %}<option value="{{ k }}" data-bands="{{ item.bands|join(',') }}" data-median="{{ item.median }}" data-total="{{ item.count }}">{{ "全期間（4〜10月）" if k == "all" else k ~ "月" }}</option>{% endfor %}</select>
+      </label>
+      <dl class="fact-pair" aria-live="polite">
+        <div><dt>対象行数</dt><dd data-observed>{{ all.count }}行</dd></div>
+        <div><dt>契約金額の中央値</dt><dd data-median-value>{{ "{:,}".format(all.median) }}円</dd></div>
+      </dl>
+      <small>契約の範囲や期間は行ごとに異なります。この金額は製品の単価や次の入札の予算を示すものではありません。</small>
+    </div>
+    <figure class="contract-graph">
+      <figcaption>契約金額別の行数 <span data-period-label>4〜10月</span></figcaption>
+      <ol>{% for label in a.labels %}
+        {% set n = all.bands[loop.index0] %}
+        <li><span>{{ label }}</span><div aria-hidden="true"><i data-bar style="width:{{ (100 * n / (all.bands|max))|round(2) }}%"></i></div><b data-bar-count>{{ n }}</b></li>
+      {% endfor %}</ol>
+      <small>出典　<a href="{{ a.url }}#page=4">JAXAの2026年度契約情報（様式3-3、PDF）</a>からUCHU編集部が集計</small>
+    </figure>
+  </section>
+  <section id="examples" class="award-list">
+    <h2>業務と契約先を探す <span class="head-count">{{ a.total }}例</span></h2>
+    <p>集計対象から作業内容を読み取れる事例を選びました。上のグラフの契約月にかかわらず、4〜10月の全期間を検索できます。<a href="#read">金額の読み方 ↓</a></p>
+    <div class="finder js-only" role="search" aria-label="契約例の絞り込み">
+      <div class="finder-fields">
+        <label class="finder-text">業務・契約先・原表の番号
+          <span class="search-box">{{ m.search_icon() }}<input type="search" data-award-q placeholder="例　治具、コネクタ、映像" maxlength="120" autocomplete="off"></span>
+        </label>
+        <label>金額帯<select data-award-band><option value="">すべて</option>{% for k in a.labels %}<option value="{{ loop.index0 }}">{{ k }}</option>{% endfor %}</select></label>
+        <label>並び順<select data-award-sort><option value="">契約日の新しい順</option><option value="small">金額の低い順</option><option value="large">金額の高い順</option></select></label>
+      </div>
+      <div class="filter-row"><button class="chip" data-award-cat="" aria-pressed="true" type="button">すべて</button>
+        {% for key,label in a.categories.items() %}<button class="chip" data-award-cat="{{ key }}" aria-pressed="false" type="button">{{ label }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="result-line">
+      <strong class="result-title" role="status" data-award-count>{{ a.total }}例</strong>
+      <button type="button" class="reset-link js-only" data-award-reset>条件をクリア</button>
+    </div>
+    <div class="empty-panel" data-award-empty hidden>この条件に一致する掲載例はありません。ほかの契約は<a href="{{ a.url }}#page=4">JAXAの原表</a>で検索できます。</div>
+    <div class="record-list">
+    {% for x in a.examples %}
+      <article class="record" id="record-{{ x.id }}" tabindex="-1" data-band="{{ x.band }}" data-cat="{{ x.category }}" data-price="{{ x.price }}" data-month="{{ x.month }}">
+        <div>
+          <div class="record-label"><span>{{ x.label }}</span><time datetime="{{ x.date }}">{{ x.date|replace('-', '/') }} 契約</time><span>{{ x.method }}</span></div>
+          <h3><a href="#record-{{ x.id }}">{{ x.work }}</a></h3>
+          <p>契約先　{% if x.company %}<a class="sub-link" href="{{ base }}/kigyo/#{{ x.company }}">{{ x.party }} →</a>{% else %}{{ x.party }}{% endif %}</p>
+        </div>
+        <div class="record-total"><strong>{{ x.amount }}</strong><a href="{{ x.source }}">原表 p.{{ x.page }}　No.{{ x.id }} ↗</a></div>
+      </article>
+    {% endfor %}
+    </div>
+    <div class="more-row js-only"><button type="button" class="soft-btn" data-award-more hidden>続きを表示</button><button type="button" class="reset-link" data-award-all hidden>全例を表示</button><a class="sub-link" href="#examples">条件を変える ↑</a></div>
+  </section>
+  <section class="contracts-text" id="read">
+    <h2>公表額をどう読むか</h2>
+    <h3>同種の部品でも、工程によって発注が分かれる</h3>
+    <p>燃焼試験用インジェクタボディには<a href="#record-896">積層造形の599万9,400円</a>と<a href="#record-962">追加工の424万6,000円</a>があります。契約日と受注者は別です。両方の契約が同じ現物を対象にしたか、何個分の費用かは表から読み取れません。</p>
+    <h3>落札額とその年度の契約額が違う例</h3>
+    <p>衛星GCOM-Cの管制システムは、購入・据付調整に保守を含めた<a href="https://stage.tksc.jaxa.jp/compe/comp/FY2026-0079.pdf">落札価格が70,179,230円</a>です。年度別の表では、<a href="#record-540">調達・据付調整の50,013,920円</a>と<a href="#record-541">2026年度分の保守1,344,354円</a>が別々の行に載ります。保守の件名は2031年度までです。最初の年度だけを足しても、落札額と同じ範囲にはなりません。</p>
+    <h3>照合するときは入札管理番号から探す</h3>
+    <p>測位衛星の解析ツールでは、<a href="https://www.jetro.go.jp/gov_procurement/national/articles/397863/2026071000140001.html">7月10日の公告</a>と<a href="https://stage.tksc.jaxa.jp/compe/comp/FY2026-0148.pdf">落札者等の公示</a>にある番号は26TK00184RSKJです。年度別の原表は、件名・会社・日付・金額で照らします。<a href="#record-805">No.805</a>は9月3日に契約した9,930,800円で、落札価格と一致します。</p>
+  </section>
+  <section class="contracts-text" id="scope">
+    <h2>集計方法と出典</h2>
+    <p><a href="{{ a.index }}">JAXAの契約情報</a>のうち、{{ a.checked|replace('-', '/') }}に閲覧した<a href="{{ a.url }}#page=4">2026年度の公表PDF</a>を使用。様式3-3のNo.1〜{{ a.rows }}（PDFの4〜65ページ）に限りました。公共工事と随意契約は対象外です。</p>
+    <p>まず備考に「変更契約」とある{{ a.change }}行を除き、残りから「単価契約」の{{ a.unit }}行、金額0円の{{ a.zero }}行を除きました。金額は原表の円表示をそのまま使い、税額の加減や年換算をしていません。中央値は小さい順に並べた中央の金額で、偶数行の場合は中央2行の平均です。</p>
+    <p>事例一覧で条件を変えても、金額分布は上の契約月だけで集計します。事例の業務名と分類は公表された件名をもとに編集部が整理しました。企業ページの製品・加工事例は各社が個別に公開したもので、公表資料に型番の記載がない場合は納入品を特定していません。原表の番号は入札管理番号とは別の通し番号です。公表資料は更新されるため、ページが移動した場合は原表の番号や契約先で検索してください。</p>
+    <div class="directory-jumps"><a href="{{ base }}/guide/jaxa-nyusatsu/">入札資格と公告の読み方 →</a><a href="{{ base }}/guide/space-entry-cost/">自社の試作原価を計算する →</a></div>
+  </section>
+</div>
+{% endblock %}

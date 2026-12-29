@@ -10,7 +10,8 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urljoin, urlparse
+from xml.etree import ElementTree
 
 from . import config
 
@@ -19,9 +20,17 @@ class P(HTMLParser):
     def __init__(self):
         super().__init__()
         self.title = None; self._in_title = False; self.h1 = 0; self.desc = None; self.canon = None
+        self.ids = set()
+        self.repeated = set()
         self.robots = None; self.links = []; self.ld = []; self._in_ld = False; self._buf = ""
     def handle_starttag(self, tag, a):
         a = dict(a)
+        if a.get("id"):
+            if a["id"] in self.ids:
+                self.repeated.add(a["id"])
+            self.ids.add(a["id"])
+        if tag == "meta" and a.get("property") == "og:image" and a.get("content"):
+            self.links.append(a["content"])
         if tag == "title": self._in_title = True; self.title = ""
         elif tag == "h1": self.h1 += 1
         elif tag == "meta" and a.get("name") == "description": self.desc = a.get("content")
@@ -44,10 +53,20 @@ def main() -> int:
     errs: list[str] = []
     pages = sorted(dist.rglob("*.html"))
     titles = {}
+    ids, references, expected = {}, [], set()
+    origin = urlparse(base)
+    for f in pages:
+        rel = f.relative_to(dist).as_posix()
+        if rel.endswith("index.html"):
+            expected.add(base + "/" + rel[:-len("index.html")])
     for f in pages:
         rel = f.relative_to(dist).as_posix()
         text = f.read_text(encoding="utf-8")
         p = P(); p.feed(text)
+        ids[rel] = p.ids
+        references.extend((rel, href) for href in p.links)
+        for duplicate in p.repeated:
+            errs.append(f"{rel}: id 重複 {duplicate}")
         is404 = rel == "404.html"
         if not p.title or not p.title.strip(): errs.append(f"{rel}: title なし")
         if p.h1 != 1: errs.append(f"{rel}: h1 が {p.h1} 個")
@@ -69,20 +88,39 @@ def main() -> int:
         for j in p.ld:
             try: json.loads(j)
             except Exception as e: errs.append(f"{rel}: 構造化データが壊れている {e}")
-        for href in p.links:
-            if href.startswith(("mailto:", "webcal:", "#", "javascript:")): continue
-            u = urlparse(href)
-            if u.scheme in ("http", "https") and not href.startswith(base): continue
-            path = u.path
-            if href.startswith(base): path = urlparse(href[len(base):] or "/").path or "/"
-            if not path.startswith("/"): continue
-            target = dist / path.lstrip("/")
-            if path.endswith("/"): target = target / "index.html"
-            if not target.exists(): errs.append(f"{rel}: 内部リンク切れ {href}")
+    search = dist / "static" / "search.json"
+    for entry in json.loads(search.read_text(encoding="utf-8")):
+        url = entry[2]
+        if not url.startswith("/") or url.startswith("//"):
+            errs.append(f"検索結果に外部リンク {url}")
+        references.append(("static/search.json", url))
+    for rel, href in references:
+        u = urlparse(urljoin(base + "/" + rel, href))
+        if u.scheme not in ("https", "http") or u.netloc != origin.netloc:
+            continue
+        path = unquote(u.path) or "/"
+        if origin.path and path.startswith(origin.path + "/"):
+            path = path[len(origin.path):]
+        target = dist / path.lstrip("/")
+        if path.endswith("/"):
+            target = target / "index.html"
+        if ".." in target.parts or not target.is_file():
+            errs.append(f"{rel}: 内部リンク切れ {href}")
+            continue
+        fragment = unquote(u.fragment)
+        if fragment and target.suffix == ".html":
+            anchors = ids[target.relative_to(dist).as_posix()]
+            fragments = fragment[8:].split("+") if fragment.startswith("compare=") else [fragment]
+            if any(part not in anchors for part in fragments):
+                errs.append(f"{rel}: 移動先の id が無い {href}")
     for t, rels in titles.items():
         if len(rels) > 1: errs.append(f"同じ title: {t} {rels}")
     sm = (dist / "sitemap.xml").read_text(encoding="utf-8")
-    locs = re.findall(r"<loc>(.*?)</loc>", sm)
+    locs = [e.text for e in ElementTree.fromstring(sm).findall("./{*}url/{*}loc")]
+    if len(set(locs)) != len(locs):
+        errs.append("sitemap のURLが重複しています")
+    for url in sorted(set(locs) ^ expected):
+        errs.append(f"sitemap と公開ページのURLが一致しません {url}")
     for loc in locs:
         path = loc[len(base):]
         target = dist / path.lstrip("/") / "index.html" if path.endswith("/") else dist / path.lstrip("/")

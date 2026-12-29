@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<header class="page-head directory-head">
+  <div>
+    <span class="kicker">PRODUCTS</span>
+    <h1>{{ h1 }} <span class="head-count">{{ catalog.total }}件</span></h1>
+    <p class="page-sub">国内{{ catalog.makers }}社の型番・技術を検索。最大4件を比較し、製品ごとに問い合わせ文を作れます。</p>
+    <div class="directory-jumps">
+      <a href="{{ base }}/kigyo/">企業から探す →</a>
+      <a href="{{ base }}/guide/satellite-parts-comparison/">仕様表の読み方 →</a>
+      <a href="{{ base }}/guide/jaxa-certified-parts/">JAXAの認定を調べる →</a>
+    </div>
+  </div>
+</header>
+
+<div class="section directory" data-company-filter data-products>
+  <div class="finder js-only" role="search" aria-label="製品・事例の絞り込み" id="find-companies">
+    <div class="finder-fields">
+      <label class="finder-text">型番・仕様・会社名
+        <span class="search-box">{{ m.search_icon() }}<input type="search" data-cf-q autocomplete="off" maxlength="120" aria-label="製品・事例を検索" placeholder="例　PBR-10、CFRP、50Ω"></span>
+      </label>
+      <label><span class="select-title">企業の所在地</span>
+        <select data-cf-area><option value="">全都道府県</option>
+        {% for area in catalog.prefs %}<option>{{ area }}</option>{% endfor %}
+        </select>
+      </label>
+      <label><span class="select-title">掲載区分</span>
+        <select data-cf-route><option value="">すべての区分</option>
+        {% for kind in ["製品", "開発・採用例", "加工技術"] %}<option value="{{ kind }}">{{ kind }}（{{ catalog.rows|selectattr('kind','equalto',kind)|list|length }}）</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <select class="mobile-category" data-category aria-label="分野で絞り込み">
+      <option value="">すべての分野（{{ catalog.groups|length }}分野）</option>
+      {% for k,v in catalog.groups.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
+    </select>
+    <div class="filter-row" aria-label="分野で絞り込み">
+      <button type="button" class="chip" data-cf-cat="" aria-pressed="true">すべて</button>
+      {% for k, v in catalog.groups.items() %}<button type="button" class="chip" data-cf-cat="{{ k }}" aria-pressed="false">{{ v }}</button>{% endfor %}
+    </div>
+  </div>
+  <nav class="pair-links js-only" aria-label="比較表の例">
+    <strong>すぐに比較</strong>
+    {% for e in catalog.examples %}<button type="button" aria-label="{{ e.names|join('と') }}を比較" data-example="p-{{ e.ids|join(' p-') }}">{{ e.label }} <span aria-hidden="true">↗</span></button>{% endfor %}
+  </nav>
+  <div class="mobile-pair js-only">
+    <label for="pair-select">比較例</label>
+    <select id="pair-select" data-pair>
+      {% for e in catalog.examples %}<option value="p-{{ e.ids|join(' p-') }}">{{ e.label }}</option>{% endfor %}
+    </select>
+    <button class="soft-btn" type="button" data-open-pair>表を開く</button>
+  </div>
+  <section class="comparison-index">
+    <h2 class="grp">比較する製品を選ぶ</h2>
+    <dl>
+      {% for e in catalog.examples %}
+      <div id="compare=p-{{ e.ids|join('+p-') }}">
+        <dt>{{ e.label }}</dt>
+        {% for id in e.ids %}<dd><a href="#p-{{ id }}">{{ e.names[loop.index0] }}</a></dd>{% endfor %}
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  <div class="result-line">
+    <h2 class="result-title" data-cf-result role="status" aria-live="polite">{{ catalog.total }}件</h2>
+    <button class="reset-link js-only" data-cf-reset type="button">条件をクリア</button>
+    <a class="sub-link" href="#product-help">掲載区分の見方 ↓</a>
+  </div>
+  <div class="empty-panel" data-cf-empty hidden>
+    <strong>条件に合う製品・事例がありません。</strong>
+    <p>地域や分野の条件を減らすか、型番を短くしてみてください。</p>
+    <button type="button" data-cf-reset class="soft-btn">条件をすべて外す</button>
+    <button type="button" class="soft-btn" data-cf-search>企業・記事も探す</button>
+  </div>
+  <div class="company-grid">
+    {% for p in catalog.rows %}
+    <article class="company-card product-card" id="p-{{ p.id }}" tabindex="-1" data-cat="{{ p.group }}" data-area="{{ p.prefectures|join(' ') }}" data-route="{{ p.kind }}" data-checked="{{ p.checked }}" data-en="{{ p.brand_en }}">
+      <div class="card-meta"><span class="pill{% if p.kind != '製品' %} ghost{% endif %}">{{ p.kind }}</span><span class="product-group">{{ p.label }}</span></div>
+      <div class="company-head">
+        <h3 class="company-name"><a href="#p-{{ p.id }}">{{ p.name }}</a></h3>
+        <button type="button" class="choose js-only" data-choose aria-label="{{ p.name }}を比較" aria-pressed="false">＋ 比較</button>
+      </div>
+      <div class="product-brand"><a href="{{ base }}/kigyo/#{{ p.company }}" data-brand>{{ p.brand }}</a>{% if p.area %}<span>{{ p.area.area }}</span>{% endif %}</div>
+      <p class="product-use" data-usage>{{ p.use }}</p>
+      <dl class="product-specs">
+        {% for k,v in p.specs.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+      </dl>
+      {% if p.note %}<p class="product-note">{{ p.note }}</p>{% endif %}
+      <div class="product-ask"><b>見積り前に確認</b><span data-ask>{{ p.ask }}</span></div>
+      <div class="company-links">
+        <a class="card-link" data-evidence href="{{ p.url }}">公式資料 ↗</a>
+        {% if p.reference %}<a data-alt href="{{ p.reference }}">関連資料 ↗</a>{% endif %}
+        {% if p.contact %}<a data-contact href="{{ p.contact }}">企業窓口 ↗</a>{% endif %}
+        <small>{{ p.checked|replace('-', '/') }}確認</small>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="more-row js-only"><button type="button" class="soft-btn" data-cf-more hidden>続きを表示</button><button class="reset-link" type="button" data-cf-all hidden>全件表示</button><a class="sub-link" href="#find-companies">条件を変える ↑</a></div>
+  {% include "compare.html" %}
+  <section class="sec directory-notes" id="product-help">
+    <h2 class="grp">掲載区分の見方</h2>
+    <p><strong>製品</strong>は型番やシリーズごとに公表された仕様、<strong>開発・採用例</strong>は特定の計画や機器での事例、<strong>加工技術</strong>は企業が紹介する加工方法や加工例です。事例に書かれた数値は、そのときの条件に限ります。</p>
+    <p>価格、在庫、販売の継続、個別の用途への適合は各社にご相談ください。所在地は企業の本社や拠点です。窓口は製品専用とは限りません。企業一覧に掲載したJAXAとの契約例には、型番まで公表されていないものがあります。比較結果はリンク、CSV、印刷で保存できます。</p>
+    <div class="directory-jumps"><a href="{{ base }}/guide/space-startup-approach/#worksheet">商談シートを作る →</a><a href="{{ base }}/about/">編集方針と訂正の連絡先 →</a></div>
+  </section>
+</div>
+{% endblock %}

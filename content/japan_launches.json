@@ -1,10 +1,10 @@
 {
- "_note": "日本のロケット打ち上げの公式情報。日付・時刻・場所・搭載物は、打ち上げ実施者・政府機関・射場の自治体の公式ページで確かめたものだけを書く。確かめられないことは書かない（null）。LL2（Launch Library 2）の値とは別に持ち、表示はこちらを優先する。ll2_match は LL2 の name に含まれる文字列で、延期の記録を結びつけるのに使う。",
- "checked": "2026-12-25",
+ "_note": "日本のロケット打ち上げの公式情報。日付・時刻・場所・搭載物は、打ち上げ実施者・政府機関・射場の自治体の公式ページで確かめたものだけを書く。確かめられないことは書かない（null）。LL2（Launch Library 2）の値とは別に持ち、表示はこちらを優先する。ll2_id が見つからないときは、ll2_match を LL2 の name に照らし、延期の記録を結びつけるのに使う。",
+ "checked": "2026-12-29",
  "pages": [
   {
    "slug": "h3-f11",
-   "checked": "2026-12-27",
+   "checked": "2026-12-29",
    "name": "H3ロケット11号機",
    "name_short": "H3 11号機",
    "rocket": "H3ロケット",
@@ -23,12 +23,12 @@
     {
      "name": "情報収集衛星（光学時間軸多様化1号機）",
      "operator": "内閣衛星情報センター",
-     "desc": "政府の情報収集衛星のうち、光学センサーで撮影する衛星です。内閣衛星情報センターは、情報収集衛星の目的を「外交、防衛その他の安全保障政策や、大規模な災害への対応等の危機管理対策に資する情報の収集や分析」と説明しています。衛星の性能は公表されていません。"
+     "desc": "光学センサーを使う情報収集衛星です。内閣衛星情報センターは安全保障や災害時の危機管理に役立てるために衛星から情報を集め、分析しています。"
     }
    ],
    "config_note": "三菱重工業は同じ発表で、LE-9エンジン Type1A を使う H3ロケット22形態の打ち上げを今後は自社が行うと説明しています。",
-   "ll2_match": "IGS Optical Diversification 1",
-   "broadcast": "三菱重工業の2026年11月20日の打ち上げ発表資料には、ライブ中継や配信先についての記載はありません。中継が行われるかや配信先は、打ち上げが近づいた段階の最新公式発表（三菱重工業・内閣官房・JAXA種子島宇宙センター公式Xなど）で確認してください。",
+   "ll2_match": "IGS Optical Time Diversification 1",
+   "broadcast": "11月20日の三菱重工業の発表には中継予定や配信先の記載がありません。打ち上げ前に、三菱重工業や種子島宇宙センターの最新情報をご確認ください。",
    "announce_where": [
     {
      "title": "三菱重工業 ニュース",
@@ -71,12 +71,29 @@
     {
      "title": "内閣官房「内閣衛星情報センター」（設立の経緯と任務）",
      "url": "https://www.cas.go.jp/jp/gaiyou/jimu/csice.html"
+    },
+    {
+     "title": "JAXA「H3ロケット11号機打上げに伴うセンター施設情報」",
+     "url": "https://fanfun.jaxa.jp/information/detail/23574.html"
+    },
+    {
+     "title": "JAXA「打上げ見学場」",
+     "url": "https://fanfun.jaxa.jp/visit/tanegashima/launch.html"
     }
-   ]
+   ],
+   "viewing": {
+    "summary": "コスモテック展望公園の抽選は終了しました。三伸宇宙の丘、前之峯陸上競技場、宇宙ヶ丘公園は予約不要で、満車になると車で入れません。",
+    "short": "抽選結果を公表。ほか3会場は予約不要",
+    "label": "11号機の当選番号を確認",
+    "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f11_2/Viewing-Area.html",
+    "note": "当選は11号機の打ち上げに限り有効です。延期でも再抽選はありません。1月11日は施設案内バスツアーが運休し、宇宙科学技術館は打ち上げの2時間後から開館予定です。"
+   },
+   "ll2_id": "21561fba-dc41-41b3-9d18-e13339fc3396",
+   "reserve_until": "2027-02-28T23:59:59+09:00"
   },
   {
    "slug": "kairos-f4",
-   "checked": "2026-12-27",
+   "checked": "2026-12-29",
    "name": "カイロスロケット4号機",
    "name_short": "カイロス4号機",
    "rocket": "カイロスロケット",
@@ -91,11 +108,15 @@
    "announced": "2026-11-24",
    "provider": "スペースワン",
    "provider_note": "打ち上げ予定時刻は、時間帯の中で設定し直されることがあります（スペースワンの発表）。",
-   "payload": [],
-   "payload_note": "スペースワンの2026年11月24日の打ち上げ発表資料および打上げ応援サイト（12月27日確認）には、4号機に搭載する衛星についての記載はありません。",
+   "payload": [
+    {
+     "name": "多軌道観測実証衛星",
+     "desc": "防衛省が11月24日に搭載を発表した実証衛星です。低い軌道から静止軌道までの衛星の動きを捉えることを目指します。"
+    }
+   ],
    "ll2_match": "KAIROS | ",
    "ll2_after": "2027-01-01",
-   "broadcast": "スペースポート紀伊周辺地域協議会が打上げ当日にYouTubeで無料リアルタイム配信を行う予定です（カイロスロケット打上げ応援サイト）。確認した応援サイト上には配信URLの個別リンクは掲載されていないため、視聴方法やサテライト会場の案内は同公式サイトで確認してください。",
+   "broadcast": "スペースポート紀伊周辺地域協議会が、当日にYouTubeで無料の生中継を行う予定です。視聴先とサテライト会場は打上げ応援サイトに案内されます。",
    "announce_where": [
     {
      "title": "スペースワン ニュース",
@@ -106,7 +127,7 @@
      "url": "https://wakayama-rocket.com/"
     }
    ],
-   "announce_note": "スペースワンは4号機の発表で「変更、情報更新があれば都度ホームページ上でご連絡します」としています。",
+   "announce_note": "日時の変更はスペースワンが公式サイトで知らせます。応援会の開催やチケットの扱いは別に確認してください。",
    "sources": [
     {
      "title": "スペースワン「カイロスロケット 4 号機の打上げ予定について」（2026年11月24日）",
@@ -115,22 +136,176 @@
     {
      "title": "カイロスロケット打上げ応援サイト（スペースポート紀伊周辺地域協議会）",
      "url": "https://wakayama-rocket.com/"
+    },
+    {
+     "title": "防衛省「多軌道観測実証衛星の打上げについて」（2026年11月24日）",
+     "url": "https://www.mod.go.jp/j/press/news/2026/11/24c.html"
+    },
+    {
+     "title": "スペースワン「4号機のミッションネームとミッションマーク」",
+     "url": "https://www.space-one.co.jp/news/news_20261203.html"
     }
-   ]
+   ],
+   "config_note": "スペースワンは12月3日に、4号機のミッションネームを「Break Through the Gate」と発表しました。",
+   "viewing": {
+    "summary": "串本と那智勝浦の公式会場は予約制。一般入場は大人3,000円、3歳から小学生まで1,500円です。当日販売はありません。",
+    "short": "有料、事前予約制。当日券なし",
+    "label": "応援会とチケットを確認",
+    "url": "https://wakayama-rocket.com/",
+    "note": "1月15日までの延期発表と1月16日以降の発表では、応援会の開催と払い戻しの扱いが変わります。"
+   },
+   "ll2_id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
+   "reserve_until": "2027-03-31T23:59:59+09:00"
+  },
+  {
+   "slug": "epsilon-f7",
+   "checked": "2026-12-29",
+   "name": "イプシロンロケット7号機",
+   "name_short": "イプシロン7号機",
+   "rocket": "イプシロンロケット",
+   "rocket_page": "epsilon",
+   "site": "uchinoura",
+   "site_detail": "内之浦宇宙空間観測所（鹿児島県肝付町）",
+   "date": "2027-02-01",
+   "window_start": "2027-02-01T12:30:00+09:00",
+   "window_end": "2027-02-01T17:00:00+09:00",
+   "reserve": "2027年2月2日（火）〜3月31日（水）",
+   "state": "date_set",
+   "announced": "2026-12-01",
+   "provider": "JAXA",
+   "provider_note": "7号機はイプシロンSロケットの実証機です。発表されたのは12時30分頃から17時頃までの時間帯です。時刻はJAXAの続報で確認してください。",
+   "payload": [
+    {
+     "name": "実証機ペイロード",
+     "desc": "太陽同期軌道に衛星を運ぶ能力と、狙った軌道に投入できるかを確認します。分離後は、衛星レーザ測距を使って軌道や姿勢を高精度に求める技術も実証できる設計です。"
+    }
+   ],
+   "ll2_match": "Epsilon S | Demo Flight",
+   "ll2_after": "2027-01-01",
+   "broadcast": "JAXAは打ち上げのライブ中継を予定しています。配信の開始時刻と視聴先は、次の特設サイトでご確認ください。",
+   "announce_where": [
+    {
+     "title": "JAXA イプシロンロケット7号機の特設サイト",
+     "url": "https://fanfun.jaxa.jp/countdown/epsilon7/index.html"
+    },
+    {
+     "title": "JAXAの打ち上げ発表（2026年12月1日）",
+     "url": "https://www.jaxa.jp/press/2026/12/20261201-1_j.html"
+    },
+    {
+     "title": "肝付町の見学・駐車場案内と日本旅行の申込サイトへのリンク",
+     "url": "https://kimotsuki-town.jp/soshiki/spase/5/1/6881.html"
+    }
+   ],
+   "announce_note": "打ち上げ時刻や延期の発表はJAXA、バスの運行と見学場への入場は肝付町の見学案内を確認してください。",
+   "sources": [
+    {
+     "title": "JAXAの打ち上げ発表（2026年12月1日）",
+     "url": "https://www.jaxa.jp/press/2026/12/20261201-1_j.html"
+    },
+    {
+     "title": "JAXA イプシロンロケット7号機の特設サイト",
+     "url": "https://fanfun.jaxa.jp/countdown/epsilon7/index.html"
+    },
+    {
+     "title": "肝付町の見学・駐車場案内と日本旅行の申込サイトへのリンク",
+     "url": "https://kimotsuki-town.jp/soshiki/spase/5/1/6881.html"
+    }
+   ],
+   "approximate": true,
+   "viewing": {
+    "summary": "発射台の見える宮原ロケット見学場は有料の事前申込制。指定駐車場からバスに乗ります。",
+    "short": "事前申込制。肝付町民向けには別枠あり",
+    "label": "一般枠の申込先を確認",
+    "url": "https://kimotsuki-town.jp/soshiki/spase/5/1/6881.html",
+    "note": "町民枠は2026年12月1日時点で肝付町に住所がある人が対象で、約100人まで無料です。",
+    "deadline": {
+     "label": "肝付町民枠の応募必着",
+     "end": "2027-01-08T17:00:00+09:00",
+     "url": "https://kimotsuki-town.jp/soshiki/spase/5/1/6882.html"
+    }
+   },
+   "ll2_id": "cb0c27fd-496c-4f74-aa04-9c0e5af33e3c",
+   "reserve_until": "2027-03-31T23:59:59+09:00"
+  },
+  {
+   "slug": "h3-f12",
+   "checked": "2026-12-29",
+   "name": "H3ロケット12号機",
+   "name_short": "H3 12号機",
+   "rocket": "H3ロケット",
+   "rocket_page": "h3",
+   "site": "tanegashima",
+   "site_detail": "種子島宇宙センター 大型ロケット発射場（鹿児島県南種子町）",
+   "date": "2027-02-27",
+   "window_start": "2027-02-27T15:50:00+09:00",
+   "window_end": "2027-02-27T17:30:00+09:00",
+   "reserve": "2027年2月28日（日）〜3月31日（水）",
+   "state": "date_set",
+   "announced": "2026-12-22",
+   "provider": "JAXA",
+   "provider_note": "予備期間の打ち上げ時間帯は、日ごとに設定されます。",
+   "payload": [
+    {
+     "name": "SDA衛星",
+     "desc": "防衛省が整備する宇宙領域把握のための衛星です。SDAはSpace Domain Awarenessの略です。"
+    }
+   ],
+   "ll2_match": "JSDF SDA satellite",
+   "broadcast": "JAXAの12月22日の打ち上げ発表には、中継や配信先の記載がありません。公式の発表が更新されているかご確認ください。",
+   "announce_where": [
+    {
+     "title": "JAXA プレスリリース",
+     "url": "https://www.jaxa.jp/press/"
+    },
+    {
+     "title": "南種子町 12号機の打ち上げ関連情報",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f12.html"
+    },
+    {
+     "title": "種子島宇宙センター公式X",
+     "url": "https://x.com/tnsc_JAXA"
+    }
+   ],
+   "sources": [
+    {
+     "title": "JAXA「H3ロケット12号機によるSDA衛星の打上げ」（2026年12月22日）",
+     "url": "https://www.jaxa.jp/press/2026/12/20261222-1_j.html"
+    },
+    {
+     "title": "防衛省「SDA衛星打上げについて」（2026年12月22日）",
+     "url": "https://www.mod.go.jp/j/press/news/2026/12/22a.html"
+    },
+    {
+     "title": "南種子町「H3ロケット12号機の見学場と事前抽選」",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f12/Viewing-Area.html"
+    },
+    {
+     "title": "南種子町「H3ロケット12号機の交通規制」",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f12/Traffic-Regulations.html"
+    },
+    {
+     "title": "JAXA「打上げ見学場」",
+     "url": "https://fanfun.jaxa.jp/visit/tanegashima/launch.html"
+    }
+   ],
+   "viewing": {
+    "summary": "コスモテック展望公園への入場は事前抽選です。100組のうち町内枠は35組。1組8人・車1台までです。",
+    "short": "コスモテック展望公園は事前抽選",
+    "label": "12号機の抽選案内を確認",
+    "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f12/Viewing-Area.html",
+    "note": "受け付けは南種子町の専用フォームです。重複申込や代表者を替えた申込は無効です。延期時の再抽選はありません。ほかの3会場は予約不要で、満車後は車で入れません。",
+    "deadline": {
+     "label": "コスモテック展望公園の抽選申込",
+     "end": "2027-01-15T23:59:00+09:00",
+     "url": "http://www.town.minamitane.kagoshima.jp/sightseeing/rocket/H3f12/Viewing-Area.html"
+    }
+   },
+   "ll2_id": "2cbdca30-7ede-47c3-bc09-61edc815dfb8",
+   "reserve_until": "2027-03-31T23:59:59+09:00"
   }
  ],
  "undated": [
-  {
-   "name": "イプシロンSロケット（イプシロンロケット7号機）",
-   "site": "uchinoura",
-   "official": "打ち上げ日は公式に発表されていません。肝付町観光案内所は「令和8年度内予定」と載せています。",
-   "sources": [
-    {
-     "title": "肝付町観光案内所 イプシロン7号機",
-     "url": "https://kankou-kimotsuki.net/archives/introduce/epsilon7"
-    }
-   ]
-  },
   {
    "name": "新型宇宙ステーション補給機 HTV-X 2号機",
    "site": "",

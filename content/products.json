@@ -1,0 +1,1281 @@
+{
+ "checked": "2026-12-29",
+ "groups": {
+  "motion": "推進・姿勢制御",
+  "power": "電源・電池",
+  "radio": "通信・配線",
+  "electronic": "電子部品・センサー",
+  "optics": "光学・カメラ",
+  "body": "構体・機構",
+  "material": "素材・表面処理",
+  "process": "切削・成形・3D造形",
+  "instrument": "計測・試験機器"
+ },
+ "examples": [
+  [
+   "小型衛星の推進機",
+   "pbr-10",
+   "pbr-30"
+  ],
+  [
+   "衛星の構体",
+   "mbf-1u",
+   "mbf-2u",
+   "mbf-3u"
+  ],
+  [
+   "電源の出力",
+   "sapj-15s30",
+   "sapj-33s20"
+  ],
+  [
+   "衛星用の電池",
+   "asxb3800",
+   "asxb2300"
+  ],
+  [
+   "同軸アダプタ",
+   "ha81-01",
+   "ha81-02"
+  ],
+  [
+   "太陽電池シート",
+   "sharp-film",
+   "sharp-glass"
+  ],
+  [
+   "衛星測距の反射器",
+   "slr-xpro",
+   "slr-mini"
+  ],
+  [
+   "風洞試験模型",
+   "hope-model",
+   "h1-model",
+   "wing-model"
+  ]
+ ],
+ "items": [
+  {
+   "id": "pbr-10",
+   "company": "pale-blue",
+   "group": "motion",
+   "kind": "製品",
+   "name": "水蒸気式推進機 PBR-10",
+   "use": "小型衛星の軌道制御",
+   "specs": {
+    "推力": "1.0mN",
+    "電力": "6W",
+    "総力積": "55N·s超",
+    "質量": "推進剤込みで575g未満",
+    "サイズ": "0.5U",
+    "通信": "RS-422"
+   },
+   "ask": "提示された総力積の測定条件と、取付部の外形図",
+   "url": "https://pale-blue.co.jp/jpn/product/pbr-10/",
+   "contact": "https://pale-blue.co.jp/jpn/contact"
+  },
+  {
+   "id": "pbr-30",
+   "company": "pale-blue",
+   "group": "motion",
+   "kind": "製品",
+   "name": "水蒸気式推進機 PBR-30",
+   "use": "小型衛星の軌道制御",
+   "specs": {
+    "推力": "3〜12mN",
+    "電力": "10〜35W",
+    "総力積": "400N·s超",
+    "質量": "推進剤込みで2.1kg未満",
+    "サイズ": "2U",
+    "通信": "RS-422"
+   },
+   "ask": "使用電力と推力の組み合わせ、製品の実証状況",
+   "url": "https://pale-blue.co.jp/jpn/product/pbr-30/",
+   "contact": "https://pale-blue.co.jp/jpn/contact",
+   "note": "サイズは個別仕様欄の値。一覧の「2U未満」と表記が異なります。",
+   "reference": "https://pale-blue.co.jp/jpn/product/"
+  },
+  {
+   "id": "ta6494",
+   "company": "tamagawa-seiki",
+   "group": "motion",
+   "kind": "製品",
+   "name": "リアクションホイール TA6494シリーズ",
+   "use": "回転するホイールで衛星の向きを調整",
+   "specs": {
+    "角運動量": "4,000rpmで0.3／0.2N·m·s",
+    "最大回転数": "28Vで5,000rpm、15Vで4,000rpm",
+    "寸法": "直径98×65mm",
+    "質量": "1.1kg未満"
+   },
+   "ask": "必要な角運動量に対応する型式、電源条件と寿命",
+   "url": "https://www.tamagawa-seiki.co.jp/products/space/ta6494/",
+   "contact": "https://www.tamagawa-seiki.co.jp/contact/"
+  },
+  {
+   "id": "ta7584",
+   "company": "tamagawa-seiki",
+   "group": "motion",
+   "kind": "製品",
+   "name": "3軸光ファイバージャイロ TA7584シリーズ",
+   "use": "衛星の慣性基準装置（IRU）用FOG",
+   "specs": {
+    "データ更新": "20Hz",
+    "寸法": "135×150×48mm",
+    "質量": "1.2kg以下",
+    "電源": "DC15Vまたは28V"
+   },
+   "ask": "必要な検出範囲、バイアス安定度の評価条件、試験記録",
+   "url": "https://www.tamagawa-seiki.co.jp/products/space/ta7584/",
+   "contact": "https://www.tamagawa-seiki.co.jp/contact/"
+  },
+  {
+   "id": "sapj-15s30",
+   "company": "nippon-avionics",
+   "group": "power",
+   "kind": "製品",
+   "name": "宇宙用DC/DCコンバータ SAPJ-15S30",
+   "use": "FPGAやメモリの近くで電圧を下げる電源",
+   "specs": {
+    "出力": "1.5V・3A",
+    "入力電圧範囲": "4.5〜16V",
+    "推奨入力電圧": "+5V",
+    "方式": "同期整流・非絶縁型",
+    "寸法": "15×19×6mm",
+    "質量": "最大7.2g",
+    "トータルドーズ耐性": "1kGy（Si）"
+   },
+   "ask": "推奨の動作条件、出力コンデンサと放熱の条件",
+   "url": "https://www.avio.co.jp/products/device/me/products-pol.html",
+   "contact": "https://www.avio.co.jp/contact/",
+   "note": "出力は型番別の規格と推奨動作条件を参照。"
+  },
+  {
+   "id": "sapj-33s20",
+   "company": "nippon-avionics",
+   "group": "power",
+   "kind": "製品",
+   "name": "宇宙用DC/DCコンバータ SAPJ-33S20",
+   "use": "FPGAやメモリの近くで電圧を下げる電源",
+   "specs": {
+    "出力": "3.3V・2A",
+    "入力電圧範囲": "4.5〜16V",
+    "推奨入力電圧": "+5V",
+    "方式": "同期整流・非絶縁型",
+    "寸法": "15×19×6mm",
+    "質量": "最大7.2g",
+    "トータルドーズ耐性": "1kGy（Si）",
+    "効率": "3.3V・2A、室温時92％"
+   },
+   "ask": "使用温度での出力電流、効率と放熱の条件",
+   "url": "https://www.avio.co.jp/products/device/me/products-pol.html",
+   "contact": "https://www.avio.co.jp/contact/",
+   "note": "出力は型番別の規格と推奨動作条件を参照。"
+  },
+  {
+   "id": "jmg150",
+   "company": "gs-yuasa-technology",
+   "group": "power",
+   "kind": "製品",
+   "name": "宇宙用リチウムイオン電池 JMG150",
+   "use": "人工衛星・探査機に使う蓄電池",
+   "specs": {
+    "定格容量": "150Ah",
+    "平均放電電圧": "3.7V",
+    "寸法": "幅130×奥行50×高さ271mm",
+    "形状": "長円筒形"
+   },
+   "ask": "想定軌道と放電深度ごとの寿命、組電池の構成",
+   "url": "https://www.gs-yuasa.com/gyt/jp/products/space/",
+   "contact": "https://www.gs-yuasa.com/gyt/jp/inquiry/"
+  },
+  {
+   "id": "jmg110",
+   "company": "gs-yuasa-technology",
+   "group": "power",
+   "kind": "開発・採用例",
+   "name": "宇宙用リチウムイオン電池 JMG110",
+   "use": "X線分光撮像衛星XRISMの搭載例",
+   "specs": {
+    "定格容量": "110Ah",
+    "公称電圧": "3.7V",
+    "寸法": "幅130×奥行（52）×高さ216mm",
+    "質量": "2,770g"
+   },
+   "ask": "奥行きの参考寸法と端子を含めた取付図、現在の供給状況",
+   "url": "https://newsroom.gs-yuasa.com/news-release/153",
+   "contact": "https://www.gs-yuasa.com/gyt/jp/inquiry/"
+  },
+  {
+   "id": "asxb3800",
+   "company": "astrex",
+   "group": "power",
+   "kind": "製品",
+   "name": "リチウムイオン電池モジュール ASXB3800",
+   "use": "小型衛星などの蓄電",
+   "specs": {
+    "公称電圧": "28.8V",
+    "参考容量": "9,000mAh",
+    "質量": "2,100g",
+    "寸法": "191×86×94mm（長さ×幅×高さ）",
+    "電力量": "259.2Wh",
+    "推奨使用電圧": "24〜32.8V"
+   },
+   "ask": "容量を測った条件、搭載機器との接続、試験成績書の範囲",
+   "url": "https://www.astrex-space.com/products/asxb3800/",
+   "contact": "https://www.astrex-space.com/contact/"
+  },
+  {
+   "id": "asxb2300",
+   "company": "astrex",
+   "group": "power",
+   "kind": "製品",
+   "name": "リチウムイオン電池モジュール ASXB2300",
+   "use": "小型衛星などの蓄電",
+   "specs": {
+    "公称電圧": "10.8V",
+    "参考容量": "6,300mAh",
+    "質量": "630g",
+    "寸法": "103×84×54mm（長さ×幅×高さ）",
+    "電力量": "69.1Wh（参考値）",
+    "推奨使用電圧": "9.0〜12.3V"
+   },
+   "ask": "容量を測った条件、搭載機器との接続、試験成績書の範囲",
+   "url": "https://www.astrex-space.com/products/asxb2300/",
+   "contact": "https://www.astrex-space.com/contact/",
+   "note": "電力量はメーカーの参考値を掲載。公称電圧と参考容量から単純に計算した68.04Whとは差があります。"
+  },
+  {
+   "id": "sharp-film",
+   "company": "sharp",
+   "group": "power",
+   "kind": "製品",
+   "name": "宇宙用3接合型太陽電池シート・フィルムタイプ",
+   "use": "薄く曲げられる衛星の発電部材",
+   "specs": {
+    "出力重量比": "モジュールで0.63W/g",
+    "曲率半径": "40mm以上",
+    "セル変換効率": "平均31％（AM0、25℃）"
+   },
+   "ask": "必要なシート寸法、封止と放射線試験の条件",
+   "url": "https://jp.sharp/business/solar/ifdesign/"
+  },
+  {
+   "id": "sharp-glass",
+   "company": "sharp",
+   "group": "power",
+   "kind": "製品",
+   "name": "宇宙用3接合型太陽電池シート・ガラスタイプ",
+   "use": "特殊ガラスで表面を保護する発電部材",
+   "specs": {
+    "出力重量比": "モジュールで0.58W/g",
+    "曲率半径": "500mm以上",
+    "セル変換効率": "平均31％（AM0、25℃）"
+   },
+   "ask": "表面保護材と実装時の曲げ条件",
+   "url": "https://jp.sharp/business/solar/ifdesign/"
+  },
+  {
+   "id": "slim-sheet",
+   "company": "sharp",
+   "group": "power",
+   "kind": "開発・採用例",
+   "name": "小型月着陸実証機SLIMの薄膜太陽電池シート",
+   "use": "月着陸機の限られた面積に取り付けた事例",
+   "specs": {
+    "出力": "1枚20.9W",
+    "寸法": "297×271×厚さ0.25mm",
+    "質量": "1枚約41g",
+    "枚数": "26枚"
+   },
+   "ask": "同等品の供給可否、出力の測定条件",
+   "url": "https://corporate.jp.sharp/news/240129-b.html"
+  },
+  {
+   "id": "meisei-hv",
+   "company": "meisei",
+   "group": "power",
+   "kind": "製品",
+   "name": "衛星搭載用高圧電源",
+   "use": "人工衛星の搭載機器向けに高電圧を出力",
+   "specs": {
+    "出力": "最大5,000V",
+    "制御": "アナログまたはデジタルの入力に比例"
+   },
+   "ask": "使用する電流、極性、寸法と質量",
+   "url": "https://www.meisei.co.jp/products/space/satellite/p1370",
+   "contact": "https://www.meisei.co.jp/support/contact/"
+  },
+  {
+   "id": "mtx-540x",
+   "company": "meisei",
+   "group": "radio",
+   "kind": "製品",
+   "name": "衛星用Xバンド送信機 MTX-540X",
+   "use": "衛星から地上へ観測データを伝送",
+   "specs": {
+    "出力周波数": "8,025〜8,400MHz",
+    "伝送速度": "69〜538Mbps",
+    "電力": "22W",
+    "質量": "約1.3kg"
+   },
+   "ask": "変調方式と地上受信機の組み合わせ",
+   "url": "https://www.meisei.co.jp/products/space/satellite/p1381",
+   "contact": "https://www.meisei.co.jp/support/contact/"
+  },
+  {
+   "id": "x-mid",
+   "company": "antenna-giken",
+   "group": "radio",
+   "kind": "開発・採用例",
+   "name": "小型衛星向けX帯アンテナ・中利得型",
+   "use": "高速データ通信用アンテナの開発例",
+   "specs": {
+    "寸法": "70mm角×高さ10mm",
+    "質量": "約70g"
+   },
+   "ask": "対応周波数、利得と取付位置の制約",
+   "url": "https://www.antenna-giken.co.jp/aerospace/case-small-satellite/",
+   "contact": "https://www.antenna-giken.co.jp/inquiry/"
+  },
+  {
+   "id": "x-low",
+   "company": "antenna-giken",
+   "group": "radio",
+   "kind": "開発・採用例",
+   "name": "小型衛星向けX帯アンテナ・低仰角指向型",
+   "use": "衛星の姿勢制御の負担を減らすアンテナの開発例",
+   "specs": {
+    "寸法": "直径70×高さ35mm",
+    "質量": "約150g",
+    "ピーク利得": "仰角30度の方向で約4dBi"
+   },
+   "ask": "必要な指向性と取付面、対応周波数",
+   "url": "https://www.antenna-giken.co.jp/aerospace/case-small-satellite/",
+   "contact": "https://www.antenna-giken.co.jp/inquiry/"
+  },
+  {
+   "id": "minerva-antenna",
+   "company": "antenna-giken",
+   "group": "radio",
+   "kind": "開発・採用例",
+   "name": "MINERVA-Ⅱ搭載の逆Fアンテナ",
+   "use": "小惑星探査ローバーの通信",
+   "specs": {
+    "構造": "薄型の逆Fアンテナ",
+    "覆域": "−5dBi以上の範囲が±90度以上"
+   },
+   "ask": "アンテナ周辺の金属部材と構造、個別設計の可否",
+   "url": "https://www.antenna-giken.co.jp/aerospace/case-rover/",
+   "contact": "https://www.antenna-giken.co.jp/inquiry/"
+  },
+  {
+   "id": "ha81-01",
+   "company": "waka-rf",
+   "group": "radio",
+   "kind": "製品",
+   "name": "同軸アダプタ J2060/HA81-33K0-01",
+   "use": "パネルの両側に同軸ジャックを取り付けるための部品",
+   "specs": {
+    "取付板厚": "最大5mm",
+    "寸法A": "12.85±0.1mm",
+    "使用周波数": "0〜18.0GHz",
+    "公称インピーダンス": "50Ω"
+   },
+   "ask": "実機のパネル厚と取付穴、挿入損失の保証範囲",
+   "url": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qts/q_level_1/QA_2060_H403A.pdf#page=6",
+   "note": "板厚は適用データ・シートの表3。搭載用と評価用の区分を相談。",
+   "reference": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/ads/a_level_1/AA_2060_H403C.pdf#page=9",
+   "contact": "https://www.waka-product.com/contact/"
+  },
+  {
+   "id": "ha81-02",
+   "company": "waka-rf",
+   "group": "radio",
+   "kind": "製品",
+   "name": "同軸アダプタ J2060/HA81-33K0-02",
+   "use": "パネルの両側に同軸ジャックを取り付けるための部品",
+   "specs": {
+    "取付板厚": "最大3mm",
+    "寸法A": "9.55±0.1mm",
+    "使用周波数": "0〜18.0GHz",
+    "公称インピーダンス": "50Ω"
+   },
+   "ask": "実機のパネル厚と取付穴、挿入損失の保証範囲",
+   "url": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qts/q_level_1/QA_2060_H403A.pdf#page=6",
+   "note": "板厚は適用データ・シートの表3。搭載用と評価用の区分を相談。",
+   "reference": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/ads/a_level_1/AA_2060_H403C.pdf#page=9",
+   "contact": "https://www.waka-product.com/contact/"
+  },
+  {
+   "id": "junkosha-multi",
+   "company": "junkosha",
+   "group": "radio",
+   "kind": "製品",
+   "name": "宇宙向け多心差動伝送ケーブル",
+   "use": "衛星などの機器間で信号を差動伝送",
+   "specs": {
+    "線の太さ": "AWG20・22・24・26・28",
+    "使用温度範囲": "−200〜＋180℃",
+    "特性インピーダンス": "100±6Ω",
+    "耐放射線性": "10kGy"
+   },
+   "ask": "必要な長さと線径での減衰量、組立加工の可否",
+   "url": "https://www.junkosha.com/jp/products/EAF-07",
+   "contact": "https://market.junkosha.com/jp/contact"
+  },
+  {
+   "id": "np16m16la",
+   "company": "ndk",
+   "group": "electronic",
+   "kind": "製品",
+   "name": "水晶発振器 NP16M16LA",
+   "use": "日本電波工業が宇宙用認定品として紹介する発振器",
+   "specs": {
+    "公称周波数": "41〜100MHz",
+    "動作温度範囲": "−45〜＋125℃",
+    "寸法": "15.8×15.8×3.3mm",
+    "周波数許容偏差": "±15ppm"
+   },
+   "ask": "指定周波数の正式な認定番号と有効期限",
+   "url": "https://www.ndk.com/jp/products/application/space/space.html",
+   "contact": "https://www.ndk.com/jp/contact/"
+  },
+  {
+   "id": "nz2520sha",
+   "company": "ndk",
+   "group": "electronic",
+   "kind": "製品",
+   "name": "水晶発振器 NZ2520SHA",
+   "use": "ニュースペース向けにメーカーが推奨する発振器",
+   "specs": {
+    "公称周波数": "1.5〜125MHz",
+    "動作温度範囲": "−40〜＋125℃",
+    "寸法": "2.5×2.0×0.9mm",
+    "出力": "CMOS"
+   },
+   "ask": "用途に必要な試験実績と調達条件",
+   "url": "https://www.ndk.com/jp/products/application/space/space_newspace.html",
+   "note": "メーカーのニュースペース向け推奨品。認定品と区別。",
+   "contact": "https://www.ndk.com/jp/contact/"
+  },
+  {
+   "id": "nasda-2070-121",
+   "company": "ndk",
+   "group": "electronic",
+   "kind": "製品",
+   "name": "水晶振動子 NASDA2070/121",
+   "use": "周波数の基準となる水晶振動子",
+   "specs": {
+    "周波数範囲": "5.0〜20.0MHz",
+    "動作温度範囲": "−55〜＋105℃",
+    "負荷容量": "30±0.5pF"
+   },
+   "ask": "周波数を加えた正式な注文番号と要求精度",
+   "url": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qts/q_level_1/QA_2070_121D.pdf#page=5",
+   "reference": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/parts/JAXA_Parts_List.pdf#page=5",
+   "contact": "https://www.ndk.com/jp/contact/"
+  },
+  {
+   "id": "cws11",
+   "company": "matsuo-electric",
+   "group": "electronic",
+   "kind": "製品",
+   "name": "タンタルコンデンサ 267型Pシリーズ",
+   "use": "宇宙システム機器向けのチップ形コンデンサ",
+   "specs": {
+    "認定品の表記": "CWS11",
+    "定格電圧": "DC4〜50V",
+    "定格静電容量": "0.1〜100µF",
+    "定格温度": "＋85℃"
+   },
+   "ask": "容量と電圧の選択可能な組み合わせ、使用温度での許容電圧",
+   "url": "https://www.ncc-matsuo.co.jp/product/tantalum/439/",
+   "contact": "https://www.ncc-matsuo.co.jp/contact/sales_contact/"
+  },
+  {
+   "id": "murata-mlcc",
+   "company": "murata",
+   "group": "electronic",
+   "kind": "開発・採用例",
+   "name": "積層セラミックコンデンサの宇宙用途",
+   "use": "ロケットや人工衛星の電子機器への採用例",
+   "specs": {
+    "採用先の例": "H3ロケット、はやぶさ、こうのとり",
+    "部品の種類": "積層セラミックコンデンサ"
+   },
+   "ask": "用途に適合する形名、静電容量、定格と認定範囲",
+   "url": "https://www.murata.com/ja-jp/products/capacitor/ceramiccapacitor/overview/strength",
+   "contact": "https://www.murata.com/ja-jp/contactform"
+  },
+  {
+   "id": "h2a-pressure",
+   "company": "minebea",
+   "group": "electronic",
+   "kind": "開発・採用例",
+   "name": "H-IIAロケット向け圧力センサー",
+   "use": "打ち上げ機の各部で圧力を測る事例",
+   "specs": {
+    "搭載規模": "同社の圧力センサーを約60台",
+    "方式の例": "半導体ひずみゲージ方式（SOS式）"
+   },
+   "ask": "対象の圧力と温度範囲、必要な精度に合う型式",
+   "url": "https://product.minebeamitsumi.com/technology/sensing_devices/pressure-sensor-column.html",
+   "contact": "https://product.minebeamitsumi.com/contact/index.html"
+  },
+  {
+   "id": "vim640space",
+   "company": "vision-sensing",
+   "group": "optics",
+   "kind": "製品",
+   "name": "遠赤外線カメラ VIM640Space",
+   "use": "衛星などから遠赤外線を撮影するカメラ",
+   "specs": {
+    "画素数": "640×480",
+    "フレームレート": "30fps",
+    "寸法": "100×100×180mm（焦点距離19mmレンズ時）",
+    "使用周囲温度": "−20〜＋50℃"
+   },
+   "ask": "使用するレンズでの寸法、質量と現行仕様",
+   "url": "https://www.vision-sensing.jp/products_ulvips_space.html",
+   "note": "公式ページの暫定仕様。",
+   "contact": "https://www.vision-sensing.jp/contact.html"
+  },
+  {
+   "id": "tirsat-infrared",
+   "company": "vision-sensing",
+   "group": "optics",
+   "kind": "開発・採用例",
+   "name": "TIRSAT搭載の遠赤外線カメラ",
+   "use": "3Uの超小型衛星に搭載されたカメラ",
+   "specs": {
+    "衛星": "TIRSAT",
+    "打ち上げ": "2024年2月、H3ロケット試験機2号機"
+   },
+   "ask": "搭載型式、現行製品との違いと観測条件",
+   "url": "https://vision-sensing.jp/catalog/pamph_company.pdf?202512=#page=6",
+   "contact": "https://www.vision-sensing.jp/contact.html"
+  },
+  {
+   "id": "nirs3-inas",
+   "company": "hamamatsu",
+   "group": "optics",
+   "kind": "開発・採用例",
+   "name": "はやぶさ2の近赤外分光計用イメージセンサー",
+   "use": "小惑星の水に関連する吸収帯を調べる専用設計",
+   "specs": {
+    "観測機器": "NIRS3",
+    "素子": "InAsリニアイメージセンサー",
+    "対象波長": "3µm帯"
+   },
+   "ask": "必要な感度、画素数と同種の素子の供給可否",
+   "url": "https://www.hamamatsu.com/jp/ja/why-hamamatsu/exploring-asteroids.html",
+   "contact": "https://www.hamamatsu.com/jp/ja/support/inquiry.html"
+  },
+  {
+   "id": "fermi-lat",
+   "company": "hamamatsu",
+   "group": "electronic",
+   "kind": "開発・採用例",
+   "name": "Fermi衛星のシリコンストリップセンサー",
+   "use": "ガンマ線観測装置LATの飛跡検出に使用",
+   "specs": {
+    "検出器": "LATのトラッカー",
+    "センサー面積": "装置全体で計83m²"
+   },
+   "ask": "素子ごとの有効面積と読出方法、特注の範囲",
+   "url": "https://hep.hamamatsu.com/jp/ja/behind-the-science/fermi.html",
+   "contact": "https://www.hamamatsu.com/jp/ja/support/inquiry.html"
+  },
+  {
+   "id": "qsol-mirror",
+   "company": "kyocera",
+   "group": "optics",
+   "kind": "開発・採用例",
+   "name": "光通信アンテナQSOLのミラー",
+   "use": "宇宙での光通信を担うアンテナへの採用例",
+   "specs": {
+    "材料": "ファインコージライト",
+    "対象機器": "SeCRETSの光通信アンテナ"
+   },
+   "ask": "有効径、面精度とコーティングの対応範囲",
+   "url": "https://www.kyocera.co.jp/newsroom/news/2024/002462.html",
+   "contact": "https://contact.kyocera.co.jp/inquiry/ja/cera/input.html"
+  },
+  {
+   "id": "slim-ceramic",
+   "company": "kyocera",
+   "group": "motion",
+   "kind": "開発・採用例",
+   "name": "月着陸実証機SLIMのセラミック燃焼器",
+   "use": "月面へ降下するためのメインエンジン用部材",
+   "specs": {
+    "採用先": "三菱重工業の500N級セラミックスラスタ",
+    "用途": "小型月着陸実証機の燃焼器"
+   },
+   "ask": "耐熱条件に合わせた素材と製造できる寸法",
+   "url": "https://www.kyocera.co.jp/newsroom/topics/2024/002501.html",
+   "contact": "https://contact.kyocera.co.jp/inquiry/ja/cera/input.html"
+  },
+  {
+   "id": "hodoyoshi-telescope",
+   "company": "kiyohara-optics",
+   "group": "optics",
+   "kind": "開発・採用例",
+   "name": "ほどよし4号搭載の宇宙望遠鏡",
+   "use": "超小型衛星向けの軽量な望遠鏡",
+   "specs": {
+    "口径": "150mm",
+    "焦点距離": "1,000mm",
+    "質量": "3.8kg",
+    "鏡筒": "CFRP"
+   },
+   "ask": "本体長と全長の測定位置、取付部を含めた寸法",
+   "url": "https://www.koptic.co.jp/opt/pdf/space.pdf#page=2",
+   "contact": "https://www.koptic.co.jp/opt/inquiry/index.html"
+  },
+  {
+   "id": "hinode-clu",
+   "company": "genesia",
+   "group": "optics",
+   "kind": "開発・採用例",
+   "name": "ひのでの可視光磁場望遠鏡用CLU",
+   "use": "太陽観測衛星の望遠鏡に使う光学系の開発に参加",
+   "specs": {
+    "対象波長": "388〜690nm",
+    "色収差の補正": "4波長で同時に色消し"
+   },
+   "ask": "設計と製造の分担、使用温度での検証データ",
+   "url": "https://genesia.co.jp/study/performance/Solar-B.html",
+   "contact": "https://genesia.co.jp/flow/index.html"
+  },
+  {
+   "id": "cfrp-structure",
+   "company": "super-resin",
+   "group": "body",
+   "kind": "加工技術",
+   "name": "低熱膨張CFRPによる衛星構造部材",
+   "use": "温度による寸法の変化を抑えたい衛星構造の製作",
+   "specs": {
+    "材料": "炭素繊維強化プラスチック（CFRP）",
+    "線熱膨張係数": "同社は0.01ppm/℃の桁での制御技術を紹介"
+   },
+   "ask": "要求する温度範囲、繊維の方向と測定の条件",
+   "url": "https://www.super-resin.co.jp/achievements/satellite/",
+   "contact": "https://www.super-resin.co.jp/inquiry/"
+  },
+  {
+   "id": "solar-substrate",
+   "company": "super-resin",
+   "group": "body",
+   "kind": "開発・採用例",
+   "name": "太陽電池パドル用サンドイッチ基板",
+   "use": "太陽電池セルを支える軽量なパネル",
+   "specs": {
+    "構成": "CFRPの表皮とアルミのハニカムコア",
+    "製作例": "はやぶさ2、あすなろのサブストレート"
+   },
+   "ask": "セルの取付方法と振動試験、取扱い時の条件",
+   "url": "https://www.super-resin.co.jp/manufacturing/aerospace/",
+   "contact": "https://www.super-resin.co.jp/inquiry/"
+  },
+  {
+   "id": "yaoki-cfrp",
+   "company": "uchida",
+   "group": "body",
+   "kind": "開発・採用例",
+   "name": "月面探査車YAOKIのカーボン部品",
+   "use": "探査車本体と放出装置の部品製作を技術支援",
+   "specs": {
+    "担当": "カーボン部品の製作支援",
+    "運用段階": "着陸船の放出装置内で撮影。探査車の分離は未実施"
+   },
+   "ask": "必要な熱特性、成形方法と担当する工程",
+   "url": "https://uchida-k.co.jp/uchidanews/cfrp/%e6%9c%88%e9%9d%a2%e6%8e%a2%e6%9f%bb%e8%bb%8a%e3%80%8cyaoki%e3%80%8d%e6%97%a5%e6%9c%ac%e3%81%ae%e6%b0%91%e9%96%93%e4%bc%81%e6%a5%ad%e3%81%a8%e3%81%97%e3%81%a6%e5%88%9d%e3%82%81%e3%81%a6%e6%9c%88/",
+   "contact": "https://uchida-k.co.jp/contact/"
+  },
+  {
+   "id": "hakuto-parts",
+   "company": "hilltop",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "HAKUTO-Rの金属部品加工",
+   "use": "月着陸機と探査車の金属部品の加工例",
+   "specs": {
+    "対象": "ランダー・ローバー",
+    "製作区分": "試作品、フライト品"
+   },
+   "ask": "試作と飛行用のそれぞれの検査内容、寸法公差",
+   "url": "https://hilltop21.co.jp/news/hilltop%e3%81%afhakuto-r%e3%81%ab%e9%83%a8%e5%93%81%e3%82%92%e3%82%b5%e3%83%9d%e3%83%bc%e3%83%88%e3%81%97%e3%81%a6%e3%81%84%e3%81%be%e3%81%99/",
+   "contact": "https://hilltop21.co.jp/contact1"
+  },
+  {
+   "id": "space-plate",
+   "company": "core-machinery",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "スペースデリバリーのアルミプレート",
+   "use": "Space BDのプロジェクト向けプレート製作例",
+   "specs": {
+    "材料": "アルミ",
+    "工程": "切削、レーザー加工、アルマイト処理"
+   },
+   "ask": "合金の種類、寸法と表面処理の仕様",
+   "url": "https://www.coremachinery.co.jp/news/2021/08/68/",
+   "contact": "https://www.coremachinery.co.jp/contact/"
+  },
+  {
+   "id": "mbf-1u",
+   "company": "ishitoshi",
+   "group": "body",
+   "kind": "製品",
+   "name": "超小型衛星の一体型構体 MBF-1U",
+   "use": "CubeSat用のアルミ削り出しフレーム",
+   "specs": {
+    "寸法": "100×100×113.5mm",
+    "参考質量": "150g",
+    "材料": "A7075-T7351など",
+    "表面処理": "ハードアノダイズド処理"
+   },
+   "ask": "放出機構との適合、追加工後の質量と納期",
+   "url": "https://www.ishitoshi.co.jp/space/index.html",
+   "contact": "https://www.ishitoshi.co.jp/contact-form.html"
+  },
+  {
+   "id": "mbf-2u",
+   "company": "ishitoshi",
+   "group": "body",
+   "kind": "製品",
+   "name": "超小型衛星の一体型構体 MBF-2U",
+   "use": "CubeSat用のアルミ削り出しフレーム",
+   "specs": {
+    "寸法": "100×100×227mm",
+    "参考質量": "249g",
+    "材料": "A7075-T7351など",
+    "表面処理": "ハードアノダイズド処理"
+   },
+   "ask": "放出機構との適合、追加工後の質量と納期",
+   "url": "https://www.ishitoshi.co.jp/space/index.html",
+   "contact": "https://www.ishitoshi.co.jp/contact-form.html"
+  },
+  {
+   "id": "mbf-3u",
+   "company": "ishitoshi",
+   "group": "body",
+   "kind": "製品",
+   "name": "超小型衛星の一体型構体 MBF-3U",
+   "use": "CubeSat用のアルミ削り出しフレーム",
+   "specs": {
+    "寸法": "100×100×340.5mm",
+    "参考質量": "372g",
+    "材料": "A7075-T7351など",
+    "表面処理": "ハードアノダイズド処理"
+   },
+   "ask": "放出機構との適合、追加工後の質量と納期",
+   "url": "https://www.ishitoshi.co.jp/space/index.html",
+   "contact": "https://www.ishitoshi.co.jp/contact-form.html"
+  },
+  {
+   "id": "slr-xpro",
+   "company": "ishitoshi",
+   "group": "optics",
+   "kind": "製品",
+   "name": "衛星レーザー測距用反射器 SLR-IS-Xpro",
+   "use": "JAXAの技術ライセンスを利用した石敏鐵工の反射器",
+   "specs": {
+    "対象高度": "800km以下",
+    "直径": "112mm",
+    "質量": "262g",
+    "反射素子": "合成石英のCCRを7個使用"
+   },
+   "ask": "視野角と搭載位置、取付方向の条件",
+   "url": "https://www.ishitoshi.co.jp/slr/",
+   "contact": "https://www.ishitoshi.co.jp/contact-form.html"
+  },
+  {
+   "id": "slr-mini",
+   "company": "ishitoshi",
+   "group": "optics",
+   "kind": "製品",
+   "name": "衛星レーザー測距用反射器 SLR-IS-mini",
+   "use": "JAXAの技術ライセンスを利用した石敏鐵工の反射器",
+   "specs": {
+    "対象高度": "500km以下",
+    "直径": "62mm",
+    "質量": "46g",
+    "反射素子": "合成石英のCCRを7個使用"
+   },
+   "ask": "視野角と搭載位置、取付方向の条件",
+   "url": "https://www.ishitoshi.co.jp/slr/",
+   "contact": "https://www.ishitoshi.co.jp/contact-form.html"
+  },
+  {
+   "id": "copper-electroform",
+   "company": "nomura-plating",
+   "group": "material",
+   "kind": "加工技術",
+   "name": "ロケットの燃焼室に使う銅電鋳",
+   "use": "電気めっきを使って金属の形を作る技術",
+   "specs": {
+    "設備納入例": "H3のLE-9燃焼室用パイロットライン",
+    "技術採用例": "ZEROのCOSMOS燃焼器の製造"
+   },
+   "ask": "工程開発、設備の導入と部品製作のうち相談できる範囲",
+   "url": "https://www.nomuramekki.com/works.html",
+   "contact": "https://www.nomuramekki.com/contact.html"
+  },
+  {
+   "id": "si-dlc",
+   "company": "nomura-plating",
+   "group": "material",
+   "kind": "加工技術",
+   "name": "宇宙環境向けSi-DLCコーティング",
+   "use": "原子状酸素による部材の劣化を抑えるための皮膜の提案",
+   "specs": {
+    "処理": "シリコンを含むDLC皮膜",
+    "公表範囲": "宇宙環境への適用提案"
+   },
+   "ask": "母材、処理温度、膜厚と原子状酸素への試験データ",
+   "url": "https://www.nomuraplating.com/service/%e5%ae%87%e5%ae%99%e3%83%bb%e5%8c%bb%e7%99%82%e3%83%bb%e9%9b%bb%e5%ad%90%e3%81%b8%e3%80%80%e5%a4%a7%e5%9e%8bdlc%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9/",
+   "contact": "https://www.nomuraplating.com/contact/"
+  },
+  {
+   "id": "sogo-spring-space",
+   "company": "sogo-spring",
+   "group": "body",
+   "kind": "加工技術",
+   "name": "宇宙機器用の特殊ばね",
+   "use": "ロケットや衛星の機構に合わせるばね",
+   "specs": {
+    "用途例": "衛星を覆うフェアリングを開く機構",
+    "対応実績の例": "H-IIA、H3、イプシロン"
+   },
+   "ask": "指定材の調達方法と検査記録、特殊工程の対応範囲",
+   "url": "https://sogospring.co.jp/aviation-space/",
+   "contact": "https://sogospring.co.jp/contact/"
+  },
+  {
+   "id": "sugiura-cubesat",
+   "company": "sugiura-spring",
+   "group": "body",
+   "kind": "開発・採用例",
+   "name": "超小型衛星向けの特注ばね",
+   "use": "衛星の開発に合わせて少数から製作するばね",
+   "specs": {
+    "採用例": "RSP-03、HMU-SAT2",
+    "相談数量": "1個から製作と案内"
+   },
+   "ask": "材料、必要な荷重と変位、測定結果の提出方法",
+   "url": "https://s-spring.jp/7044-2/",
+   "contact": "https://s-spring.jp/contact/"
+  },
+  {
+   "id": "epsilon-spinning",
+   "company": "nagase-shibori",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "イプシロンのフェアリング先端のへら絞り",
+   "use": "回転させた板を工具で押し当てて形を作る加工",
+   "specs": {
+    "対象": "ロケットの衛星保護カバーの先端",
+    "工程": "へら絞りによる成形"
+   },
+   "ask": "材料、板厚、直径と加工後の寸法の測り方",
+   "url": "https://nagase-shibori.co.jp/spinning-category/",
+   "contact": "https://nagase-shibori.co.jp/otoi/"
+  },
+  {
+   "id": "htvx-duct",
+   "company": "yasojima",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "HTV-X用エアダクトの樹脂3D造形",
+   "use": "新型宇宙ステーション補給機に向けた製作事例",
+   "specs": {
+    "材料": "ULTEM 9085",
+    "加工方法": "FDM方式の3D造形",
+    "事例寸法": "直径200×450mmほか"
+   },
+   "ask": "試作と実機で異なる条件、造形方向と検査方法",
+   "url": "https://www.yasojima.co.jp/field-aerospace/duct/",
+   "note": "メーカーの掲載写真は試作品。",
+   "contact": "https://www.yasojima.co.jp/contact/"
+  },
+  {
+   "id": "peek-case",
+   "company": "yasojima",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "小惑星探査機向けモーターケース",
+   "use": "軽量化を目的にした耐熱樹脂の薄肉加工例",
+   "specs": {
+    "材料": "PEEK",
+    "加工方法": "切削加工",
+    "事例寸法": "50×40×20mm"
+   },
+   "ask": "薄肉部の公差と変形への対応、材料の証明書",
+   "url": "https://www.yasojima.co.jp/field-aerospace/motor/",
+   "contact": "https://www.yasojima.co.jp/contact/"
+  },
+  {
+   "id": "slim-lattice",
+   "company": "jampt",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "月着陸実証機SLIMの脚部衝撃吸収材",
+   "use": "着陸時の衝撃を受け止める網目状の部材",
+   "specs": {
+    "材料": "アルミニウム",
+    "加工方法": "金属3D造形",
+    "事例寸法": "全長約18cm",
+    "質量": "約300〜900g"
+   },
+   "ask": "内部に残った粉末の除去と造形後の検査範囲",
+   "url": "https://jampt.jp/company/challenge-to-space/",
+   "contact": "https://jampt.jp/contact/"
+  },
+  {
+   "id": "pump-blades",
+   "company": "heiwa-sangyo",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "ロケットのターボポンプ部品の翼面加工",
+   "use": "H-IIA、H-IIB用部品の加工事例",
+   "specs": {
+    "対象": "ターボポンプ部品の翼面",
+    "実績": "2023年にJAXAから表彰"
+   },
+   "ask": "対象材料、形状の測定と加工後の検査記録",
+   "url": "https://www.heiwasangyo.co.jp/works/projects/",
+   "contact": "https://www.heiwasangyo.co.jp/contact/"
+  },
+  {
+   "id": "kato-parts",
+   "company": "kato-aerospace",
+   "group": "process",
+   "kind": "加工技術",
+   "name": "航空宇宙向け機械加工と工程設計",
+   "use": "ロケットや宇宙機器部品の製作を相談する窓口",
+   "specs": {
+    "参画例": "H-IIA、H3、HTV-X",
+    "工程": "機械加工、工程設計"
+   },
+   "ask": "機体ごとの担当範囲、材料、特殊工程の分担",
+   "url": "https://katoseisakusho.co.jp/business/",
+   "contact": "https://katoseisakusho.co.jp/contact/"
+  },
+  {
+   "id": "reentry-nozzle",
+   "company": "yukiseimitsu",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "こうのとり小型回収カプセルのノズル",
+   "use": "造形後に取付部などを精密切削した事例",
+   "specs": {
+    "材料": "チタン合金 Ti-6Al-4V",
+    "事例寸法": "75×75mm",
+    "加工方法": "3Dプリンターとマシニング加工"
+   },
+   "ask": "切削で仕上げる位置と寸法公差、製作個数",
+   "url": "https://www.yukiseimitsu.co.jp/business/precision/case/kounotori-nozzle/",
+   "contact": "https://www.yukiseimitsu.co.jp/inquiry/"
+  },
+  {
+   "id": "elsa-d",
+   "company": "yukiseimitsu",
+   "group": "body",
+   "kind": "開発・採用例",
+   "name": "ELSA-dのスペースデブリ捕獲機構",
+   "use": "アストロスケールの軌道上実証に向けた開発",
+   "specs": {
+    "担当": "設計、製造、試験支援",
+    "開発時期": "2017〜2020年"
+   },
+   "ask": "機構設計、試験計画、製造と機能確認の分担",
+   "url": "https://www.yukiseimitsu.co.jp/business/rd/case/elsa-d/",
+   "contact": "https://www.yukiseimitsu.co.jp/inquiry/"
+  },
+  {
+   "id": "deorbit-dom",
+   "company": "nakashimada",
+   "group": "motion",
+   "kind": "製品",
+   "name": "膜を展開する軌道離脱装置 DOM",
+   "use": "衛星の運用を終えた後に膜を広げ、軌道離脱を促す",
+   "specs": {
+    "搭載例": "FREEDOMにはDOM1500、RISING-2にはDOM2500",
+    "取付方法": "ボルト止め"
+   },
+   "ask": "衛星の外形、取付面、展開の確認方法と取扱窓口",
+   "url": "https://www.nakashimada.co.jp/space/",
+   "reference": "https://www.nakashimada.co.jp/space/specification/",
+   "contact": "https://www.nakashimada.co.jp/contact/"
+  },
+  {
+   "id": "micro-disc",
+   "company": "tokaibane",
+   "group": "body",
+   "kind": "開発・採用例",
+   "name": "極低温で使う小型の皿ばね",
+   "use": "宇宙用の検出器で素子に荷重をかける製作事例",
+   "specs": {
+    "材料": "INCONEL X750",
+    "設計依頼の条件": "外径3mm以下、荷重200N"
+   },
+   "ask": "使用温度ごとの試験結果と必要な荷重、組み合わせ枚数",
+   "url": "https://www.tokaibane.com/case/aerospace-1",
+   "contact": "https://www.tokaibane.com/consulting/"
+  },
+  {
+   "id": "h3-valve-spring",
+   "company": "tokaibane",
+   "group": "body",
+   "kind": "開発・採用例",
+   "name": "H3ロケットのバルブ・機体分離用ばね",
+   "use": "ロケットの開発と製造に参加した事例",
+   "specs": {
+    "対象": "LE-9エンジンのバルブや1段・2段の分離機構",
+    "担当": "ばねの開発と製造"
+   },
+   "ask": "材料、温度範囲と長時間使用後の荷重の変化",
+   "url": "https://www.tokaibane.com/case/h3-rocket",
+   "contact": "https://www.tokaibane.com/consulting/"
+  },
+  {
+   "id": "torayca",
+   "company": "toray",
+   "group": "material",
+   "kind": "製品",
+   "name": "ロケット構造材向け炭素繊維 トレカ",
+   "use": "軽量化と強度の両方が求められるロケット用の繊維",
+   "specs": {
+    "銘柄例": "T1000G、T1100G",
+    "公表用途": "ロケットの構造材料"
+   },
+   "ask": "繊維単体の値と成形後の複合材料の値、樹脂の組み合わせ",
+   "url": "https://www.cf-composites.toray/ja/markets/mobility/space/launcher.html",
+   "contact": "https://www.cf-composites.toray/ja/contact/"
+  },
+  {
+   "id": "toray-satellite",
+   "company": "toray",
+   "group": "material",
+   "kind": "製品",
+   "name": "人工衛星構造向けの炭素繊維複合材料",
+   "use": "軌道上の温度変化や微小亀裂を考慮する部材",
+   "specs": {
+    "対象": "衛星の構造材",
+    "選択肢": "熱硬化性と熱可塑性の複合材料"
+   },
+   "ask": "材料のグレード、成形法、吸湿とアウトガスの評価条件",
+   "url": "https://www.cf-composites.toray/ja/markets/mobility/space/satellite.html",
+   "contact": "https://www.cf-composites.toray/ja/contact/"
+  },
+  {
+   "id": "mil-wire",
+   "company": "junkosha",
+   "group": "radio",
+   "kind": "製品",
+   "name": "航空宇宙機器向けMIL規格電線",
+   "use": "機体内の配線に使う耐熱電線",
+   "specs": {
+    "連続使用温度": "PTFE絶縁は260℃（銀めっき導体は200℃）、FEP絶縁は200℃",
+    "規格例": "MIL-W-22759"
+   },
+   "ask": "被覆材と導体の種類、使用機器の要求する検査",
+   "url": "https://www.junkosha.com/jp/products/EWF-06",
+   "contact": "https://market.junkosha.com/jp/contact"
+  },
+  {
+   "id": "roman-mask",
+   "company": "natsume-optics",
+   "group": "optics",
+   "kind": "開発・採用例",
+   "name": "ローマン宇宙望遠鏡の光学マスク用基板",
+   "use": "明るい恒星の光を抑えるコロナグラフ用の光学部品",
+   "specs": {
+    "材料": "溶融石英、シリコン",
+    "工程": "基板の製作、精密研磨、コーティング"
+   },
+   "ask": "要求される面精度と反射防止膜の仕様",
+   "url": "https://www.natsume-optics.co.jp/news/roman-telescope-launch/",
+   "contact": "https://www.natsume-optics.co.jp/contact2/"
+  },
+  {
+   "id": "juice-gala",
+   "company": "natsume-optics",
+   "group": "optics",
+   "kind": "開発・採用例",
+   "name": "木星氷衛星探査機JUICEの高度計用レンズ",
+   "use": "ガニメデなどを観測するための光学素子",
+   "specs": {
+    "採用先": "レーザー高度計GALA",
+    "加工方法": "自由曲面加工"
+   },
+   "ask": "使用波長、口径、表面形状の計測方法と材料の選定",
+   "url": "https://www.natsume-optics.co.jp/news/press_juice/",
+   "contact": "https://www.natsume-optics.co.jp/contact2/"
+  },
+  {
+   "id": "nexcera",
+   "company": "krosaki",
+   "group": "material",
+   "kind": "開発・採用例",
+   "name": "低熱膨張セラミックス NEXCERAの大型ミラー",
+   "use": "衛星望遠鏡の鏡を軽くするための試作例",
+   "specs": {
+    "試作対象": "直径724mmの球面ミラー",
+    "材料の密度": "2.57g/cm³"
+   },
+   "ask": "材料グレードと測定温度、試作と実機で必要な評価の差",
+   "url": "https://www.krosaki.co.jp/kgx/nexcera",
+   "note": "JAXAとの契約による試作。",
+   "contact": "https://www.krosaki.co.jp/kgx/contact-agree"
+  },
+  {
+   "id": "jewell-lci",
+   "company": "sankyo-intl",
+   "group": "instrument",
+   "kind": "製品",
+   "name": "1軸傾斜センサー LCI",
+   "use": "アンテナや望遠鏡などの傾きを測る",
+   "specs": {
+    "製造元": "Jewell",
+    "測定軸": "1軸",
+    "測定範囲": "±3°、±5°、±10°、±14.5°、±30°、±90°",
+    "分解能": "1μrad",
+    "出力": "±5V DC"
+   },
+   "ask": "測りたい角度と分解能、温度による誤差、校正方法",
+   "note": "三協インタナショナルの取扱製品です。特定のJAXA契約の納入型式は公表資料から特定できません。",
+   "url": "https://www.sankyointernational.co.jp/products/inclination_snsr-1axis/item_340",
+   "contact": "https://www.sankyointernational.co.jp/contact.html"
+  },
+  {
+   "id": "dsu-rad",
+   "company": "elecs",
+   "group": "instrument",
+   "kind": "製品",
+   "name": "マイクロ波放射計 DSμRAD",
+   "use": "マイクロ波の強さを輝度温度で捉える",
+   "specs": {
+    "観測偏波": "垂直・水平から一方または両方",
+    "積分時間": "1・10・100・1,000ms",
+    "輝度温度": "3〜1,200K",
+    "電源": "AC100〜240V または DC12〜24V",
+    "外形": "700 × 270 × 270mm（突起部を除く）"
+   },
+   "ask": "発注時に選ぶ帯域と偏波、利用する電源、校正条件",
+   "note": "周波数の帯域と偏波は発注時に選択します。機器を搭載できるかは別に確認してください。",
+   "url": "https://elecs.co.jp/product/dsu_rad/",
+   "contact": "https://elecs.co.jp/inquiry/"
+  },
+  {
+   "id": "kanomax-1590",
+   "company": "kanomax",
+   "group": "instrument",
+   "kind": "製品",
+   "name": "多点式アネモマスターPRO Model 1590",
+   "use": "多くの測定点で風速などを同時に測る",
+   "specs": {
+    "同時計測": "最大144ch",
+    "測定項目": "風速、風温、湿度",
+    "風速の例": "0.01〜25.0m/s（0975-00）、0.01〜50.0m/s（0975-10）"
+   },
+   "ask": "同時計測する点数、プローブごとの風速範囲と応答時間、校正費用",
+   "note": "風速範囲はプローブの仕様です。JAXAの契約例にある風速計の型式とは照合できません。",
+   "url": "https://www.kanomax.co.jp/product/detail6803/",
+   "contact": "https://www.kanomax.co.jp/contact/"
+  },
+  {
+   "id": "hope-model",
+   "company": "san-technologies",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "宇宙往還機 HOPEの15％模型",
+   "use": "低速風洞で空気力を測る",
+   "specs": {
+    "試験区分": "低速風洞",
+    "全長": "約2,750mm",
+    "材料": "アルミニウム合金",
+    "対象": "宇宙往還機"
+   },
+   "ask": "相似比、分割や固定の方法、荷重の測り方",
+   "note": "掲載値は試験に使う縮尺模型の寸法です。",
+   "url": "https://www.santech.co.jp/business/test-research/hudoushikenmokei",
+   "contact": "https://www.santech.co.jp/contact-us"
+  },
+  {
+   "id": "h1-model",
+   "company": "san-technologies",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "ロケットと整備塔のH1模型",
+   "use": "ロケットと整備塔が互いに空気力に与える影響を調べる",
+   "specs": {
+    "試験区分": "低速風洞",
+    "全長": "約2,250mm",
+    "材料": "ステンレス・アルミニウム合金",
+    "対象": "ロケット・整備塔"
+   },
+   "ask": "整備塔と機体の距離、支持方法、荷重の測定位置",
+   "note": "同社が「H1模型」として掲載する事例です。",
+   "url": "https://www.santech.co.jp/business/test-research/hudoushikenmokei",
+   "contact": "https://www.santech.co.jp/contact-us"
+  },
+  {
+   "id": "wing-model",
+   "company": "san-technologies",
+   "group": "process",
+   "kind": "開発・採用例",
+   "name": "超音速風洞用の3次元翼模型",
+   "use": "超音速風洞で翼に働く空気力を測る",
+   "specs": {
+    "試験区分": "超音速風洞",
+    "全長": "約350mm",
+    "材料": "高張力鋼",
+    "対象": "3次元翼"
+   },
+   "ask": "翼の表面精度、荷重条件、支持部の寸法",
+   "note": "同社が紹介する風洞用の模型です。飛行用部品としての仕様は別途確認します。",
+   "url": "https://www.santech.co.jp/business/test-research/hudoushikenmokei",
+   "contact": "https://www.santech.co.jp/contact-us"
+  },
+  {
+   "id": "ambition",
+   "company": "nttdata-xam",
+   "group": "process",
+   "kind": "加工技術",
+   "name": "金属積層造形 AMbition",
+   "use": "金属3Dプリンターで作る部品の設計や造形を委託する",
+   "specs": {
+    "方法": "金属積層造形（AM）",
+    "開発工程": "部品選定・設計・材料と工程の開発",
+    "製造工程": "試作・量産・後処理・検査"
+   },
+   "ask": "造形後の熱処理と追加工の範囲、検査基準、製造記録",
+   "note": "工程や材料の組み合わせによって対応範囲が異なります。",
+   "url": "https://www.nttdata-xam.com/ambition/",
+   "contact": "https://www.nttdata-xam.com/contact/"
+  },
+  {
+   "id": "plus-sk3",
+   "company": "plus-engineering",
+   "group": "process",
+   "kind": "加工技術",
+   "name": "工具鋼SK3の微細穴加工",
+   "use": "小さな貫通穴を一定の間隔で並べて加工する",
+   "specs": {
+    "材料": "SK3",
+    "穴径": "0.1mm",
+    "貫通深さ": "1mm",
+    "穴数": "300個"
+   },
+   "ask": "穴の位置公差、加工後のバリの処理、穴径の検査方法",
+   "note": "公開された加工例の数値です。材料や穴数を変えた場合の加工限界を示すものではありません。",
+   "url": "https://sol.pluseng.co.jp/technology/machining/",
+   "contact": "https://sol.pluseng.co.jp/estimate/"
+  }
+ ]
+}

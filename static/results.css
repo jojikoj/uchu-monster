@@ -1,0 +1,57 @@
+.contract-results { --blue:#1754d1; }
+.contract-head .page-sub { max-width:54em; }
+.contract-overview { margin:12px 0 36px; display:grid; grid-template-columns: .95fr 1.2fr; gap:32px; padding:27px; border-radius:18px; border:1px solid var(--line); background:white; box-shadow:var(--sh-1); }
+.contract-results h2 { font:900 1.28rem/1.45 var(--font-head); margin:0 0 10px; }
+.contract-results p { margin:8px 0 14px; font-size:.91rem; line-height:1.85; color:var(--text-2); }
+.contract-results :is(p,small) a, .record a:hover { color:var(--accent-ink); text-decoration:underline; }
+.contract-results small { font-size:.78rem; color:var(--muted); display:block; line-height:1.65; }
+.period { display:flex; gap:11px; align-items:center; color:var(--text-2); font-weight:700; font-size:.84rem; }
+.period select { min-height:40px; background:white; border:1px solid var(--line-strong); border-radius:8px; padding:0 9px; font-size:.92rem; }
+.fact-pair { display:flex; flex-wrap:wrap; gap:6px 24px; margin:17px 0 13px; padding:13px 15px; background:var(--accent-soft); border-radius:12px; }
+.fact-pair dt { color:var(--text-2); font-size:.78rem; }
+.fact-pair dd { color:var(--accent-ink); font-size:1.32rem; line-height:1.4; font-weight:800; margin:2px 0 0; font-variant-numeric:tabular-nums; }
+.contract-graph { margin:0; display:flex; flex-direction:column; }
+.contract-graph figcaption { display:flex; justify-content:space-between; font-size:.91rem; font-weight:750; }
+.contract-graph figcaption span { font-size:.8rem; color:var(--muted); }
+.contract-graph ol { list-style:none; padding:0; margin:8px 0 12px; display:grid; gap:6px; flex:1; }
+.contract-graph li { display:grid; grid-template-columns:10.5rem auto 2em; gap:9px; align-items:center; font-weight:600; font-variant-numeric:tabular-nums; font-size:.84rem; color:var(--text-2); }
+.contract-graph li b { color:var(--ink); text-align:right; }
+.contract-graph li div { height:15px; border-radius:4px; background:var(--surface-2); }
+.contract-graph li i { display:block; height:100%; background:var(--accent); border-radius:4px; }
+.award-list { margin:18px 0 46px; }
+.record-list { display:grid; gap:11px; }
+.record { padding:17px 20px; line-height:1.55; background:#fff; border:1px solid var(--line); display:grid; grid-template-columns:1fr auto; align-items:center; gap:26px; border-radius:14px; }
+.record-label, .record-total { display:flex; align-items:center; gap:6px 14px; flex-wrap:wrap; font-size:.8rem; color:var(--muted); }
+.record-label span:first-child { font-size:.76rem; font-weight:700; color:var(--accent-ink); background:var(--accent-soft); padding:2px 8px; border-radius:6px; }
+.record h3 { margin:8px 0 4px; font:800 1.04rem/1.55 var(--font-head); }
+.record p { margin:0; font-size:.84rem; }
+.record-total { flex-direction:column; align-items:flex-end; }
+.record-total strong { font-variant-numeric:tabular-nums; font-size:1.18rem; color:var(--ink); }
+.record-total a { color:var(--blue); font-weight:650; }
+.contracts-text { max-width:52rem; margin:34px 0; }
+.contracts-text h3 { font:800 1.02rem/1.6 var(--font-head); margin:18px 0 0; }
+.contracts-text p { font-size:.98rem; line-height:2; }
+@media (max-width:1150px) {
+  .contract-overview { gap:21px; padding:21px; }
+  .fact-pair { gap:6px 14px; }
+  .fact-pair dd { font-size:1.18rem; }
+  .contract-graph li { font-size:.8rem; grid-template-columns:9rem auto 2em; }
+}
+@media (max-width:780px) {
+  .contract-overview { grid-template-columns:1fr; padding:17px 14px; gap:19px; margin-bottom:28px; }
+  .contract-graph ol { gap:6px; }
+  .contract-graph li { font-size:.77rem; grid-template-columns:8.45rem auto 1.65em; gap:5px; }
+  .contract-graph li div { height:12px; }
+  .contract-results h2 { font-size:1.12rem; }
+  .contract-results p { font-size:.9rem; }
+  .contract-head .directory-jumps { gap:4px 13px; }
+  .period select { font-size:16px; height:44px; }
+  .fact-pair { justify-content:space-between; gap:5px; }
+  .fact-pair dd { font-size:1.1rem; }
+  .record { padding:14px; grid-template-columns:auto; gap:10px; }
+  .record p { font-size:.83rem; }
+  .record h3 { font-size:1rem; }
+  .record-total { flex-direction:row; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:10px; }
+  .record-total strong { font-size:1rem; }
+  .record-label { gap:5px 9px; font-size:.76rem; }
+}

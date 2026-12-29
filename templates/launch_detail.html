@@ -1,18 +1,22 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-{{ m.page_head(h1) }}
+<header class="page-head">
+  <span class="kicker">LAUNCH　/　{{ p.slug|upper }}</span>
+  <h1>{{ h1 }}</h1>
+  <div class="directory-jumps">{% if site and not p.past %}<a href="#visiting">見学の条件 ↓</a>{% endif %}<a href="#stream">中継・延期情報 ↓</a><a href="{{ base }}/launches/japan/">日本の打ち上げ一覧 →</a></div>
+</header>
 
 <div class="section">
 {% if p.changed %}<p class="warn" style="margin-top:18px">{{ p.changed_note }}</p>{% endif %}
 {% if p.launched %}<p class="note" style="margin-top:18px">{{ p.name }}は打ち上げられました。結果：{{ m.status(p.result_label, p.result_class) }}（Launch Library 2 の記録。公式の発表は下の出典で確かめてください）</p>{% endif %}
 
-<section class="summary{% if p.img %} has-media{% endif %}" aria-label="打ち上げの要点">
-  {% if p.img %}{{ m.launch_photo(p.img, p.img_credit, p.rocket or p.name, eager=True) }}{% endif %}
+<section class="summary has-media" aria-label="打ち上げの要点">
+  {% if p.img and p.site != 'uchinoura' %}{{ m.launch_photo(p.img, p.img_credit, p.rocket or p.name, eager=True) }}{% else %}{{ m.site_photo(photos[p.site], eager=True) }}{% endif %}
   <div class="sum-body">
   <div class="card-meta">{{ m.status(p.state_label, p.state_class) }}<span class="pill ghost">{{ p.site_detail.split('（')[0].split(' ')[0] }}</span></div>
   <p class="sum-when"><span class="d">{{ p.when_date }}</span> <span class="t nobr">{{ p.when_time }}</span><span class="tz">日本時間</span></p>
-  {% if p.ws and not p.past %}<p class="countdown cd-pill" data-start="{{ p.window_start }}">打ち上げまで あと{{ p.days_left }}日</p>{% endif %}
+  {% if p.ws and not p.past and not p.changed %}<p class="countdown cd-pill" data-start="{{ p.window_start }}" data-end="{{ p.window_end }}">予定時間帯まで あと{{ p.days_left }}日</p>{% endif %}
   <dl class="launch-specs">
     <dt>日時の発表</dt><dd>{{ p.provider }}が{{ p.announced | replace('-', '/') }}に発表</dd>
     <dt>予備期間</dt><dd>{{ p.reserve }}</dd>
@@ -35,8 +39,13 @@
 </section>
 {% endif %}
 
-{% if site %}
-<section class="sec">
+{% if site and p.viewing and not p.past %}
+<section id="visiting" class="sec">
+  <h2 class="grp">{{ p.name_short }}を現地で見るには</h2>
+  {{ m.visit_summary(p, False) }}
+</section>
+{% elif site and not p.past %}
+<section id="visiting" class="sec">
   <h2 class="grp">見学できる場所</h2>
   <p>{{ site.lead }}</p>
   <ul>
@@ -47,7 +56,7 @@
 </section>
 {% endif %}
 
-<section class="sec">
+<section class="sec" id="stream">
   <h2 class="grp">中継</h2>
   <p>{{ p.broadcast }}</p>
 </section>
@@ -60,6 +69,7 @@
 
 <section class="sec">
   <h2 class="grp">予定日時の記録</h2>
+  <p class="small">公式の予定時間帯はページ上部のとおりです。以下は配信元のデータの履歴で、公式の変更発表とは異なる場合があります。</p>
   <p>{{ site_name }} は、打ち上げ予定のデータ（Launch Library 2）を取り込むたびに、日時や状態が変わったかを見て、変わった日を記録しています（2026年7月18日から。11月28日までは1日1回、いまは3時間ごと）。延期があると、ここに行が増えます。</p>
   {% if p.history %}
   <div class="table-wrap">

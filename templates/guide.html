@@ -1,25 +1,58 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
+{% import "guide_tools.html" as tools with context %}
 {% block main %}
-{{ m.page_head(h1, g.lead) }}
-<div class="section">
-{% if g.img.kind != 'none' %}<figure class="page-photo guide-photo{% if g.img.kind == 'diagram' %} guide-diagram{% endif %}{% if g.img.file %} guide-cover-photo{% endif %}"><img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ '1440' if g.img.file else '1024' }}" height="{{ '810' if g.img.file else '576' }}" alt="{{ g.img.caption or '' }}" fetchpriority="high" decoding="async"><figcaption class="credit">{% if g.img.kind == 'photo' %}{{ g.img.caption }}　写真：<a href="{{ g.img.source_url }}" rel="noopener">{{ g.img.credit }}</a>／<a href="{{ g.img.license_url }}" rel="noopener license">{{ g.img.license }}</a>{% elif g.img.kind == 'diagram' %}{{ g.img.caption }}（UCHU編集部）{% else %}イメージ（AIで作った画像です）{% endif %}</figcaption></figure>{% endif %}
-<p class="guide-meta">{% if g.publish %}UCHU編集部　<time datetime="{{ g.publish }}">{{ g.publish|replace('-', '/') }} 公開</time>　{% endif %}公式の資料で確認：{{ g.checked | replace('-', '/') }}</p>
-{% if g.heads | length > 2 %}
-<nav class="toc" aria-label="このページの内容">
-  <p class="toc-h">このページの内容</p>
-  <ol>{% for id, t in g.heads if t != '出典' %}<li><a href="#{{ id }}">{{ t | safe }}</a></li>{% endfor %}</ol>
-</nav>
-{% endif %}
-<article class="prose{% if g.publish %} editorial{% endif %}">
-{{ g.body_html | safe }}
+<article class="reading">
+  <header class="article-head">
+    <div class="headline">
+      <a class="kicker" href="{{ base }}/guide/#{{ g.topic }}">GUIDE　/　{{ g.kind }}</a>
+      <h1>{{ h1 }}</h1>
+      <p class="article-lead">{{ g.lead }}</p>
+      <div class="byline">
+        <a href="{{ base }}/about/">UCHU編集部</a>
+        {% if g.publish %}<time datetime="{{ g.publish }}">{{ g.publish|replace('-', '/') }} 公開</time>{% endif %}
+        {% if g.modified and g.modified > (g.publish or '') %}<time datetime="{{ g.modified }}">{{ g.modified|replace('-', '/') }} 更新</time>{% endif %}
+        {% if g.checked != g.publish %}<time datetime="{{ g.checked }}">資料確認 {{ g.checked|replace('-', '/') }}</time>{% endif %}
+      </div>
+      {% if g.jump %}<div class="article-quick{% if g.jump != 'noto' %} js-only{% endif %}">
+        {% if g.slug == 'satellite-test-facilities' %}<a class="soft-btn" href="#facilities">試験先を絞る ↓</a>{% endif %}
+        <a class="soft-btn" href="#{{ g.jump }}">{{ g.jump_label }} ↓</a>
+        {% if g.slug == 'satellite-test-facilities' %}<a class="soft-btn" href="#lab-size">外形を照らす ↓</a>{% endif %}
+      </div>{% endif %}
+    </div>
+    {% if g.img.kind != 'none' %}<figure class="article-image{% if g.img.kind == 'diagram' %} article-diagram{% endif %}">
+      <img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ g.img.w or (1440 if g.img.file else 1024) }}" height="{{ g.img.h or (810 if g.img.file else 576) }}" alt="{{ g.img.caption or '' }}" fetchpriority="high" decoding="async">
+      <figcaption>{% if g.img.kind == 'photo' %}{{ g.img.caption }} <a href="{{ g.img.source_url }}">{{ g.img.credit }}</a>　<a href="{{ g.img.license_url }}" class="license">{{ g.img.license }}</a>{% elif g.img.kind == 'diagram' %}{{ g.img.caption }}（UCHU編集部）{% else %}イメージ（AIで作った画像です）{% endif %}</figcaption>
+    </figure>{% endif %}
+  </header>
+  <div class="article-layout">
+    {% if g.heads|length > 1 %}
+    <nav class="article-nav" aria-label="記事内リンク">
+      <details class="article-toc" open>
+        <summary>この記事の目次</summary>
+        <ol>{% for id, t in g.heads %}<li><a href="#{{ id }}">{{ t | safe }}</a></li>{% endfor %}</ol>
+      </details>
+      <a class="topic-link" href="{{ base }}{{ g.topic_info.link }}">{{ g.topic_info.label }} →</a>
+    </nav>
+    {% endif %}
+    <div class="article-text">
+      <div class="prose editorial">
+        {% for tool, html in g.parts %}
+        {% if tool %}{{ tools.render(tool) }}{% endif %}
+        {{ html | safe }}
+        {% endfor %}
+      </div>
+      <div class="article-tail">
+        <a class="soft-btn" href="{{ base }}{{ g.topic_info.link }}">{{ g.topic_info.label }} →</a>
+        <a class="sub-link" href="#main">記事の先頭へ ↑</a>
+      </div>
+    </div>
+  </div>
 </article>
-<section class="sec">
-  <h2 class="grp">ほかのガイド</h2>
+<section class="section reader-related">
+  <div class="section-jump"><h2 class="grp">あわせて読みたい記事</h2><a class="sub-link" href="{{ base }}/guide/">ガイド一覧へ →</a></div>
   <div class="guide-grid">
-  {% for x in guides if x.slug != g.slug %}{{ m.guide_card(x, loop.index) }}
-  {% endfor %}
+  {% for x in guides %}{{ m.guide_card(x, loop.index) }}{% endfor %}
   </div>
 </section>
-</div>
 {% endblock %}

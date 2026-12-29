@@ -1034,20 +1034,6 @@
    ]
   },
   {
-   "id": "space-walker",
-   "name": "Space Walker",
-   "name_en": "SPACE WALKER",
-   "categories": [
-    "launch"
-   ],
-   "what": "有翼式再使用型のサブオービタル機を開発しています。宇宙輸送機向けの軽量な複合材タンクにも取り組んでいます。",
-   "products": [
-    "再使用型スペースプレーン",
-    "複合材タンク"
-   ],
-   "url": "https://space-walker.co.jp/"
-  },
-  {
    "id": "nakashimada",
    "name": "中島田鉄工所",
    "name_en": "Nakashimada Engineering Works",
@@ -1959,7 +1945,8 @@
    "categories": [
     "component"
    ],
-   "what": "耐火物（熱に強い材料）を主力とするメーカーで、宇宙向けのセラミックスも作っています。超低熱膨張のセラミックス「NEXCERA」が、衛星の望遠鏡用ミラーに採用されました。搭載先はテラスペースの超小型衛星TATARA-1Rです（2025年12月発表）。",
+   "what": "耐火物（熱に強い材料）を主力とするメーカーで、宇宙向けのセラミックスも作っています。超低熱膨張のセラミックス「NEXCERA」が、衛星の望遠鏡用ミラーに採用されました。搭載先の超小型衛星「TATARA-1R」は2026年3月5日に打ち上げられ、軌道投入には至りませんでした。",
+   "checked": "2026-12-29",
    "products": [
     "超低熱膨張セラミックス NEXCERA（TATARA-1Rの宇宙望遠鏡用 主鏡・副鏡）",
     "窒化ケイ素系セラミックス サイアロン（衛星の構造部材）"
@@ -1971,8 +1958,12 @@
      "url": "https://www.krosaki.co.jp/posts/2063"
     },
     {
-     "title": "黒崎播磨 当社株式の上場廃止のお知らせ（2026年3月27日・PDF）",
-     "url": "https://www.krosaki.co.jp/wp-content/uploads/2026/05/140120260206550176.pdf"
+     "title": "北九州市　衛星への搭載と3月5日の打ち上げ結果",
+     "url": "https://ssl.city.kitakyushu.lg.jp/contents/10100128_00001.html"
+    },
+    {
+     "title": "スペースワン　カイロスロケット3号機の打ち上げ結果",
+     "url": "https://www.space-one.co.jp/news/news_20260305_02.html"
     }
    ]
   },

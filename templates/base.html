@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="no-js">
+{% import "macros.html" as m with context %}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.className="js"</script>
+<meta name="robots" content="max-image-preview:large">
 <title>{{ title }}</title>
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
-<meta property="og:type" content="{{ 'website' if path == '' else 'article' }}">
+<meta property="og:type" content="{{ 'article' if g is defined or p is defined or s is defined else 'website' }}">
 <meta property="og:site_name" content="{{ site_name }}">
 <meta property="og:title" content="{{ title }}">
 {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
@@ -14,8 +17,9 @@
 <meta property="og:locale" content="ja_JP">
 {% if g is defined and g.img is defined and (g.img.kind == 'diagram' or g.img.file) %}
 <meta property="og:image" content="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="810">
+<meta property="og:image:width" content="{{ g.img.w or 1440 }}">
+<meta property="og:image:alt" content="{{ g.img.caption or h1 }}">
+<meta property="og:image:height" content="{{ g.img.h or 810 }}">
 {% else %}
 <meta property="og:image" content="{{ base }}/static/og.png">
 <meta property="og:image:width" content="1200">
@@ -30,6 +34,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <link rel="stylesheet" href="{{ base }}/static/site.css?v={{ asset_v }}">
+<link rel="stylesheet" href="{{ base }}/static/portal.css?v={{ asset_v }}">
+{% if path.startswith(('launches/', 'kengaku/')) %}<link rel="stylesheet" href="{{ base }}/static/travel.css?v={{ asset_v }}">{% endif %}
+{% if path == 'nyusatsu/results/' %}<link rel="stylesheet" href="{{ base }}/static/results.css?v={{ asset_v }}">{% endif %}
+{% if path.startswith('guide/') %}<link rel="stylesheet" href="{{ base }}/static/guides.css?v={{ asset_v }}">{% endif %}
 <link rel="alternate" type="text/calendar" title="日本のロケット打ち上げ（カレンダー）" href="{{ base }}/calendar/japan.ics">
 {% for j in jsonld %}<script type="application/ld+json">{{ j | safe }}</script>
 {% endfor %}
@@ -48,17 +56,22 @@ gtag('config','{{ ga_id }}');
 <a class="skip" href="#main">本文へ移動</a>
 {% set mark %}<svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(28 16 16)"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>{% endset %}
 <div class="layout">
+  <button type="button" class="menu-shade" tabindex="-1" aria-label="メニューを閉じる" hidden></button>
   <aside class="sidebar" id="sidebar">
+    <button type="button" data-nav-close class="nav-close" aria-label="メニューを閉じる">×</button>
     <a class="side-brand" href="{{ base }}/" aria-label="{{ site_name }} ホーム">
       <span class="side-mark">{{ mark }}</span>
       <span class="side-name">{{ site_name }}</span>
       <span class="side-tag">宇宙産業ポータル</span>
     </a>
+    <button class="site-trigger js-only" type="button" data-search-open>{{ m.search_icon() }}サイト内検索<kbd>/</kbd></button>
     <a class="side-tagbtn" href="webcal://{{ base | replace('https://', '') | replace('http://', '') }}/calendar/japan.ics" title="日本の打ち上げ予定をカレンダーのアプリに追加">カレンダーに追加</a>
     <nav class="side-nav" aria-label="サイト内の主な場所">
       <a href="{{ base }}/" class="{{ 'on' if path == '' }}">ホーム</a>
-      {% if has_kigyo %}<a href="{{ base }}/kigyo/" class="{{ 'on' if path.startswith('kigyo') }}">企業データベース</a>{% endif %}
-      <a href="{{ base }}/nyusatsu/" class="{{ 'on' if path.startswith('nyusatsu') }}">入札・公募</a>
+      {% if has_kigyo %}<a href="{{ base }}/kigyo/" class="{{ 'on' if path.startswith('kigyo') }}">企業データベース</a>
+      <a href="{{ base }}/products/" class="{{ 'on' if path.startswith('products') }}">製品・加工事例</a>{% endif %}
+      <a href="{{ base }}/nyusatsu/" class="{{ 'on' if path == 'nyusatsu/' }}">入札・公募</a>
+      <a href="{{ base }}/nyusatsu/results/" class="{{ 'on' if path == 'nyusatsu/results/' }}">契約実績と金額</a>
       {% if has_guides %}<a href="{{ base }}/guide/" class="{{ 'on' if path.startswith('guide') }}">参入ガイド</a>{% endif %}
       <a href="{{ base }}/launches/" class="{{ 'on' if path == 'launches/' }}">打ち上げ予定</a>
       <a href="{{ base }}/launches/japan/" class="{{ 'on' if path.startswith('launches/') and path != 'launches/' }}">日本の打ち上げ</a>
@@ -71,6 +84,7 @@ gtag('config','{{ ga_id }}');
   <div class="main-col">
     <header class="mobile-bar">
       <a class="mb-brand" href="{{ base }}/">{{ mark }}{{ site_name }}</a>
+      <button class="mobile-search js-only" type="button" data-search-open aria-label="サイト内検索">{{ m.search_icon() }}</button>
       <button class="nav-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
     </header>
 {% if crumbs %}
@@ -95,7 +109,9 @@ gtag('config','{{ ga_id }}');
           <a href="{{ base }}/launches/japan/">日本の打ち上げ</a>
           <a href="{{ base }}/kengaku/">打ち上げの見学</a>
           <a href="{{ base }}/nyusatsu/">宇宙関連の入札・公募</a>
-          {% if has_kigyo %}<a href="{{ base }}/kigyo/">宇宙企業データベース</a>{% endif %}
+          <a href="{{ base }}/nyusatsu/results/">JAXAの契約実績と金額</a>
+          {% if has_kigyo %}<a href="{{ base }}/kigyo/">宇宙企業データベース</a>
+          <a href="{{ base }}/products/">製品・加工事例</a>{% endif %}
           {% if has_guides %}<a href="{{ base }}/guide/">宇宙産業への参入ガイド</a>{% endif %}
           <a href="{{ base }}/about/">運営者と編集方針</a>
         </div>
@@ -115,6 +131,18 @@ gtag('config','{{ ga_id }}');
     </footer>
   </div>
 </div>
+{% if path != '' %}
+<dialog class="sheet search-sheet" aria-labelledby="search-heading">
+  <div class="sheet-top"><h2 id="search-heading">サイト内検索</h2><button class="sheet-close" type="button" data-close aria-label="検索を閉じる">×</button></div>
+  {% include "search.html" %}
+</dialog>
+{% endif %}
+<script src="{{ base }}/static/portal.js?v={{ asset_v }}" defer></script>
+{% if path.startswith('guide/') %}<script src="{{ base }}/static/guides.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if comps is defined or path == 'products/' %}<script src="{{ base }}/static/directory.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if path == 'launches/' %}<script src="{{ base }}/static/launches.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if path == 'nyusatsu/results/' %}<script src="{{ base }}/static/results.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if proc is defined %}<script src="{{ base }}/static/bids.js?v={{ asset_v }}" defer></script>{% endif %}
 <script src="{{ base }}/static/site.js?v={{ asset_v }}" defer></script>
 </body>
 </html>

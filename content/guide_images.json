@@ -1,32 +1,104 @@
 {
- "note": "参入ガイドの画像。kind=ai は 2026-07 に Flux で作ったイメージ（実在の人・会社ではない）。photo は実写（撮影者と許諾を表示）。none は文字の表紙（画像を作り直すまで）。",
+ "note": "参入ガイドの画像。写真は撮影者、配布元、利用条件とともに表示。diagram は編集部の図解。ai はイメージ画像。",
  "guides": {
   "jaxa-nyusatsu": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "jaxa-nyusatsu-nasa.webp",
+   "w": 1440,
+   "h": 984,
+   "caption": "日本実験棟「きぼう」のロボットアームと船外実験プラットフォーム。2009年7月23日撮影。",
+   "source_url": "https://images.nasa.gov/details/s127e008171",
+   "credit": "NASA",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "uchu-shien": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "uchu-shien-nasa.webp",
+   "w": 1440,
+   "h": 960,
+   "caption": "米国のSBIRで開発されたアストロボティックの探査車「CubeRover」をNASAで開梱する様子。本文では日本の支援制度を扱います。",
+   "source_url": "https://images.nasa.gov/details/KSC-20201009-PH-KLS01_0012",
+   "credit": "NASA / Kim Shiflett",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "uchu-buhin-hinshitsu": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "uchu-buhin-hinshitsu-nasa.webp",
+   "w": 1440,
+   "h": 958,
+   "caption": "米国NASAのプラズマ環境試験室。試験品を取り付けた真空槽を開いた状態です。",
+   "source_url": "https://images.nasa.gov/details/1301127",
+   "credit": "NASA / Emmett Given",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "manufacturing-entry-guide": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "manufacturing-entry-guide-nasa.webp",
+   "w": 1440,
+   "h": 1060,
+   "caption": "参考写真　米国のNASAマーシャル宇宙飛行センターで、精密加工に入る前に穴の間隔を確認する作業。",
+   "source_url": "https://images.nasa.gov/details/MSFC-1601475",
+   "credit": "NASA / Emmett Given",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "space-parts-materials": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "space-parts-materials-nasa.webp",
+   "w": 1440,
+   "h": 960,
+   "caption": "参考写真　軽金属の表面に酸化物の膜をつくるプラズマ電解酸化の実験。2022年11月、NASAケネディ宇宙センター。",
+   "source_url": "https://images.nasa.gov/details/KSC-20221102-PH-KLS01_0018",
+   "credit": "NASA / Kim Shiflett",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "satellite-mass-production": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "satellite-mass-production-nasa.webp",
+   "w": 1440,
+   "h": 960,
+   "caption": "参考写真　米国でロケットのアダプター内に取り付けられた複数のキューブサット。2021年8月5日撮影。本文の加工時間は試算例です。",
+   "source_url": "https://images.nasa.gov/details/KSC-20210805-PH-CSH01_0009",
+   "credit": "NASA / Cory S. Huston",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "space-market-structure": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "space-market-structure-nasa.webp",
+   "w": 1440,
+   "h": 960,
+   "caption": "2025年10月10日、国際宇宙ステーションから撮影した千葉県銚子市と利根川の河口。地上の様子が分かる参考写真です。",
+   "source_url": "https://images.nasa.gov/details/iss073e0958562",
+   "credit": "NASA",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "space-2026-overview": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "space-2026-overview-nasa.webp",
+   "w": 1440,
+   "h": 1424,
+   "caption": "MMXの目的地、火星の衛星フォボス。NASAの火星探査機MROが2008年3月23日に撮影した3波長の画像を合成したものです。",
+   "source_url": "https://science.nasa.gov/photojournal/phobos-from-5800-kilometers-color/",
+   "credit": "NASA/JPL-Caltech/University of Arizona",
+   "license": "JPL 画像利用指針",
+   "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy/"
   },
   "how-rockets-reach-orbit": {
-   "kind": "ai"
+   "kind": "photo",
+   "file": "how-rockets-reach-orbit-nasa.webp",
+   "w": 1440,
+   "h": 961,
+   "caption": "2022年11月16日、米国のケネディ宇宙センターを離れたアルテミスIのSLSロケットの光跡。",
+   "source_url": "https://images.nasa.gov/details/KSC-20221116-PH-KED04_0007",
+   "credit": "NASA / Kevin Davis",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "orbital-services-debris": {
    "kind": "photo",
@@ -37,16 +109,48 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:Hubble_Servicing_Mission_4-08_-_46170579672.jpg"
   },
   "space-entry-cost": {
-   "kind": "none"
+   "kind": "photo",
+   "file": "space-entry-cost-nasa.webp",
+   "w": 1440,
+   "h": 1080,
+   "caption": "旋盤で加工中のNASAのロケット「SLS」の着脱機構。本文の試算は架空の部品を想定しています。",
+   "source_url": "https://images.nasa.gov/details/SLS%20Quick%20Disconnect%20Hardware",
+   "credit": "NASA",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "space-startup-approach": {
-   "kind": "none"
+   "kind": "photo",
+   "file": "space-startup-approach-nasa.webp",
+   "w": 1440,
+   "h": 960,
+   "caption": "国際宇宙ステーションの日本実験棟「きぼう」から放出された超小型衛星STARS-MeとRSP-00。",
+   "source_url": "https://images.nasa.gov/details/iss057e006099",
+   "credit": "NASA / Serena Auñón-Chancellor",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "space-order-cycle-cashflow": {
-   "kind": "none"
+   "kind": "photo",
+   "file": "space-order-cycle-cashflow-nasa.webp",
+   "w": 1440,
+   "h": 960,
+   "caption": "参考写真　NASAのローマン宇宙望遠鏡の主鏡に汚れがないかを調べる作業。本文の金額・日程は説明用の例です。",
+   "source_url": "https://images.nasa.gov/details/GSFC_20250702_RST_037546",
+   "credit": "NASA / Mike Guinto",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "japan-manufacturing-strengths": {
-   "kind": "none"
+   "kind": "photo",
+   "file": "japan-manufacturing-strengths-nasa.webp",
+   "w": 1440,
+   "h": 957,
+   "caption": "参考写真　米国のNASAマーシャル宇宙飛行センターでハニカムコアを荒加工する7軸フライス盤。",
+   "source_url": "https://images.nasa.gov/details/1000227",
+   "credit": "NASA / Doug Stoffer",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   },
   "mmx-camera-test": {
    "kind": "photo",
@@ -107,7 +211,86 @@
    "source_url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four/",
    "license": "出典明記・推奨を示唆しない報道利用",
    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-   "file": "landsat-9-bear-river-ndvi-photo.webp"
+   "file": "landsat-9-bear-river-ndvi-photo.webp",
+   "credit_short": "NASA Earth Observatory / Michala Garrison"
+  },
+  "satellite-test-facilities": {
+   "kind": "photo",
+   "file": "satellite-test-facilities-pace.webp",
+   "w": 1280,
+   "h": 853,
+   "caption": "参考写真　米国のNASAゴダード宇宙飛行センターで、地球観測衛星PACEを熱真空試験槽に搬入する様子。",
+   "source_url": "https://images.nasa.gov/details/GSFC_20230601_PACE_017587",
+   "credit": "NASA / Katie Mellos",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "space-supplier-contacts": {
+   "kind": "photo",
+   "file": "space-supplier-contacts-pace.webp",
+   "w": 1280,
+   "h": 853,
+   "caption": "参考写真　米国のNASAゴダード宇宙飛行センターで組立中の衛星PACE。構体の内側に推進薬タンクが見えます。",
+   "source_url": "https://images.nasa.gov/details/GSFC_20220224_PACE_038025",
+   "credit": "NASA / Denny Henry",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "satellite-image-archive": {
+   "kind": "photo",
+   "file": "noto-20240117.webp",
+   "credit_short": "NASA Earth Observatory / Lauren Dauphin",
+   "w": 1811,
+   "h": 1392,
+   "caption": "2024年1月17日にLandsat 8が撮影した能登半島西部、皆月湾周辺の海岸。",
+   "source_url": "https://science.nasa.gov/earth/earth-observatory/earthquake-lifts-the-noto-peninsula-152350/",
+   "credit": "NASA Earth Observatory / Lauren Dauphin（USGSのLandsatデータを使用）",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "jaxa-certified-parts": {
+   "kind": "photo",
+   "file": "jaxa-certified-parts-nasa.webp",
+   "w": 1440,
+   "h": 1152,
+   "caption": "電子部品の搭載例。米国NASAのイオンエンジン電源ユニットの回路基板。記事で扱う2品の写真ではありません。",
+   "source_url": "https://images.nasa.gov/details/GRC-2000-C-00235",
+   "credit": "NASA Glenn Research Center",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "outgas-data": {
+   "kind": "photo",
+   "file": "outgas-data-nasa.webp",
+   "w": 1440,
+   "h": 1080,
+   "caption": "探査機ドーンを、加熱して揮発成分を減らすベークアウトのため熱真空槽へ搬入する様子。",
+   "source_url": "https://images.nasa.gov/details/PIA12021",
+   "credit": "NASA/JPL",
+   "license": "JPL 画像利用指針",
+   "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy/"
+  },
+  "jmr-012": {
+   "kind": "photo",
+   "file": "jmr-012-nasa.webp",
+   "w": 1440,
+   "h": 1080,
+   "caption": "参考写真　NASAグレン研究センターが高温環境向けに開発した炭化ケイ素の集積回路とセラミックパッケージ。",
+   "source_url": "https://images.nasa.gov/details/GRC-2015-C-00595",
+   "credit": "NASA Glenn Research Center",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "satellite-parts-comparison": {
+   "kind": "photo",
+   "file": "satellite-parts-comparison-nasa.webp",
+   "w": 1440,
+   "h": 960,
+   "caption": "参考写真　2023年7月、米国で展開されたNASAの探査機サイキの太陽電池パネル。記事の比較対象とは別の機器です。",
+   "source_url": "https://images.nasa.gov/details/KSC-20230720-PH-ILW01_0002",
+   "credit": "NASA / Isaac Watson",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   }
  }
 }

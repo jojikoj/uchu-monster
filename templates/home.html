@@ -1,39 +1,46 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
+<header class="portal-top">
+  <h1>{{ h1 }}</h1>
+  {% include "search.html" %}
+  <div class="quick-terms js-only">
+    {% for term in ['衛星 部品', '熱真空試験', 'JAXA 公募', '福岡'] %}<button type="button" data-term="{{ term }}">{{ term }}</button>{% endfor %}
+  </div>
+</header>
 <section class="portal-hero" aria-label="おすすめの記事">
   <div class="portal-gallery" data-portal-gallery role="group" aria-label="おすすめの記事">
     <div class="portal-slide-controls" data-slide-controls hidden>
       <button type="button" data-slide-toggle aria-label="写真の自動切り替えを止める"><span aria-hidden="true">Ⅱ</span></button>
+      <span class="slide-index" aria-hidden="true">01 / {{ "%02d" % (picks|length) }}</span>
       <button type="button" data-slide-prev aria-label="前の写真"><span aria-hidden="true">‹</span></button>
       <button type="button" data-slide-next aria-label="次の写真"><span aria-hidden="true">›</span></button>
     </div>
     {% for g in picks %}
     <a class="portal-hero-photo portal-banner{% if loop.first %} is-current{% endif %}" href="{{ base }}/guide/{{ g.slug }}/"{% if not loop.first %} aria-hidden="true" inert{% endif %}>
-      <img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ '1440' if g.img.file else '1024' }}" height="{{ '810' if g.img.file else '576' }}" alt="{{ g.h1 }}"{% if loop.first %} fetchpriority="high"{% else %} fetchpriority="low" loading="lazy"{% endif %} decoding="async">
+      <img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ g.img.w or (1440 if g.img.file else 1024) }}" height="{{ g.img.h or (810 if g.img.file else 576) }}" alt=""{% if loop.first %} fetchpriority="high"{% else %} fetchpriority="low" loading="lazy"{% endif %} decoding="async">
       <span class="banner-text">
-        <span class="banner-label">おすすめの記事</span>
-        <span class="banner-title">{{ g.h1 }}</span>
-        {% if g.lead %}<span class="banner-lead">{{ g.lead }}</span>{% endif %}
+        <span class="banner-label">特集　／　{{ g.kind }}</span>
+        <span class="banner-title">{% if g.heading_break %}{% for line in g.heading_break.split('|') %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}{{ g.short }}{% endif %}</span>
+        {% if g.teaser %}<span class="banner-lead">{{ g.teaser }}</span>{% endif %}
         <span class="banner-more">記事を読む →</span>
       </span>
-      <span class="portal-hero-credit">{% if g.img.kind == 'photo' %}写真：{{ g.img.credit }}／{{ g.img.license }}{% elif g.img.kind == 'diagram' %}模式図{% else %}イメージ{% endif %}</span>
+      <span class="portal-hero-credit">{% if g.img.kind == 'photo' %}写真：{{ g.img.credit_short or g.img.credit }}{% elif g.img.kind == 'diagram' %}模式図{% else %}イメージ{% endif %}</span>
     </a>
     {% endfor %}
     <span class="portal-slide-status" data-slide-status role="status"></span>
   </div>
   <nav class="portal-links" aria-label="UCHUの主要コンテンツ">
-    <a href="{{ base }}/nyusatsu/">入札・公募 <span aria-hidden="true">→</span></a>
-    {% if kigyo.total %}<a href="{{ base }}/kigyo/">企業データベース <span aria-hidden="true">→</span></a>{% endif %}
-    {% if guides %}<a href="{{ base }}/guide/">参入ガイド <span aria-hidden="true">→</span></a>{% endif %}
-    <a href="{{ base }}/launches/">打ち上げ予定 <span aria-hidden="true">→</span></a>
+    <a href="{{ base }}/kigyo/"><span class="quick-label">企業を比較</span><small>{{ kigyo.total }}社</small><span aria-hidden="true">↗</span></a>
+    <a href="{{ base }}/products/"><span class="quick-label">製品・加工</span><small>{{ catalog.total }}件</small><span aria-hidden="true">↗</span></a>
+    <a href="{{ base }}/nyusatsu/"><span class="quick-label">公募を探す</span><small><span data-open-count>{{ proc.open|length }}</span>件</small><span aria-hidden="true">↗</span></a>
+    <a href="{{ base }}/guide/"><span class="quick-label">参入ガイド</span><small>{{ guides|length }}本</small><span aria-hidden="true">↗</span></a>
   </nav>
 </section>
 {# 今日の宇宙：次の日本の打ち上げ・今日と今週の本数・最近の結果を1画面に（旧サイトの盤面と同じ形） #}
 <section class="today-board" aria-labelledby="today-h">
   <div class="today-head">
     <span class="live-dot" aria-hidden="true"></span>
-    <h1 class="visually-hidden">{{ h1 }}</h1>
     <h2 class="today-title" id="today-h">今日の宇宙</h2>
     <span class="today-date">{{ today_date }}</span>
     <a class="today-more" href="{{ base }}/launches/">打ち上げ予定 →</a>
@@ -44,18 +51,18 @@
     <article class="today-next">
       <span class="today-label">次の日本の打ち上げ</span>
       <div class="today-cd">
-        {% if p.ws %}<p class="countdown today-cd-num" data-start="{{ p.window_start }}" data-fmt="short">あと{{ p.days_left }}日</p>{% endif %}
+        {% if p.ws and not p.changed %}<p class="countdown today-cd-num" data-start="{{ p.window_start }}" data-end="{{ p.window_end }}" data-fmt="short">あと{{ p.days_left }}日</p>{% endif %}
         {{ m.status(p.state_label, p.state_class) }}
       </div>
       <h3 class="today-next-name"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h3>
-      <p class="today-next-meta">{{ p.when }} · {{ p.site_detail.split('（')[0].split(' ')[0] }}</p>
+      <p class="today-next-meta">{{ p.when }} <span class="next-place">{{ p.site_detail.split('（')[0].split(' ')[0] }}</span></p>
       <a class="today-watch" href="{{ base }}/launches/{{ p.slug }}/">日時・見学・中継 →</a><a class="today-watch" href="{{ base }}/kengaku/{{ p.site }}/">見学ガイド →</a>
     </article>
     {% endif %}
     <div class="today-stats">
       <a class="today-stat" href="{{ base }}/launches/"><span class="today-stat-n">{{ today | length }}</span><span class="today-stat-l">今日の打ち上げ</span></a>
       <a class="today-stat" href="{{ base }}/launches/"><span class="today-stat-n">{{ week_count }}</span><span class="today-stat-l">7日以内の打ち上げ</span></a>
-      <a class="today-stat" href="{{ base }}/nyusatsu/"><span class="today-stat-n">{{ (proc.open | length) + (proc.check | length) }}</span><span class="today-stat-l">掲載中の入札・公募</span></a>
+      <a class="today-stat" href="{{ base }}/nyusatsu/"><span class="today-stat-n" data-open-count>{{ proc.open | length }}</span><span class="today-stat-l">期限前の入札・公募</span></a>
     </div>
     <div class="today-results">
       <span class="today-label">最近の打ち上げの結果</span>
@@ -71,25 +78,35 @@
 </section>
 
 <section class="block">
-  {{ m.sec_head('TENDERS', '受付中の宇宙関連の公募', base ~ '/nyusatsu/', '入札・公募をすべて見る（' ~ proc.total ~ '件）') }}
+  {{ m.sec_head('TENDERS', '締切が近い入札・公募', base ~ '/nyusatsu/', '入札・公募をすべて見る') }}
   {% if proc.open %}
-  <p class="block-lead">締切が分かっていて、いま受け付けている JAXA などの公募です。</p>
-  <div class="grid grid-4">{% for r in proc.open[:4] %}{{ m.proc_card(r) }}{% endfor %}</div>
+  <p class="block-lead">確認できた手続きの期限が近い順に掲載しています。交付や事前申請が先に締め切られる場合があります。</p>
+  <div class="grid grid-4" data-bid-preview>{% for r in proc.open %}{{ m.proc_card(r, compact=true, initially_hidden=loop.index > 4) }}{% endfor %}</div>
+  <p class="block-lead" data-bid-passed hidden>表示中の手続きの期限が過ぎました。<a class="sub-link" href="{{ base }}/nyusatsu/">最新の公告を確認する →</a></p>
   {% else %}
-  <p class="block-lead">いま締切が分かっていて受付中の JAXA の公募はありません。掲載から30日以内で、締切を公告で確かめる必要がある案件は{{ proc.check | length }}件あります（新しい順）。</p>
-  <div class="grid grid-4">{% for r in proc.check[:4] %}{{ m.proc_card(r) }}{% endfor %}</div>
+  <p class="block-lead">現在、手続きの期限が先と分かる公募はありません。締切を公告で確かめる必要がある案件は{{ proc.check | length }}件あります（新しい順）。</p>
+  <div class="grid grid-4">{% for r in proc.check[:4] %}{{ m.proc_card(r, compact=true) }}{% endfor %}</div>
   {% endif %}
+  <div class="action-row">
+    <a class="action-link" href="{{ base }}/nyusatsu/results/">過去の契約先と金額を見る →</a>
+    <a class="sub-link" href="{{ base }}/guide/jaxa-nyusatsu/">JAXAの入札に参加するには？</a>
+  </div>
 </section>
 
 {% if kigyo.total %}
 <section class="block">
   {{ m.sec_head('DATABASE', '宇宙産業 企業データベース', base ~ '/kigyo/', 'すべての企業を見る') }}
-  <p class="block-lead">日本の宇宙産業に関わる{{ kigyo.total }}社を、事業の分野ごとに整理しています。各社が宇宙で何をしているかを、公式サイトで確かめて書いています。取引先探しにお使いください。</p>
+  <p class="block-lead">国内{{ kigyo.total }}社の製品と実績を、技術や都道府県から検索。最大3社を選んで比較し、商談用に保存できます。</p>
   <div class="cat-cards">
   {% for c in kigyo.cats if c.n %}{{ m.cat_card(c, c.n) }}
   {% endfor %}
   </div>
-  <p class="name-chips">{% for n in kigyo.names[:18] %}<span class="chip">{{ n }}</span>{% endfor %}<a class="chip more" href="{{ base }}/kigyo/">すべての企業を見る →</a></p>
+  <div class="action-row">
+    <a class="action-link" href="{{ base }}/kigyo/">地域・技術で企業を探す →</a>
+    <a class="sub-link" href="{{ base }}/products/">製品・加工{{ catalog.total }}件を比較する →</a>
+    <a class="sub-link" href="{{ base }}/guide/space-supplier-contacts/">技術提案を受け付ける窓口は？</a>
+    <a class="sub-link" href="{{ base }}/guide/satellite-test-facilities/">熱真空・振動試験を外注するには？</a>
+  </div>
 </section>
 {% endif %}
 
@@ -119,9 +136,9 @@
 <section class="block">
   {{ m.sec_head('VIEWING', '打ち上げを見に行く', base ~ '/kengaku/', '見学ガイド') }}
   <div class="viewing-grid">
-    {% call m.site_card('tanegashima', viewing['tanegashima'], photos['tanegashima'], base ~ '/kengaku/tanegashima/', '種子島の見学ガイド') %}<p class="viewing-desc">見学場4か所。11号機はコスモテック展望公園だけ抽選</p>{% endcall %}
-    {% call m.site_card('kii', viewing['kii'], photos['kii'], base ~ '/kengaku/kii/', '串本・那智勝浦の見学ガイド') %}<p class="viewing-desc">有料の打上げ応援会。4号機の入場券は12/11発売予定</p>{% endcall %}
-    {% call m.site_card('uchinoura', viewing['uchinoura'], photos['uchinoura'], base ~ '/kengaku/#uchinoura', '内之浦の見学の決まり') %}<p class="viewing-desc">打ち上げ日・見学場とも未発表</p>{% endcall %}
+    {% call m.site_card('tanegashima', viewing['tanegashima'], photos['tanegashima'], base ~ '/kengaku/tanegashima/', '種子島の見学ガイド') %}<p class="viewing-desc">見学場4か所。H3ロケットの号機別に抽選と駐車場を確認。</p>{% endcall %}
+    {% call m.site_card('kii', viewing['kii'], photos['kii'], base ~ '/kengaku/kii/', '串本・那智勝浦の見学ガイド') %}<p class="viewing-desc">有料の打上げ応援会は事前予約制。当日販売はありません。</p>{% endcall %}
+    {% call m.site_card('uchinoura', viewing['uchinoura'], photos['uchinoura'], base ~ '/kengaku/uchinoura/', '内之浦の見学の決まり') %}<p class="viewing-desc">宮原ロケット見学場は事前申込制。指定駐車場からバスで入場します。</p>{% endcall %}
   </div>
 </section>
 

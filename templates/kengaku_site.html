@@ -1,15 +1,28 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-{{ m.page_head(h1, s.lead) }}
+<header class="page-head visit-head">
+  <div>
+    <span class="kicker">VIEWING　/　{{ s.slug|upper }}</span>
+    <h1>{{ h1 }}</h1>
+    <p class="page-sub">{{ s.lead }}</p>
+    <div class="directory-jumps">
+      <a href="#spots">見学場と駐車場 ↓</a>
+      {% if s.slug == "tanegashima" %}<a href="#lottery">抽選と当選番号 ↓</a><a href="#tour">バスツアー ↓</a><a href="#traffic">交通規制 ↓</a>
+      {% elif s.slug == "kii" %}<a href="#tickets">料金 ↓</a><a href="#postpone">延期と払い戻し ↓</a>
+      {% elif s.resident %}<a href="{{ s.resident.url }}">町民枠の要件 ↗</a>{% endif %}
+    </div>
+  </div>
+  {{ m.site_photo(photos[s.slug], 'page-photo visit-photo', eager=True) }}
+</header>
 
 <div class="section">
-{{ m.site_photo(photos[s.slug], 'page-photo', eager=True) }}
 {% if nexts %}
-<div class="grid grid-jp" style="margin-top:18px">
-{% for p in nexts %}{{ m.jp_card(p, guide=False) }}
-{% endfor %}
-</div>
+<section class="upcoming-visits">
+  <h2 class="visually-hidden">打ち上げ予定と見学の手続き（日本時間）</h2>
+  <div class="visit-grid">{% for p in nexts %}{{ m.visit_summary(p) }}{% endfor %}</div>
+  <p class="small">記載は日本時間です。保存した申込期限は後から変更されても自動更新されません。{{ s.checked|replace('-', '/') }}に公式案内を確認しました。</p>
+</section>
 {% endif %}
 
 {% if s.renames %}
@@ -25,8 +38,8 @@
 </section>
 {% endif %}
 
-<section class="sec">
-  <h2 class="grp">見学できる場所</h2>
+<section class="sec" id="spots">
+  <h2 class="grp">見学できる場所と駐車場</h2>
   <div class="table-wrap">
   <table class="tbl stack">
     <thead><tr><th scope="col">見学場</th><th scope="col">入り方</th><th scope="col">駐車場</th><th scope="col">ようす</th></tr></thead>
@@ -38,8 +51,11 @@
   </table>
   </div>
   {% if s.parking_note %}<p>{{ s.parking_note }}</p>{% endif %}
+  {% if s.booking %}<p><a class="action-link" href="{{ s.booking.url }}" rel="noopener">一般枠の申込方法を肝付町で確認 ↗</a></p>{% endif %}
   {% if s.access %}<p><a href="{{ s.access.map.url }}" rel="noopener">{{ s.access.map.title }}</a>で、見学場の場所を地図で確かめられます。</p>{% endif %}
 </section>
+
+{% include "visit_info.html" %}
 
 {% if s.access %}
 <section class="sec">
@@ -53,6 +69,7 @@
 <section class="sec">
   <h2 class="grp">{{ s.flight_rules.flight }}の見学の決まり</h2>
   <ul>{% for t in s.flight_rules['items'] %}<li>{{ t }}</li>{% endfor %}</ul>
+  {% if s.resident %}<p><a href="{{ s.resident.url }}" rel="noopener">{{ s.resident.title }} ↗</a></p>{% endif %}
 </section>
 {% endif %}
 

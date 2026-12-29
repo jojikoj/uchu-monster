@@ -1,0 +1,821 @@
+{
+ "checked": "2026-12-29",
+ "first": "2026-04-01",
+ "last": "2026-10-30",
+ "index": "https://stage.tksc.jaxa.jp/compe/zui/index_zui.html",
+ "url": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2026nendo.pdf",
+ "categories": {
+  "make": "試作・加工",
+  "test": "試験・評価",
+  "design": "設計・開発",
+  "system": "ソフト・通信",
+  "data": "衛星データ",
+  "supply": "部材・計測機器",
+  "facility": "設備・保守",
+  "media": "広報・研修・通訳",
+  "support": "輸送・研究支援"
+ },
+ "rows": 1039,
+ "change": 517,
+ "unit": 211,
+ "zero": 5,
+ "limits": [
+  300,
+  500,
+  1000,
+  3000,
+  5000,
+  10000
+ ],
+ "summary": {
+  "all": {
+   "count": 306,
+   "median": 11134800,
+   "bands": [
+    30,
+    37,
+    74,
+    88,
+    30,
+    24,
+    23
+   ]
+  },
+  "4": {
+   "count": 156,
+   "median": 17259000,
+   "bands": [
+    16,
+    12,
+    21,
+    48,
+    20,
+    19,
+    20
+   ]
+  },
+  "5": {
+   "count": 11,
+   "median": 7865000,
+   "bands": [
+    1,
+    0,
+    6,
+    0,
+    3,
+    1,
+    0
+   ]
+  },
+  "6": {
+   "count": 20,
+   "median": 5465900,
+   "bands": [
+    2,
+    6,
+    7,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "7": {
+   "count": 29,
+   "median": 9460000,
+   "bands": [
+    4,
+    2,
+    10,
+    11,
+    1,
+    1,
+    0
+   ]
+  },
+  "8": {
+   "count": 22,
+   "median": 10115991,
+   "bands": [
+    2,
+    4,
+    5,
+    7,
+    1,
+    2,
+    1
+   ]
+  },
+  "9": {
+   "count": 35,
+   "median": 9874568,
+   "bands": [
+    4,
+    5,
+    10,
+    12,
+    3,
+    0,
+    1
+   ]
+  },
+  "10": {
+   "count": 33,
+   "median": 6809000,
+   "bands": [
+    1,
+    8,
+    15,
+    7,
+    0,
+    1,
+    1
+   ]
+  }
+ },
+ "examples": [
+  {
+   "id": 18,
+   "page": 5,
+   "category": "system",
+   "work": "センチネルアジアの第3段階に向けたシステム統合支援",
+   "date": "2026-04-01",
+   "price": 27500000,
+   "party": "アクモス株式会社",
+   "method": "価格評価",
+   "company": "acmos"
+  },
+  {
+   "id": 22,
+   "page": 5,
+   "category": "support",
+   "work": "ドッキング機構の開発に伴う輸送・通関の支援（2-2）",
+   "date": "2026-04-01",
+   "price": 3810808,
+   "party": "コクサイエアロマリン株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 40,
+   "page": 6,
+   "category": "media",
+   "work": "ISSや「きぼう」に関する映像の制作・編集・提供",
+   "date": "2026-04-01",
+   "price": 35017400,
+   "party": "ミューズクリエ株式会社",
+   "method": "総合評価"
+  },
+  {
+   "id": 62,
+   "page": 7,
+   "category": "support",
+   "work": "「きぼう」を使う生命科学実験の支援",
+   "date": "2026-04-01",
+   "price": 30393000,
+   "party": "一般財団法人日本宇宙フォーラム",
+   "method": "価格評価"
+  },
+  {
+   "id": 98,
+   "page": 9,
+   "category": "media",
+   "work": "「きぼう」の実験映像を外部へ配信",
+   "date": "2026-04-01",
+   "price": 2640000,
+   "party": "株式会社アイ・ピー・エル",
+   "method": "価格評価"
+  },
+  {
+   "id": 115,
+   "page": 10,
+   "category": "test",
+   "work": "探査に用いる生命維持系（ECLSS）の性能試験",
+   "date": "2026-04-01",
+   "price": 57178000,
+   "party": "株式会社エイ・イー・エス",
+   "method": "価格評価",
+   "company": "aes"
+  },
+  {
+   "id": 132,
+   "page": 11,
+   "category": "supply",
+   "work": "種子島宇宙センターで使う洗浄剤",
+   "date": "2026-04-01",
+   "price": 12364000,
+   "party": "株式会社コスモテック",
+   "method": "価格評価",
+   "company": "cosmotec"
+  },
+  {
+   "id": 144,
+   "page": 12,
+   "category": "media",
+   "work": "筑波宇宙センターの見学者対応（2026〜28年度）",
+   "date": "2026-04-01",
+   "price": 212784000,
+   "party": "株式会社スペースサービス",
+   "method": "価格評価"
+  },
+  {
+   "id": 173,
+   "page": 14,
+   "category": "make",
+   "work": "「きぼう」の多目的実験ラックに使う電気部品の製作（その2）",
+   "date": "2026-04-01",
+   "price": 124135000,
+   "party": "株式会社デジタル・スパイス",
+   "method": "価格評価",
+   "company": "digital-spice"
+  },
+  {
+   "id": 193,
+   "page": 15,
+   "category": "media",
+   "work": "国際宇宙ステーション計画などの普及活動の記録撮影",
+   "date": "2026-04-01",
+   "price": 9811000,
+   "party": "株式会社共同テレビジョン",
+   "method": "総合評価"
+  },
+  {
+   "id": 211,
+   "page": 16,
+   "category": "support",
+   "work": "木星探査機JUICEに搭載する機器の開発支援",
+   "date": "2026-04-01",
+   "price": 2673000,
+   "party": "株式会社内藤電誠町田製作所",
+   "method": "価格評価",
+   "company": "ndk-machida"
+  },
+  {
+   "id": 267,
+   "page": 19,
+   "category": "system",
+   "work": "光衛星間通信システムLICSの軌道・計画サブシステム整備",
+   "date": "2026-04-01",
+   "price": 58007400,
+   "party": "三菱電機ソフトウエア株式会社",
+   "method": "価格評価",
+   "company": "mesw"
+  },
+  {
+   "id": 308,
+   "page": 22,
+   "category": "design",
+   "work": "HTV-Xに積む機器の構造設計に伴う技術調整",
+   "date": "2026-04-01",
+   "price": 4356000,
+   "party": "有人宇宙システム株式会社",
+   "method": "価格評価",
+   "company": "jamss"
+  },
+  {
+   "id": 334,
+   "page": 23,
+   "category": "facility",
+   "work": "能代の試験棟に置く真空槽システムの整備",
+   "date": "2026-04-02",
+   "price": 1925000000,
+   "party": "川崎重工業株式会社",
+   "method": "総合評価",
+   "company": "kawasaki"
+  },
+  {
+   "id": 450,
+   "page": 30,
+   "category": "support",
+   "work": "地球観測データを活用する国際協力の支援（2026〜28年度）",
+   "date": "2026-04-28",
+   "price": 44000000,
+   "party": "株式会社Solafune",
+   "method": "総合評価",
+   "company": "solafune"
+  },
+  {
+   "id": 493,
+   "page": 32,
+   "category": "support",
+   "work": "打ち上げに合わせて雲を観測する飛行",
+   "date": "2026-05-18",
+   "price": 39128597,
+   "party": "岡山航空株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 508,
+   "page": 33,
+   "category": "support",
+   "work": "観測ロケットの実験機器RATS-Jを海上で回収する支援",
+   "date": "2026-05-22",
+   "price": 45067000,
+   "party": "株式会社オフショア・オペレーション",
+   "method": "総合評価"
+  },
+  {
+   "id": 520,
+   "page": 34,
+   "category": "test",
+   "work": "降水レーダ衛星PMMに使う電気・電子部品の評価支援",
+   "date": "2026-05-27",
+   "price": 7865000,
+   "party": "HIREC株式会社",
+   "method": "価格評価",
+   "company": "hirec"
+  },
+  {
+   "id": 540,
+   "page": 35,
+   "category": "facility",
+   "work": "気候変動観測衛星GCOM-Cの管制システム購入・据付調整分",
+   "date": "2026-05-29",
+   "price": 50013920,
+   "party": "富士電機ITソリューション株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 541,
+   "page": 35,
+   "category": "facility",
+   "work": "GCOM-Cの管制システム保守のうち2026年度分",
+   "date": "2026-05-29",
+   "price": 1344354,
+   "party": "富士電機ITソリューション株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 565,
+   "page": 37,
+   "category": "supply",
+   "work": "吉信の試験台で荷重を測るロードセル",
+   "date": "2026-06-09",
+   "price": 5753000,
+   "party": "株式会社星理科学器械",
+   "method": "価格評価"
+  },
+  {
+   "id": 572,
+   "page": 37,
+   "category": "make",
+   "work": "宇宙ごみ除去に向けた航法試験で使う供試体の製作（そのウ）",
+   "date": "2026-06-11",
+   "price": 4499000,
+   "party": "有限会社オキ・モデル",
+   "method": "価格評価"
+  },
+  {
+   "id": 577,
+   "page": 37,
+   "category": "test",
+   "work": "宇宙科学研究所の部品プログラム運用支援",
+   "date": "2026-06-12",
+   "price": 3487000,
+   "party": "内藤電誠工業株式会社",
+   "method": "価格評価",
+   "company": "naito-densei"
+  },
+  {
+   "id": 586,
+   "page": 38,
+   "category": "system",
+   "work": "航空機開発用のPLM検証環境の機能追加と検証支援",
+   "date": "2026-06-17",
+   "price": 43883400,
+   "party": "株式会社ダイセック",
+   "method": "価格評価"
+  },
+  {
+   "id": 607,
+   "page": 39,
+   "category": "design",
+   "work": "HTV-X3号機で太陽電池を実証するための計測ボックス開発",
+   "date": "2026-06-24",
+   "price": 20240000,
+   "party": "株式会社エイ・イー・エス",
+   "method": "価格評価",
+   "company": "aes"
+  },
+  {
+   "id": 631,
+   "page": 41,
+   "category": "supply",
+   "work": "液体中の粒子を数えるパーティクルカウンター",
+   "date": "2026-07-02",
+   "price": 8481000,
+   "party": "日本推薬工業株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 635,
+   "page": 41,
+   "category": "supply",
+   "work": "ビデオスコープの購入",
+   "date": "2026-07-06",
+   "price": 7227000,
+   "party": "ワブテック・インスペクション・テクノロジーズ・ジャパン株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 643,
+   "page": 41,
+   "category": "make",
+   "work": "高速風洞に入れる機体模型と支持具の設計・製作",
+   "date": "2026-07-08",
+   "price": 44000000,
+   "party": "徳田工業株式会社",
+   "method": "価格評価",
+   "company": "tokuda"
+  },
+  {
+   "id": 645,
+   "page": 41,
+   "category": "system",
+   "work": "衛星通信に干渉が起きる時間の割合を計算するツール",
+   "date": "2026-07-09",
+   "price": 18348000,
+   "party": "宇宙システム開発株式会社",
+   "method": "価格評価",
+   "company": "space-sd"
+  },
+  {
+   "id": 673,
+   "page": 43,
+   "category": "supply",
+   "work": "MEGAWATTの風洞模型に使う傾斜計",
+   "date": "2026-07-16",
+   "price": 21340000,
+   "party": "三協インタナショナル株式会社",
+   "method": "価格評価",
+   "company": "sankyo-intl"
+  },
+  {
+   "id": 678,
+   "page": 43,
+   "category": "supply",
+   "work": "力学試験の試験片に使う接着剤",
+   "date": "2026-07-17",
+   "price": 3414400,
+   "party": "株式会社トードインターナショナル",
+   "method": "価格評価",
+   "company": "tod"
+  },
+  {
+   "id": 685,
+   "page": 44,
+   "category": "test",
+   "work": "真空下で鉛フリー部品から伸びるウィスカの評価",
+   "date": "2026-07-21",
+   "price": 4081000,
+   "party": "内藤電誠工業株式会社",
+   "method": "価格評価",
+   "company": "naito-densei"
+  },
+  {
+   "id": 721,
+   "page": 46,
+   "category": "system",
+   "work": "低軌道衛星の地上向け通信を計画するシステムの開発",
+   "date": "2026-07-30",
+   "price": 6000000,
+   "party": "株式会社Fusic",
+   "method": "価格評価",
+   "company": "fusic"
+  },
+  {
+   "id": 725,
+   "page": 46,
+   "category": "media",
+   "work": "火星衛星探査計画MMXの会議などでの同時通訳",
+   "date": "2026-07-31",
+   "price": 1666500,
+   "party": "株式会社ABELON",
+   "method": "価格評価"
+  },
+  {
+   "id": 734,
+   "page": 47,
+   "category": "make",
+   "work": "空港に持ち込んで使うマイクロ波放射計の製作",
+   "date": "2026-08-04",
+   "price": 19800000,
+   "party": "エレックス工業株式会社",
+   "method": "価格評価",
+   "company": "elecs"
+  },
+  {
+   "id": 744,
+   "page": 47,
+   "category": "supply",
+   "work": "信号を解析するシグナルアナライザー",
+   "date": "2026-08-07",
+   "price": 4598000,
+   "party": "荒木電機工業株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 745,
+   "page": 47,
+   "category": "data",
+   "work": "ALOS-2による地殻変動サービスの事業化実証支援",
+   "date": "2026-08-07",
+   "price": 7975000,
+   "party": "三菱電機株式会社",
+   "method": "価格評価",
+   "company": "mitsubishi-electric"
+  },
+  {
+   "id": 748,
+   "page": 47,
+   "category": "support",
+   "work": "Re-BooT関連の対スウェーデン輸出入に伴う税務調整支援",
+   "date": "2026-08-07",
+   "price": 9680000,
+   "party": "オプティ株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 755,
+   "page": 48,
+   "category": "test",
+   "work": "DTN通信のノードの試作と評価",
+   "date": "2026-08-14",
+   "price": 27544000,
+   "party": "株式会社ティー・アール・シー",
+   "method": "価格評価"
+  },
+  {
+   "id": 768,
+   "page": 49,
+   "category": "design",
+   "work": "太陽電池膜に関わる構造の開発",
+   "date": "2026-08-25",
+   "price": 10551983,
+   "party": "株式会社SLK",
+   "method": "価格評価"
+  },
+  {
+   "id": 772,
+   "page": 49,
+   "category": "make",
+   "work": "Re-BooT実証機の圧力を調べるための風洞模型製作",
+   "date": "2026-08-27",
+   "price": 15072816,
+   "party": "株式会社エイ・エス・アイ総研",
+   "method": "価格評価"
+  },
+  {
+   "id": 777,
+   "page": 49,
+   "category": "design",
+   "work": "技術試験衛星ETS-9のデジタル通信実験計画づくりを支援",
+   "date": "2026-08-28",
+   "price": 7260000,
+   "party": "宇宙技術開発株式会社",
+   "method": "価格評価",
+   "company": "sed"
+  },
+  {
+   "id": 801,
+   "page": 51,
+   "category": "test",
+   "work": "プレスフィットコネクタ接続の信頼性評価",
+   "date": "2026-09-01",
+   "price": 3094300,
+   "party": "内藤電誠工業株式会社",
+   "method": "価格評価",
+   "company": "naito-densei"
+  },
+  {
+   "id": 805,
+   "page": 51,
+   "category": "system",
+   "work": "複数の測位衛星系に対応するGNSS解析・電離層地図作成ツール",
+   "date": "2026-09-03",
+   "price": 9930800,
+   "party": "東芝電波テクノロジー株式会社",
+   "method": "価格評価",
+   "company": "toshiba-tetc"
+  },
+  {
+   "id": 807,
+   "page": 51,
+   "category": "design",
+   "work": "月の測位・通信網LunaNetの実証用受信機の開発",
+   "date": "2026-09-04",
+   "price": 386540000,
+   "party": "株式会社アークエッジ・スペース",
+   "method": "価格評価",
+   "company": "arkedge"
+  },
+  {
+   "id": 809,
+   "page": 51,
+   "category": "supply",
+   "work": "波長を測るシステムの購入",
+   "date": "2026-09-08",
+   "price": 8681200,
+   "party": "santec Japan株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 825,
+   "page": 52,
+   "category": "media",
+   "work": "宇宙で使う電気・電子・電気機構部品の研修",
+   "date": "2026-09-11",
+   "price": 3070100,
+   "party": "内藤電誠工業株式会社",
+   "method": "価格評価",
+   "company": "naito-densei"
+  },
+  {
+   "id": 838,
+   "page": 53,
+   "category": "make",
+   "work": "総圧と総温を測るレークの設計・製作",
+   "date": "2026-09-16",
+   "price": 10307000,
+   "party": "株式会社サンテクノロジー",
+   "method": "価格評価",
+   "company": "san-technologies"
+  },
+  {
+   "id": 848,
+   "page": 53,
+   "category": "media",
+   "work": "海外イベントSC26への出展サポート",
+   "date": "2026-09-18",
+   "price": 7678000,
+   "party": "株式会社HPCソリューションズ",
+   "method": "価格評価"
+  },
+  {
+   "id": 855,
+   "page": 54,
+   "category": "design",
+   "work": "GNSSでSAR衛星の位相を同期する地上試験モデルの設計検討・概念実証",
+   "date": "2026-09-25",
+   "price": 14299890,
+   "party": "POC-DC株式会社",
+   "method": "価格評価",
+   "company": "poc-dc"
+  },
+  {
+   "id": 856,
+   "page": 54,
+   "category": "system",
+   "work": "JAXA Earth Dashboardの利用を案内するAIの開発",
+   "date": "2026-09-25",
+   "price": 1956900,
+   "party": "メノー株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 860,
+   "page": 54,
+   "category": "system",
+   "work": "衛星の軌道を高精度に求めるソフトの機能追加",
+   "date": "2026-09-25",
+   "price": 4499000,
+   "party": "富士通株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 862,
+   "page": 54,
+   "category": "facility",
+   "work": "月測位シミュレーターの保守",
+   "date": "2026-09-28",
+   "price": 5890500,
+   "party": "株式会社アムテックス",
+   "method": "価格評価"
+  },
+  {
+   "id": 879,
+   "page": 55,
+   "category": "make",
+   "work": "計測記録用の小型データロガーの製作",
+   "date": "2026-09-30",
+   "price": 9874568,
+   "party": "i‐NEAT株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 896,
+   "page": 56,
+   "category": "make",
+   "work": "燃焼試験用インジェクタボディの積層造形（AM）",
+   "date": "2026-10-02",
+   "price": 5999400,
+   "party": "株式会社NTTデータザムテクノロジーズ",
+   "method": "価格評価",
+   "company": "nttdata-xam"
+  },
+  {
+   "id": 909,
+   "page": 57,
+   "category": "support",
+   "work": "イプシロン7号機の打ち上げに伴う総務の支援（そのイ）",
+   "date": "2026-10-07",
+   "price": 4114000,
+   "party": "株式会社スペースサービス",
+   "method": "価格評価"
+  },
+  {
+   "id": 910,
+   "page": 57,
+   "category": "data",
+   "work": "海洋分野での衛星利用に関する分析支援",
+   "date": "2026-10-07",
+   "price": 2530000,
+   "party": "三洋テクノマリン株式会社",
+   "method": "価格評価",
+   "company": "sanyo-techno-marine"
+  },
+  {
+   "id": 926,
+   "page": 58,
+   "category": "make",
+   "work": "衛星用赤外線カメラの概念設計と検出器駆動基板の試作",
+   "date": "2026-10-09",
+   "price": 10999890,
+   "party": "株式会社ビジョンセンシング",
+   "method": "価格評価",
+   "company": "vision-sensing"
+  },
+  {
+   "id": 934,
+   "page": 58,
+   "category": "design",
+   "work": "超小型・小型衛星の構造解析支援",
+   "date": "2026-10-14",
+   "price": 8954000,
+   "party": "SCSK株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 941,
+   "page": 59,
+   "category": "make",
+   "work": "大型低速風洞で模型を支える部材や治具の設計・製作",
+   "date": "2026-10-14",
+   "price": 9636000,
+   "party": "田屋エンジニアリング株式会社",
+   "method": "価格評価"
+  },
+  {
+   "id": 943,
+   "page": 59,
+   "category": "media",
+   "work": "MMXとH3ロケット10号機の打ち上げ生中継番組の制作・運営",
+   "date": "2026-10-14",
+   "price": 4154656,
+   "party": "株式会社メディアネクスト",
+   "method": "価格評価"
+  },
+  {
+   "id": 962,
+   "page": 60,
+   "category": "make",
+   "work": "燃焼試験用インジェクタボディの追加工",
+   "date": "2026-10-19",
+   "price": 4246000,
+   "party": "プラスエンジニアリング株式会社",
+   "method": "価格評価",
+   "company": "plus-engineering"
+  },
+  {
+   "id": 984,
+   "page": 61,
+   "category": "supply",
+   "work": "エンジン試験で使う風速計",
+   "date": "2026-10-21",
+   "price": 6431337,
+   "party": "日本カノマックス株式会社",
+   "method": "価格評価",
+   "company": "kanomax"
+  },
+  {
+   "id": 995,
+   "page": 62,
+   "category": "supply",
+   "work": "大型の高感度CMOSカメラ",
+   "date": "2026-10-23",
+   "price": 3396250,
+   "party": "浜松ホトニクス株式会社",
+   "method": "価格評価",
+   "company": "hamamatsu"
+  },
+  {
+   "id": 1032,
+   "page": 64,
+   "category": "make",
+   "work": "レーザー干渉計の実験で使う真空環境の製作",
+   "date": "2026-10-30",
+   "price": 7700000,
+   "party": "株式会社ジャパンテクノロジー",
+   "method": "価格評価"
+  }
+ ]
+}

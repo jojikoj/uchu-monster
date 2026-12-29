@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 import requests
 
 from . import config
+from .launch_data import unique_launches
 
 
 def _now() -> str:
@@ -159,6 +160,7 @@ def main() -> int:
     if fetched:
         items = sorted(up, key=lambda x: x.get("net") or "") + \
             sorted(past, key=lambda x: x.get("net") or "", reverse=True)
+        items = unique_launches(items)
         credits = image_credits(prev.get("items", []))
         for it in items:
             it.update(credits.get(it.get("id"), {}))
