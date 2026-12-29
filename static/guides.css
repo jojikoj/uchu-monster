@@ -1,7 +1,7 @@
 /* 一覧 */
 .guide-heading { padding-bottom:10px; }
 .guide-library { padding-top:10px; }
-.task-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+.task-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr)); gap:12px; margin-bottom:22px; }
 .task-links a { display:flex; align-items:flex-start; flex-direction:column; justify-content:center; gap:5px; padding:16px 18px; border-radius:13px; background:white; border:1px solid var(--line); box-shadow:var(--sh-1); }
 .task-links a:hover { background:var(--accent-soft); border-color:#b5c6f6; }
 .task-links span { color:var(--muted); font-size:.82rem; font-weight:700; }

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% from "op_header.html" import state with context %}
+{% block main %}
+{% include "op_header.html" %}
+<div class="section directory opportunities" data-needs>
+  <nav class="op-deadlines" aria-label="申込・参加条件">
+    {% for key, s in op.sources.items() %}
+    <a href="{{ base }}/nyusatsu/matching/#{{ key }}">
+      <span><strong>{{ s.label }}</strong>　{{ s.count }}件</span>
+      <span class="match-date">{{ state(s.entry) }}<time datetime="{{ s.entry.start.isoformat() }}">{{ s.entry.when }}</time> →</span>
+    </a>
+    {% endfor %}
+  </nav>
+  <div id="find-needs" class="finder js-only" role="search" aria-label="公開ニーズの絞り込み">
+    <div class="finder-fields">
+      <label class="finder-text">技術・材料・会社・資料番号
+        <span class="search-box">{{ m.search_icon() }}<input type="search" data-need-query autocomplete="off" maxlength="120" placeholder="例　アルミ、歯車、非破壊検査" aria-label="公開ニーズを検索"></span>
+      </label>
+      <label>工程・技術
+        <select data-need-process><option value="">全工程</option>
+          {% for t in op.tag_options %}<option value="{{ t.id }}">{{ t.name }}（{{ t.count }}）</option>{% endfor %}
+        </select>
+      </label>
+      <label>掲載先
+        <select data-need-source><option value="">北海道と長野</option>
+          {% for key, src in op.sources.items() %}<option value="{{ key }}">{{ src.name }}（{{ src.count }}）</option>{% endfor %}
+        </select>
+      </label>
+      <label>分野
+        <select data-need-field><option value="">すべて</option>
+          {% for field, count in op.fields.items() %}<option value="{{ field }}">{{ field }}（{{ count }}）</option>{% endfor %}
+        </select>
+      </label>
+      <label>企業・団体
+        <select data-need-buyer><option value="">全{{ op.buyers|length }}社・団体</option>
+          {% for buyer, count in op.buyers.items() %}<option value="{{ buyer }}">{{ buyer }}（{{ count }}）</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="filter-row" role="group" aria-label="条件をすべて満たす項目に絞る">
+      {% for f in op.flag_options %}<button class="chip" type="button" data-condition="{{ f.id }}" aria-pressed="false">{{ f.name }} <span>{{ f.count }}</span></button>{% endfor %}
+    </div>
+    <p class="rule-note">選んだ条件をすべて満たす項目に絞ります。数字は絞り込む前の件数です。実績や認証を必須としないと明記された項目だけに印を付けています。</p>
+  </div>
+  <div class="op-note">
+    <strong>発注の確約や一般入札ではありません。</strong> 北海道は気球関連を含む交流会です。長野は参加対象に制限があり、航空のみの9件を含みます。長野の相談は事務局を通し、買い手へ直接連絡しないでください。<a href="{{ base }}/nyusatsu/matching/">参加条件を見る →</a>
+  </div>
+  <div id="needs" class="result-line">
+    <h2 class="result-title" role="status" data-need-count>全{{ op.count }}件</h2>
+    <button type="button" class="reset-link js-only" data-need-reset>条件をクリア</button>
+    <button type="button" class="sub-link js-only" data-pair="h2-8 n7-d">検査だけの提案例を見る →</button>
+  </div>
+  <div class="empty-panel" data-need-empty hidden>
+    <strong>該当する項目がありません。</strong>
+    <p>指定のない条件は不明として扱っています。絞り込みを減らしてから、公開資料も確認してください。</p>
+    <button type="button" class="soft-btn" data-need-reset>条件をすべて外す</button>
+    <button type="button" class="soft-btn" data-need-site>企業・製品も探す</button>
+  </div>
+  <div class="need-grid">
+  {% for x in op.rows %}
+    <article class="need" tabindex="-1" id="need-{{ x.id }}" data-code="{{ x.id }}" data-buyer="{{ x.buyer }}" data-source="{{ x.source }}" data-search="{{ x.search }}"
+      data-field="{{ x.field }}" data-process="{{ x.tags|join('') }}" data-flags="{{ x.flags|join('') }}" data-date="{{ x.entry.when }}">
+      {% if loop.changed(x.source) %}<span id="source-{{ x.source }}" class="need-anchor"></span>{% endif %}
+      <div class="need-top"><a href="#need-{{ x.id }}">{{ x.label }}</a><span>{{ x.field }}</span></div>
+      <p class="need-buyer">{{ x.buyer }}</p>
+      <h3>{{ x.title }}</h3>
+      <div class="need-tags">{% for c in x.conditions %}<span>{{ c }}</span>{% endfor %}</div>
+      <p class="need-fact">{{ x.fact }}</p>
+      <p class="need-tip"><strong>提案の準備</strong>　<span>{{ x.tip }}</span></p>
+      <div class="need-actions">
+        <a href="{{ x.pdf }}" class="need-pdf" rel="noopener" target="_blank" aria-label="{{ x.label }}の公開資料 PDF {{ x.page }}ページ">原文 p.{{ x.page }} ↗</a>
+        <a class="need-meet" href="{{ base }}/nyusatsu/matching/#{{ x.source }}">手続き →</a>
+        <button type="button" class="soft-btn js-only" data-pick-need aria-pressed="false" aria-label="{{ x.label }}を提案準備シートに追加">＋ シートに追加</button>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  <div class="more-row js-only" data-need-more-row hidden>
+    <button class="soft-btn" type="button" data-need-more>さらに表示</button>
+    <button class="reset-link" type="button" data-need-all>すべて表示</button>
+    <a href="#find-needs" class="sub-link">条件を変更 ↑</a>
+  </div>
+  <section class="read-needs" id="cases">
+    <div class="match-head"><h2>公開条件を読み比べる</h2><a href="#find-needs" class="sub-link js-only">工程から探す ↑</a></div>
+    <div class="case-grid">
+      {% for c in op.cases %}
+      <article>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.text }}</p>
+        <div>
+          {% for x in c["items"] %}<a href="#need-{{ x.id }}">{{ x.label }} ↑</a>{% endfor %}
+          <button type="button" class="soft-btn js-only" data-pair="{{ c.pair|join(' ') }}">2件でシートを作る</button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="op-method" id="method">
+    <h2>集計方法と出典</h2>
+    <p>2026年12月に公表された概要で番号が付いた1項目を1件とし、同じ会社・同じ工程でも、資料や番号が異なれば別に数えました。項目が重なる場合があり、発注件数や市場規模を表す数値としては使えません。</p>
+    <p>北海道の分野は発表企業の事業と各項目から編集部が分類し、長野は主催者の分類を使いました。工程・技術は複数選択です。「衛星関連の経験が望ましい」だけの場合は実績不問に含めません。組織の認証と個人の技能資格も区別しています。</p>
+    <p>「一部の工程・分担可」は個別工程の依頼や、協力会社との分担ができる記述のあるものです。「記録・証明書の指定」には任意の添付を含めません。印がない場合の条件は未確認です。「提案の準備」は編集部の提案です。非公開の詳細シートは扱っていません。</p>
+    <ul>{% for src in op.sources.values() %}<li><a href="{{ src.url }}">{{ src.publisher }}　{{ src.label }}の公開資料（PDF）↗</a>　{{ src.count }}件・{{ src.version }}</li>{% endfor %}</ul>
+    <p>CSVには公開番号・掲載名・分野・見出し・工程・明記された条件・出典と確認日を収録しました。申込終了後も技術の需要例として参照できます。日程は<a href="{{ base }}/nyusatsu/matching/">商談会と技術提案のページ</a>でご確認ください。</p>
+    <div class="action-row">
+      <a href="{{ base }}/{{ op.csv }}" class="action-link" download>全{{ op.count }}件の索引をCSVで保存 ↓</a>
+      <a class="sub-link" href="{{ base }}/guide/space-entry-cost/">試作原価を試算する →</a>
+      <a class="sub-link" href="{{ base }}/guide/space-supplier-contacts/">企業の常設窓口を調べる →</a>
+    </div>
+  </section>
+  <div class="compare-bar" data-needs-bar hidden>
+    <div><strong aria-live="polite" data-sheet-count></strong><span data-need-names></span></div>
+    <button type="button" data-need-clear>解除</button>
+    <button type="button" data-compare-show data-need-show>提案準備シート →</button>
+  </div>
+  <dialog class="sheet compare-sheet need-sheet" aria-labelledby="needs-title">
+    <div class="sheet-top"><h2 id="needs-title">提案準備シート</h2><button type="button" class="sheet-close" data-close aria-label="シートを閉じる" autofocus>×</button></div>
+    <div class="sheet-body">
+      <div class="sheet-notice">
+        <p><strong>社内検討用です。</strong>正式な申込は各主催者の案内に従ってください。長野のニーズへの連絡は事務局へ。</p>
+        <p class="js-only">メモは送信・自動保存されません。テキスト・CSV・印刷にはメモを含み、共有リンクには番号だけが入ります。機密情報は書かず、ページを離れる前に保存してください。</p>
+      </div>
+      <div class="sheet-buttons">
+        <button type="button" class="soft-btn" data-need-txt>メモを保存</button>
+        <button type="button" class="soft-btn" data-need-copy>全文コピー</button>
+        <button type="button" class="soft-btn" data-need-print>印刷・PDF</button>
+        <button type="button" class="sub-link" data-need-share>番号のリンクをコピー</button>
+        <button type="button" class="reset-link" data-need-csv>選択分のCSV</button>
+      </div>
+      <span class="js-only" role="status" data-need-feedback></span>
+      <textarea class="js-only" readonly hidden aria-label="手動コピー用の文面" data-need-clipboard></textarea>
+      <div data-need-pages></div>
+      <div class="sheet-buttons">
+        <button type="button" class="soft-btn" data-need-back>一覧に戻る</button>
+        <button type="button" class="reset-link" data-need-up>保存メニューへ ↑</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+{% endblock %}

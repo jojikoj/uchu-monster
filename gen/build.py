@@ -30,7 +30,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import awards, bids, config, contract_stats, industry, labs, selection
+from . import awards, bids, config, contract_stats, industry, labs, opportunities, selection
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -406,6 +406,8 @@ class Site:
         proc = prepare_procurement(load(config.DATA_DIR / "procurement.json", {"items": {}})["items"], self.now)
 
         bids.write_calendars(proc, self.now, self._ics_esc)
+        business = opportunities.prepare(self.now)
+        opportunities.export(business, self.now, self._ics_esc)
         data_time = parse_iso((status.get("launches") or {}).get("last_success"))
         data_label = f"{jst_date(data_time)} {jst_time(data_time)}" if data_time else "不明"
 
@@ -451,8 +453,8 @@ class Site:
         jnext.sort(key=lambda p: p["ws"])
 
         photos = load(config.CONTENT_DIR / "photos.json", {"sites": {}})["sites"]
-        common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts, testing=testing)
-        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"], testing)
+        common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts, testing=testing, business=business)
+        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"], testing, business)
 
         # トップ
         week_end = self.now + timedelta(days=7)
@@ -527,6 +529,13 @@ class Site:
                     proc=proc, proc_time=self.proc_time(status),
                     jsonld=industry.collection("宇宙関連の入札・公募", "nyusatsu/",
                         ((r["name"], "nyusatsu/#bid-" + r["id"]) for r in proc["rows"])), **common)
+
+        for op in business.values():
+            self.render(op["key"] + ".html", op["path"], title=op["title"] + "｜" + config.SITE_NAME,
+                        description=op["description"], h1=op["h1"], jsonld=opportunities.schema(op),
+                        crumbs=[("ホーム", ""), ("入札・公募", "nyusatsu/"),
+                                ("公開ニーズ" if op["key"] == "needs" else "商談会と技術提案", op["path"])],
+                        op=op, **common)
 
         stats = contract_stats.load(contracts)
         contract_stats.write(stats)

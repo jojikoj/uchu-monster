@@ -94,6 +94,19 @@
   </div>
 </section>
 
+<section class="block">
+  {{ m.sec_head('MATCHING', '宇宙企業が探している技術', base ~ '/nyusatsu/needs/', '公開ニーズを見る') }}
+  <p class="block-lead">検査だけを引き受けたい。試作から相談したい。自社でできる工程から、提案先と参加条件を探せます。</p>
+  <div class="test-tiles">
+    {% for item in business.values() %}
+    <a href="{{ base }}/{{ item.path }}" class="field-link">
+      <img width="{{ item.img.w }}" height="{{ item.img.h }}" src="{{ base }}/static/img/needs/{{ item.key }}-small.webp" loading="lazy" alt="{{ item.img.caption }}" style="object-position:{{ item.img.position }}">
+      <span><small>{{ ('公開ニーズ　' ~ item.count ~ '件') if item.key == 'needs' else '商談会・技術提案　2027年1〜2月' }}</small><strong>{{ '加工・検査の条件から探す' if item.key == 'needs' else '参加条件と締切を確認する' }} <i>→</i></strong></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
 {% if kigyo.total %}
 <section class="block">
   {{ m.sec_head('DATABASE', '宇宙産業 企業データベース', base ~ '/kigyo/', 'すべての企業を見る') }}

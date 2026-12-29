@@ -15,7 +15,12 @@
 {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
 {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
 <meta property="og:locale" content="ja_JP">
-{% if lab is defined %}
+{% if op is defined %}
+<meta property="og:image" content="{{ base }}/static/img/needs/{{ op.key }}.webp">
+<meta property="og:image:width" content="{{ op.img.w }}">
+<meta property="og:image:height" content="{{ op.img.h }}">
+<meta property="og:image:alt" content="{{ op.img.caption }}">
+{% elif lab is defined %}
 <meta property="og:image" content="{{ base }}/static/img/labs/{{ lab.key }}.webp">
 <meta property="og:image:width" content="{{ lab.img.w }}">
 <meta property="og:image:height" content="{{ lab.img.h }}">
@@ -45,9 +50,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <link rel="stylesheet" href="{{ base }}/static/site.css?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ base }}/static/portal.css?v={{ asset_v }}">
-{% if path.startswith('products/') or not path or path.startswith('kigyo/test/') %}<link rel="stylesheet" href="{{ base }}/static/selection.css?v={{ asset_v }}">{% endif %}
+{% if path.startswith('products/') or op is defined or not path or path.startswith('kigyo/test/') %}<link rel="stylesheet" href="{{ base }}/static/selection.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith(('launches/', 'kengaku/')) %}<link rel="stylesheet" href="{{ base }}/static/travel.css?v={{ asset_v }}">{% endif %}
 {% if lab is defined %}<link rel="stylesheet" href="{{ base }}/static/labs.css?v={{ asset_v }}">{% endif %}
+{% if op is defined %}<link rel="stylesheet" href="{{ base }}/static/opportunities.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/statistics/' %}<link rel="stylesheet" href="{{ base }}/static/contract-stats.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/results/' %}<link rel="stylesheet" href="{{ base }}/static/results.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith('guide/') %}<link rel="stylesheet" href="{{ base }}/static/guides.css?v={{ asset_v }}">{% endif %}
@@ -85,6 +91,7 @@ gtag('config','{{ ga_id }}');
       <a href="{{ base }}/products/" class="{{ 'on' if path.startswith('products') }}">製品・加工事例</a>
       <a href="{{ base }}/kigyo/test/" class="{{ 'on' if path.startswith('kigyo/test/') }}">試験設備・料金</a>{% endif %}
       <a href="{{ base }}/nyusatsu/" class="{{ 'on' if path == 'nyusatsu/' }}">入札・公募</a>
+      <a href="{{ base }}/nyusatsu/needs/" class="{{ 'on' if op is defined }}">公開ニーズ・商談会</a>
       <a href="{{ base }}/nyusatsu/results/" class="{{ 'on' if path in ('nyusatsu/results/', 'nyusatsu/statistics/') }}">契約実績と金額</a>
       {% if has_guides %}<a href="{{ base }}/guide/" class="{{ 'on' if path.startswith('guide') }}">参入ガイド</a>{% endif %}
       <a href="{{ base }}/launches/" class="{{ 'on' if path == 'launches/' }}">打ち上げ予定</a>
@@ -123,6 +130,8 @@ gtag('config','{{ ga_id }}');
           <a href="{{ base }}/launches/japan/">日本の打ち上げ</a>
           <a href="{{ base }}/kengaku/">打ち上げの見学</a>
           <a href="{{ base }}/nyusatsu/">宇宙関連の入札・公募</a>
+          <a href="{{ base }}/nyusatsu/needs/">宇宙・航空の公開ニーズ</a>
+          <a href="{{ base }}/nyusatsu/matching/">商談会と技術提案の締切</a>
           <a href="{{ base }}/nyusatsu/results/">JAXAの契約実績と金額</a>
           {% if has_kigyo %}<a href="{{ base }}/kigyo/">宇宙企業データベース</a>
           <a href="{{ base }}/products/">製品・加工事例</a>
@@ -159,6 +168,7 @@ gtag('config','{{ ga_id }}');
 {% if comps is defined or path == 'products/' or lab is defined %}<script src="{{ base }}/static/directory.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if field is defined %}<script src="{{ base }}/static/selection.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'launches/' %}<script src="{{ base }}/static/launches.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if op is defined %}<script src="{{ base }}/static/opportunities.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'nyusatsu/statistics/' %}<script src="{{ base }}/static/contract-stats.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'nyusatsu/results/' %}<script src="{{ base }}/static/results.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if proc is defined %}<script src="{{ base }}/static/bids.js?v={{ asset_v }}" defer></script>{% endif %}

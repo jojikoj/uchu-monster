@@ -1,0 +1,28 @@
+{% macro state(t) -%}
+<span class="match-state" data-time-state="{{ t.state }}" data-begin="{{ t.start.isoformat() }}" data-stop="{{ t.stop.isoformat() }}" data-upcoming="{{ t.upcoming }}" data-current="{{ t.current }}" data-past="{{ t.past }}">{{ t.status }}</span>
+{%- endmacro %}
+<header class="page-head field-title op-head {{ op.key }}-head">
+  <div>
+    <span class="kicker">{{ 'SUPPLIER NEEDS' if op.key == 'needs' else 'BUSINESS MATCHING' }}</span>
+    <h1>{{ h1 }}</h1>
+    {% if op.key == 'needs' %}
+    <p class="lead-field">北海道・長野で公表されたニーズを、切削や検査など{{ op.tag_options|length }}の工程・技術から検索。最大5件を選んで提案準備シートを作れます。</p>
+    <div class="field-meta">
+      <a href="#find-needs" class="js-only">絞り込む ↓</a>
+      <a href="#cases">条件の読み比べ ↓</a>
+      <a href="#method">出典・CSV ↓</a>
+    {% else %}
+    <p class="lead-field">2027年1〜2月の交流会・商談会とウェブでの技術提案。参加登録から提案書の提出まで、{{ op.dates }}の日程を日本時間でまとめました。</p>
+    <div class="field-meta">
+      <a href="#meetings">参加条件から選ぶ ↓</a>
+      <a href="{{ base }}/nyusatsu/needs/">公開ニーズ{{ business.needs.count }}件を見る →</a>
+    {% endif %}
+      <time datetime="{{ op.checked }}">{{ op.checked|replace('-', '/') }} 資料確認</time>
+    </div>
+  </div>
+  <figure class="field-photo">
+    <img src="{{ base }}/static/img/needs/{{ op.key }}.webp" alt="{{ op.img.caption }}" fetchpriority="high"
+         width="{{ op.img.w }}" height="{{ op.img.h }}" style="object-position:{{ op.img.position }}">
+    <figcaption>参考写真　{{ op.img.caption }} <a href="{{ op.img.url }}">{{ op.img.credit }} ↗</a></figcaption>
+  </figure>
+</header>

@@ -126,7 +126,7 @@ def collection(title: str, path: str, entries) -> list[dict]:
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}]
 
 
-def search_data(companies, guides, proc, jnext, sites, launches, products, contracts, selections, testing) -> None:
+def search_data(companies, guides, proc, jnext, sites, launches, products, contracts, selections, testing, business) -> None:
     """静的な公開情報だけを格納。検索語や比較対象をサーバーに送らない。"""
     rows = []
 
@@ -144,6 +144,16 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
     for c in companies:
         hint = c["office"]["area"] + " ・ " if c["office"] else ""
         add("企業", c["name"], "kigyo/#" + c["id"], hint + "、".join(c["products"][:2]), c["keywords"])
+    needs, events = business["needs"], business["matching"]
+    add("ニーズ", needs["h1"], needs["path"], "北海道・長野の公開資料から、技術と条件で探す",
+        "宇宙産業 商談会 ものづくり 共同開発 取引先 調達 加工 参入 技術提案")
+    for x in needs["rows"]:
+        add("ニーズ", x["title"], needs["path"] + "#need-" + x["id"],
+            x["label"] + " ・ " + x["buyer"] + " ・ " + x["field"], "公開ニーズ " + x["search"])
+    add("商談会", events["h1"], events["path"], "2027年1〜2月 ・ 参加条件と日程", events["description"])
+    for e in events["events"]:
+        add("商談会", e["title"], events["path"] + "#" + e["id"],
+            e["city"] + " ・ " + e["first"]["when"] + " 期限", e["search"])
     for lab in testing.values():
         add("試験設備", lab["short"], lab["path"], f'{lab["count"]}件 ・ 料金・仕様・受付状況', lab["aliases"])
         for x in lab["rows"]:
