@@ -1332,6 +1332,212 @@
      "url": "https://poc-dc.com/lbs/"
     }
    ]
+  },
+  {
+   "id": "letara",
+   "name": "Letara",
+   "name_en": "Letara Ltd.",
+   "categories": [
+    "launch",
+    "satellite"
+   ],
+   "what": "北海道大学での研究を基に、人工衛星や軌道間輸送機向けの推進システムとロケット用のエンジンを開発しています。",
+   "products": [
+    "衛星用推進機",
+    "軌道間輸送機向け推進システム",
+    "ハイブリッドロケットエンジン"
+   ],
+   "url": "https://www.letaranext.com/ja-jp",
+   "sources": [
+    {
+     "title": "人工衛星とロケットのエンジン技術",
+     "url": "https://www.letaranext.com/ja-jp/technology"
+    },
+    {
+     "title": "事業内容と所在地",
+     "url": "https://www.letaranext.com/ja-jp/company"
+    }
+   ],
+   "checked": "2026-12-30",
+   "aliases": "レタラ OTV 北海道大学"
+  },
+  {
+   "id": "mjolnir",
+   "name": "MJOLNIR SPACEWORKS",
+   "name_en": "MJOLNIR SPACEWORKS Co., Ltd.",
+   "categories": [
+    "launch",
+    "component"
+   ],
+   "what": "札幌に本社を置くミヨルニア・スペースワークス。ハイブリッドロケットのエンジンと、ロケットや宇宙機用の溶接部のないタンクを開発しています。",
+   "products": [
+    "無溶接タンク",
+    "ハイブリッドロケットエンジン",
+    "試作ロケット"
+   ],
+   "url": "https://mjolnir-sw.com/",
+   "sources": [
+    {
+     "title": "宇宙機向け無溶接タンクの仕様",
+     "url": "https://mjolnir-sw.com/weldless-fuel-tanks/"
+    },
+    {
+     "title": "試作ロケットの製作とリハーサル",
+     "url": "https://mjolnir-sw.com/news/notice-261128/"
+    }
+   ],
+   "checked": "2026-12-30",
+   "aliases": "ミヨルニア MSW"
+  },
+  {
+   "id": "iwaya",
+   "name": "岩谷技研",
+   "name_en": "IWAYA INC.",
+   "categories": [
+    "exploration"
+   ],
+   "what": "成層圏を飛行する有人気球を開発。宇宙戦略基金では、将来の有人宇宙船向けに与圧キャビンと生命維持装置などを開発する課題の代表機関です。",
+   "products": [
+    "高高度気球",
+    "有人キャビン",
+    "環境制御・生命維持システム"
+   ],
+   "url": "https://iwaya.biz/",
+   "sources": [
+    {
+     "title": "宇宙戦略基金の採択課題と代表機関",
+     "url": "https://fund.jaxa.jp/selectedcompany/theme167/"
+    },
+    {
+     "title": "沿革と成層圏での飛行実績",
+     "url": "https://iwaya.biz/about"
+    }
+   ],
+   "checked": "2026-12-30",
+   "aliases": "気球 ECLSS 岩谷技研 成層圏"
+  },
+  {
+   "id": "aspina",
+   "name": "シナノケンシ（ASPINA）",
+   "name_en": "Shinano Kenshi Co., Ltd.",
+   "categories": [
+    "satellite",
+    "component"
+   ],
+   "what": "小型衛星の向きを制御するリアクションホイールや、太陽電池パネルなどを動かすモーターを開発。国際宇宙ステーションで二酸化炭素除去装置用のブロワを実証しています。",
+   "products": [
+    "リアクションホイール",
+    "宇宙向けステッピングモーター",
+    "宇宙用ブロワ"
+   ],
+   "url": "https://jp.aspina-group.com/ja/",
+   "sources": [
+    {
+     "title": "リアクションホイールの仕様一覧",
+     "url": "https://jp.aspina-group.com/ja/products/motors/cat20/"
+    },
+    {
+     "title": "宇宙向けステッピングモータ",
+     "url": "https://jp.aspina-group.com/ja/products/motors/cat21/"
+    },
+    {
+     "title": "ISSでのブロワの実証結果",
+     "url": "https://jp.aspina-group.com/ja/news/release/2026071001/"
+    }
+   ],
+   "checked": "2026-12-30",
+   "aliases": "アスピナ シナノケンシ 姿勢制御 モーター ISS SADA ARW"
+  },
+  {
+   "id": "kaga-sangyo",
+   "name": "加賀産業",
+   "name_en": "KAGA SANGYO CO., LTD.",
+   "categories": [
+    "component"
+   ],
+   "what": "全国の協力会社と組み、航空宇宙向けの部品製造や工程管理を手がける会社です。宇宙関連のプロジェクトへの参加を公表していますが、具体的な搭載機は確認できません。",
+   "products": [
+    "航空宇宙部品の加工・組立",
+    "特殊工程",
+    "非破壊検査"
+   ],
+   "url": "https://www.kagasangyo.co.jp/",
+   "sources": [
+    {
+     "title": "航空宇宙事業と宇宙分野への参画",
+     "url": "https://www.kagasangyo.co.jp/aerospace/about/"
+    },
+    {
+     "title": "全国の協力会社と製作を担う仕組み",
+     "url": "https://www.kagasangyo.co.jp/aerospace/strength/"
+    },
+    {
+     "title": "加工・検査の種類",
+     "url": "https://www.kagasangyo.co.jp/aerospace/technical/processing/"
+    }
+   ],
+   "checked": "2026-12-30",
+   "aliases": "ファブレス 材料 品質保証 航空宇宙事業"
+  },
+  {
+   "id": "tpm",
+   "name": "多摩川パーツマニュファクチャリング",
+   "name_en": "Tamagawa Parts Manufacturing Co., Ltd.",
+   "categories": [
+    "component"
+   ],
+   "what": "長野県飯田市を拠点に、航空・宇宙分野の機械加工部品を手がけます。機械加工から熱処理や表面処理、非破壊検査まで対応します。",
+   "products": [
+    "機械加工",
+    "真空熱処理",
+    "表面処理",
+    "非破壊検査"
+   ],
+   "url": "https://www.tpm-tamagawa.com/",
+   "sources": [
+    {
+     "title": "事業内容と工場",
+     "url": "https://www.tpm-tamagawa.com/company/"
+    },
+    {
+     "title": "熱処理と表面処理の対象材質",
+     "url": "https://www.tpm-tamagawa.com/special-process/"
+    },
+    {
+     "title": "認証の種類と対象",
+     "url": "https://www.tpm-tamagawa.com/certification/"
+    }
+   ],
+   "checked": "2026-12-30",
+   "aliases": "多摩川パーツ TPM"
+  },
+  {
+   "id": "meira",
+   "name": "メイラ",
+   "name_en": "MEIRA Corporation",
+   "categories": [
+    "component",
+    "launch"
+   ],
+   "what": "H3ロケットのフェアリング分離に使うチタン製ノッチボルト、LE-9やLE-5B-3の耐熱ボルトを製造。人工衛星の構造に使うチタン合金ボルトも手がけます。",
+   "products": [
+    "分離用ノッチボルト",
+    "エンジン用超耐熱ボルト",
+    "衛星構造用チタン合金ボルト"
+   ],
+   "url": "https://www.meira.co.jp/",
+   "sources": [
+    {
+     "title": "ロケット・人工衛星の部品と使用箇所",
+     "url": "https://www.meira.co.jp/kouki/products/"
+    },
+    {
+     "title": "航空・宇宙部門",
+     "url": "https://www.meira.co.jp/kouki/"
+    }
+   ],
+   "checked": "2026-12-30",
+   "aliases": "H3 締結部品 ねじ"
   }
  ]
 }

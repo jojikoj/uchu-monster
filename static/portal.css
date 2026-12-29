@@ -179,7 +179,13 @@ input::placeholder { color:#69768b; opacity:1; }
 .finder-fields { display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; }
 .finder-fields label { display:flex; flex-direction:column; gap:7px; font-size:.79rem; font-weight:700; color:var(--text-2); line-height:1.4; min-width:0; flex:1 1 160px; }
 .finder-fields label.finder-text { flex:3 1 270px; }
-.finder-fields select { width:100%; height:46px; padding:0 10px; font-size:.94rem; font-weight:500; color:var(--text); border:1px solid var(--line-strong); background-color:var(--surface); border-radius:10px; }
+/* WebKitでは選択中の長い機関名がselectの右端を超え、ページ全体が横に動く。 */
+.finder-fields label:not(.finder-text) { overflow:clip; overflow-clip-margin:4px; }
+.finder-fields select:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.selected-filter { display:inline-flex; padding:8px 12px; margin-top:10px; align-items:center; gap:8px; border:1px solid #bed2ff; background:var(--accent-soft); color:var(--accent-ink); text-align:left; border-radius:10px; font-size:.85rem; line-height:1.6; font-weight:700; overflow-wrap:anywhere; min-height:40px; }
+.selected-filter:hover { text-decoration:underline; }
+.selected-filter::after { content:"×"; font-size:1rem; }
+.finder-fields select { width:100%; max-width:100%; min-width:0; text-overflow:ellipsis; height:46px; padding:0 10px; font-size:.94rem; font-weight:500; color:var(--text); border:1px solid var(--line-strong); background-color:var(--surface); border-radius:10px; }
 .search-box input { height:44px; }
 .filter-row { display:flex; flex-wrap:wrap; align-items:center; margin-top:16px; gap:8px; }
 .filter-row .chip, .term-links .chip { min-height:36px; padding:7px 12px; font-size:.82rem; border:1px solid var(--line); border-radius:999px; color:var(--text-2); font-weight:650; background:var(--surface-2); line-height:1.4; }
@@ -211,6 +217,12 @@ input::placeholder { color:#69768b; opacity:1; }
 .company-card .pill { font-size:.75rem; }
 .company-card .company-what { color:#283851; line-height:1.8; }
 .company-products li { font-size:.78rem; border:none; border-radius:6px; line-height:1.5; }
+@media (max-width:520px) {
+  .finder-fields.company-fields > label { grid-column:1/-1; }
+}
+.buyer-needs { display:grid; gap:2px; font-size:.8rem; line-height:1.65; color:var(--text-2); border-left:3px solid #608aff; padding:3px 0 3px 11px; }
+.buyer-needs a { font-weight:700; color:var(--accent-ink); font-size:.9rem; }
+.buyer-needs a:hover { text-decoration:underline; }
 .contact-line { display:flex; align-items:flex-start; flex-direction:column; padding:11px 13px; font-size:.79rem; background:var(--surface-2); border-radius:10px; line-height:1.7; }
 .contact-line a { color:var(--accent-ink); font-weight:700; font-size:.87rem; }
 .contact-line span { color:var(--text-2); }
@@ -413,7 +425,7 @@ input::placeholder { color:#69768b; opacity:1; }
   .directory .select-title { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .pair-links, .mobile-category + .filter-row { display:none; }
   .mobile-category, .mobile-pair select { display:block; background:var(--surface); border:1px solid var(--line-strong); border-radius:10px; min-width:0; height:44px; padding:0 6px; width:100%; color:var(--text); font-size:16px; }
-  .mobile-category { margin-top:9px; }
+  .mobile-category { margin-top:9px; text-overflow:ellipsis; }
   .mobile-pair { display:grid; grid-template-columns:max-content minmax(0,1fr) max-content; align-items:center; gap:9px; margin:14px 0 12px; }
   .mobile-pair label { font-size:.82rem; color:var(--text-2); font-weight:700; }
   .mobile-pair button { font-size:.8rem; padding-inline:10px; min-height:44px; }

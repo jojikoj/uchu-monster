@@ -14,8 +14,13 @@
   function isState(s, filter) {
     return filter === "all" || filter === s || (filter === "active" && (s === "open" || s === "check"));
   }
+  const clearIssuer = one("[data-issuer-clear]");
+  clearIssuer?.addEventListener("click", () => { issuer.value = ""; render(); issuer.focus(); });
   function render() {
     if (!root) return;
+    clearIssuer.hidden = !issuer.value;
+    clearIssuer.textContent = "発注機関　" + issuer.value;
+    clearIssuer.setAttribute("aria-label", issuer.value + "の絞り込みを解除");
     const words = terms(query.value);
     const filtered = rows.filter(({card, key}) =>
       (!issuer.value || issuer.value === card.dataset.issuer) &&

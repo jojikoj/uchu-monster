@@ -104,6 +104,23 @@ def prepare(now):
     return dict(needs=needs, matching=schedule)
 
 
+def attach_companies(pages, companies):
+    """対応する企業の募集品目へ案内する。連絡方法は常設の窓口と分けて示す。"""
+    needs = pages["needs"]
+    by_id = {c["id"]: c for c in companies}
+    seen = set()
+    for buyer, key in needs["directory"].items():
+        if key not in by_id or buyer not in needs["buyers"] or key in seen:
+            raise ValueError("公開ニーズと企業の対応を確認してください " + buyer)
+        seen.add(key)
+        items = [x for x in needs["rows"] if x["buyer"] == buyer]
+        items[0]["anchor"] = key
+        regions = list(dict.fromkeys(x["region"] for x in items))
+        by_id[key]["needs"] = dict(count=len(items), regions="・".join(regions),
+                                   organizer=any(x["source"] == "nagano" for x in items))
+        by_id[key]["keywords"] += " 公開ニーズ 商談会"
+
+
 def export(pages, now, escape):
     def utc(t):
         return t.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

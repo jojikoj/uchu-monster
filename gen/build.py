@@ -407,6 +407,7 @@ class Site:
 
         bids.write_calendars(proc, self.now, self._ics_esc)
         business = opportunities.prepare(self.now)
+        opportunities.attach_companies(business, comps)
         opportunities.export(business, self.now, self._ics_esc)
         data_time = parse_iso((status.get("launches") or {}).get("last_success"))
         data_label = f"{jst_date(data_time)} {jst_time(data_time)}" if data_time else "不明"

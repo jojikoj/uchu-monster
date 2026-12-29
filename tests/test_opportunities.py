@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from gen import build, config, opportunities
+from gen import build, config, industry, opportunities
 
 
 def make(iso):
@@ -18,6 +18,20 @@ class Opportunities(unittest.TestCase):
     def setUp(self):
         self.now, self.data = make("2026-12-30T12:00")
         self.needs = self.data["needs"]
+
+    def test_company_links(self):
+        companies = industry.directory()["companies"]
+        opportunities.attach_companies(self.data, companies)
+        buyers = {x["id"]: x for x in companies if "needs" in x}
+        self.assertEqual(len(buyers), 11)
+        links = [x["anchor"] for x in self.needs["rows"] if "anchor" in x]
+        self.assertCountEqual(links, buyers.keys())
+        self.assertEqual(buyers["arkedge"]["needs"]["count"], 24)
+        self.assertTrue(buyers["arkedge"]["needs"]["organizer"])
+        self.assertFalse(buyers["letara"]["needs"]["organizer"])
+        self.needs["directory"]["Letara"] = "missing"
+        with self.assertRaises(ValueError):
+            opportunities.attach_companies(self.data, companies)
 
     def test_coverage(self):
         expected = set()

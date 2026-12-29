@@ -30,7 +30,7 @@
     const note = text(card, ".company-what"), contact = text(card, ".contact-line a");
     const fields = all(".card-meta .pill", card).map(i => i.textContent);
     const models = all(".related-products a", card).map(a => a.textContent);
-    const key = norm([name, english, area, ...fields, ...products, ...models, note, contact, card.dataset.type, text(card, ".contact-line span")].join(" "));
+    const key = norm([name, english, card.dataset.alias, area, text(card, ".buyer-needs a"), ...fields, ...products, ...models, note, contact, card.dataset.type, text(card, ".contact-line span")].join(" "));
     return {card, key, name, area, products, fields, note, contact, pick};
   });
   let cat = "", limit = 12, lastCount = 0;
@@ -176,7 +176,7 @@
     if (!chosen.delete(c.card.id) && chosen.size < maximum) chosen.set(c.card.id, c);
     setPicked();
   });
-  function details(item) {
+  function details(item, showNeeds) {
     const {card, name, fields, area, products, note, contact} = item;
     const sources = all(".company-sources a", card);
     return [
@@ -186,6 +186,7 @@
       ["製品・工程", products.join("、")],
       ["主な実績", note],
       ["掲載事例", all(".related-products a", card).map(a => a.textContent.replace(/ →$/, "")).join("、") || "—"],
+      ...(showNeeds ? [["公開ニーズ", text(card, ".buyer-needs").replace(/\s+/g, " ") || "—", href(card, ".buyer-needs a")]] : []),
       ["窓口", contact || "掲載なし", href(card, ".contact-line a")],
       ["窓口の対象", text(card, ".contact-line span") || "公式サイトで確認"],
       ["公式サイト", "サイトを開く ↗", href(card, ".company-links > a")],
@@ -196,7 +197,10 @@
   function records() {
     const selected = [...chosen.values()];
     if (lab) return selected.map(lab.record);
-    if (!productMode) return selected.map(details);
+    if (!productMode) {
+      const showNeeds = selected.some(x => one(".buyer-needs",x.card));
+      return selected.map(x => details(x, showNeeds));
+    }
     const specNames = [...new Set(selected.flatMap(c => Array.from(c.specs.keys())))];
     const hasAlt = selected.some(c => href(c.card, "[data-alt]"));
     const hasNote = selected.some(c => text(c.card, ".product-note"));

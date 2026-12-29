@@ -30,7 +30,7 @@
   <h2 class="grp">試験・評価の企業一覧</h2>
   {% endif %}
   <div class="finder js-only" role="search" aria-label="企業の絞り込み" id="find-companies">
-    <div class="finder-fields">
+    <div class="finder-fields company-fields">
       <label class="finder-text">会社名・製品・技術
         <span class="search-box">{{ m.search_icon() }}<input type="search" data-cf-q autocomplete="off" maxlength="120" aria-label="企業を検索" placeholder="例　{{ cat.brief.example if cat else '衛星 部品、福岡、QPS' }}"></span>
       </label>
@@ -39,8 +39,10 @@
         {% for area in kigyo.prefs if area in (comps | map(attribute='prefectures') | sum(start=[])) %}<option>{{ area }}</option>{% endfor %}
         </select>
       </label>
-      <label><span class="select-title">窓口の種類</span>
-        <select data-cf-route><option value="">すべての窓口</option>
+      <label><span class="select-title">相談先・商談会</span>
+        <select data-cf-route><option value="">すべての窓口・情報</option>
+        {% set buyers = comps | selectattr("needs", "defined") | list %}
+        {% if buyers %}<option value="buyer">商談会の公開ニーズ（{{ buyers|length }}社）</option>{% endif %}
         {% set choices = comps | selectattr('contact') | map(attribute='contact') | map(attribute='kinds') | sum(start=[]) %}
         {% for kind, label in kigyo.contact_types.items() if kind in choices %}<option value="{{ kind }}">{{ label }}（{{ choices.count(kind) }}社）</option>{% endfor %}
         </select>
