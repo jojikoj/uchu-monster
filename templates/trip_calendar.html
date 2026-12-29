@@ -1,0 +1,36 @@
+{% if board %}
+<section class="sec travel-board" id="travel-dates" aria-labelledby="travel-heading" data-visit-chart>
+  <div class="board-heading">
+    <h2 id="travel-heading" class="grp">{{ board.years }}年の打ち上げ予定日と予備期間</h2>
+    <div class="board-legend" aria-hidden="true"><i></i>予定日<i></i>予備期間<span hidden data-key-range>旅行日</span></div>
+  </div>
+  <p>予備期間は、延期になったときに日程を組み直せる期間です。毎日打ち上げるわけではありません。</p>
+  <div class="visit-query" hidden>
+    <div class="visit-query-fields">
+      <strong>旅行日と照らし合わせる</strong>
+      <label>初日<input type="date" data-arrive></label>
+      <label>最終日<input type="date" data-leave></label>
+      <button type="button" data-visit-clear>クリア</button>
+    </div>
+    <p role="status" data-date-result>1日だけ調べるときは、初日を指定します。日時は日本時間です。</p>
+  </div>
+  <div class="travel-plot" data-from="{{ board.begin }}" data-to="{{ board.end }}">
+    <div class="board-months" aria-hidden="true"><div>{% for t in board.ticks %}<span style="left:{{ t.offset }}%">{{ t.name }}</span>{% endfor %}</div></div>
+    {% for row in board.lines %}{% set p = row.p %}
+    <div class="board-flight" data-name="{{ p.name_short }}" data-day="{{ row.day }}" data-first="{{ p.reserve_from }}" data-last="{{ p.reserve_last }}">
+      <div class="board-place"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name_short }} →</a><span>{{ row.name }}</span></div>
+      <div class="board-bar" aria-hidden="true">
+        {% for t in board.ticks %}<i data-month="{{ t.name }}" style="left:{{ t.offset }}%"></i>{% endfor %}
+        <span class="board-band" style="left:{{ row.left }}%;right:{{ 100 - row.stop }}%"></span>
+        <span class="board-dot" style="left:{{ row.mark }}%"></span>
+        <span class="board-range" hidden></span>
+      </div>
+      <div class="board-times"><strong>{{ p.compact_date }} <span class="trip-time">{{ p.when_time }}</span></strong><span>予備 {{ row.label }}</span></div>
+      <div class="board-actions"><span data-travel-overlap hidden></span><a href="{{ base }}/{{ p.flight_file }}" aria-label="{{ p.name }}の予定時間帯を保存（.ics）" download>予定を保存</a></div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="small">日時が発表された予定のうち、変更の可能性があるものはこの図から外しています。保存できるのは打ち上げ予定時間帯（.ics）です。保存後の変更は自動で反映されません。</p>
+</section>
+<script src="{{ base }}/static/travel.js?v={{ asset_v }}" defer></script>
+{% endif %}

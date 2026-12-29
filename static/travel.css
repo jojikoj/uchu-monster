@@ -105,3 +105,193 @@
   .as-list .launch-card .card-body { display:flex; }
   .as-list .launch-card .launch-specs { align-self:stretch; }
 }
+
+/* 見学先の選び方と旅行日 */
+.visit-head h1 { font-size:clamp(1.65rem,2.4vw,2.28rem); line-height:1.34; text-wrap:pretty; }
+.visit-overview { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+.visit-overview a { background:var(--accent-soft); border-radius:var(--r-md); padding:11px 15px 12px; display:grid; line-height:1.45; min-width:0; flex:1 1 160px; align-content:start; font-variant-numeric:tabular-nums; text-decoration:none; }
+.visit-overview a:hover { box-shadow:inset 0 0 0 1px var(--accent); }
+.visit-overview span { font-size:.84rem; color:var(--accent-ink); font-weight:750; }
+.visit-overview time { font-size:1.03rem; font-weight:800; color:var(--ink); }
+.visit-overview strong { font-size:.94rem; color:var(--ink); }
+.visit-overview .has-changed { background:var(--amber-soft); }
+.visit-backup { font-size:.83rem; color:var(--text-2); }
+.route-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:18px 0 14px; }
+.route-pair article { padding:22px; border-radius:var(--r-lg); border:1px solid var(--line); background:var(--surface); box-shadow:var(--sh-1); font-size:.92rem; }
+.route-notes h3 { font-size:1.1rem; margin:25px 0 8px; }
+.route-pair article h3 { margin-top:0; }
+.route-notes p { margin:11px 0; line-height:1.86; max-width:70em; }
+.route-notes a, .visit-budget a { text-decoration:underline; text-underline-offset:.19em; }
+.route-stops { list-style:none; padding:0; position:relative; margin:15px 0; }
+.route-stops li { display:flex; flex-wrap:wrap; gap:0 12px; margin:0; align-items:baseline; padding:6px 0 7px 18px; position:relative; font-size:.88rem; }
+.route-stops li:before { content:""; inset:0 auto 0 4px; width:2px; background:#c9d8fd; position:absolute; }
+.route-stops li:first-child:before { top:17px; }
+.route-stops li:last-child:before { bottom:calc(100% - 18px); }
+.route-stops li:after { content:""; position:absolute; background:var(--surface); width:6px; height:6px; left:0; top:13px; border:2px solid var(--accent); border-radius:50%; }
+.route-stops b { min-width:3em; font-variant-numeric:tabular-nums; color:var(--accent-ink); }
+.route-stops span { flex:1 1 165px; }
+.board-jumps { margin:0 0 16px; }
+.board-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px 20px; border-bottom:1px solid var(--line); }
+.board-heading h2.grp { border:0; margin:0; }
+.board-legend { display:flex; align-items:center; gap:6px; color:var(--text-2); font-size:.86rem; font-weight:650; }
+.board-legend i:first-child, .board-dot { background:var(--accent); border-radius:50%; width:11px; height:11px; }
+.board-band, .board-legend i:last-of-type { border-radius:5px; border:1px solid #9fb6e4; background:repeating-linear-gradient(-45deg,#d9e5ff,#d9e5ff 3px,#ecf2ff 3px,#ecf2ff 6px); }
+.board-legend i:last-of-type { height:11px; width:27px; margin-left:11px; }
+.travel-board > p, .visit-budget > p { margin:12px 0; }
+.visit-query { background:var(--accent-soft); border-radius:var(--r-lg); padding:17px 22px; margin:16px 0; }
+.visit-query-fields, .visit-query-fields label { display:flex; flex-wrap:wrap; gap:10px 17px; align-items:center; }
+.visit-query-fields label { gap:6px; font-size:.88rem; font-weight:650; }
+.visit-query p { font-size:.9rem; margin:10px 0 0; color:var(--accent-ink); font-weight:650; }
+.visit-query :is(input, button), .plan-input :is(input, select, button, textarea) { font:inherit; color:var(--ink); border-radius:9px; min-height:43px; border:1px solid #b7c5dd; background:var(--surface); padding:8px 11px; max-width:100%; min-width:0; font-size:16px; }
+.visit-query input { width:165px; }
+:is(.visit-query,.plan-input) input[aria-invalid=true] { border-color:var(--rose); }
+.visit-query button, .plan-input button { color:var(--accent-ink); font-weight:750; font-size:.87rem; cursor:pointer; }
+.visit-query button:hover, .plan-input button:hover { border-color:var(--accent); }
+.travel-plot { --columns:180px minmax(0,1fr) 238px 107px; border-radius:var(--r-lg); border:1px solid var(--line); padding:14px 20px 0; background:var(--surface); }
+.board-months, .board-flight { display:grid; grid-template-columns:var(--columns); column-gap:16px; align-items:center; position:relative; }
+.board-months > div { grid-column:2; height:24px; position:relative; }
+.board-months span { position:absolute; color:var(--text-2); font-size:.77rem; font-weight:700; }
+.board-flight { border-top:1px solid var(--line); font-variant-numeric:tabular-nums; padding:13px 0; }
+.board-place, .board-times { display:grid; font-weight:750; font-size:.92rem; }
+.board-place span, .board-times span { color:var(--text-2); font-size:.8rem; font-weight:500; }
+.board-bar { position:relative; height:32px; background:#f6f8fd; }
+.board-bar i { position:absolute; top:0; bottom:0; width:1px; background:#d7deea; }
+.board-band, .board-dot, .board-range { position:absolute; top:50%; transform:translateY(-50%); }
+.board-band { height:12px; }
+.board-dot { width:13px; height:13px; box-shadow:0 0 0 2px #fff; z-index:1; }
+.board-range { height:32px; border:1px solid #04786d; background:#16a18d42; min-width:3px; }
+.board-actions { display:grid; gap:4px; justify-items:end; font-weight:750; font-size:.8rem; }
+.board-actions a { text-decoration:underline; text-underline-offset:3px; }
+.board-actions span { border-radius:6px; padding:2px 6px; background:#f4f6fa; color:var(--text-2); }
+.has-plan .board-actions span { color:#05645b; background:var(--teal-soft); }
+.has-backup .board-actions span { color:#814d01; background:var(--amber-soft); }
+@media(max-width:1160px) {
+  .travel-plot { --columns:149px minmax(0,1fr) 177px 103px; }
+  .board-months, .board-flight { column-gap:11px; }
+}
+@media(max-width:860px) {
+  .route-pair { grid-template-columns:1fr; }
+  .travel-plot { padding:7px 15px; }
+  .board-months { display:none; }
+  .board-flight { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:8px 4px; }
+  .board-flight:nth-child(2) { border-top:0; }
+  .board-bar { grid-column:1/-1; grid-row:2; height:22px; }
+  .board-range { height:22px; }
+  .board-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; }
+  .board-actions a { margin-left:auto; min-height:33px; padding-top:4px; }
+  .board-times { text-align:right; }
+  .board-place, .board-times { font-size:.85rem; }
+  .board-place span, .board-times span { font-size:.75rem; }
+  .visit-query { padding:15px; }
+  .visit-query-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .visit-query-fields label { grid-row:2; min-width:0; }
+  .visit-query-fields strong { grid-column:1 / -1; }
+  .visit-query-fields input { width:100%; padding:7px 4px; font-weight:500; }
+  .visit-query-fields button { justify-self:start; grid-column:1/-1; min-height:35px; padding:5px 12px; }
+}
+@media(max-width:600px) {
+  .visit-head h1 { font-size:1.48rem; }
+  .visit-overview { margin-top:12px; gap:7px; }
+  .visit-overview a { flex:1 1 125px; padding:10px 7px; }
+  .visit-overview time { font-size:.9rem; }
+  .visit-overview span, .visit-overview strong { font-size:.82rem; }
+  .route-pair { gap:12px; }
+  .route-pair article { padding:16px; }
+  .route-notes h3 { font-size:1rem; }
+  .board-heading { padding-bottom:10px; }
+  .board-heading h2.grp { padding:0; }
+}
+
+/* 公表料金と入力した旅費は別にする */
+.budget-table .tbl { width:100%; table-layout:fixed; min-width:0; }
+.budget-table .tbl :is(th, td) { white-space:normal; font-variant-numeric:tabular-nums; font-size:.95rem; line-height:1.5; padding:12px; text-align:right; }
+.budget-table .tbl th:first-child { width:36%; text-align:left; }
+.budget-table .tbl [data-cost] { font-weight:800; color:var(--accent-ink); }
+.budget-table tbody tr.selected-fare > * { background:var(--accent-soft); }
+.plan-input { background:var(--surface); border:1px solid var(--line); display:grid; grid-template-columns:1fr 1.05fr; border-radius:var(--r-lg); gap:20px; padding:21px; margin-top:18px; box-shadow:var(--sh-1); }
+.trip-fields, .trip-output { min-width:0; }
+.trip-fields { display:grid; gap:13px 12px; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; }
+.trip-full, .trip-fields h3 { grid-column:1 / -1; }
+.trip-fields h3 { margin:0; font-size:1.15rem; }
+.trip-fields label { font-size:.86rem; display:flex; flex-direction:column; font-weight:700; gap:5px; justify-content:end; }
+.trip-fields :is(input,select) { width:100%; font-weight:500; min-height:46px; }
+.trip-fields input { text-align:right; }
+.trip-fields select { appearance:none; padding-right:28px; background-image:linear-gradient(45deg,transparent 50%,#30466c 50%),linear-gradient(135deg,#30466c 50%,transparent 50%); background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%; background-size:5px 5px; background-repeat:no-repeat; }
+@media(forced-colors:active) { .trip-fields select { appearance:auto; } }
+.trip-output { background:var(--accent-soft); border-radius:var(--r-md); padding:18px 21px; font-size:.89rem; line-height:1.75; }
+.trip-output p { margin:10px 0; }
+.trip-output p:last-child { margin-bottom:0; }
+.trip-output h4 { font-size:1em; margin:15px 0 6px; }
+.trip-output :is(ul,li) { margin:4px 0; }
+.trip-output ul { padding-left:1.24em; }
+.trip-output [data-itinerary] { white-space:pre-line; font-weight:650; }
+.trip-output [data-total] { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:5px; color:var(--accent-ink); font-weight:700; }
+.trip-output [data-total] strong { font-size:clamp(1.38rem,2.6vw,1.78rem); font-weight:850; line-height:1.25; font-variant-numeric:tabular-nums; }
+.trip-output [data-delay-total] { padding:9px 10px; color:var(--accent-ink); font-weight:700; background:var(--surface); border-radius:10px; }
+.trip-actions { display:flex; gap:9px; flex-wrap:wrap; margin:14px 0 10px; }
+.trip-actions button:first-child { color:white; background:var(--accent); border-color:var(--accent); }
+.trip-actions button:first-child:hover { background:var(--accent-ink); }
+.trip-output textarea { width:100%; }
+@media(max-width:1110px) {
+  .plan-input { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .plan-input, .trip-output { padding:14px; }
+  .trip-fields { gap:12px 8px; }
+  .trip-fields label { font-size:.79rem; }
+  .trip-actions button { flex:1 1 140px; }
+  .budget-table .tbl :is(th,td) { font-size:.79rem; padding:9px 4px; }
+  .budget-table .tbl th:first-child { width:33%; }
+  .budget-table .tbl th:last-child { width:25%; }
+  .budget-table .tbl { overflow-wrap:anywhere; }
+}
+@media(max-width:400px) {
+  .budget-table .tbl :is(th,td) { font-size:.74rem; }
+}
+@media print {
+  body.printing-itinerary #main > :not(.section), body.printing-itinerary #main > .section > :not(.visit-budget),
+  body.printing-itinerary .trip-fields, body.printing-itinerary .trip-actions, body.printing-itinerary textarea,
+  body.printing-itinerary [data-copy-status] { display:none!important; }
+  body.printing-itinerary :is(.section,.sec,#main,.layout,.main-col,.visit-budget) { display:block; margin:0!important; padding:0!important; width:auto; max-width:none; }
+  body.printing-itinerary .plan-input { display:block; padding:0; border:none; box-shadow:none; }
+  body.printing-itinerary .trip-output { background:none; border:1px solid #bccfe8; padding:5mm; }
+  body.printing-itinerary .visit-budget, body.printing-itinerary .visit-budget :is(td,th,p,li) { font-size:10pt; line-height:1.48; }
+  body.printing-itinerary .visit-budget :is(td,th) { padding:6px; }
+  body.printing-itinerary .visit-budget:before { content:"UCHU　打ち上げ見学のメモ　／　uchu.monster"; color:#153fa9; font-size:12pt; font-weight:bolder; }
+  body.printing-itinerary .visit-budget .grp { margin:4mm 0; }
+}
+
+.visit-head h1 > span { display:block; }
+.visit-head .directory-jumps { gap:6px 12px; }
+.visit-head .directory-jumps a { display:inline-block; }
+.trip-fields [data-trip-when] { color:var(--accent-ink); font-size:.85rem; font-weight:700; }
+.visit-budget .tbl [data-party] { white-space:pre-line; }
+.visit-budget .trip-proof { overflow-wrap:anywhere; font-size:.78rem; color:var(--text-2); }
+.board-legend [data-key-range]:before { content:""; display:inline-block; vertical-align:middle; margin:0 6px 2px; width:10px; height:13px; background:#16a18d42; border:1px solid #04786d; }
+.board-times .trip-time { font:inherit; color:inherit; white-space:nowrap; }
+.board-dot { transform:translate(-50%,-50%); }
+@media screen {
+  .trip-proof { display:none; }
+}
+@media(max-width:860px) {
+  .board-bar { margin-top:19px; }
+  .board-bar i:before { position:absolute; content:attr(data-month); left:0; bottom:100%; white-space:nowrap; color:var(--text-2); font-size:.69rem; font-style:normal; }
+  .board-times strong > span { display:block; }
+}
+@media(max-width:600px) {
+  .visit-head h1 { font-size:clamp(1.31rem,6.63vw,1.6rem); }
+  .flight-line li { column-gap:12px; }
+  .flight-line a { font-size:.84rem; }
+  .trip-fields select { padding-right:25px; letter-spacing:-.02em; }
+  .budget-table .tbl :is(th,td) { padding:8px 3px; }
+}
+@media(max-width:365px) {
+  .visit-overview time { font-size:.8rem; }
+  .visit-overview strong { font-size:.78rem; }
+  .budget-table .tbl :is(th,td) { font-size:.7rem; }
+  .budget-table .tbl th:first-child { width:30%; }
+  .budget-table .tbl th:last-child { width:26%; }
+  .visit-query-fields { display:flex; flex-direction:column; align-items:stretch; }
+  .visit-query-fields input { width:164px; }
+  .visit-query-fields label { justify-content:space-between; }
+}

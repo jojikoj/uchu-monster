@@ -1,0 +1,55 @@
+{% if s.budget %}{% set fare = s.budget %}
+<section id="budget" class="sec visit-budget" aria-labelledby="budget-heading" data-budget>
+  <h2 class="grp" id="budget-heading">{{ fare.title }}</h2>
+  <p>{{ fare.help }}</p>
+  <div class="budget-table">
+    <table class="tbl">
+      <thead><tr><th scope="col">{{ fare.component }}</th><th scope="col">大人</th><th scope="col">{{ fare.children }}</th><th scope="col" data-party>大人2人<br>子ども1人</th></tr></thead>
+      <tbody>{% for line in fare.lines %}
+        <tr data-fare data-adult="{{ line.adult }}" data-child="{{ line.child }}"><th scope="row">{{ line.label }}</th><td>{{ "{:,}".format(line.adult) }}円</td><td>{{ "{:,}".format(line.child) }}円</td><td data-cost>{{ "{:,}".format(line.sample) }}円</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  <p class="small">{{ fare.note }}　<a href="{{ fare.ref.url }}">{{ fare.ref.title }} ↗</a></p>
+  {% if nexts|selectattr("flight_file", "defined")|list %}
+  <div class="plan-input" hidden data-site="{{ s.slug }}">
+    <div class="trip-fields">
+      <h3>旅費と当日の予定をまとめる</h3>
+      <label class="trip-full">打ち上げ予定（日本時間）
+        <select data-trip-flight>{% for p in nexts if p.flight_file %}
+          <option value="{{ p.slug }}" data-time="{{ p.when }}" data-long="{{ p.name_short }}　{{ p.when }}" data-backup="{{ p.reserve }}" data-end="{{ p.window_end }}" data-entry="{{ p.viewing.summary }}" data-link="{{ p.viewing.url }}">{{ p.name_short }}　{{ p.compact_date }}</option>
+        {% endfor %}</select>
+        <small data-trip-when></small>
+      </label>
+      <label class="trip-full">試算に使う料金
+        <select data-trip-fare>{% for line in fare.lines %}<option value="{{ loop.index0 }}">{{ line.short or line.label }}</option>{% endfor %}</select>
+      </label>
+      <label>大人（人）<input type="text" data-adults inputmode="numeric" maxlength="3" value="2"></label>
+      <label>{{ fare.children }}（人）<input type="text" data-children inputmode="numeric" maxlength="3" value="1"></label>
+      <label>宿泊費の合計（円）<input type="text" data-lodging inputmode="numeric" maxlength="12" placeholder="未入力"></label>
+      <label>ほかの交通費など（円）<input type="text" data-extra inputmode="numeric" maxlength="12" placeholder="未入力"></label>
+      <label class="trip-full">延期で1泊追加した場合の費用（全員分・円）<input type="text" data-delay inputmode="numeric" maxlength="12" placeholder="宿泊や予約変更の費用"></label>
+      <p class="small trip-full">金額は全員分を入力します。入力した金額と人数はこの画面内だけで使います。</p>
+    </div>
+    <div class="trip-output">
+      <div data-total role="status" aria-atomic="true"></div>
+      <div data-trip-details>
+        <p data-itinerary></p>
+        <p data-delay-total></p>
+        <h4>出発前に確認すること</h4>
+        <ul data-reminders></ul>
+        <div class="trip-actions">
+          <button type="button" data-copy-trip>予定と費用をコピー</button>
+          <button type="button" data-print-trip>印刷・PDF保存</button>
+        </div>
+        <small role="status" data-copy-status></small>
+        <p class="trip-proof">料金の確認日　{{ s.checked|replace('-', '/') }}<br>{{ base }}/kengaku/{{ s.slug }}/</p>
+        <textarea aria-label="予定と費用のコピー用テキスト" rows="9" readonly hidden></textarea>
+      </div>
+      <p class="small">申込や予約はできません。残席や運行を保証するものではありません。交通、宿泊、入場などの追加費用は、入力した分だけ合計に含みます。</p>
+    </div>
+  </div>
+  <script defer src="{{ base }}/static/travel.js?v={{ asset_v }}"></script>
+  {% endif %}
+</section>
+{% endif %}

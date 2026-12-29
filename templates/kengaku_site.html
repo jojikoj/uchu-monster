@@ -4,12 +4,23 @@
 <header class="page-head visit-head">
   <div>
     <span class="kicker">VIEWING　/　{{ s.slug|upper }}</span>
-    <h1>{{ h1 }}</h1>
+    <h1>{% for line in h1.split('　') %}<span>{{ line }}</span>{% endfor %}</h1>
+    {% if nexts %}
+    <div class="visit-overview" aria-label="打ち上げ予定（日本時間）">
+      {% for p in nexts %}
+      <a href="#visit-{{ p.slug }}"{% if p.changed %} class="has-changed"{% endif %}>
+        <span>{{ p.name_short }} ↓</span>
+        {% if p.changed %}<strong>{{ p.state_label }}</strong>{% else %}<time datetime="{{ p.window_start }}">{{ p.when_date }}</time><strong>{{ p.when_time }}</strong>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
     <p class="page-sub">{{ s.lead }}</p>
     <div class="directory-jumps">
-      <a href="#spots">見学場と駐車場 ↓</a>
+      {% if s.slug != "kii" %}<a href="#routes">当日の行き方 ↓</a>{% endif %}<a href="#budget">料金・旅費の試算 ↓</a>
+      <a href="#spots">見学場・駐車場 ↓</a>
       {% if s.slug == "tanegashima" %}<a href="#lottery">抽選と当選番号 ↓</a><a href="#tour">バスツアー ↓</a><a href="#traffic">交通規制 ↓</a>
-      {% elif s.slug == "kii" %}<a href="#tickets">料金 ↓</a><a href="#postpone">延期と払い戻し ↓</a>
+      {% elif s.slug == "kii" %}<a href="#tickets">入場券 ↓</a><a href="#postpone">延期と払い戻し ↓</a>
       {% elif s.resident %}<a href="{{ s.resident.url }}">町民枠の要件 ↗</a>{% endif %}
     </div>
   </div>
@@ -21,10 +32,11 @@
 <section class="upcoming-visits">
   <h2 class="visually-hidden">打ち上げ予定と見学の手続き（日本時間）</h2>
   <div class="visit-grid">{% for p in nexts %}{{ m.visit_summary(p) }}{% endfor %}</div>
-  <p class="small">記載は日本時間です。保存した申込期限は後から変更されても自動更新されません。{{ s.checked|replace('-', '/') }}に公式案内を確認しました。</p>
+  <p class="small">記載は日本時間です。保存した時刻と期限は変更されても自動更新されません。{{ s.checked|replace('-', '/') }}に公式案内を確認しました。</p>
 </section>
 {% endif %}
 
+{% include "visit_routes.html" %}
 {% if s.renames %}
 <section class="sec">
   <h2 class="grp">見学場の呼び名が変わりました（2026年11月1日から）</h2>
@@ -56,6 +68,7 @@
 </section>
 
 {% include "visit_info.html" %}
+{% include "visit_costs.html" %}
 
 {% if s.access %}
 <section class="sec">

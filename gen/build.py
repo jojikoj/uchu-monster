@@ -25,12 +25,12 @@ import html as html_lib
 import json
 import re
 import shutil
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import awards, bids, config, contract_stats, industry, labs, opportunities, selection
+from . import awards, bids, config, contract_stats, industry, labs, opportunities, selection, visits
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -256,14 +256,6 @@ def prepare_japan_page(p: dict, launches: list[dict], history: dict, now: dateti
         p["compact_date"] = f"{local.month}/{local.day}（{WD[local.weekday()]}）"
         p["when"] = f"{p['when_date']} {p['when_time']}"
         p["days_left"] = (ws.astimezone(JST).date() - now.astimezone(JST).date()).days
-    due = p.get("viewing", {}).get("deadline")
-    if due:
-        end = parse_iso(due["end"])
-        if not end or not end.tzinfo or (ws and end >= ws):
-            raise ValueError("見学の締切を確認してください " + p["slug"])
-        p["visit_due"] = {**due, "dt": end, "passed": end <= now,
-                          "when": f"{jst_date(end)} {jst_time(end)}",
-                          "file": "calendar/visit-" + p["slug"] + ".ics"}
     ll2 = match_ll2(p, launches)
     p["ll2"] = ll2
     p["history"] = history_rows(history, ll2.get("id") if ll2 else None)
@@ -294,6 +286,7 @@ def prepare_japan_page(p: dict, launches: list[dict], history: dict, now: dateti
     if launched:
         p["result_label"], p["result_class"] = STATUS_JA[ll2["status"]]
         p["state_label"], p["state_class"] = f"打ち上げ済み（{p['result_label']}）", p["result_class"]
+    visits.prepare(p, now, jst_date, jst_time)
     return p
 
 
@@ -455,6 +448,7 @@ class Site:
 
         photos = load(config.CONTENT_DIR / "photos.json", {"sites": {}})["sites"]
         common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts, testing=testing, business=business)
+        board = visits.chart(jnext, viewing["sites"])
         industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"], testing, business)
 
         # トップ
@@ -485,7 +479,7 @@ class Site:
                     description=self.japan_desc(jnext),
                     h1="日本のロケット打ち上げ予定と実績",
                     crumbs=[("ホーム", ""), ("ロケット打ち上げ予定", "launches/"), ("日本の打ち上げ", "launches/japan/")],
-                    jpages=jnext, jundated=jp["undated"], rhist=rhist, viewing=viewing["sites"], **common)
+                    board=board, jpages=jnext, jundated=jp["undated"], rhist=rhist, viewing=viewing["sites"], **common)
 
         # 号機ごと
         for p in jpages:
@@ -509,15 +503,18 @@ class Site:
                     description="種子島・スペースポート紀伊（串本・那智勝浦）・内之浦で、ロケットの打ち上げを見られる場所。見学場、駐車場、抽選や入場券などの決まりを、町と打ち上げ事業者の公式発表から確かめてまとめています。",
                     h1="ロケット打ち上げの見学ガイド",
                     crumbs=[("ホーム", ""), ("打ち上げの見学", "kengaku/")],
-                    sites=viewing["sites"], jnext=jnext, **common)
+                    sites=viewing["sites"], board=board, jnext=jnext, **common)
         for key in ("tanegashima", "kii", "uchinoura"):
             s = viewing["sites"][key]
             nexts = [p for p in jnext if p["site"] == key]
-            self.render("kengaku_site.html", f"kengaku/{key}/", title=s["title"],
+            visits.check_fares(s)
+            title, h1 = visits.heading(s, nexts)
+            self.render("kengaku_site.html", f"kengaku/{key}/", title=title,
                         description=self.kengaku_desc(s, nexts),
-                        h1=s["h1"],
-                        jsonld=[self.ld_article(s["h1"], self.kengaku_desc(s, nexts), f"kengaku/{key}/",
-                                                modified=s.get("checked") or viewing.get("checked", ""))],
+                        h1=h1,
+                        jsonld=[self.ld_article(h1, self.kengaku_desc(s, nexts), f"kengaku/{key}/",
+                                                modified=s.get("checked") or viewing.get("checked", ""),
+                                                image=self.url(photos[key]["src"].lstrip("/")))],
                         crumbs=[("ホーム", ""), ("打ち上げの見学", "kengaku/"), (s["name"], f"kengaku/{key}/")],
                         s=s, nexts=nexts, **common)
 
@@ -716,6 +713,9 @@ class Site:
         if s["slug"] == "tanegashima":
             dates = "、".join(p["name_short"] + "は" + p["when"] for p in nexts if not p["changed"])
             return (dates + "。" if dates else "") + "南種子町の見学場4か所の駐車台数、コスモテック展望公園の抽選と当選発表、予約なしで入れる場所、バスツアーの運行を解説します。"
+        if s.get("description"):
+            lead = next((p["name"] + "の予定は" + p["when"] + "。" for p in nexts if p.get("flight_file")), "")
+            return lead + s["description"]
         names = "・".join(x["name"] for x in s["spots"])
         t = f"{s['name']}のロケット打ち上げを見られる場所（{names}）。"
         for p in nexts[:1]:
@@ -779,16 +779,19 @@ class Site:
     def write_ics(self, dated: list[dict], jnext: list[dict]) -> None:
         stamp = self.now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
-        def cal(name: str, events: list[tuple[str, datetime, datetime | None, str, str, str]]) -> str:
+        def cal(name: str, events: list[tuple[str, date, date | None, str, str, str]]) -> str:
             lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{config.SITE_NAME}//launches//JA",
                      "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{self._ics_esc(name)}",
                      "X-WR-TIMEZONE:Asia/Tokyo", "REFRESH-INTERVAL;VALUE=DURATION:PT6H"]
             for uid, st, en, summ, loc, desc in events:
                 if not en or en <= st:
-                    en = st + timedelta(minutes=30)
-                lines += ["BEGIN:VEVENT", f"UID:{uid}@{config.SITE_DOMAIN}", f"DTSTAMP:{stamp}",
-                          f"DTSTART:{st.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-                          f"DTEND:{en.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+                    en = st + (timedelta(minutes=30) if isinstance(st, datetime) else timedelta(days=1))
+                if isinstance(st, datetime):
+                    times = [f"DTSTART:{st.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+                             f"DTEND:{en.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"]
+                else:
+                    times = [f"DTSTART;VALUE=DATE:{st:%Y%m%d}", f"DTEND;VALUE=DATE:{en:%Y%m%d}"]
+                lines += ["BEGIN:VEVENT", f"UID:{uid}@{config.SITE_DOMAIN}", f"DTSTAMP:{stamp}", *times,
                           f"SUMMARY:{self._ics_esc(summ)}", f"LOCATION:{self._ics_esc(loc)}",
                           f"DESCRIPTION:{self._ics_esc(desc)}", "END:VEVENT"]
             lines.append("END:VCALENDAR")
@@ -803,11 +806,17 @@ class Site:
         (config.DIST_DIR / "calendar").mkdir(exist_ok=True)
         # 個別に保存する予定は購読用のカレンダーに混ぜない。
         for p in jnext:
-            due = p.get("visit_due")
-            if due and not due["passed"]:
-                event = ("visit-" + p["slug"], due["dt"], due["dt"] + timedelta(minutes=1),
-                         p["name"] + " " + due["label"] + " 締切", "",
-                         "申込期限です。保存後の変更は反映されません。締切の前に公式情報を確認してください。" + due["url"])
+            if p.get("flight_file"):
+                flight = next(evt for evt in jev if evt[0] == p["slug"])
+                (config.DIST_DIR / p["flight_file"]).write_text(cal(p["name"], [flight]), encoding="utf-8")
+            for due in p.get("visit_entries", []):
+                if due["passed"] or p["changed"]:
+                    continue
+                start = due["dt"].date() if due["day_only"] else due["dt"]
+                finish = start + (timedelta(days=1) if due["day_only"] else timedelta(minutes=1))
+                text = ("締切時刻の記載なし。定員で早期終了する場合があります。" if due["day_only"] else "")
+                event = (Path(due["file"]).stem, start, finish, p["name"] + " " + due["label"] + " 締切", "",
+                         text + "保存後の変更は反映されません。公式情報を確認してください。" + due["url"])
                 (config.DIST_DIR / due["file"]).write_text(cal("打ち上げ見学の申込期限", [event]), encoding="utf-8")
         (config.DIST_DIR / "calendar" / "japan.ics").write_text(cal("日本のロケット打ち上げ（UCHU）", jev), encoding="utf-8")
         (config.DIST_DIR / "calendar" / "world.ics").write_text(cal("世界のロケット打ち上げ（UCHU）", allev), encoding="utf-8")

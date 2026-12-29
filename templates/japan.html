@@ -3,11 +3,12 @@
 {% block main %}
 <header class="page-head"><span class="kicker">JAPAN</span><h1>{{ h1 }}</h1>
   <p class="page-sub">日本時間での打ち上げ予定です。号機を選ぶと、予備期間・見学・中継と公式の発表を確認できます。</p>
-  <div class="directory-jumps"><a href="#history-1">過去の打ち上げ結果 ↓</a><a href="{{ base }}/kengaku/">見学場所を比較 →</a><a href="{{ base }}/calendar/japan.ics">日程を保存（.ics）</a></div>
+  <div class="directory-jumps">{% if board %}<a href="#travel-dates">旅行日・予備期間を照合 ↓</a>{% endif %}<a href="#history-1">過去の打ち上げ結果 ↓</a><a href="{{ base }}/kengaku/">見学場所を比較 →</a><a href="{{ base }}/calendar/japan.ics">日程を保存（.ics）</a></div>
 </header>
 
 <div class="section">
 {{ m.japan_timeline(jpages) }}
+{% include "trip_calendar.html" %}
 <section class="sec">
   <h2 class="grp">号機ごとの予定と予備期間</h2>
   {% if jpages %}
