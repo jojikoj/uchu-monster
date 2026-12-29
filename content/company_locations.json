@@ -1,0 +1,705 @@
+{
+ "checked": "2026-12-29",
+ "offices": {
+  "mhi": {
+   "area": "東京都千代田区・港区",
+   "label": "本社",
+   "source": "https://www.mhi.com/jp/company/overview/profile"
+  },
+  "ihi-aerospace": {
+   "area": "群馬県富岡市",
+   "label": "本社",
+   "source": "https://www.ihi.co.jp/ia/company/outline/index.html"
+  },
+  "nec": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://group.nec/global/ja/about/corporate/profile/"
+  },
+  "canon-electronics": {
+   "area": "埼玉県秩父市・東京都港区",
+   "label": "本社・東京本社",
+   "source": "https://www.canon-elec.co.jp/aboutus/profile/"
+  },
+  "skyperfect-jsat": {
+   "area": "東京都港区",
+   "label": "所在地",
+   "source": "https://www.skyperfectjsat.space/company/profile"
+  },
+  "astroscale": {
+   "area": "東京都墨田区",
+   "label": "本社",
+   "source": "https://www.astroscale.com/ja/company-overview"
+  },
+  "interstellar": {
+   "area": "北海道広尾郡大樹町",
+   "label": "本社",
+   "source": "https://www.istellartech.com/about/"
+  },
+  "axelspace": {
+   "area": "東京都中央区",
+   "label": "本社",
+   "source": "https://www.axelspace.com/ja/company/"
+  },
+  "qps": {
+   "area": "福岡県福岡市中央区",
+   "label": "所在地",
+   "source": "https://i-qps.net/company/"
+  },
+  "space-one": {
+   "area": "東京都港区",
+   "label": "東京オフィス",
+   "source": "https://www.space-one.co.jp/about/"
+  },
+  "meisei": {
+   "area": "群馬県伊勢崎市",
+   "label": "本社",
+   "source": "https://www.meisei.co.jp/aboutus/outline/"
+  },
+  "tamagawa-seiki": {
+   "area": "長野県飯田市",
+   "label": "本社",
+   "source": "https://www.tamagawa-seiki.co.jp/company/about/"
+  },
+  "furukawa": {
+   "area": "東京都千代田区",
+   "label": "本社",
+   "source": "https://www.furukawaelectric.com/company/outline.html"
+  },
+  "takasago": {
+   "area": "東京都新宿区",
+   "label": "所在地",
+   "source": "https://www.tte-net.com/corporate/profile/"
+  },
+  "pale-blue": {
+   "area": "千葉県柏市",
+   "label": "本社",
+   "source": "https://pale-blue.co.jp/jpn/about"
+  },
+  "tenchijin": {
+   "area": "東京都中央区",
+   "label": "所在地",
+   "source": "https://tenchijin.co.jp/ja/about/"
+  },
+  "arkedge": {
+   "area": "東京都江東区",
+   "label": "本社",
+   "source": "https://arkedgespace.com/about-us"
+  },
+  "takaratomy": {
+   "area": "東京都葛飾区",
+   "label": "本社",
+   "source": "https://www.takaratomy.co.jp/company/about.html"
+  },
+  "shimizu": {
+   "area": "東京都中央区",
+   "label": "本社",
+   "source": "https://www.shimz.co.jp/company/about/outline/"
+  },
+  "yokogawa": {
+   "area": "東京都武蔵野市",
+   "label": "本社",
+   "source": "https://www.yokogawa.co.jp/about/yokogawa/company-overview/general-information/"
+  },
+  "yukiseimitsu": {
+   "area": "神奈川県茅ヶ崎市",
+   "label": "本社",
+   "source": "https://www.yukiseimitsu.co.jp/company/"
+  },
+  "cosmotec": {
+   "area": "東京都千代田区",
+   "label": "本社",
+   "source": "https://www.cosmotec-hp.jp/company/point/"
+  },
+  "mitsubishi-electric": {
+   "area": "東京都千代田区",
+   "label": "所在地",
+   "source": "https://www.mitsubishielectric.co.jp/ja/about/corporate-data/"
+  },
+  "kawasaki": {
+   "area": "東京都港区・兵庫県神戸市中央区",
+   "label": "本社",
+   "source": "https://www.khi.co.jp/corporate/outline.html"
+  },
+  "ispace": {
+   "area": "東京都中央区",
+   "label": "東京本社",
+   "source": "https://www.ispace-inc.com/ja/company-jp/"
+  },
+  "synspective": {
+   "area": "東京都中央区",
+   "label": "所在地",
+   "source": "https://www.synspective.com/jp/company/"
+  },
+  "shimadzu": {
+   "area": "京都府京都市中京区",
+   "label": "本社",
+   "source": "https://www.shimadzu.co.jp/aboutus/company/profile.html"
+  },
+  "toshiba": {
+   "area": "神奈川県川崎市幸区",
+   "label": "本店",
+   "source": "https://www.global.toshiba/jp/outline/corporate/profile.html"
+  },
+  "nippon-avionics": {
+   "area": "神奈川県横浜市都筑区",
+   "label": "本社事務所",
+   "source": "https://www.avio.co.jp/company/outline/profile.html"
+  },
+  "nikon": {
+   "area": "東京都品川区",
+   "label": "本社",
+   "source": "https://www.jp.nikon.com/company/corporate/data/"
+  },
+  "hamamatsu": {
+   "area": "静岡県浜松市中央区",
+   "label": "本社事務所",
+   "source": "https://www.hamamatsu.com/jp/ja/our-company/global-organizations/japan.html"
+  },
+  "toray": {
+   "area": "東京都中央区・大阪府大阪市北区",
+   "label": "本社",
+   "source": "https://www.toray.co.jp/aboutus/network/headoffice.html"
+  },
+  "mitsubishi-materials": {
+   "area": "東京都千代田区",
+   "label": "本社",
+   "source": "https://www.mmc.co.jp/corporate/ja/company/aboutus/"
+  },
+  "shinmaywa": {
+   "area": "兵庫県宝塚市",
+   "label": "本社",
+   "source": "https://www.shinmaywa.co.jp/company/outline.html"
+  },
+  "nikkiso": {
+   "area": "東京都渋谷区",
+   "label": "本社",
+   "source": "https://www.nikkiso.co.jp/company/profile.html"
+  },
+  "obayashi": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://www.obayashi.co.jp/company/profile.html"
+  },
+  "kajima": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://www.kajima.co.jp/prof/outline/"
+  },
+  "warpspace": {
+   "area": "茨城県つくば市",
+   "label": "所在地",
+   "source": "https://warpspace.jp/"
+  },
+  "infostellar": {
+   "area": "東京都中央区",
+   "label": "オフィス",
+   "source": "https://www.infostellar.net/news/office-relocation-2026"
+  },
+  "elevationspace": {
+   "area": "宮城県仙台市青葉区",
+   "label": "本社事務所",
+   "source": "https://elevation-space.com/posts/news_20241223"
+  },
+  "nakashimada": {
+   "area": "福岡県八女郡広川町",
+   "label": "所在地",
+   "source": "https://www.nakashimada.co.jp/about/"
+  },
+  "kyocera": {
+   "area": "京都府京都市伏見区",
+   "label": "本社",
+   "source": "https://www.kyocera.co.jp/company/company_profile.html"
+  },
+  "sony": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://www.sony.com/ja/SonyInfo/CorporateInfo/data/"
+  },
+  "minebea": {
+   "area": "長野県北佐久郡御代田町",
+   "label": "本社",
+   "source": "https://www.minebeamitsumi.com/corp/company/aboutus/profile/"
+  },
+  "ale": {
+   "area": "東京都港区",
+   "label": "テクノロジーセンター",
+   "source": "https://star-ale.com/company/"
+  },
+  "sumitomo-precision": {
+   "area": "兵庫県尼崎市",
+   "label": "本社",
+   "source": "https://www.sumitomo-precision.com/company/profile/"
+  },
+  "space-data": {
+   "area": "東京都渋谷区",
+   "label": "所在地",
+   "source": "https://spacedata.jp/company"
+  },
+  "pasco": {
+   "area": "東京都目黒区",
+   "label": "本社",
+   "source": "https://www.pasco.co.jp/corporate/about/"
+  },
+  "space-compass": {
+   "area": "東京都千代田区",
+   "label": "本社",
+   "source": "https://space-compass.com/"
+  },
+  "space-bd": {
+   "area": "東京都中央区",
+   "label": "拠点",
+   "source": "https://www.space-bd.com/ja/aboutus/overview.html"
+  },
+  "marble-visions": {
+   "area": "東京都江東区",
+   "label": "所在地",
+   "source": "https://marble-visions.com/jp/about/"
+  },
+  "ridge-i": {
+   "area": "東京都千代田区",
+   "label": "所在地",
+   "source": "https://ridge-i.com/"
+  },
+  "space-shift": {
+   "area": "東京都千代田区",
+   "label": "本社",
+   "source": "https://www.spcsft.com/company/"
+  },
+  "digitalblast": {
+   "area": "東京都千代田区",
+   "label": "本社",
+   "source": "https://digitalblast.co.jp/about"
+  },
+  "innovative-space-carrier": {
+   "area": "東京都中央区",
+   "label": "本社",
+   "source": "https://innovative-space-carrier.co.jp/company/"
+  },
+  "honda": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://global.honda/jp/guide/corporate-profile/"
+  },
+  "pd-aerospace": {
+   "area": "愛知県名古屋市緑区",
+   "label": "本社",
+   "source": "https://pdas.co.jp/company/"
+  },
+  "astrox": {
+   "area": "福島県南相馬市",
+   "label": "本社",
+   "source": "https://astrox.jp/about/"
+  },
+  "space-cotan": {
+   "area": "北海道広尾郡大樹町",
+   "label": "本社",
+   "source": "https://hokkaidospaceport.com/about/"
+  },
+  "sharp": {
+   "area": "大阪府大阪市中央区",
+   "label": "本社",
+   "source": "https://corporate.jp.sharp/info/outline/"
+  },
+  "sumitomo-heavy": {
+   "area": "東京都品川区",
+   "label": "本社",
+   "source": "https://www.shi.co.jp/company/overview/index.html"
+  },
+  "kiyohara-optics": {
+   "area": "東京都板橋区",
+   "label": "本社・研究所",
+   "source": "https://www.koptic.co.jp/opt/company/index.html"
+  },
+  "genesia": {
+   "area": "東京都三鷹市",
+   "label": "本社",
+   "source": "https://genesia.co.jp/company/index.html"
+  },
+  "kddi": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://www.kddi.com/corporate/"
+  },
+  "b-sat": {
+   "area": "東京都府中市",
+   "label": "所在地",
+   "source": "https://www.b-sat.co.jp/company-profile/"
+  },
+  "sed": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://www.sed.co.jp/company/general_information/"
+  },
+  "toyota": {
+   "area": "愛知県豊田市",
+   "label": "本社",
+   "source": "https://global.toyota/jp/company/profile/overview/"
+  },
+  "dymon": {
+   "area": "東京都新宿区",
+   "label": "所在地",
+   "source": "https://dymon.co.jp/company/"
+  },
+  "bull": {
+   "area": "栃木県宇都宮市",
+   "label": "本社",
+   "source": "https://bull-space.com/ja"
+  },
+  "gs-yuasa-technology": {
+   "area": "京都府福知山市",
+   "label": "本社",
+   "source": "https://www.gs-yuasa.com/gyt/jp/corporate/outline.php"
+  },
+  "ohara": {
+   "area": "神奈川県相模原市中央区",
+   "label": "本社",
+   "source": "https://www.ohara-inc.co.jp/company/profile/"
+  },
+  "mitsubishi-precision": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://www.mpcnet.co.jp/corporate/map/head.html"
+  },
+  "murata": {
+   "area": "京都府長岡京市",
+   "label": "本社",
+   "source": "https://corporate.murata.com/ja-jp/company/factsandfigures"
+  },
+  "tokaibane": {
+   "area": "大阪府大阪市西区",
+   "label": "本社",
+   "source": "https://www.tokaibane.com/com/about.html"
+  },
+  "mitakakohki": {
+   "area": "東京都三鷹市",
+   "label": "本社",
+   "source": "https://www.mitakakohki.co.jp/company/"
+  },
+  "krosaki": {
+   "area": "福岡県北九州市八幡西区",
+   "label": "本社",
+   "source": "https://www.krosaki.co.jp/office"
+  },
+  "weathernews": {
+   "area": "千葉県千葉市美浜区",
+   "label": "本社",
+   "source": "https://jp.weathernews.com/corporate-outline/"
+  },
+  "tellus-global": {
+   "area": "東京都港区",
+   "label": "本店",
+   "source": "https://global.tellusxdp.com/company/"
+  },
+  "new-space-intelligence": {
+   "area": "山口県宇部市・東京都港区",
+   "label": "オフィス",
+   "source": "https://www.newspaceint.com/ja/contact-us"
+  },
+  "japan-space-imaging": {
+   "area": "東京都中央区",
+   "label": "所在地",
+   "source": "https://www.jsicorp.jp/about/profile.html"
+  },
+  "super-resin": {
+   "area": "東京都稲城市",
+   "label": "所在地",
+   "source": "https://www.super-resin.co.jp/company/profile/"
+  },
+  "uchida": {
+   "area": "埼玉県入間郡三芳町",
+   "label": "所在地",
+   "source": "https://uchida-k.co.jp/aboutus/"
+  },
+  "hilltop": {
+   "area": "京都府宇治市",
+   "label": "所在地",
+   "source": "https://hilltop21.co.jp/company/"
+  },
+  "ogawa-kiko": {
+   "area": "福岡県久留米市",
+   "label": "所在地",
+   "source": "https://www.ogawakiko.com/company"
+  },
+  "core-machinery": {
+   "area": "京都府福知山市",
+   "label": "所在地",
+   "source": "https://www.coremachinery.co.jp/company/outline_access.php"
+  },
+  "ishitoshi": {
+   "area": "愛知県碧南市",
+   "label": "所在地",
+   "source": "https://www.ishitoshi.co.jp/company.html"
+  },
+  "nomura-plating": {
+   "area": "大阪府大阪市西淀川区",
+   "label": "所在地",
+   "source": "https://www.nomuramekki.com/companyoutline.html"
+  },
+  "sogo-spring": {
+   "area": "神奈川県川崎市麻生区",
+   "label": "所在地",
+   "source": "https://sogospring.co.jp/profile/"
+  },
+  "sugiura-spring": {
+   "area": "愛知県高浜市",
+   "label": "所在地",
+   "source": "https://s-spring.jp/about/"
+  },
+  "nagase-shibori": {
+   "area": "東京都武蔵村山市",
+   "label": "所在地",
+   "source": "https://nagase-shibori.co.jp/kais/"
+  },
+  "yasojima": {
+   "area": "兵庫県神戸市中央区",
+   "label": "所在地",
+   "source": "https://www.yasojima.co.jp/company00/outline/"
+  },
+  "jampt": {
+   "area": "宮城県多賀城市",
+   "label": "所在地",
+   "source": "https://jampt.jp/company/"
+  },
+  "heiwa-sangyo": {
+   "area": "東京都港区",
+   "label": "所在地",
+   "source": "https://www.heiwasangyo.co.jp/company/profile/"
+  },
+  "kato-aerospace": {
+   "area": "岐阜県各務原市",
+   "label": "所在地",
+   "source": "https://katoseisakusho.co.jp/company/"
+  },
+  "antenna-giken": {
+   "area": "埼玉県さいたま市見沼区",
+   "label": "所在地",
+   "source": "https://www.antenna-giken.co.jp/profile/"
+  },
+  "wako-elc": {
+   "area": "神奈川県横浜市保土ヶ谷区",
+   "label": "所在地",
+   "source": "https://www.wako-elc.co.jp/sub/company.html"
+  },
+  "waka-rf": {
+   "area": "東京都新宿区",
+   "label": "所在地",
+   "source": "https://www.waka.co.jp/company/profile/"
+  },
+  "junkosha": {
+   "area": "茨城県笠間市",
+   "label": "所在地",
+   "source": "https://www.junkosha.com/jp/corporate"
+  },
+  "natsume-optics": {
+   "area": "長野県飯田市",
+   "label": "所在地",
+   "source": "https://www.natsume-optics.co.jp/about/company-profile/"
+  },
+  "vision-sensing": {
+   "area": "大阪府大阪市北区",
+   "label": "所在地",
+   "source": "https://www.vision-sensing.jp/company_profile.html"
+  },
+  "mach-corporation": {
+   "area": "神奈川県横浜市西区",
+   "label": "所在地",
+   "source": "https://www.machcorporation.com/about_01.html"
+  },
+  "nanobridge": {
+   "area": "茨城県つくば市",
+   "label": "所在地",
+   "source": "https://nanobridgesemi.com/?page_id=42"
+  },
+  "nishimura-opt": {
+   "area": "京都府京都市南区",
+   "label": "所在地",
+   "source": "https://www.nishimura-opt.co.jp/company/corporate"
+  },
+  "ndk": {
+   "area": "東京都渋谷区",
+   "label": "所在地",
+   "source": "https://www.ndk.com/jp/company/profile/"
+  },
+  "matsuo-electric": {
+   "area": "大阪府豊中市",
+   "label": "所在地",
+   "source": "https://www.ncc-matsuo.co.jp/company/about/"
+  },
+  "di-nikko": {
+   "area": "栃木県日光市",
+   "label": "所在地",
+   "source": "https://www.dne.co.jp/company/overview/"
+  },
+  "aes": {
+   "area": "東京都中央区",
+   "label": "所在地",
+   "source": "https://www.aes.co.jp/news/news202609-1/"
+  },
+  "imv": {
+   "area": "大阪府大阪市西淀川区",
+   "label": "所在地",
+   "source": "https://we-are-imv.com/about/company/profile/"
+  },
+  "orix-rentec": {
+   "area": "東京都品川区",
+   "label": "所在地",
+   "source": "https://www.orixrentec.jp/company/outline.html"
+  },
+  "nec-space": {
+   "area": "東京都府中市",
+   "label": "所在地",
+   "source": "https://group.nec/space-technologies/ja/about/corporate/profile"
+  },
+  "oki-engineering": {
+   "area": "東京都練馬区",
+   "label": "所在地",
+   "source": "https://www.oeg.co.jp/company/prof.html"
+  },
+  "chemitox": {
+   "area": "東京都大田区",
+   "label": "所在地",
+   "source": "https://www.chemitox.co.jp/company/kaisyagaiyou"
+  },
+  "emc-japan": {
+   "area": "神奈川県相模原市緑区",
+   "label": "所在地",
+   "source": "https://www.emcj.co.jp/company/"
+  },
+  "orbital-engineering": {
+   "area": "神奈川県横浜市神奈川区",
+   "label": "所在地",
+   "source": "https://tech.orbital-e.co.jp/company/"
+  },
+  "smfl-rental": {
+   "area": "東京都千代田区",
+   "label": "所在地",
+   "source": "https://www.smfl-r.co.jp/company/profile/"
+  },
+  "emic": {
+   "area": "東京都品川区",
+   "label": "所在地",
+   "source": "https://www.emic-net.co.jp/company/outline/"
+  },
+  "djk": {
+   "area": "神奈川県横浜市港北区",
+   "label": "所在地",
+   "source": "https://www.djklab.com/company_cat/company/"
+  },
+  "seese": {
+   "area": "茨城県つくば市",
+   "label": "所在地",
+   "source": "https://corp.seese.jp/about"
+  },
+  "astrex": {
+   "area": "兵庫県神戸市",
+   "label": "所在地",
+   "source": "https://www.astrex-space.com/company/"
+  },
+  "ndk-machida": {
+   "area": "東京都町田市",
+   "label": "本社",
+   "source": "https://www.ndk-m.co.jp/company/"
+  },
+  "hirec": {
+   "area": "神奈川県川崎市幸区",
+   "label": "本社",
+   "source": "https://www.hirec.co.jp/company/outline"
+  },
+  "naito-densei": {
+   "area": "神奈川県川崎市中原区",
+   "label": "本社",
+   "source": "https://www.lsi.ndk-grp.co.jp/home/about_us/"
+  },
+  "tokuda": {
+   "area": "岐阜県各務原市",
+   "label": "所在地",
+   "source": "https://www.tokuda.co.jp/company/"
+  },
+  "nttdata-xam": {
+   "area": "東京都江東区",
+   "label": "本社",
+   "source": "https://www.nttdata-xam.com/company/"
+  },
+  "plus-engineering": {
+   "area": "東京都豊島区",
+   "label": "本社",
+   "source": "https://www.pluseng.co.jp/company/"
+  },
+  "kanomax": {
+   "area": "大阪府吹田市",
+   "label": "本社",
+   "source": "https://www.kanomax.co.jp/company/overview/"
+  },
+  "acmos": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://www.acmos.co.jp/about/overview.html"
+  },
+  "mesw": {
+   "area": "東京都港区",
+   "label": "本社",
+   "source": "https://www.mesw.co.jp/company/profile/index.html"
+  },
+  "jamss": {
+   "area": "東京都千代田区",
+   "label": "本社",
+   "source": "https://www.jamss.co.jp/corp/about/"
+  },
+  "solafune": {
+   "area": "東京都千代田区",
+   "label": "所在地",
+   "source": "https://solafune.com/about"
+  },
+  "space-sd": {
+   "area": "東京都中央区",
+   "label": "所在地",
+   "source": "https://space-sd.co.jp/about.html"
+  },
+  "fusic": {
+   "area": "福岡県福岡市中央区",
+   "label": "本社",
+   "source": "https://fusic.co.jp/company/outline"
+  },
+  "toshiba-tetc": {
+   "area": "神奈川県川崎市幸区",
+   "label": "本社",
+   "source": "https://www.toshiba.co.jp/tetc/company/overview.html"
+  },
+  "sanyo-techno-marine": {
+   "area": "東京都中央区",
+   "label": "本社",
+   "source": "https://www.stm.co.jp/company/profile"
+  },
+  "digital-spice": {
+   "area": "長野県茅野市",
+   "label": "本社・蓼科工場",
+   "source": "https://www.digital-spice.co.jp/corporate/corporate.html"
+  },
+  "sankyo-intl": {
+   "area": "東京都中央区",
+   "label": "本社",
+   "source": "https://www.sankyointernational.co.jp/company/outline.html"
+  },
+  "tod": {
+   "area": "東京都八王子市",
+   "label": "本社",
+   "source": "https://www.tod.co.jp/profile/"
+  },
+  "elecs": {
+   "area": "神奈川県川崎市高津区",
+   "label": "所在地",
+   "source": "https://elecs.co.jp/company/"
+  },
+  "san-technologies": {
+   "area": "栃木県鹿沼市",
+   "label": "本社",
+   "source": "https://www.santech.co.jp/about-us"
+  },
+  "poc-dc": {
+   "area": "東京都日野市",
+   "label": "本社",
+   "source": "https://poc-dc.com/about-us/"
+  }
+ }
+}

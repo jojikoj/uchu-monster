@@ -1,0 +1,107 @@
+/* 国内の号機と見学先 */
+.visit-head { display:grid; grid-template-columns:1.2fr minmax(320px,1fr); gap:26px; align-items:center; padding-block:24px; }
+.visit-photo { margin:0; width:100%; aspect-ratio:2.08; }
+.visit-photo .credit { white-space:normal; }
+.visit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr)); gap:18px; }
+.visit-row, .flight-line { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-1); }
+.visit-row { padding:20px 22px; font-size:.93rem; line-height:1.8; }
+.visit-row p { max-width:58em; margin:8px 0; }
+.visit-row p:first-child { margin-top:0; }
+.visit-date { font-size:1.18rem; font-variant-numeric:tabular-nums; }
+.visit-date span { display:inline-block; }
+.visit-top { display:flex; gap:4px 14px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:7px; }
+.visit-top h3 { margin:0; font-weight:850; font-size:1.05rem; }
+.visit-top a, .visit-due a, .flight-line a { color:var(--accent-ink); font-weight:750; }
+.visit-top a:hover, .visit-due a:hover, .flight-line a:hover { text-decoration:underline; }
+.visit-due { display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 20px; background:var(--accent-soft); border-radius:12px; padding:11px 14px; margin-top:13px; }
+.visit-due > a { font-size:.86rem; }
+.visit-due .save-date { font-size:.8rem; text-decoration:underline; text-underline-offset:.2em; }
+.visit-due strong { white-space:normal; font-size:.97rem; font-variant-numeric:tabular-nums; }
+.visit-due span { font-size:.82rem; color:var(--text-2); }
+.upcoming-visits > p { margin-top:10px; }
+.travel-copy { max-width:870px; line-height:1.9; }
+.travel-copy h3 { font-size:1.1rem; margin:22px 0 6px; }
+.travel-copy p { margin:12px 0; }
+.travel-copy p a { text-decoration:underline; text-underline-offset:3px; }
+.travel-copy .tbl { min-width:0; width:100%; }
+.travel-copy .tbl th { white-space:normal; }
+.flight-line { padding:0 21px; list-style:none; margin:2px 0 18px; }
+.flight-line li { display:grid; grid-template-columns:minmax(140px,.64fr) minmax(220px,1fr) minmax(180px,1.18fr); gap:20px; align-items:center; padding:14px 0; line-height:1.5; }
+.flight-line li + li { border-top:1px solid var(--line); }
+.flight-line time { color:var(--ink); font-size:1.23rem; font-weight:850; font-variant-numeric:tabular-nums; }
+.flight-line time small { font-size:.76rem; margin-right:8px; color:var(--text-3); font-weight:600; }
+.flight-line time span { display:block; font-size:.93rem; }
+.flight-line div > span:not(.status) { display:block; font-size:.84rem; color:var(--text-2); }
+.flight-line .net-countdown { font-weight:700; font-size:.82rem; }
+.flight-line a { font-size:.94rem; }
+.flight-line div:last-child a { font-size:.84rem; }
+.jp-dates { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.jp-dates .card-media { aspect-ratio:2.4; }
+@media(max-width:830px) {
+  .visit-head { grid-template-columns:1fr; gap:15px; padding-block:17px; }
+  .visit-photo { max-height:200px; aspect-ratio:2.65; }
+  .flight-line { padding-inline:15px; }
+  .flight-line li { grid-template-columns:minmax(110px,.9fr) minmax(160px,1.4fr); gap:5px 10px; padding:13px 0; }
+  .flight-line div:last-child { grid-column:1/-1; font-size:.8rem; }
+  .flight-line div:last-child > * { display:inline !important; margin-right:5px; font-size:.79rem !important; }
+  .flight-line time { font-size:1.1rem; }
+  .flight-line time small { display:block; }
+  .flight-line time span { font-size:.78rem; letter-spacing:-.015em; white-space:nowrap; }
+  .visit-grid { gap:14px; }
+}
+@media(max-width:680px) {
+  .visit-row { padding:14px; font-size:.9rem; }
+  .visit-top h3 { font-size:.99rem; }
+  .visit-date { font-size:1rem; }
+  .visit-due { padding:10px 12px; }
+  .visit-due strong { font-size:.9rem; }
+  .visit-due a { font-size:.83rem; }
+  .flight-line li { grid-template-columns:minmax(112px,.9fr) minmax(115px,1.4fr); }
+  .flight-line a { font-size:.9rem; }
+  .travel-copy .tbl :is(th,td) { font-size:.8rem; padding:9px 7px; }
+  .jp-dates { grid-template-columns:minmax(0,1fr); }
+  .summary.has-media { gap:15px; margin-top:0; }
+  .summary.has-media .card-media { aspect-ratio:2.05; }
+  .sum-when .d { display:block; }
+  .sum-when .t { font-size:1.13rem; }
+  .visit-photo .credit { font-size:.63rem; }
+  .visit-head h1 { font-size:1.52rem; }
+}
+
+/* 世界の打ち上げの検索と表示切替 */
+.flight-board { padding-top:0; }
+.day-flight { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:17px; }
+.day-flight section { padding:15px 20px; border-radius:12px; background:var(--accent-soft); }
+.day-flight h2 { font-size:.82rem; margin:0 0 5px; color:var(--text-2); }
+.day-flight a { display:block; font-weight:800; color:var(--accent-ink); }
+.day-flight a:hover { text-decoration:underline; }
+.day-flight p { margin:3px 0 0; font-size:.91rem; }
+.flight-quick, .flight-feedback { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:14px 0 0; }
+.flight-quick .reset-link { margin-left:auto; }
+.flight-feedback { justify-content:space-between; margin:18px 0 0; }
+.flight-feedback div { display:flex; gap:3px; border-radius:10px; padding:3px; background:var(--surface-2); }
+.flight-feedback button { border:0; color:var(--text-2); font-weight:700; font-size:.84rem; background:transparent; border-radius:8px; padding:9px 15px; }
+.flight-feedback [aria-pressed="true"] { background:var(--accent-ink); color:white; }
+.flight-section { margin-top:18px; }
+.flight-section .grp { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; }
+.flight-board.as-list .grid-launches { grid-template-columns:minmax(0,1fr); gap:9px; }
+.as-list .launch-card .card-media { display:none; }
+.as-list .launch-card .card-body { display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.4fr); column-gap:25px; }
+.as-list .launch-card .card-meta { margin:0; align-self:start; }
+.as-list .launch-card .launch-specs { grid-column:2; grid-row:1/4; align-self:center; }
+.as-list .launch-card :is(.card-title, .launch-net) { grid-column:1; }
+.as-list .launch-card .card-live { grid-column:2; }
+.flight-board .launch-card { scroll-margin-top:78px; }
+@media (max-width:710px) {
+  .day-flight { gap:7px; grid-template-columns:1fr; margin-bottom:11px; }
+  .day-flight section { padding:11px 14px; }
+  .day-flight section:first-child { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  .day-flight h2 { margin-bottom:2px; }
+  .day-flight p { font-size:.85rem; }
+  .flight-quick { gap:6px; margin-top:10px; }
+  .flight-quick .chip { padding:6px 9px; font-size:.8rem; }
+  .flight-quick .reset-link { margin:0; }
+  .flight-section .grp { font-size:1.06rem; }
+  .as-list .launch-card .card-body { display:flex; }
+  .as-list .launch-card .launch-specs { align-self:stretch; }
+}

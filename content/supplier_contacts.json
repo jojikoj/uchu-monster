@@ -1,0 +1,794 @@
+{
+ "checked": "2026-12-29",
+ "contacts": {
+  "qps": {
+   "kind": "offer",
+   "label": "技術の紹介",
+   "note": "自社技術を紹介できる問い合わせ区分があります。",
+   "url": "https://i-qps.net/contact/"
+  },
+  "mhi": {
+   "kind": "offer",
+   "label": "新規取引先の募集",
+   "note": "三菱重工の全社窓口。名古屋航空宇宙システム製作所には拠点別の手続きもあります。",
+   "url": "https://www.mhi.com/jp/company/procurement/notice"
+  },
+  "nec": {
+   "kind": "offer",
+   "label": "製品の提案",
+   "note": "NEC本体の調達窓口。日本語と英語の製品提案フォームを選べます。",
+   "url": "https://jpn.nec.com/purchasing/contact.html"
+  },
+  "toshiba": {
+   "kind": "offer",
+   "label": "製品の提案",
+   "note": "東芝の調達部門で製品提案を受け付けています。",
+   "url": "https://www.global.toshiba/jp/procurement/corporate/contact.html"
+  },
+  "interstellar": {
+   "kind": "partner",
+   "label": "法人パートナー募集",
+   "note": "共同研究や技術・物資の支援などでロケット開発に参加する枠です。",
+   "url": "https://www.istellartech.com/partners"
+  },
+  "ihi-aerospace": {
+   "kind": "policy",
+   "label": "調達方針",
+   "note": "調達に関する基本方針。製品紹介への返信は確約されていません。",
+   "url": "https://www.ihi.co.jp/ia/company/procurement/index.html"
+  },
+  "mitsubishi-electric": {
+   "kind": "policy",
+   "label": "資材調達の方針",
+   "note": "全社の調達方針と取引先向けの情報です。",
+   "url": "https://www.mitsubishielectric.co.jp/ja/procurement/"
+  },
+  "kawasaki": {
+   "kind": "policy",
+   "label": "部門別の調達方針",
+   "note": "日常の調達は各事業部門が担当します。",
+   "url": "https://www.khi.co.jp/sustainability/society/collabo.html"
+  },
+  "shimadzu": {
+   "kind": "policy",
+   "label": "調達部の案内",
+   "note": "取引前の確認事項や調達に関する問い合わせ先を掲載しています。",
+   "url": "https://www.shimadzu.co.jp/aboutus/procure/index.html"
+  },
+  "yokogawa": {
+   "kind": "policy",
+   "label": "調達情報",
+   "note": "取引先に求めることと調達の基本方針を案内しています。",
+   "url": "https://www.yokogawa.co.jp/about/yokogawa/procurement-information/"
+  },
+  "shimizu": {
+   "kind": "procedure",
+   "label": "取引開始手続き",
+   "note": "協力会社向け。取引内容に応じて担当部門を確認します。",
+   "url": "https://www.shimz.co.jp/bpportal/transaction/"
+  },
+  "obayashi": {
+   "kind": "procedure",
+   "label": "取引開始手続き",
+   "note": "取引開始時に本支店や現場へ確認する書類の案内です。",
+   "url": "https://www.obayashi.co.jp/suppliers/introduction.html"
+  },
+  "axelspace": {
+   "kind": "general",
+   "label": "事業の問い合わせ",
+   "note": "対象サービスを選ぶ一般窓口。部品の新規調達を明示した窓口ではありません。",
+   "url": "https://www.axelspace.com/ja/contact/"
+  },
+  "aes": {
+   "kind": "test",
+   "label": "設備運用・試験支援",
+   "note": "",
+   "url": "https://www.aes.co.jp/tksc_utilization/"
+  },
+  "imv": {
+   "kind": "test",
+   "label": "振動試験の受託",
+   "note": "",
+   "url": "https://we-are-imv.com/support/info/info-test/"
+  },
+  "orix-rentec": {
+   "kind": "test",
+   "label": "筑波の設備利用・予約",
+   "note": "",
+   "url": "https://www.orixrentec.jp/service/jaxa_test/index.html"
+  },
+  "nec-space": {
+   "kind": "test",
+   "label": "熱真空試験の受託",
+   "note": "",
+   "url": "https://group.nec/space-technologies/ja/services/thermal-vacuum-test"
+  },
+  "oki-engineering": {
+   "kind": "test",
+   "label": "部品評価の相談",
+   "note": "",
+   "url": "https://www.oeg.co.jp/space.html"
+  },
+  "chemitox": {
+   "kind": "test",
+   "label": "宇宙環境評価の相談",
+   "note": "",
+   "url": "https://www.chemitox.co.jp/contact"
+  },
+  "emc-japan": {
+   "kind": "test",
+   "label": "電磁環境試験の相談",
+   "note": "",
+   "url": "https://www.emcj.co.jp/contact/"
+  },
+  "orbital-engineering": {
+   "kind": "test",
+   "label": "検査・試験の受託",
+   "note": "",
+   "url": "https://tech.orbital-e.co.jp/%e3%81%8a%e5%95%8f%e5%90%88%e3%81%9b/"
+  },
+  "smfl-rental": {
+   "kind": "test",
+   "label": "試験装置のレンタル",
+   "note": "",
+   "url": "https://www.smfl-r.co.jp/inquiry/measure/"
+  },
+  "emic": {
+   "kind": "test",
+   "label": "受託試験の相談",
+   "note": "",
+   "url": "https://www.emic-net.co.jp/contact/contracted/"
+  },
+  "djk": {
+   "kind": "test",
+   "label": "海外試験所への委託相談",
+   "note": "",
+   "url": "https://www.djklab.com/contact/"
+  },
+  "seese": {
+   "kind": "test",
+   "label": "試験先の選定・調整",
+   "note": "",
+   "url": "https://corp.seese.jp/contact"
+  },
+  "astrex": {
+   "kind": "test",
+   "label": "製品・熱真空試験の相談",
+   "note": "総合窓口で製品と熱真空試験の問い合わせを選べます。",
+   "url": "https://www.astrex-space.com/contact/"
+  },
+  "di-nikko": {
+   "kind": "product",
+   "label": "案件相談・見積依頼",
+   "note": "依頼内容に合わせて見積りの区分を選びます。",
+   "url": "https://www.dne.co.jp/contact/"
+  },
+  "furukawa": {
+   "kind": "product",
+   "label": "衛星向け部品の相談",
+   "note": "フォームと電話の案内があります。",
+   "url": "https://www.furukawaelectric.com/product/aerospace/inquiry/"
+  },
+  "innovative-space-carrier": {
+   "kind": "general",
+   "label": "新規ビジネスの相談",
+   "note": "取材や採用とは相談区分が異なります。",
+   "url": "https://innovative-space-carrier.co.jp/contact/"
+  },
+  "kddi": {
+   "kind": "product",
+   "label": "法人の導入・見積相談",
+   "note": "au回線か他社回線かで案内が分かれます。",
+   "url": "https://biz.kddi.com/service/starlink-direct/"
+  },
+  "mitakakohki": {
+   "kind": "product",
+   "label": "望遠鏡などの製品相談",
+   "note": "望遠鏡は「その他製品」に含まれます。",
+   "url": "https://www.mitakakohki.co.jp/contact/"
+  },
+  "nanobridge": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "内容を自由記入する共通フォームです。",
+   "url": "https://nanobridgesemi.com/?page_id=16"
+  },
+  "nishimura-opt": {
+   "kind": "general",
+   "label": "製造元への問い合わせ",
+   "note": "相談の対象となる装置を本文に書きます。",
+   "url": "https://www.nishimura-opt.co.jp/contact/"
+  },
+  "pd-aerospace": {
+   "kind": "partner",
+   "label": "業務提携・共同研究",
+   "note": "提携とスポンサーに関する用件を分けて受け付けます。",
+   "url": "https://pdas.co.jp/contact/"
+  },
+  "skyperfect-jsat": {
+   "kind": "product",
+   "label": "宇宙事業の窓口",
+   "note": "衛星・通信に関する相談は宇宙事業の案内から進めます。",
+   "url": "https://www.skyperfectjsat.space/contact"
+  },
+  "space-cotan": {
+   "kind": "offer",
+   "label": "提案・施設利用の相談",
+   "note": "製品の紹介、実験場の利用、協業の区分が分かれています。",
+   "url": "https://hokkaidospaceport.com/contact/",
+   "also": [
+    "product"
+   ]
+  },
+  "warpspace": {
+   "kind": "general",
+   "label": "問い合わせ（英語）",
+   "note": "問い合わせの目的を選んで進みます。",
+   "url": "https://warpspace.jp/contact-en"
+  },
+  "arkedge": {
+   "kind": "product",
+   "label": "製品・共同開発の相談",
+   "note": "公式サイトから案内された外部フォーム。製品と事業連携は別の区分です。",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSdxRl8rAoeN5HwjLLA5iUf55r1wh8gNo1jOmLGp1z8-c9Jx4w/viewform?usp=sf_link",
+   "also": [
+    "partner"
+   ]
+  },
+  "bull": {
+   "kind": "offer",
+   "label": "製品相談・技術提案",
+   "note": "製品の利用、技術・製造の相談、一般商材の提案を選べます。",
+   "url": "https://bull-space.com/ja/contact",
+   "also": [
+    "product"
+   ]
+  },
+  "digitalblast": {
+   "kind": "product",
+   "label": "サービスの相談",
+   "note": "採用や取材とは別に、サービスに関する区分があります。",
+   "url": "https://digitalblast.co.jp/contact"
+  },
+  "genesia": {
+   "kind": "product",
+   "label": "開発を相談する手順",
+   "note": "初回の相談から仕様確認、納品までの流れを確認できます。",
+   "url": "https://genesia.co.jp/flow/index.html"
+  },
+  "ispace": {
+   "kind": "product",
+   "label": "月面輸送・データ利用",
+   "note": "「サービスと販売」から目的を選択。営業や勧誘は控えます。",
+   "url": "https://www.ispace-inc.com/ja/home-jp/#contact"
+  },
+  "mach-corporation": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "用件を本文に記入する総合窓口です。",
+   "url": "https://www.machcorporation.com/contact.html"
+  },
+  "mitsubishi-materials": {
+   "kind": "product",
+   "label": "事業別の窓口",
+   "note": "切削工具の相談は超硬製品事業の案内を確認します。",
+   "url": "https://www.mmc.co.jp/corporate/ja/contact/"
+  },
+  "new-space-intelligence": {
+   "kind": "product",
+   "label": "衛星データの利用相談",
+   "note": "対象の地域や、画像から調べたいことを伝えます。",
+   "url": "https://www.newspaceint.com/ja/contact-us"
+  },
+  "ogawa-kiko": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "送信前の確認画面がないため、記入内容を見直します。",
+   "url": "https://www.ogawakiko.com/contact/"
+  },
+  "ridge-i": {
+   "kind": "product",
+   "label": "個別案件の相談",
+   "note": "解析案件などの相談用です。営業・勧誘は受け付けていません。",
+   "url": "https://ridge-i.com/contact"
+  },
+  "space-data": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "案件の概要や質問を記載する共通フォームです。",
+   "url": "https://spacedata.jp/contact"
+  },
+  "takasago": {
+   "kind": "product",
+   "label": "機器販売・工事の相談",
+   "note": "公式サイトが案内する外部フォーム。機器販売と技術相談が分かれています。",
+   "url": "https://reg34.smp.ne.jp/regist/is?SMPFORM=qcmi-mamasg-76baa8fd3695e3ebcd6fb8b21410dba7"
+  },
+  "weathernews": {
+   "kind": "product",
+   "label": "法人の問い合わせ",
+   "note": "法人向けの入口。個人向けサービスや取材とは窓口が異なります。",
+   "url": "https://jp.weathernews.com/contact/inquiries-about-our-services-biz/"
+  },
+  "astroscale": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "リクエストの種別や件名を入力する窓口です。",
+   "url": "https://www.astroscale.com/ja/contact"
+  },
+  "canon-electronics": {
+   "kind": "product",
+   "label": "宇宙関連事業の相談",
+   "note": "宇宙事業の紹介ページ内に専用の問い合わせ欄があります。",
+   "url": "https://www.canon-elec.co.jp/space/#contact"
+  },
+  "dymon": {
+   "kind": "offer",
+   "label": "製品提案・提携",
+   "note": "製品やサービスの提案は「その他」。協賛・提携は別の区分です。",
+   "url": "https://dymon.co.jp/contact/",
+   "also": [
+    "partner"
+   ]
+  },
+  "marble-visions": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "英語のフォームで質問を記入できます。",
+   "url": "https://marble-visions.com/contact"
+  },
+  "mitsubishi-precision": {
+   "kind": "product",
+   "label": "宇宙機器の相談",
+   "note": "製品ページの連絡先で担当事業部を確認できます。",
+   "url": "https://www.mpcnet.co.jp/product/aviation/space/"
+  },
+  "nikkiso": {
+   "kind": "product",
+   "label": "航空宇宙製品の相談",
+   "note": "CFRPについて、資料請求、見積り、製品の相談を選べます。",
+   "url": "https://www.nikkiso.co.jp/inquiry/cfrp/"
+  },
+  "ohara": {
+   "kind": "product",
+   "label": "光学ガラスなどの製品相談",
+   "note": "製品名を選んで問い合わせます。研磨レンズ用も選択できます。",
+   "url": "https://www.ohara-inc.co.jp/contact/form_product/"
+  },
+  "space-bd": {
+   "kind": "product",
+   "label": "サービスの問い合わせ",
+   "note": "サービスや取材について、注意事項を確認後にフォームへ進みます。",
+   "url": "https://www.space-bd.com/ja/contact.html"
+  },
+  "space-one": {
+   "kind": "offer",
+   "label": "事業提案・射場の相談",
+   "note": "公式サイトが案内する外部フォーム。事業提案とロケット・射場の区分が別です。",
+   "url": "https://ws.formzu.net/dist/S427886979/",
+   "also": [
+    "product"
+   ]
+  },
+  "sumitomo-heavy": {
+   "kind": "product",
+   "label": "宇宙用冷凍機などの相談",
+   "note": "見積りや打ち合わせの窓口。営業や勧誘には使えません。",
+   "url": "https://contact01.shi.co.jp/m?f=5470"
+  },
+  "tellus-global": {
+   "kind": "product",
+   "label": "衛星データ利用・APIの相談",
+   "note": "利用するサービスに応じた項目とメールでの問い合わせ方法を案内しています。",
+   "url": "https://www.tellusxdp.com/ja/faq/contact/"
+  },
+  "vision-sensing": {
+   "kind": "general",
+   "label": "製造元への問い合わせ",
+   "note": "会社名を入力する共通の問い合わせ窓口です。",
+   "url": "https://www.vision-sensing.jp/contact.html"
+  },
+  "astrox": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "目的に合う区分を確認。個別製品の販売窓口の表示はありません。",
+   "url": "https://astrox.jp/contact/"
+  },
+  "cosmotec": {
+   "kind": "product",
+   "label": "商談に関する相談",
+   "note": "事業に関する商談の窓口です。",
+   "url": "https://www.cosmotec-hp.jp/contact/c_nego/"
+  },
+  "elevationspace": {
+   "kind": "product",
+   "label": "サービスの問い合わせ",
+   "note": "ページ内のサービス内容に関する問い合わせ先へ進みます。",
+   "url": "https://elevation-space.com/contact"
+  },
+  "infostellar": {
+   "kind": "product",
+   "label": "地上局・運用の相談",
+   "note": "衛星運用者と地上局の所有者で相談先が分かれます。",
+   "url": "https://www.infostellar.net/jp/contact"
+  },
+  "kajima": {
+   "kind": "general",
+   "label": "技術などの窓口一覧",
+   "note": "技術に関する問い合わせ先を含む一覧です。",
+   "url": "https://www.kajima.co.jp/contact/"
+  },
+  "minebea": {
+   "kind": "product",
+   "label": "製品ごとの相談先",
+   "note": "製品サイトで該当する分類を選びます。",
+   "url": "https://product.minebeamitsumi.com/contact/index.html"
+  },
+  "nakashimada": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "フォーム、電話、ファクスの案内があります。",
+   "url": "https://www.nakashimada.co.jp/contact/"
+  },
+  "nikon": {
+   "kind": "product",
+   "label": "衛星・天体関連機器",
+   "note": "特注機器の窓口で衛星・天体の区分を選べます。",
+   "url": "https://www.ave.nikon.co.jp/cp/contacts/form.htm"
+  },
+  "pasco": {
+   "kind": "product",
+   "label": "システム・サービスの相談",
+   "note": "相談の内容に応じた問い合わせ先を案内しています。",
+   "url": "https://www.pasco.co.jp/contact/"
+  },
+  "space-compass": {
+   "kind": "product",
+   "label": "サービスの問い合わせ",
+   "note": "会社サイト内にサービス利用などの相談先があります。",
+   "url": "https://space-compass.com/#contact"
+  },
+  "space-shift": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "記入欄に相談の対象と目的を記載します。",
+   "url": "https://www.spcsft.com/contact/"
+  },
+  "sumitomo-precision": {
+   "kind": "product",
+   "label": "製品・サービスの相談",
+   "note": "宇宙・航空機器事業の窓口。製品紹介などに返信がない場合があります。",
+   "url": "https://www.sumitomo-precision.com/contact/products/?contact_department=%E8%88%AA%E7%A9%BA%E3%83%BB%E5%AE%87%E5%AE%99%E6%A9%9F%E5%99%A8%E4%BA%8B%E6%A5%AD"
+  },
+  "tenchijin": {
+   "kind": "product",
+   "label": "天地人コンパスの相談",
+   "note": "サービスや会社に関する質問を共通のフォームで受け付けます。",
+   "url": "https://tenchijin.co.jp/ja/contact/"
+  },
+  "wako-elc": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "電話・メールなどの連絡方法を掲載。採用情報も同じページにあります。",
+   "url": "https://www.wako-elc.co.jp/sub/inq.html"
+  },
+  "pale-blue": {
+   "kind": "product",
+   "label": "推進機の相談",
+   "note": "対象製品が未定なら専門家への相談を選べます。",
+   "url": "https://pale-blue.co.jp/jpn/contact"
+  },
+  "tamagawa-seiki": {
+   "kind": "product",
+   "label": "製品の問い合わせ",
+   "note": "製品の問い合わせ先から、対象の機器を確認します。",
+   "url": "https://www.tamagawa-seiki.co.jp/contact/"
+  },
+  "nippon-avionics": {
+   "kind": "product",
+   "label": "製品ごとの窓口一覧",
+   "note": "所管の製品分野を確認してください。売り込みは受け付けていません。",
+   "url": "https://www.avio.co.jp/contact/"
+  },
+  "gs-yuasa-technology": {
+   "kind": "product",
+   "label": "購入・取引の相談",
+   "note": "購入の検討と資料・情報の請求は用件を選び分けます。",
+   "url": "https://www.gs-yuasa.com/gyt/jp/inquiry/"
+  },
+  "meisei": {
+   "kind": "product",
+   "label": "衛星搭載機器の相談",
+   "note": "衛星搭載機器と試験受託の項目が分かれています。",
+   "url": "https://www.meisei.co.jp/support/contact/"
+  },
+  "antenna-giken": {
+   "kind": "product",
+   "label": "製品についての問い合わせ",
+   "note": "営業部への連絡先と、会社全般の連絡先を掲載しています。",
+   "url": "https://www.antenna-giken.co.jp/inquiry/"
+  },
+  "waka-rf": {
+   "kind": "product",
+   "label": "見積り・仕様の相談",
+   "note": "見積依頼、仕様と納期の質問、資料請求などを選べます。",
+   "url": "https://www.waka-product.com/contact/"
+  },
+  "junkosha": {
+   "kind": "product",
+   "label": "製品・用途の問い合わせ",
+   "note": "配線材など、検討する製品と用途に合わせて相談します。",
+   "url": "https://market.junkosha.com/jp/contact"
+  },
+  "ndk": {
+   "kind": "product",
+   "label": "製品の問い合わせ",
+   "note": "自社製品の売り込みや営業目的の連絡は控えます。",
+   "url": "https://www.ndk.com/jp/contact/"
+  },
+  "matsuo-electric": {
+   "kind": "product",
+   "label": "製品の相談",
+   "note": "製品と販売について相談できます。",
+   "url": "https://www.ncc-matsuo.co.jp/contact/sales_contact/"
+  },
+  "murata": {
+   "kind": "product",
+   "label": "技術・販売の窓口",
+   "note": "技術支援や見積りなど用件に応じた問い合わせ先があります。",
+   "url": "https://www.murata.com/ja-jp/contactform"
+  },
+  "hamamatsu": {
+   "kind": "product",
+   "label": "製品・カスタマイズの相談",
+   "note": "対象製品に応じた窓口を選びます。",
+   "url": "https://www.hamamatsu.com/jp/ja/support/inquiry.html"
+  },
+  "kyocera": {
+   "kind": "product",
+   "label": "セラミック部品の相談",
+   "note": "試作・量産の見積りや設計相談に対応する専用窓口です。",
+   "url": "https://contact.kyocera.co.jp/inquiry/ja/cera/input.html"
+  },
+  "kiyohara-optics": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "光学機器の用途と仕様を整理して相談します。",
+   "url": "https://www.koptic.co.jp/opt/inquiry/index.html"
+  },
+  "super-resin": {
+   "kind": "product",
+   "label": "製品開発・見積相談",
+   "note": "製品開発や見積依頼の問い合わせ窓口です。",
+   "url": "https://www.super-resin.co.jp/inquiry/"
+  },
+  "uchida": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "加工対象の部材や予定数量を整理して相談します。",
+   "url": "https://uchida-k.co.jp/contact/"
+  },
+  "hilltop": {
+   "kind": "product",
+   "label": "部品加工・装置開発",
+   "note": "加工など、対象となる事業について相談できます。",
+   "url": "https://hilltop21.co.jp/contact1"
+  },
+  "core-machinery": {
+   "kind": "product",
+   "label": "見積りの相談",
+   "note": "質問や見積りの問い合わせを受け付けます。",
+   "url": "https://www.coremachinery.co.jp/contact/"
+  },
+  "ishitoshi": {
+   "kind": "general",
+   "label": "製造元への問い合わせ",
+   "note": "加工を相談する工程と数量を整理しておきます。",
+   "url": "https://www.ishitoshi.co.jp/contact-form.html"
+  },
+  "nomura-plating": {
+   "kind": "product",
+   "label": "見積り・技術相談",
+   "note": "野村鍍金の技術サイト。見積りと技術的な質問を区別しています。",
+   "url": "https://www.nomuraplating.com/contact/"
+  },
+  "sogo-spring": {
+   "kind": "general",
+   "label": "製造元への問い合わせ",
+   "note": "ばねの用途、形状、材質、数量を整理しておきます。",
+   "url": "https://sogospring.co.jp/contact/"
+  },
+  "sugiura-spring": {
+   "kind": "product",
+   "label": "ばねの見積相談",
+   "note": "試作や見積りに必要な条件を確認できます。",
+   "url": "https://s-spring.jp/contact/"
+  },
+  "nagase-shibori": {
+   "kind": "general",
+   "label": "製造元への問い合わせ",
+   "note": "対象の板材や加工方法を記載して相談します。",
+   "url": "https://nagase-shibori.co.jp/otoi/"
+  },
+  "yasojima": {
+   "kind": "product",
+   "label": "見積依頼・資料請求",
+   "note": "加工の見積りや相談用。営業・勧誘には使えません。",
+   "url": "https://www.yasojima.co.jp/contact/"
+  },
+  "jampt": {
+   "kind": "product",
+   "label": "造形の相談・見積り",
+   "note": "相談窓口とウェブ上での見積りを案内しています。",
+   "url": "https://jampt.jp/contact/"
+  },
+  "heiwa-sangyo": {
+   "kind": "product",
+   "label": "取引に関する相談",
+   "note": "取引と採用を区別して入力します。",
+   "url": "https://www.heiwasangyo.co.jp/contact/"
+  },
+  "kato-aerospace": {
+   "kind": "general",
+   "label": "事業の問い合わせ",
+   "note": "事業や採用に関する相談の共通窓口です。",
+   "url": "https://katoseisakusho.co.jp/contact/"
+  },
+  "yukiseimitsu": {
+   "kind": "product",
+   "label": "精密加工の見積り",
+   "note": "新規見積りなどの相談先。工場見学は原則受け付けていません。",
+   "url": "https://www.yukiseimitsu.co.jp/inquiry/"
+  },
+  "tokaibane": {
+   "kind": "product",
+   "label": "ばねの技術相談",
+   "note": "ばねの用途や困っている点を整理して相談します。",
+   "url": "https://www.tokaibane.com/consulting/"
+  },
+  "toray": {
+   "kind": "product",
+   "label": "炭素繊維複合材料の相談",
+   "note": "材料に関する詳細情報の請求ができます。",
+   "url": "https://www.cf-composites.toray/ja/contact/"
+  },
+  "natsume-optics": {
+   "kind": "product",
+   "label": "製品・見積相談",
+   "note": "製品の相談や見積りの営業窓口です。",
+   "url": "https://www.natsume-optics.co.jp/contact2/"
+  },
+  "krosaki": {
+   "kind": "product",
+   "label": "セラミックスの問い合わせ",
+   "note": "技術ブランドの問い合わせ案内で注意事項を確認します。",
+   "url": "https://www.krosaki.co.jp/kgx/contact-agree"
+  },
+  "ndk-machida": {
+   "kind": "product",
+   "label": "開発・製造の相談",
+   "note": "開発から頼む場合と製造を頼む場合は項目が分かれています。",
+   "url": "https://www.ndk-m.co.jp/contact/"
+  },
+  "hirec": {
+   "kind": "test",
+   "label": "評価・検査の相談",
+   "note": "部品評価・調達販売や源泉検査など、相談したい業務を選べます。",
+   "url": "https://www.hirec.co.jp/contact"
+  },
+  "naito-densei": {
+   "kind": "test",
+   "label": "評価・解析の相談",
+   "note": "試験依頼書と、試験できるかの確認から発注までの手順があります。",
+   "url": "https://www.lab.ndk-grp.co.jp/contact/contact_top.html"
+  },
+  "tokuda": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "公式の問い合わせページから外部のフォームに移動します。",
+   "url": "https://www.tokuda.co.jp/contact/"
+  },
+  "nttdata-xam": {
+   "kind": "general",
+   "label": "事業の問い合わせ",
+   "note": "装置の導入と、造形を依頼したい場合を分けて相談します。",
+   "url": "https://www.nttdata-xam.com/contact/"
+  },
+  "plus-engineering": {
+   "kind": "product",
+   "label": "部品加工の見積依頼",
+   "note": "対象部品の大きさや数量、図面の共有方法を確認します。",
+   "url": "https://sol.pluseng.co.jp/estimate/"
+  },
+  "kanomax": {
+   "kind": "product",
+   "label": "製品ごとの問い合わせ",
+   "note": "風速計と風洞試験装置では案内先が異なります。",
+   "url": "https://www.kanomax.co.jp/contact/"
+  },
+  "acmos": {
+   "kind": "product",
+   "label": "製品・サービスの相談",
+   "note": "同社の取扱製品やサービスの相談用です。営業目的の連絡は控えます。",
+   "url": "https://www.acmos.co.jp/inquiry/"
+  },
+  "mesw": {
+   "kind": "product",
+   "label": "宇宙システムの相談",
+   "note": "宇宙機や人工衛星の開発について、担当事業所の窓口を掲載しています。",
+   "url": "https://www.mesw.co.jp/solution/communication/spacesystem.html"
+  },
+  "jamss": {
+   "kind": "product",
+   "label": "製品・サービスの相談",
+   "note": "製品・サービスに関する窓口です。宇宙利用の窓口とは分かれています。",
+   "url": "https://www.jamss.co.jp/contact_service/"
+  },
+  "solafune": {
+   "kind": "product",
+   "label": "サービスの相談（英語）",
+   "note": "外部フォームの問い合わせ種別で製品・サービスを選びます。",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSd2WnKK08CSNpxC6B9z4_ZltMYoNrq0HV6R1DA1q_BChsUAqA/viewform"
+  },
+  "space-sd": {
+   "kind": "product",
+   "label": "サービス・製品の相談",
+   "note": "種別で同社のサービス・製品についての項目を選べます。",
+   "url": "https://space-sd.co.jp/contact/query_form.html"
+  },
+  "fusic": {
+   "kind": "product",
+   "label": "宇宙事業の相談",
+   "note": "問い合わせ分野に宇宙事業があります。予算や希望する作業範囲を整理します。",
+   "url": "https://fusic.co.jp/contact"
+  },
+  "toshiba-tetc": {
+   "kind": "product",
+   "label": "製品・サービスの相談",
+   "note": "東芝電波テクノロジーの製品・サービスが対象。営業目的の連絡は受け付けていません。",
+   "url": "https://www.webcom.toshiba.co.jp/tetc/inq/"
+  },
+  "sanyo-techno-marine": {
+   "kind": "product",
+   "label": "業務の相談・依頼",
+   "note": "業務内容についての質問と依頼を選び分けます。",
+   "url": "https://www.stm.co.jp/inquiry/form"
+  },
+  "digital-spice": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "相談する機器と、設計・実装のどこから依頼したいかを書きます。",
+   "url": "https://www.digital-spice.co.jp/contact/contact_us.html"
+  },
+  "sankyo-intl": {
+   "kind": "product",
+   "label": "製品の問い合わせ",
+   "note": "計測機器についての電話・メールの問い合わせ先を案内しています。",
+   "url": "https://www.sankyointernational.co.jp/contact.html"
+  },
+  "tod": {
+   "kind": "product",
+   "label": "取扱製品の見積相談",
+   "note": "見積依頼や取扱製品の相談を受け付けます。",
+   "url": "https://www.tod.co.jp/contact/"
+  },
+  "elecs": {
+   "kind": "general",
+   "label": "機器の問い合わせ",
+   "note": "メールフォームに相談したい機器と用途を記載します。",
+   "url": "https://elecs.co.jp/inquiry/"
+  },
+  "san-technologies": {
+   "kind": "general",
+   "label": "会社への問い合わせ",
+   "note": "外部フォームや電話の案内があります。対象と試験条件を整理します。",
+   "url": "https://www.santech.co.jp/contact-us"
+  },
+  "poc-dc": {
+   "kind": "product",
+   "label": "位置情報サービスの相談",
+   "note": "問い合わせ先でLBS事業の項目を選べます。",
+   "url": "https://poc-dc.com/contact/"
+  }
+ }
+}

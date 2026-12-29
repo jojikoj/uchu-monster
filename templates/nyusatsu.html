@@ -1,52 +1,60 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-{{ m.page_head(h1, 'JAXA・内閣府・経済産業省・防衛省・大学などが出している、宇宙関連の入札と公募を集めています（いま' ~ proc.total ~ '件）。宇宙の仕事を取りたい会社が、どこが何を発注しているかを一か所で見られるようにするためです。') }}
-
-<div class="section">
-<section class="sec">
-  <h2 class="grp">締切が分かっていて受付中の公募</h2>
-  {% if proc.open %}
-  <div class="proc-list">{% for r in proc.open %}{{ m.proc_card(r) }}
-  {% endfor %}</div>
-  {% else %}<p>いまはありません。JAXA の参加者確認公募は、掲載から締切まで2週間前後のものが多いので、こまめに見てください。</p>{% endif %}
-</section>
-
-<section class="sec">
-  <h2 class="grp">締切を公告で確かめる案件（掲載から30日以内・掲載期間中）</h2>
-  <p>締切の書き方が公告ごとに違うため、このサイトでは日付を読み取っていません。推測の日付は載せません。件名のリンク先の公告（PDF）で確かめてください。</p>
-  {% if proc.check %}
-  <div class="proc-list">{% for r in proc.check %}{{ m.proc_card(r) }}
-  {% endfor %}</div>
-  {% else %}<p>いまはありません。</p>{% endif %}
-</section>
-
-<section class="sec">
-  <h2 class="grp">JAXAの「参加者確認公募」とは</h2>
-  <p>JAXA が「この会社と契約する予定だが、ほかにできる会社がいれば名乗り出てほしい」と公に募るしくみです。JAXA は公募の文の中で「契約予定者のほかに契約を実施できる者の有無を確認する制度」と説明しています。期限までにほかの応募がなければ、予定の会社と契約します。</p>
-  <p>応募するには、公告に書かれた参加資格と応募の条件を満たしていることを示す書類を、期限までに出します。自社が契約予定者かどうかは、公告の連絡先に問い合わせると教えてもらえます（ほかの会社には契約予定者の名前は明かされません）。</p>
-  <p>宇宙の仕事を始めたい会社にとっては、JAXA が何を外に出しているかが具体的に分かる一覧でもあります。これまでに集めた参加者確認公募は{{ proc.sanka | length }}件です。</p>
-</section>
-
-<section class="sec">
-  <h2 class="grp">これまでの参加者確認公募（JAXA）</h2>
-  {{ m.proc_rows(proc.sanka, show_deadline=True) }}
-</section>
-
-<section class="sec">
-  <h2 class="grp">締切を過ぎた、または掲載から30日を過ぎた入札・公募</h2>
-  <p>締切を読み取れていない案件は、掲載から30日を過ぎるとここに入れています。まだ受け付けている場合もあるので、気になる案件は公告で確かめてください。新しい順に{{ proc.closed | length }}件（全部で{{ proc.closed_total }}件）。</p>
-  {{ m.proc_rows(proc.closed) }}
-</section>
-
-<section class="sec">
-  <h2 class="grp">集め方</h2>
-  <ul>
-    <li>JAXA：「契約・調達情報」の技術提案方式・企画競争・参加者確認公募、コンピュータ製品・サービスの調達、情報提供要請（RFI）のページを毎日読み込んでいます。一般競争入札の公告は JAXA の「入札情報公開システム」にあり、ここには入っていません。</li>
-    <li>JAXA 以外：中小企業庁の「官公需情報ポータルサイト」で、件名に「宇宙」「衛星」「ロケット」などが入る案件を集めています。件名に語が入っていても宇宙と関係ないもの（消火ホースの商品名など）は外しています。</li>
-    <li>分類は件名の言葉から機械的に付けています。正しい中身は公告で確かめてください。</li>
-  </ul>
-  <p class="small">出典：<a href="https://stage.tksc.jaxa.jp/compe/index_j.html" rel="noopener">JAXA 契約・調達情報</a>、<a href="https://www.kkj.go.jp/" rel="noopener">官公需情報ポータルサイト（中小企業庁）</a>　最終取得：{{ proc_time }}</p>
-</section>
+<header class="page-head">
+  <span class="kicker">TENDERS</span>
+  <h1>{{ h1 }}</h1>
+  <p class="page-sub">JAXA・官公庁・大学などの案件を、次の手続きが早い順に掲載しています。説明書の交付や参加連絡が、入札書の提出より先に終わることがあります。時刻はすべて日本時間です。</p>
+  <div class="directory-jumps"><a href="{{ base }}/nyusatsu/results/">過去の契約先と金額を調べる →</a></div>
+</header>
+<div class="section bids" data-bids>
+  <div class="finder js-only" role="search" aria-label="案件の絞り込み" id="find-bids">
+    <div class="finder-fields">
+      <label class="finder-text">案件名・資格・管理番号<span class="search-box">{{ m.search_icon() }}<input data-bid-q type="search" placeholder="例　衛星、役務、JEM" maxlength="120" autocomplete="off"></span></label>
+      <label>発注機関<select data-bid-org><option value="">全機関</option>{% for org, n in proc.orgs %}<option value="{{ org }}">{{ 'JAXA' if 'JAXA' in org else org }}</option>{% endfor %}</select></label>
+      <label>分野<select data-bid-field><option value="">全分野</option>{% for name,n in proc.cats %}<option>{{ name }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="filter-row">
+      <button type="button" class="chip" data-status="active" aria-pressed="true">期限前＋未判明 <span></span></button>
+      {% for key,label in proc.groups.items() %}<button type="button" class="chip" data-status="{{ key }}" aria-pressed="false">{{ label }} <span></span></button>{% endfor %}
+      <button type="button" class="chip" data-status="all" aria-pressed="false">すべて <span></span></button>
+    </div>
+  </div>
+  <div class="result-line">
+    <strong class="result-title js-only" data-bid-result role="status" aria-live="polite"></strong>
+    <button class="reset-link js-only" type="button" data-bid-reset>条件をクリア</button>
+    <a class="sub-link" href="{{ base }}/guide/jaxa-nyusatsu/">JAXAの資格・参加書類の読み方 →</a>
+  </div>
+  <p class="bid-advice">資格欄は要件の一部です。訂正や提出方法は発注元の最新の公告をご確認ください。カレンダーには時刻が分かる期限を保存します。必須の事前手続きで日付だけが明記されたものは終日表示にします。保存後の変更は反映されません。</p>
+  <div class="empty-panel" data-bid-empty hidden>
+    <p>この条件に合う案件はありません。</p>
+    <button type="button" class="soft-btn" data-show-archive>同じ条件で履歴も探す</button>
+    <button type="button" class="soft-btn" data-bid-reset>すべての条件を外す</button>
+  </div>
+  {% for status, label in proc.groups.items() %}
+  <section class="bid-section" data-bid-group="{{ status }}" id="bids-{{ status }}">
+    <h2>{{ label }} <span>{{ proc[status] | length }}件</span></h2>
+    {% if status == 'check' %}<p class="bid-explain">提出期限を確認できていません。掲載日や公開終了日を締切にせず、公告本文と添付書類を参照してください。</p>
+    {% elif status == 'follow' %}<p class="bid-explain">説明書の交付や事前連絡の期日を過ぎ、提出期限がまだ先の案件です。すでに手続きをした方は提出までの条件を確認できます。</p>
+    {% elif status == 'notice' %}<p class="bid-explain">契約を予定する相手方や理由を公表した資料です。新規の応募を募る案件数からは除いています。</p>
+    {% elif status == 'closed' %}<p class="bid-explain">期限が過ぎた案件、取消、掲載期間が終わった案件などを収録。期限が分からないものは原則として掲載から30日を目安に移しています。すべての受付終了を確認したものではありません。</p>{% endif %}
+    <div class="proc-list">{% for r in proc[status] %}{{ m.proc_card(r) }}{% endfor %}</div>
+  </section>
+  {% endfor %}
+  <div class="more-row js-only"><a class="sub-link" href="#find-bids">条件を変える ↑</a></div>
+  <section class="sec">
+    <h2 class="grp">JAXAの参加者確認公募とは</h2>
+    <p>JAXAが契約を予定している相手のほかに、業務を実施できる会社があるかを確認する手続きです。応募する会社は、資格と案件ごとの要件を満たすことが分かる資料を提出します。仕様書や業務概要書の交付期限も先に確認してください。</p>
+    <p><a href="{{ base }}/guide/jem-sfcb-review/">「きぼう」の案件で、審査の支援実績をどのように確認するか</a></p>
+  </section>
+  <section class="sec">
+    <h2 class="grp">掲載の範囲と出典</h2>
+    <ul>
+      <li><a href="https://stage.tksc.jaxa.jp/compe/index_j.html">JAXAの契約・調達情報</a>から、参加者確認公募、企画競争、技術提案、コンピュータ関連の調達、情報提供要請などを収集します。別途公開される一般競争入札はJAXAの「入札情報公開システム」でもご確認ください。</li>
+      <li>官公庁や大学は中小企業庁の<a href="https://www.kkj.go.jp/">官公需情報ポータルサイト</a>で「宇宙」「衛星データ」「ロケット」などの語を検索して掲載しています。調達ポータルへ移動したら、案件番号か件名で原文を探せます。</li>
+      <li>分類は件名を基に付けています。自動で取得できた提出期限に加え、編集部で公告を照合した案件には確認日と手続きの要点を掲載しています。掲載件数には履歴も含みます。</li>
+    </ul>
+    <p class="updated">データ取得　{{ proc_time }}</p>
+  </section>
 </div>
 {% endblock %}

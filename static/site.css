@@ -703,7 +703,7 @@ main > section.block:nth-of-type(even) { background: var(--surface-2); border-bl
   .footer-grid { grid-template-columns: 1fr; }
   .footer-brand { grid-column: auto; }
   /* 表の1行を縦に並べる（列が細くなって文字が縦に割れるのを防ぐ） */
-  .tbl.stack thead { position: absolute; left: -9999px; }
+  .tbl.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tbl.stack, .tbl.stack tbody, .tbl.stack tr, .tbl.stack td { display: block; width: 100%; }
   .tbl.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
   .tbl.stack tbody tr:last-child { border-bottom: 0; }

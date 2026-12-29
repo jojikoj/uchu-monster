@@ -1,0 +1,306 @@
+{
+ "checked": "2026-12-29",
+ "records": {
+  "7a10edf8ecc7": {
+   "category": "調査・設計",
+   "due_label": "参加資料の提出",
+   "note": "第3〜5項。SFCBの事務局支援経験2年以上、構造設計の知識や中立な審査体制が必要です。仕様書は秘密保持約款に同意し、秘密保全の管理者を届け出て入手します。交付最終日の1月5日は曜日が一致しません。JAXAに確認してください。",
+   "advance": "2027-01-05 17:00",
+   "advance_label": "仕様書交付の記載日（曜日に不整合）",
+   "caution": true,
+   "eligibility": "役務 A～D",
+   "deadline": "2027-01-15",
+   "deadline_time": "12:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/zui/zuikaku/FY2026-0222.pdf"
+  },
+  "1c1735a39e4a": {
+   "category": "調査・設計",
+   "due_label": "参加資料の提出",
+   "note": "第3〜5項。大推力・メタン用ターボポンプの研究開発経験などが必要です。仕様書の請求は管理番号と事業名を件名とするメールで、秘密保持約款への同意と管理者の通知書が必要です。12月29日〜1月3日は交付なし。交付年の記載が提出年と異なるためJAXAに確認してください。",
+   "caution": true,
+   "eligibility": "役務 A～D",
+   "deadline": "2027-01-06",
+   "deadline_time": "17:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/zui/zuikaku/FY2026-0203.pdf"
+  },
+  "a83442a0e74a": {
+   "category": "役務・運用",
+   "due_label": "参加資料の提出",
+   "note": "第3〜5項。射場作業に必要な車種・台数の確保と、計画変更時の代替車両の手配が要件です。",
+   "eligibility": "役務 A～D",
+   "deadline": "2027-01-13",
+   "deadline_time": "17:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/zui/zuikaku/FY2026-0221.pdf"
+  },
+  "65a52b6a0fa3": {
+   "category": "役務・運用",
+   "due_label": "参加資料の提出",
+   "note": "第3〜5項。原文の公告日は2027年12月25日、業務概要書の交付開始は2026年12月25日です。年の違いはJAXAに確認してください。概要書の請求には秘密保持約款への同意と管理者の通知書が必要です。作業開始前に保全体制の整備、特約締結、関係文書の承認が必要です。",
+   "advance": "2027-01-15 15:00",
+   "advance_label": "業務概要書の交付終了",
+   "eligibility": "役務 A～D",
+   "deadline": "2027-01-15",
+   "deadline_time": "17:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/zui/zuikaku/FY2026-0244.pdf",
+   "source_warning": true
+  },
+  "897ee72fc9a3": {
+   "category": "役務・運用",
+   "due_label": "参加資料の提出",
+   "note": "第1・3・5項。件名と事業内容は事務機器ですが、応募要件には車両に関する記載があります。応募に必要な資料はJAXAに確認してください。",
+   "caution": true,
+   "eligibility": "役務 B～D",
+   "deadline": "2027-01-18",
+   "deadline_time": "17:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/zui/zuikaku/FY2026-0245.pdf"
+  },
+  "9fb7c1495ade": {
+   "category": "製造・装置・試験",
+   "due_label": "入札書等の受領",
+   "note": "第2・3項。納入と保守体制を証明します。仕様策定への関与などに制限があります。開札は1月29日14時です。",
+   "method": "一般競争入札",
+   "eligibility": "物品の販売 A～C（東海・北陸）",
+   "deadline": "2027-01-08",
+   "deadline_time": "17:00",
+   "source_url": "https://www.u-fukui.ac.jp/wp/wp-content/uploads/20261214_nyusatsu_for-satellite.pdf"
+  },
+  "673bf5a61b11": {
+   "category": "工事・設備",
+   "due_label": "入札書の受領",
+   "note": "第2〜4項・4ページ。登録またはみなし登録の電気工事業者で、作業担当者は第一種または第二種電気工事士。説明書を直接受け取り、資格通知書、参加資格要件記載書、登録・従事者資格の証明などを先に提出します。入札書は1月22日9時から受け付けます。",
+   "advance": "2027-01-14 16:00",
+   "advance_label": "説明書の交付・証明書等の受領",
+   "required": true,
+   "method": "一般競争入札",
+   "url": "https://www.gsi.go.jp/common/000282790.pdf",
+   "eligibility": "役務 B～D（関東・甲信越）",
+   "deadline": "2027-01-28",
+   "deadline_time": "16:00",
+   "source_url": "https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101"
+  },
+  "bc4f0426ff52": {
+   "category": "システム・IT",
+   "due_label": "入札書等の提出",
+   "note": "第3・5・6項。電子・紙ともに1月8日17時までに情報保全の履行体制に関する資料などを担当課に提出し、同意を得ます。電子入札では確認書と資格審査結果通知書も提出。説明書の交付は1月8日までです。",
+   "advance": "2027-01-08 17:00",
+   "advance_label": "証明書等の提出",
+   "required": true,
+   "method": "一般競争入札",
+   "eligibility": "役務 A～D（関東・甲信越）",
+   "deadline": "2027-02-01",
+   "deadline_time": "17:00",
+   "source_url": "https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101"
+  },
+  "f9f447014461": {
+   "category": "調査・設計",
+   "due_label": "添付資料を確認",
+   "note": "調達ポータルで案件番号を検索し、添付の「調達資料1」で参加・提出期限を確認してください。公開終了日は応募期限とは限りません。",
+   "method": "一般競争入札",
+   "source_url": "https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101"
+  },
+  "ebb0b7da45ed": {
+   "category": "企画・広報",
+   "due_label": "企画提案書の受領",
+   "note": "第3項。説明会は1月18日14時で参加必須。前日までにメールで連絡します。要請書の交付は1月27日17時まで。提案書は受領期限の1時間前までに送付し、電話でも連絡します。要請書のパスワードはメールで請求します。原文の選定予定日は2026年3月5日で提案期限より前です。JAXAに確認してください。",
+   "advance": "2027-01-17",
+   "advance_label": "必須説明会の参加連絡",
+   "required": true,
+   "submission": "2027-02-09 16:00",
+   "eligibility": "役務 A～D",
+   "deadline": "2027-02-09",
+   "deadline_time": "17:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/bid_box/FY2026-0243.pdf",
+   "source_warning": true
+  },
+  "7ba25cf9c512": {
+   "category": "役務・運用",
+   "due_label": "企画提案書の提出",
+   "note": "第3項。公募要領の交付依頼と説明会の参加連絡が先です。1月29日16時の説明会への参加が必須です。",
+   "advance": "2027-01-28 17:00",
+   "advance_label": "公募要領の交付・説明会の参加連絡",
+   "required": true,
+   "eligibility": "物品の販売 A～D",
+   "deadline": "2027-02-19",
+   "deadline_time": "12:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/bid_box/FY2026-0247.pdf"
+  },
+  "daa6d8d3ff1e": {
+   "category": "役務・運用",
+   "due_label": "企画提案書の提出",
+   "note": "第3項。公募要領の交付依頼と説明会の参加連絡が先です。1月29日14時の説明会への参加が必須です。",
+   "advance": "2027-01-28 17:00",
+   "advance_label": "公募要領の交付・説明会の参加連絡",
+   "required": true,
+   "eligibility": "物品の販売 A～D",
+   "deadline": "2027-02-19",
+   "deadline_time": "12:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/bid_box/FY2026-0246.pdf"
+  },
+  "a7307a8ff9e5": {
+   "category": "システム・IT",
+   "due_label": "入札書の提出",
+   "note": "第3項。掲載終了の記載が開始より前です。説明書の交付最終日は日付と曜日が一致せず、時刻の記載もありません。ダウンロード用パスワードをメールで照会する際に、日程を確認してください。",
+   "advance": "2027-01-29",
+   "advance_label": "説明書交付の記載日（曜日に不整合）",
+   "method": "一般競争入札",
+   "caution": true,
+   "eligibility": "役務 A～C",
+   "deadline": "2027-02-15",
+   "deadline_time": "15:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0205.pdf",
+   "contract_no": "A000342355"
+  },
+  "da677cef8885": {
+   "category": "システム・IT",
+   "due_label": "入札書の提出",
+   "note": "第3項の説明書交付期間は終了しています。交付済みの場合は入札説明書で証明書等の期限もご確認ください。",
+   "advance": "2026-12-25",
+   "advance_label": "入札説明書の交付終了",
+   "required": true,
+   "method": "一般競争入札",
+   "eligibility": "役務 A～C",
+   "deadline": "2027-02-19",
+   "deadline_time": "10:30",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0178.pdf",
+   "contract_no": "A000343918"
+  },
+  "410cf6d3053d": {
+   "category": "システム・IT",
+   "due_label": "入札書の提出",
+   "note": "第6～8項。提案書等は12月14日17時まで、入札執行は12月21日11時でした。",
+   "method": "一般競争入札",
+   "deadline": "2026-12-17",
+   "deadline_time": "17:00",
+   "source_url": "http://www.zaimu.titech.ac.jp/keiyaku/kanren/koukoku/wpsys/wp-content/uploads/%E5%9C%B0%E4%B8%8A%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E7%B3%BB%E3%81%AE%E9%96%8B%E7%99%BA%E5%8F%8A%E3%81%B3%E9%81%8B%E7%94%A8%E3%81%AB%E5%90%91%E3%81%91%E3%81%9F%E6%9C%88%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%BF%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%94%B9%E4%BF%AE%E6%94%AF%E6%8F%B4%E4%BD%9C%E6%A5%AD%E4%B8%80%E5%BC%8F_R8.12.1-R8.12.21.pdf"
+  },
+  "3321888b5b93": {
+   "category": "システム・IT",
+   "due_label": "入札書の提出",
+   "note": "第3項。入札説明書の交付は終了しています。交付済みの方は説明書で証明書等の期限もご確認ください。",
+   "advance": "2026-11-24 12:00",
+   "advance_label": "入札説明書の交付終了",
+   "required": true,
+   "method": "一般競争入札",
+   "eligibility": "物品の販売または役務 A～C",
+   "deadline": "2027-01-21",
+   "deadline_time": "14:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0159.pdf",
+   "contract_no": "A000338694"
+  },
+  "db973dc77f46": {
+   "category": "システム・IT",
+   "due_label": "入札書の提出",
+   "note": "第3項。入札説明書の交付は終了しています。交付済みの方は説明書で証明書等の期限もご確認ください。",
+   "advance": "2026-12-07 17:00",
+   "advance_label": "入札説明書の交付終了",
+   "required": true,
+   "method": "一般競争入札",
+   "eligibility": "物品の販売または役務 A～C",
+   "deadline": "2027-01-08",
+   "deadline_time": "10:00",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0169.pdf",
+   "contract_no": "A000341707"
+  },
+  "8f0fb5ecc046": {
+   "category": "システム・IT",
+   "due_label": "入札書の提出",
+   "note": "第3項。入札説明書の交付は終了しています。交付済みの方は説明書で証明書等の期限もご確認ください。",
+   "advance": "2026-12-09",
+   "advance_label": "入札説明書の交付終了",
+   "required": true,
+   "method": "一般競争入札",
+   "eligibility": "役務 A～C",
+   "deadline": "2027-01-08",
+   "deadline_time": "10:30",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0177.pdf",
+   "contract_no": "A000342643"
+  },
+  "30803efec4d3": {
+   "category": "システム・IT",
+   "due_label": "随意契約の公示",
+   "note": "契約予定の相手方や理由を公示する資料です。この公示に応募手続きは記載されていません。",
+   "notice": true,
+   "method": "随意契約の公示",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0199.pdf"
+  },
+  "696f81ccdab3": {
+   "category": "システム・IT",
+   "due_label": "随意契約の公示",
+   "note": "契約予定の相手方や理由を公示する資料です。この公示に応募手続きは記載されていません。",
+   "notice": true,
+   "method": "随意契約の公示",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0187.pdf"
+  },
+  "1b5350fbcb82": {
+   "category": "システム・IT",
+   "due_label": "随意契約の公示",
+   "note": "契約予定の相手方や理由を公示する資料です。この公示に応募手続きは記載されていません。",
+   "notice": true,
+   "method": "随意契約の公示",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0149.pdf"
+  },
+  "2b4a9f26d6a4": {
+   "category": "システム・IT",
+   "due_label": "随意契約の公示",
+   "note": "契約予定の相手方や理由を公示する資料です。この公示に応募手続きは記載されていません。",
+   "notice": true,
+   "method": "随意契約の公示",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0154.pdf"
+  },
+  "a72d80b7c88a": {
+   "category": "システム・IT",
+   "due_label": "随意契約の公示",
+   "note": "契約予定の相手方や理由を公示する資料です。この公示に応募手続きは記載されていません。",
+   "notice": true,
+   "method": "随意契約の公示",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0150.pdf"
+  },
+  "bad3058e598b": {
+   "category": "システム・IT",
+   "due_label": "随意契約の公示",
+   "note": "契約予定の相手方や理由を公示する資料です。この公示に応募手続きは記載されていません。",
+   "notice": true,
+   "method": "随意契約の公示",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0127.pdf"
+  },
+  "d37ad0e8b1b2": {
+   "category": "システム・IT",
+   "due_label": "随意契約の公示",
+   "note": "契約予定の相手方や理由を公示する資料です。この公示に応募手続きは記載されていません。",
+   "notice": true,
+   "method": "随意契約の公示",
+   "source_url": "https://stage.tksc.jaxa.jp/compe/comp/FY2026-0131.pdf"
+  },
+  "0d9e4f9e002e": {
+   "source_url": "https://stage.tksc.jaxa.jp/compe/zui/zuikaku/FY2026-0166.pdf",
+   "deadline": "2026-11-20",
+   "deadline_time": "12:00",
+   "due_label": "参加資料の提出"
+  },
+  "b1bba90063d9": {
+   "source_url": "https://stage.tksc.jaxa.jp/compe/zui/zuikaku/FY2026-0198.pdf",
+   "deadline": "2026-12-25",
+   "deadline_time": "12:00",
+   "due_label": "参加資料の提出"
+  },
+  "2d59ea096144": {
+   "source_url": "https://stage.tksc.jaxa.jp/compe/zui/zuikaku/FY2026-0189.pdf",
+   "source_warning": true,
+   "note": "期限欄の2026年12月10日と金曜日の記載が一致しません。曜日は補正せず、公告に書かれた日付と時刻を示しています。"
+  }
+ },
+ "unavailable": {
+  "391652ab8478": "https://www.bosai.go.jp/kokai/nyuusatsu/260526.260605_01.pdf",
+  "3a82bf3f012b": "https://www.city.masuda.lg.jp/material/files/group/41/jissiyouryou.pdf",
+  "52f94661acc3": "https://www.bosai.go.jp/kokai/nyuusatsu/261002.261013_01.pdf",
+  "65c0270fd204": "https://www.qst.go.jp/uploaded/attachment/53550.pdf",
+  "71bf02365523": "https://www.city.kumamoto.jp/kiji00364374/3_64374_up_t7n8meyr.doc",
+  "7c697214481f": "https://www.bosai.go.jp/kokai/nyuusatsu/260706.260716_04.pdf",
+  "870ca8270677": "https://keiyaku.jaea.go.jp/compe/02/pdf/0802C01244.pdf",
+  "961eb0f9367f": "https://www.qst.go.jp/uploaded/attachment/53913.pdf",
+  "9d1bc6b6014e": "https://www.qst.go.jp/uploaded/attachment/53198.pdf",
+  "a44e57fce729": "https://www.qst.go.jp/uploaded/attachment/53909.pdf",
+  "da54136007fa": "https://www.bosai.go.jp/kokai/nyuusatsu/260519.260529_02.pdf",
+  "f5c162bd6cee": "https://www.bosai.go.jp/kokai/nyuusatsu/260728.260807_06.pdf"
+ }
+}

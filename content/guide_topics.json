@@ -1,0 +1,40 @@
+{
+  "topics": {
+    "start": {"name": "参入・商談", "intro": "最初の受注を目指す", "link": "/kigyo/", "label": "取引先の候補を比較する"},
+    "order": {"name": "調達・公募", "intro": "参加できる案件を探す", "link": "/nyusatsu/", "label": "受付状況と公告を確認する"},
+    "price": {"name": "見積り・生産", "intro": "数量と工数から試算する", "link": "/kigyo/component/", "label": "部品・素材・加工の会社を探す"},
+    "test": {"name": "品質・試験", "intro": "図面や試験条件を決める", "link": "/kigyo/test/", "label": "試験・評価の会社を見る"},
+    "earth": {"name": "衛星データ", "intro": "観測データを仕事に使う", "link": "/kigyo/service/", "label": "データ提供・解析会社を探す"},
+    "flight": {"name": "打ち上げ・探査", "intro": "打ち上げと探査の背景を知る", "link": "/launches/japan/", "label": "日本の打ち上げ予定を見る"}
+  },
+  "articles": {
+    "manufacturing-entry-guide": ["start", "町工場の宇宙参入は何から始める？", "space-startup-approach", "japan-manufacturing-strengths", "uchu-buhin-hinshitsu"],
+    "space-startup-approach": ["start", "宇宙企業との初商談に持っていく一枚", "space-supplier-contacts", "manufacturing-entry-guide", "space-entry-cost"],
+    "space-supplier-contacts": ["start", "宇宙企業に部品を売り込むには？", "space-startup-approach", "jaxa-nyusatsu", "japan-manufacturing-strengths"],
+    "jaxa-nyusatsu": ["order", "JAXAの入札に必要な資格と書類", "jem-sfcb-review", "uchu-shien", "space-order-cycle-cashflow"],
+    "jem-sfcb-review": ["order", "「きぼう」の公募で問われる実務経験", "jaxa-nyusatsu", "uchu-shien", "satellite-interface-standard"],
+    "uchu-shien": ["order", "宇宙戦略基金・SBIR・調達の選び方", "jaxa-nyusatsu", "manufacturing-entry-guide", "space-order-cycle-cashflow"],
+    "space-entry-cost": ["price", "試作2個と追加5個の見積りはどう変わる？", "space-order-cycle-cashflow", "satellite-mass-production", "japan-manufacturing-strengths"],
+    "japan-manufacturing-strengths": ["price", "宇宙に飛ぶ部品と地上治具で違う見積り条件", "space-entry-cost", "uchu-buhin-hinshitsu", "space-parts-materials"],
+    "space-order-cycle-cashflow": ["price", "検収と入金の前にいくら立て替える？", "space-entry-cost", "jaxa-nyusatsu", "satellite-mass-production"],
+    "satellite-mass-production": ["price", "小型衛星10台分の加工に何時間かかる？", "space-entry-cost", "satellite-interface-standard", "space-order-cycle-cashflow"],
+    "satellite-parts-comparison": ["test", "小型衛星の部品は何を比べて選ぶ？", "jaxa-certified-parts", "satellite-interface-standard", "jmr-012"],
+    "jmr-012": ["test", "JMR-012を指定された見積りの6項目", "jaxa-certified-parts", "satellite-test-facilities", "uchu-buhin-hinshitsu"],
+    "jaxa-certified-parts": ["test", "JAXA認定部品はどこで探す？", "jmr-012", "satellite-parts-comparison", "outgas-data"],
+    "outgas-data": ["test", "接着剤のアウトガスは同じ製品でも変わる？", "space-parts-materials", "satellite-test-facilities", "jaxa-certified-parts"],
+    "satellite-test-facilities": ["test", "熱真空試験と振動試験はどこに頼める？", "uchu-buhin-hinshitsu", "mmx-camera-test", "space-entry-cost"],
+    "satellite-interface-standard": ["test", "衛星部品の図面で見落とせない視点", "satellite-parts-comparison", "uchu-buhin-hinshitsu", "space-parts-materials"],
+    "space-parts-materials": ["test", "同じ材料記号でも置き換えられない理由", "outgas-data", "satellite-interface-standard", "space-parts-visual-inspection"],
+    "uchu-buhin-hinshitsu": ["test", "設計認定と受入確認で違う試験の目的", "satellite-test-facilities", "jaxa-certified-parts", "space-parts-visual-inspection"],
+    "space-parts-visual-inspection": ["test", "同じ傷が4画素から2画素に変わる理由", "uchu-buhin-hinshitsu", "mmx-camera-test", "satellite-interface-standard"],
+    "mmx-camera-test": ["test", "MMXのカメラと振動試験の前後比較", "satellite-test-facilities", "space-parts-visual-inspection", "space-2026-overview"],
+    "satellite-image-archive": ["earth", "過去の衛星画像はどこで探す？", "landsat-9-bear-river-ndvi", "terra-image-handover", "space-market-structure"],
+    "landsat-9-bear-river-ndvi": ["earth", "NASAの衛星画像に浮かぶ「4」と畑の緑", "satellite-image-archive", "terra-image-handover", "space-market-structure"],
+    "space-market-structure": ["earth", "衛星データの代金は誰が何に払う？", "satellite-image-archive", "landsat-9-bear-river-ndvi", "space-order-cycle-cashflow"],
+    "terra-image-handover": ["earth", "衛星テラが27年間観測した海岸", "satellite-image-archive", "landsat-9-bear-river-ndvi", "apex-ocean-glint"],
+    "orbital-services-debris": ["flight", "宇宙ごみは近づけばつかめる？", "how-rockets-reach-orbit", "space-2026-overview", "japan-manufacturing-strengths"],
+    "how-rockets-reach-orbit": ["flight", "ロケットが軌道に乗るしくみ", "space-2026-overview", "orbital-services-debris", "mmx-camera-test"],
+    "space-2026-overview": ["flight", "H3・MMX・ADRAS-Jは何に成功した？", "mmx-camera-test", "how-rockets-reach-orbit", "orbital-services-debris"],
+    "apex-ocean-glint": ["flight", "系外惑星の海を地球で探す実験", "terra-image-handover", "mmx-camera-test", "landsat-9-bear-river-ndvi"]
+  }
+}

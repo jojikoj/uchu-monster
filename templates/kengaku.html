@@ -1,21 +1,17 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-{{ m.page_head(h1, '日本でロケットの打ち上げを見られるのは、いま3か所です。見学場と入り方は射場ごと、打ち上げごとに違います。町と打ち上げ事業者の公式発表で確かめたことだけを載せています。') }}
+{{ m.page_head(h1, '種子島・串本と那智勝浦・内之浦の見学方法を、打ち上げごとに確認できます。日時は日本時間です。') }}
 
 <div class="section">
-<div class="viewing-grid" style="margin-top:18px">
+{{ m.japan_timeline(jnext) }}
+<div class="viewing-grid" style="margin-top:25px">
 {% for key in ['tanegashima', 'kii', 'uchinoura'] %}
 {% set s = sites[key] %}
-{% call m.site_card(key, s, photos[key], (base ~ '/kengaku/' ~ key ~ '/') if key != 'uchinoura' else '', s.h1 ~ 'を見る', 'h2') %}
+{% call m.site_card(key, s, photos[key], (base ~ '/kengaku/' ~ key ~ '/'), s.h1 ~ 'を見る', 'h2') %}
   <p class="viewing-desc">{{ s.lead }}</p>
-  {% for p in jnext if p.site == key %}<p class="viewing-next">次の打ち上げ：<a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a><span class="d">{{ p.when }}</span></p>{% endfor %}
+  {% for p in jnext if p.site == key %}<p class="viewing-next"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a><span class="d">{{ p.when }}</span></p>{% endfor %}
   {% if s.spots %}<ul class="viewing-lines">{% for x in s.spots %}<li><strong>{{ x.name }}</strong>{% if x.old %}（{{ x.old }}）{% endif %}：{{ x.entry }}</li>{% endfor %}</ul>{% endif %}
-  {% if key == 'uchinoura' %}
-  <ul class="viewing-lines">{% for t in s.rules %}<li>{{ t }}</li>{% endfor %}</ul>
-  <p class="small">問い合わせ先：{{ s.contact }}</p>
-  <p class="small">出典：{% for x in s.sources %}<a href="{{ x.url }}" rel="noopener">{{ x.title }}</a>{% if not loop.last %}、{% endif %}{% endfor %}（{{ checked | replace('-', '/') }} に確認）</p>
-  {% endif %}
 {% endcall %}
 {% endfor %}
 </div>

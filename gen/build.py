@@ -25,8 +25,9 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import config
+from . import awards, bids, config, industry
 from .images import Images
+from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
 
 JST = config.JST
@@ -113,7 +114,8 @@ def fuzzy_label(dt: datetime, precision: str | None) -> str | None:
         return f"{y}年前半（1〜6月・日付未定）" if h == 1 else f"{y}年後半（7〜12月・日付未定）"
     if "Year" in pr:
         return f"{y}年内（日付未定）"
-    return None
+    # 新しい精度区分は日付が確定するまで時刻に変換しない。
+    return "日付未定"
 
 
 ROCKET_JA = [
@@ -148,7 +150,7 @@ def prepare_launch(it: dict, now: datetime) -> dict:
     dt = parse_iso(it.get("net"))
     it["dt"] = dt
     status = it.get("status") or ""
-    upcoming = bool(it.get("upcoming"))
+    upcoming = bool(it.get("upcoming")) and status not in FINAL
     # 予定時刻を2日過ぎても「予定」のままのものは、元データが更新されていないだけ。
     if upcoming and dt and now - dt > timedelta(days=2):
         upcoming = False
@@ -167,6 +169,8 @@ def prepare_launch(it: dict, now: datetime) -> dict:
         it["when"] = fz
     elif time_tbd or it.get("net_precision") == "Day":
         it["when"] = jst_date(dt) + "　時刻未定"
+    elif it.get("net_precision") == "Hour" and upcoming:
+        it["when"] = f"{jst_date(dt)} {dt.astimezone(JST).hour}時台"
     else:
         it["when"] = f"{jst_date(dt)} {jst_time(dt)}"
     it["dated"] = bool(dt and not fz)
@@ -180,13 +184,28 @@ def prepare_launch(it: dict, now: datetime) -> dict:
     it["rocket_name"] = rocket_ja((it.get("name") or "").split(" | ")[0])
     it["md"] = f"{dt.astimezone(JST).month}/{dt.astimezone(JST).day}" if dt else ""
     it["page"] = None
-    it["time_tbd"] = time_tbd
+    it["time_tbd"] = time_tbd or it.get("net_precision") == "Day"
+    it["region"] = COUNTRIES.get(it.get("country"), it.get("country") or "未公表")
     it["is_japan"] = "JPN" in (it.get("country"), it.get("provider_country"))
     return it
 
 
+COUNTRIES = {"JPN": "日本", "USA": "米国", "GUF": "仏領ギアナ", "NZL": "ニュージーランド",
+             "CHN": "中国", "IND": "インド", "RUS": "ロシア", "KAZ": "カザフスタン",
+             "NOR": "ノルウェー", "AUS": "オーストラリア", "GBR": "英国", "BRA": "ブラジル",
+             "KOR": "韓国", "PRK": "北朝鮮", "ISR": "イスラエル", "IRN": "イラン",
+             "ITA": "イタリア", "DEU": "ドイツ", "FRA": "フランス", "ESP": "スペイン",
+             "SWE": "スウェーデン", "CAN": "カナダ", "TWN": "台湾"}
+
+
 # --- 日本の号機ページ -----------------------------------------------------
 def match_ll2(page: dict, launches: list[dict]) -> dict | None:
+    # 同一の号機でも、英語の搭載物名が途中で変更されることがある。
+    lid = page.get("ll2_id")
+    if lid:
+        linked = next((it for it in launches if it.get("id") == lid), None)
+        if linked is not None:
+            return linked
     key = page.get("ll2_match")
     after = parse_iso((page.get("ll2_after") or "") + "T00:00:00+00:00") if page.get("ll2_after") else None
     for it in launches:
@@ -226,16 +245,28 @@ def prepare_japan_page(p: dict, launches: list[dict], history: dict, now: dateti
     p["ws"], p["we"] = ws, we
     if ws:
         p["when_date"] = jst_date(ws)
-        p["when_time"] = f"{jst_time(ws)}〜{jst_time(we)}" if we else jst_time(ws)
+        approx = "頃" if p.get("approximate") else ""
+        p["when_time"] = jst_time(ws) + approx + (f"〜{jst_time(we)}{approx}" if we else "")
+        local = ws.astimezone(JST)
+        p["compact_date"] = f"{local.month}/{local.day}（{WD[local.weekday()]}）"
         p["when"] = f"{p['when_date']} {p['when_time']}"
         p["days_left"] = (ws.astimezone(JST).date() - now.astimezone(JST).date()).days
+    due = p.get("viewing", {}).get("deadline")
+    if due:
+        end = parse_iso(due["end"])
+        if not end or not end.tzinfo or (ws and end >= ws):
+            raise ValueError("見学の締切を確認してください " + p["slug"])
+        p["visit_due"] = {**due, "dt": end, "passed": end <= now,
+                          "when": f"{jst_date(end)} {jst_time(end)}",
+                          "file": "calendar/visit-" + p["slug"] + ".ics"}
     ll2 = match_ll2(p, launches)
     p["ll2"] = ll2
     p["history"] = history_rows(history, ll2.get("id") if ll2 else None)
     # 6時間で機械的に「過去」にしない（延期のときに、いちばん見られる時期にページが一覧から消えるため）。
     # 結果が出たか、取り込みデータが無いまま予備期間を過ぎたときだけ過去にする。
-    launched = bool(ll2 and not ll2.get("upcoming") and ll2.get("status") in ("Success", "Failure", "Partial Failure"))
-    p["past"] = launched or bool(not ll2 and ws and now > (we or ws) + timedelta(days=2))
+    launched = bool(ll2 and not ll2.get("upcoming") and ll2.get("status") in FINAL)
+    end_of_reserve = parse_iso(p.get("reserve_until"))
+    p["past"] = launched or bool(end_of_reserve and now > end_of_reserve and not (ll2 and ll2.get("upcoming")))
     p["state_label"], p["state_class"] = "公式発表の予定日", "go"
     # 公式の日時は手で載せている。延期のときに手直しが遅れても読者を古い日時のまま
     # 出かけさせないよう、取り込みデータの日時が公式と30分以上ずれたら、目立つ注意を出す。
@@ -247,8 +278,13 @@ def prepare_japan_page(p: dict, launches: list[dict], history: dict, now: dateti
             p["changed"] = True
             p["state_label"], p["state_class"] = "変更の可能性あり（公式発表を確認中）", "tbc"
             p["changed_note"] = (f"取り込んでいる打ち上げ予定のデータ（Launch Library 2）では、予定が「{ll2['when']}」に"
-                                 f"変わっています。公式の発表を確かめて、このページを直します。出かける前に、下の"
-                                 f"「延期・変更の知らせはどこに出るか」の公式ページを必ず見てください。")
+                                 f"変わっています。お出かけの前に打ち上げ事業者の最新の発表をご確認ください。")
+    if not launched and we and now > we and not p["past"]:
+        p["changed"] = True
+        p["state_label"], p["state_class"] = "発表時刻を経過・結果未確認", "tbc"
+        p["changed_note"] = "発表された時間帯を過ぎました。実施・延期の情報は打ち上げ事業者の発表をご確認ください。"
+    if p["past"] and not launched:
+        p["state_label"], p["state_class"] = "予備期間を経過・結果未確認", "tbc"
     p["launched"] = launched
     if launched:
         p["result_label"], p["result_class"] = STATUS_JA[ll2["status"]]
@@ -259,8 +295,8 @@ def prepare_japan_page(p: dict, launches: list[dict], history: dict, now: dateti
 # --- 入札・公募 -----------------------------------------------------------
 CATEGORY_RULES = [
     ("衛星データの利用", ("衛星データ", "衛星画像", "SAR衛星", "衛星を用いた", "人工衛星からの取得データ", "衛星AIS", "光学衛星データ", "高解像度衛星")),
-    ("工事", ("工事", "修繕", "改修工事", "新築")),
-    ("調査・検討", ("調査", "概念検討", "概念設計", "検討", "研究支援")),
+    ("工事・設備", ("工事", "修繕", "改修工事", "新築")),
+    ("調査・設計", ("調査", "概念検討", "概念設計", "検討", "研究支援")),
     ("製造・装置・試験", ("製造", "装置", "機器", "設備", "試験", "チャンバー", "電源", "マグネット", "電磁石", "ビームコース", "イオン源", "発信機", "ラジエータ", "実証機", "模擬装置", "搭載")),
     ("システム・IT", ("システム", "サーバ", "計算機", "ソフトウェア", "ネットワーク", "スーパーコンピュータ", "情報", "データ交換", "勤怠", "クラウド", "大規模言語モデル")),
 ]
@@ -273,52 +309,11 @@ def categorize(name: str) -> str:
     for cat, words in CATEGORY_RULES:
         if any(w in name for w in words):
             return cat
-    return "その他（役務・委託など）"
+    return "役務・運用"
 
 
 def prepare_procurement(items: dict, now: datetime) -> dict:
-    today = now.astimezone(JST).date().isoformat()
-    # 官公需ポータルには、同じ案件の「質問回答書」「入札公告の取消」が別の行で入ってくる。
-    # 一覧には載せず、取消があった案件は「取り消し」として締切済みに回す。
-    code_re = re.compile(r"[（(](RE-\d+)[）)]")
-    cancelled = {m.group(1) for it in items.values() if "取消" in it["name"]
-                 for m in [code_re.search(it["name"])] if m}
-    rows = []
-    for it in items.values():
-        if "質問回答" in it["name"] or "取消" in it["name"]:
-            continue
-        it = dict(it)
-        m = code_re.search(it["name"])
-        it["cancelled"] = bool(m and m.group(1) in cancelled)
-        it["category"] = categorize(it["name"])
-        it["issued_label"] = it.get("issued", "")
-        d = it.get("deadline")
-        pm = re.search(r"掲載期間[：:]?\s*\d{4}年\d+月\d+日\s*[～〜~]\s*(\d{4})年(\d+)月(\d+)日", it["name"] + it.get("summary", ""))
-        it["posting_end"] = f"{int(pm.group(1)):04d}-{int(pm.group(2)):02d}-{int(pm.group(3)):02d}" if pm else None
-        if it["cancelled"]:
-            it["state"] = "closed"
-        elif d:
-            it["state"] = "open" if d >= today else "closed"
-        else:
-            # 締切が読めないものは、掲載から30日以内を「受付中の可能性」として扱い、公告で確認するよう出す
-            iss = it.get("issued") or "0000-00-00"
-            recent = iss >= (now.astimezone(JST).date() - timedelta(days=30)).isoformat()
-            it["state"] = "check" if (recent or (it["posting_end"] and it["posting_end"] >= today)) else "closed"
-        rows.append(it)
-    rows.sort(key=lambda x: (x.get("deadline") or "9999", x.get("issued") or ""), reverse=False)
-    open_ = [r for r in rows if r["state"] == "open"]
-    check = sorted([r for r in rows if r["state"] == "check"], key=lambda x: x.get("issued") or "", reverse=True)
-    closed = sorted([r for r in rows if r["state"] == "closed"], key=lambda x: x.get("issued") or "", reverse=True)
-    sanka = sorted([r for r in rows if r.get("method") == "参加者確認公募"], key=lambda x: x.get("issued") or "", reverse=True)
-    cats: dict[str, int] = {}
-    for r in rows:
-        cats[r["category"]] = cats.get(r["category"], 0) + 1
-    orgs: dict[str, int] = {}
-    for r in rows:
-        orgs[r["org"]] = orgs.get(r["org"], 0) + 1
-    return {"open": open_, "check": check, "closed": closed[:80], "closed_total": len(closed),
-            "sanka": sanka, "total": len(rows), "cats": sorted(cats.items(), key=lambda x: -x[1]),
-            "orgs": sorted(orgs.items(), key=lambda x: -x[1])[:12]}
+    return bids.prepare(items, now, categorize)
 
 
 # --- 出力 -----------------------------------------------------------------
@@ -338,7 +333,7 @@ class Site:
         self.pages: list[dict] = []   # sitemap 用
         self.lm_path = config.DATA_DIR / "lastmod_state.json"
         self.lm = json.loads(self.lm_path.read_text()) if self.lm_path.exists() else {}
-        css = (config.STATIC_DIR / "site.css").read_bytes() + (config.STATIC_DIR / "site.js").read_bytes()
+        css = b"".join(p.read_bytes() for p in sorted(config.STATIC_DIR.iterdir()) if p.suffix in {".css", ".js"})
         self.asset_v = hashlib.sha1(css).hexdigest()[:8]
 
     def url(self, path: str) -> str:
@@ -358,7 +353,7 @@ class Site:
         html = self.env.get_template(tpl).render(
             site_name=config.SITE_NAME, base=config.SITE_BASE_URL, path=path, canonical=canonical,
             title=title, description=description, h1=h1, crumbs=crumbs,
-            jsonld=[json.dumps(x, ensure_ascii=False) for x in ld], ga_id=(config.GA_MEASUREMENT_ID if config.SITE_BASE_URL == "https://" + config.SITE_DOMAIN else ""),
+            jsonld=[json.dumps(x, ensure_ascii=False).replace("<", r"\u003c") for x in ld], ga_id=(config.GA_MEASUREMENT_ID if config.SITE_BASE_URL == "https://" + config.SITE_DOMAIN else ""),
             gsv=config.GOOGLE_SITE_VERIFICATION if not path else "", bingv=config.BING_MSVALIDATE if not path else "",
             asset_v=self.asset_v, built=jst_date(self.now) + " " + jst_time(self.now),
             company=config.COMPANY_NAME, company_url=config.COMPANY_URL,
@@ -381,15 +376,21 @@ class Site:
     # ------------------------------------------------------------------
     def build(self) -> None:
         d = config.DIST_DIR
-        self.has_kigyo = bool(load(config.CONTENT_DIR / "companies.json", {"companies": []})["companies"])
-        self.has_guides = bool(list((config.CONTENT_DIR / "guides").glob("*.md")))
+        kigyo = industry.directory()
+        kc, comps, cat_name = kigyo["cats"], kigyo["companies"], kigyo["names"]
+        guides = self._guides()
+        catalog = industry.catalog(comps)
+        contracts = awards.load(comps)
+        topics = industry.connect_guides(guides)
+        self.has_kigyo = bool(comps)
+        self.has_guides = bool(guides)
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True)
         shutil.copytree(config.STATIC_DIR, d / "static")
 
         raw = load(config.DATA_DIR / "launches.json", {"items": []})
-        launches = [prepare_launch(x, self.now) for x in raw.get("items", [])]
+        launches = [prepare_launch(x, self.now) for x in unique_launches(raw.get("items", []))]
         history = load(config.DATA_DIR / "launch_history.json", {})
         status = load(config.DATA_DIR / "status.json", {})
         jp = load(config.CONTENT_DIR / "japan_launches.json")
@@ -397,16 +398,20 @@ class Site:
         rhist = load(config.CONTENT_DIR / "rocket_history.json")
         proc = prepare_procurement(load(config.DATA_DIR / "procurement.json", {"items": {}})["items"], self.now)
 
+        bids.write_calendars(proc, self.now, self._ics_esc)
         data_time = parse_iso((status.get("launches") or {}).get("last_success"))
         data_label = f"{jst_date(data_time)} {jst_time(data_time)}" if data_time else "不明"
 
         upcoming = [x for x in launches if x["upcoming"]]
         dated = sorted([x for x in upcoming if x["dated"]], key=lambda x: x["dt"])
         undated = sorted([x for x in upcoming if not x["dated"]], key=lambda x: x["dt"] or self.now)
-        results = sorted([x for x in launches if not x["upcoming"] and x.get("dt")],
+        results = sorted([x for x in launches if not x["upcoming"] and x.get("dt") and x.get("status") in FINAL],
                          key=lambda x: x["dt"], reverse=True)[:30]
 
         jpages = [prepare_japan_page(p, launches, history, self.now) for p in jp["pages"]]
+        linked_ids = [p["ll2"]["id"] for p in jpages if p["ll2"]]
+        if len(linked_ids) != len(set(linked_ids)):
+            raise ValueError("打ち上げデータに号機の重複があります")
         for p in jpages:
             x = p.get("ll2")
             if not x:
@@ -418,7 +423,14 @@ class Site:
             x["page"] = p["slug"]
             if p.get("ws") and not p["changed"] and x.get("upcoming"):
                 x["dt"], x["when"] = p["ws"], p["when"]
+                x["md"] = p["compact_date"].split("（")[0]
+                x["window_end"] = p.get("window_end")
+                x["is_today"] = p["days_left"] == 0
+                x["time_tbd"], x["net_precision"], x["dated"] = False, "Minute", True
                 x["status_label"], x["status_class"] = "公式発表", "go"
+        # 公式発表を優先した後で並べ直す。発表前に日付未定だった機体も含める。
+        dated = sorted((x for x in upcoming if x["dated"]), key=lambda x: x["dt"])
+        undated = [x for x in undated if not x["dated"]]
         # 写真（Launch Library 2 に登録されている、そのロケットの写真）。軽い WebP にして載せる
         imgs = Images(d)
         for x in launches:
@@ -432,21 +444,23 @@ class Site:
         jnext.sort(key=lambda p: p["ws"])
 
         photos = load(config.CONTENT_DIR / "photos.json", {"sites": {}})["sites"]
-        common = dict(data_label=data_label, checked=jp["checked"], photos=photos)
+        common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts)
+        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts)
 
         # トップ
         week_end = self.now + timedelta(days=7)
-        this_week = [x for x in dated if x["dt"] <= week_end]
+        this_week = [x for x in dated if self.now <= x["dt"] <= week_end or (x["is_today"] and x["time_tbd"])]
         self.render("home.html", "", title=f"{config.SITE_NAME}｜宇宙産業ポータル（宇宙の入札・公募、宇宙企業データベース、ロケット打ち上げ予定）",
                     description=self.home_desc(jnext, dated),
                     h1="宇宙産業ポータル",
-                    jnext=jnext, this_week=this_week[:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"], kigyo=self._kigyo_home(), guides=(_gs := self._guides()), picks=[g for g in _gs if g["img"]["kind"] != "none"][:5],
+                    jnext=jnext, this_week=[x for x in this_week if not x.get("page")][:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"], kigyo=kigyo, guides=guides, picks=[g for g in guides if g["img"]["kind"] == "photo"][:5],
                     today=[x for x in dated if x.get("is_today")], results=results[:4],
                     today_date=jst_date(self.now),
                     jsonld=[self.ld_website(), self.ld_org()], **common)
 
         # 世界の打ち上げ予定
-        self.render("launches.html", "launches/",
+        regions = sorted({x["region"] for x in dated + undated + results}, key=lambda s: (s != "日本", s))
+        self.render("launches.html", "launches/", regions=regions,
                     title="ロケット打ち上げ予定（日本時間）｜今日・今週の打ち上げと中継",
                     description=self.launches_desc(dated),
                     h1="ロケット打ち上げ予定（日本時間）",
@@ -456,8 +470,8 @@ class Site:
 
         # 日本の打ち上げ
         self.render("japan.html", "launches/japan/",
-                    title=(f"日本のロケット打ち上げ予定{jnext[0]['ws'].astimezone(JST).year}｜種子島・串本・内之浦（H3・カイロス）と実績"
-                           if jnext and jnext[0].get("ws") else "日本のロケット打ち上げ予定｜種子島・串本・内之浦（H3・カイロス）と実績"),
+                    title=(f"日本のロケット打ち上げ予定{jnext[0]['ws'].astimezone(JST).year}｜種子島・串本・内之浦（H3・カイロス・イプシロン）と実績"
+                           if jnext and jnext[0].get("ws") else "日本のロケット打ち上げ予定｜種子島・串本・内之浦（H3・カイロス・イプシロン）と実績"),
                     description=self.japan_desc(jnext),
                     h1="日本のロケット打ち上げ予定と実績",
                     crumbs=[("ホーム", ""), ("ロケット打ち上げ予定", "launches/"), ("日本の打ち上げ", "launches/japan/")],
@@ -466,14 +480,15 @@ class Site:
         # 号機ごと
         for p in jpages:
             site = viewing["sites"].get(p["site"])
-            rk = {"h3": "H3", "kairos": "カイロス"}.get(p.get("rocket_page"))
+            rk = {"h3": "H3", "kairos": "カイロス", "epsilon": "イプシロン"}.get(p.get("rocket_page"))
             h1 = f"{p['name']} 打ち上げ結果" if p.get("launched") else f"{p['name']} 打ち上げ予定"
             self.render("launch_detail.html", f"launches/{p['slug']}/",
                         title=(f"{p['name']}の打ち上げ結果と日時" if p.get("launched")
-                               else f"{p['name']}の打ち上げはいつ｜日時（日本時間）・見学・中継"),
+                               else f"{p['name']}の打ち上げ予定｜{p['when_date'].split('（')[0] if not p['changed'] else '変更情報'}・見学・中継"),
                         description=self.detail_desc(p),
                         h1=h1,
-                        jsonld=[self.ld_article(h1, self.detail_desc(p), f"launches/{p['slug']}/")],
+                        jsonld=[self.ld_article(h1, self.detail_desc(p), f"launches/{p['slug']}/",
+                                                modified=p.get("checked"), image=self.url(photos[p["site"]]["src"].lstrip("/")))],
                         crumbs=[("ホーム", ""), ("ロケット打ち上げ予定", "launches/"), ("日本の打ち上げ", "launches/japan/"),
                                 (p["name"], f"launches/{p['slug']}/")],
                         p=p, site=site, rocket_hist=(rhist["rockets"].get(rk) if rk else None), rk=rk, **common)
@@ -485,7 +500,7 @@ class Site:
                     h1="ロケット打ち上げの見学ガイド",
                     crumbs=[("ホーム", ""), ("打ち上げの見学", "kengaku/")],
                     sites=viewing["sites"], jnext=jnext, **common)
-        for key in ("tanegashima", "kii"):
+        for key in ("tanegashima", "kii", "uchinoura"):
             s = viewing["sites"][key]
             nexts = [p for p in jnext if p["site"] == key]
             self.render("kengaku_site.html", f"kengaku/{key}/", title=s["title"],
@@ -502,27 +517,45 @@ class Site:
                     description=self.proc_desc(proc),
                     h1="宇宙関連の入札・公募",
                     crumbs=[("ホーム", ""), ("宇宙関連の入札・公募", "nyusatsu/")],
-                    proc=proc, proc_time=self.proc_time(status), **common)
+                    proc=proc, proc_time=self.proc_time(status),
+                    jsonld=industry.collection("宇宙関連の入札・公募", "nyusatsu/",
+                        ((r["name"], "nyusatsu/#bid-" + r["id"]) for r in proc["rows"])), **common)
+
+        self.render("results.html", "nyusatsu/results/",
+                    title=f"JAXAの契約実績・金額を調べる｜2026年4〜10月の物品・役務、{contracts['total']}例｜{config.SITE_NAME}",
+                    description=(f"JAXAが公表した競争入札の物品・役務{contracts['rows']:,}行を調べ、変更契約・単価契約と0円の行を除く"
+                                 f"{contracts['summary']['all']['count']}行を集計。部品加工や試験など{contracts['total']}の事例を業務、契約先、金額で絞れます。"),
+                    h1="JAXAの契約実績と金額",
+                    crumbs=[("ホーム", ""), ("入札・公募", "nyusatsu/"), ("契約実績と金額", "nyusatsu/results/")],
+                    jsonld=industry.collection("JAXA契約事例", "nyusatsu/results/",
+                        ((r["work"], "nyusatsu/results/#record-" + str(r["id"])) for r in contracts["examples"])),
+                    **common)
 
         # 運営者
         self.render("about.html", "about/", title=f"運営者と編集方針｜{config.SITE_NAME}",
                     description=f"{config.SITE_NAME}（{config.SITE_DOMAIN}）は株式会社TOE（福岡市）が運営しています。載せている情報の出どころ、確かめ方、更新のしかた、誤りを見つけたときの連絡先。",
                     h1="運営者と編集方針", crumbs=[("ホーム", ""), ("運営者と編集方針", "about/")], **common)
 
-        # 宇宙企業データベース（各社の公式サイトで確かめた内容。content/companies.json）
-        kc = load(config.CONTENT_DIR / "kigyo_categories.json")["categories"]
-        kd = load(config.CONTENT_DIR / "companies.json", {"companies": [], "checked": ""})
-        comps = sorted(kd["companies"], key=lambda c: (c.get("name_en") or c["name"]).lower())
-        cat_name = {c["id"]: c["name"] for c in kc}
-        for c in kc:
-            c["members"] = [x for x in comps if c["id"] in x["categories"]]
+        # 宇宙企業データベース
+        def directory_schema(label, path, entries):
+            return industry.collection(label, path, ((c["name"], path + "#" + c["id"]) for c in entries))
+
         if comps:
+            self.render("products.html", "products/",
+                        title=f"宇宙部品・加工事例の比較｜衛星の推進機、構体、電源など{catalog['total']}件｜{config.SITE_NAME}",
+                        description=(f"国内{catalog['makers']}社の宇宙関連製品と加工・採用事例を型番、用途、仕様で検索。"
+                                     "推進機の推力と電力、電源の出力などを最大4件ずつ比較。出典と見積り前の確認事項も掲載。"),
+                        h1="宇宙部品・加工事例", crumbs=[("ホーム", ""), ("宇宙部品・加工事例", "products/")],
+                        jsonld=industry.collection("宇宙部品・加工事例", "products/",
+                                                   ((p["name"], "products/#p-" + p["id"]) for p in catalog["rows"])),
+                        **common)
             self.render("kigyo.html", "kigyo/",
                         title=f"宇宙企業データベース｜日本の宇宙関連企業{len(comps)}社（ロケット・衛星・部品・データ）",
-                        description=(f"日本の宇宙産業に関わる{len(comps)}社を、打ち上げ・衛星・部品と素材・地上設備・衛星データ・探査の6分野に分けて紹介。"
-                                     "各社が宇宙で何をしているかを、公式サイトで確かめて書いています。取引先探しに。"),
+                        description=(f"日本の宇宙産業に関わる{len(comps)}社を、打ち上げ・衛星・部品と素材・試験と評価・地上設備・衛星データ・探査の7分野に分けて紹介。"
+                                     "製品・技術・都道府県で絞り、実績、技術提案窓口や公式情報を比較できます。"),
                         h1="宇宙企業データベース", crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/")],
-                        comps=comps, cats=kc, cat_name=cat_name, kchecked=kd.get("checked", ""), **common)
+                        comps=comps, cats=kc, cat_name=cat_name, kigyo=kigyo,
+                        jsonld=directory_schema("宇宙企業データベース", "kigyo/", comps), **common)
             for c in kc:
                 if not c["members"]:
                     continue
@@ -532,27 +565,30 @@ class Site:
                             title=f"宇宙の{c['name']}の企業一覧（{len(c['members'])}社）｜宇宙企業データベース",
                             description=kdesc,
                             h1=f"{c['name']}の宇宙企業",
-                            jsonld=[self.ld_article(f"{c['name']}の宇宙企業", kdesc, f"kigyo/{c['id']}/",
-                                                    modified=kd.get("checked", ""))], crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/"), (c["name"], f"kigyo/{c['id']}/")],
-                            cat=c, cats=kc, cat_name=cat_name, kchecked=kd.get("checked", ""), **common)
+                            jsonld=directory_schema(c["name"], f"kigyo/{c['id']}/", c["members"]),
+                            crumbs=[("ホーム", ""), ("宇宙企業データベース", "kigyo/"), (c["name"], f"kigyo/{c['id']}/")],
+                            cat=c, comps=c["members"], cats=kc, cat_name=cat_name, kigyo=kigyo,
+                            related=next((g for g in guides if g["slug"] == c["brief"]["guide"]), None), **common)
 
         # 参入ガイド（content/guides/*.md・公式の資料で確かめて書いたもの）
-        guides = self._guides()
         if guides:
             self.render("guide_index.html", "guide/",
-                        title="宇宙産業への参入ガイド｜JAXAの入札・国の支援制度・宇宙部品の品質",
-                        description="宇宙の仕事を取りたい会社のための手引き。JAXAの入札・公募への参加のしかた、宇宙の事業で使える国の支援制度、宇宙で使う部品に求められる品質と試験を、公式の資料で確かめてまとめています。",
+                        title="宇宙産業への参入ガイド｜商談・JAXA入札・見積り・衛星部品の試験",
+                        description="町工場の宇宙参入、メーカーへの技術提案、JAXAの入札・公募、試作費と資金繰り、熱真空試験・振動試験の依頼先、衛星画像の探し方が分かる実務ガイド。料金の計算例と公式資料を掲載しています。",
                         h1="宇宙産業への参入ガイド", crumbs=[("ホーム", ""), ("参入ガイド", "guide/")],
-                        guides=guides, **common)
+                        guides=guides, jsonld=industry.collection("宇宙産業への参入ガイド", "guide/",
+                            ((g["h1"], f"guide/{g['slug']}/") for g in guides)), **common)
             for g in guides:
                 self.render("guide.html", f"guide/{g['slug']}/", title=g["title"], description=g["description"],
                             h1=g["h1"], crumbs=[("ホーム", ""), ("参入ガイド", "guide/"), (g["h1"], f"guide/{g['slug']}/")],
-                            g=g, guides=guides,
+                            g=g, guides=g["related"],
                             jsonld=[{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"],
-                                     "description": g["description"], "dateModified": max(g["checked"], g.get("publish", "")),
+                                     "articleSection": g["kind"], "inLanguage": "ja",
+                                     "description": g["description"], "dateModified": g["updated"],
+                                     **({"citation": g["citations"]} if g["citations"] else {}),
                                      **({"datePublished": g["publish"]} if g.get("publish") else {}),
-                                     "author": {"@type": "Organization", "name": config.COMPANY_NAME, "url": config.COMPANY_URL},
-                                     "publisher": {"@type": "Organization", "name": config.SITE_NAME},
+                                     "author": {"@type": "Organization", "name": "UCHU編集部", "url": self.url("about/")},
+                                     "publisher": {"@type": "Organization", "name": config.COMPANY_NAME, "url": config.COMPANY_URL},
                                      **({"image": f"{config.SITE_BASE_URL}/static/img/guides/{g['img'].get('file') or g['slug'] + '.webp'}"} if g["img"]["kind"] != "none" else {}),
                                      "mainEntityOfPage": self.url(f"guide/{g['slug']}/")}],
                             **common)
@@ -585,29 +621,30 @@ class Site:
                                    extension_configs={"toc": {"slugify": lambda v, sep: "s-" + hashlib.sha1(v.encode()).hexdigest()[:8]}})
             heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html)
             # 本文の外部リンクは別窓にしない・nofollow を付けない（出典は公式のため）
-            meta.update(body_html=_label_tables(html) if meta.get("publish") else html, heads=heads, order=int(meta.get("order", 50)),
+            citations = [html_lib.unescape(u) for u in re.findall(r'<a href="(https?://[^"]+)"', html)
+                         if not u.startswith(config.SITE_BASE_URL + "/")]
+            parts = []
+            for n, chunk in enumerate(html.split("<!--uchu:")):
+                tool, end, html_part = chunk.partition("-->") if n else ("", "", chunk)
+                if n and (not end or not re.fullmatch("[a-z-]+", tool)):
+                    raise ValueError("本文のツール指定を確認してください " + str(f))
+                parts.append((tool, _label_tables(html_part)))
+            meta.update(parts=parts, heads=heads, order=int(meta.get("order", 50)), citations=list(dict.fromkeys(citations)),
+                        updated=max(meta["checked"], meta.get("modified", ""), meta.get("publish", "")),
                         chars=len(re.sub(r"<[^>]+>|\s", "", html)))
             out.append(meta)
         imgs = load(config.CONTENT_DIR / "guide_images.json", {"guides": {}})["guides"]
         for g in out:
             g["img"] = imgs.get(g["slug"], {"kind": "none"})
-        out.sort(key=lambda g: (g["order"], g["slug"]))
+        out.sort(key=lambda g: (g["order"], int(g.get("priority", 50)), g["slug"]))
         return out
-
-    def _kigyo_home(self) -> dict:
-        kc = load(config.CONTENT_DIR / "kigyo_categories.json")["categories"]
-        kd = load(config.CONTENT_DIR / "companies.json", {"companies": []})
-        comps = sorted(kd["companies"], key=lambda c: (c.get("name_en") or c["name"]).lower())
-        cats = [dict(c, n=len([x for x in comps if c["id"] in x["categories"]])) for c in kc]
-        return {"total": len(comps), "cats": cats, "names": [x["name"] for x in comps]}
 
     # --- 説明文（検索結果に出る文。実データから作る） -----------------------
     def home_desc(self, jnext, dated) -> str:
-        parts = []
+        parts = ["宇宙部品の加工・試験先を探し、製品・所在地・提案窓口を比較。JAXAの公募と参加期限、見積りの計算例、日本と世界の打ち上げ予定を掲載しています。"]
         if jnext:
             p = jnext[0]
             parts.append(f"次の日本の打ち上げは{p['name']}（{p['when']}、{p['site_detail'].split('（')[0]}）。")
-        parts.append(f"JAXAなどの宇宙関連の入札・公募、日本の宇宙企業データベース、宇宙産業への参入ガイド、世界のロケット打ち上げ予定{len(dated)}件（日本時間）をまとめた宇宙産業ポータル。")
         return "".join(parts)
 
     def launches_desc(self, dated) -> str:
@@ -619,17 +656,24 @@ class Site:
 
     def japan_desc(self, jnext) -> str:
         s = "日本のロケット（H3・カイロス・イプシロンSなど）の打ち上げ予定を日本時間で。"
-        for p in jnext[:2]:
-            s += f"{p['name']}は{p['when']}。"
+        for p in jnext[:4]:
+            s += p["name_short"] + ("は変更情報を確認中。" if p["changed"] else f"は{p['compact_date']}{p['when_time']}。")
         return s + "H3ロケットのこれまでの全打ち上げの結果も載せています。"
 
     def detail_desc(self, p) -> str:
+        if p["launched"]:
+            return f"{p['name']}の打ち上げ結果は{p['result_label']}。{p['site_detail']}からの打ち上げ時刻や日程の変更を、公式発表と記録から確認できます。"
+        if p["changed"]:
+            return f"{p['name']}の実施状況と予定の変更を確認中です。発表済みの時間帯、延期情報の確認先、射場と見学場の公式案内をまとめています。"
         s = f"{p['name']}は{p.get('when', '日時未定')}に{p['site_detail'].split('（')[0]}から打ち上げ予定（予備期間{p['reserve']}）。"
         if p.get("payload"):
             s += f"搭載物は{p['payload'][0]['name']}。"
         return s + "見学場所、中継、延期の記録を公式発表と照らしてまとめています。"
 
     def kengaku_desc(self, s, nexts) -> str:
+        if s["slug"] == "tanegashima":
+            dates = "、".join(p["name_short"] + "は" + p["when"] for p in nexts if not p["changed"])
+            return (dates + "。" if dates else "") + "南種子町の見学場4か所の駐車台数、コスモテック展望公園の抽選と当選発表、予約なしで入れる場所、バスツアーの運行を解説します。"
         names = "・".join(x["name"] for x in s["spots"])
         t = f"{s['name']}のロケット打ち上げを見られる場所（{names}）。"
         for p in nexts[:1]:
@@ -637,8 +681,9 @@ class Site:
         return t[:150]
 
     def proc_desc(self, proc) -> str:
-        return (f"JAXA・内閣府・経済産業省・防衛省などが出している宇宙関連の入札・公募{proc['total']}件。"
-                f"JAXAの参加者確認公募（ほかに出来る会社がいれば名乗り出られる公募）は締切つきで載せています。毎日更新。")
+        return (f"JAXAや官公庁・大学の宇宙関連の入札・公募を日本時間で掲載。期限前は{len(proc['open'])}件、"
+                f"締切の確認が必要なものは{len(proc['check'])}件。発注機関・分野で絞り、参加者確認公募の資格、"
+                "説明書の交付、参加連絡、提出の順に原文を確認できます。")
 
     def proc_time(self, status) -> str:
         t = parse_iso((status.get("procurement") or {}).get("checked_at"))
@@ -690,7 +735,7 @@ class Site:
         return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
     def write_ics(self, dated: list[dict], jnext: list[dict]) -> None:
-        stamp = self.now.strftime("%Y%m%dT%H%M%SZ")
+        stamp = self.now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
         def cal(name: str, events: list[tuple[str, datetime, datetime | None, str, str, str]]) -> str:
             lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{config.SITE_NAME}//launches//JA",
@@ -705,15 +750,23 @@ class Site:
                           f"SUMMARY:{self._ics_esc(summ)}", f"LOCATION:{self._ics_esc(loc)}",
                           f"DESCRIPTION:{self._ics_esc(desc)}", "END:VEVENT"]
             lines.append("END:VCALENDAR")
-            return "\r\n".join(lines) + "\r\n"
+            return "\r\n".join(map(bids.fold_line, lines)) + "\r\n"
 
-        jev = [(p["slug"], p["ws"], p["we"], f"🚀 {p['name']} 打ち上げ", p["site_detail"],
-                f"予備期間 {p['reserve']}。最新は {self.url('launches/' + p['slug'] + '/')}") for p in jnext if p.get("ws")]
+        jev = [(p["slug"], p["ws"], p["we"], f"🚀 {p['name']} 打ち上げ予定時間帯", p["site_detail"],
+                f"予備期間 {p['reserve']}。最新は {self.url('launches/' + p['slug'] + '/')}") for p in jnext if p.get("ws") and not p["changed"]]
         allev = [(x["id"], x["dt"], parse_iso(x.get("window_end")), f"{x['rocket_name']}（{x['mission_ja']}）",
                   x["site_ja"], f"状態：{x['status_label']}。最新は {self.url('launches/')}")
                  for x in dated if x.get("id") and not x.get("time_tbd")
                  and (x.get("net_precision") in (None, "Minute", "Second", "Hour"))]
         (config.DIST_DIR / "calendar").mkdir(exist_ok=True)
+        # 個別に保存する予定は購読用のカレンダーに混ぜない。
+        for p in jnext:
+            due = p.get("visit_due")
+            if due and not due["passed"]:
+                event = ("visit-" + p["slug"], due["dt"], due["dt"] + timedelta(minutes=1),
+                         p["name"] + " " + due["label"] + " 締切", "",
+                         "申込期限です。保存後の変更は反映されません。締切の前に公式情報を確認してください。" + due["url"])
+                (config.DIST_DIR / due["file"]).write_text(cal("打ち上げ見学の申込期限", [event]), encoding="utf-8")
         (config.DIST_DIR / "calendar" / "japan.ics").write_text(cal("日本のロケット打ち上げ（UCHU）", jev), encoding="utf-8")
         (config.DIST_DIR / "calendar" / "world.ics").write_text(cal("世界のロケット打ち上げ（UCHU）", allev), encoding="utf-8")
 
@@ -729,7 +782,13 @@ class Site:
             "User-agent: *",
             "Allow: /",
             "",
-            "# AI検索・回答参照ボットは許可",
+            "# 検索・ページ参照と学習用途のクローラーを個別に設定",
+            "User-agent: Claude-SearchBot",
+            "Allow: /",
+            "User-agent: Claude-User",
+            "Allow: /",
+            "User-agent: Perplexity-User",
+            "Allow: /",
             "User-agent: GPTBot",
             "Allow: /",
             "User-agent: OAI-SearchBot",

@@ -1,0 +1,144 @@
+{# 記事から呼べる部品はこのファイルだけで定義。入力値は端末で使い、送信しない。 #}
+{% macro field(name, label, value, unit, lo=0, hi=99999999, step=1) -%}
+<label class="calc-field">{{ label }}
+  <span><input type="number" inputmode="{{ 'numeric' if step == 1 else 'decimal' }}" data-value="{{ name }}" value="{{ value }}" min="{{ lo }}" max="{{ hi }}" step="{{ step }}" autocomplete="off" required> {{ unit }}</span>
+</label>
+{%- endmacro %}
+
+{% macro render(tool) -%}
+{% if tool == 'facilities' %}
+<div id="facilities" class="lab-filter js-only" data-lab-filter>
+  <div class="filter-row" aria-label="希望する試験">
+    {% for v in ["すべて", "熱真空", "振動", "両方"] %}<button type="button" class="chip" data-lab-kind="{{ v }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ v }}</button>{% endfor %}
+  </div>
+  <div class="lab-select">
+    <label>利用方法 <select data-lab-role>
+      <option value="">すべて</option>
+      <option value="受託|依頼">受託・依頼が可能</option>
+      <option value="設備利用|操作分担">設備利用・操作分担</option>
+      <option value="運転者付き">運転者付き</option>
+    </select></label>
+    <strong role="status" data-lab-count>10窓口</strong>
+    <button type="button" data-lab-reset class="reset-link">条件をクリア</button>
+  </div>
+</div>
+{% elif tool in ['lab-cost', 'lab-size', 'gas-cost', 'estimate', 'cashflow', 'hours', 'resolution', 'mass'] %}
+<div id="{{ tool }}" class="article-tool js-only" data-calculator="{{ tool }}">
+  {% if tool == 'lab-cost' %}
+  <h3>熱真空・振動試験の利用料を試算する</h3>
+  <div class="calc-grid">
+    <label class="calc-field wide">施設・利用区分
+      <select data-lab-select>
+        <optgroup label="熱真空試験">
+        <option value="hokudai">北海道大学 ｜ 学外の民間企業</option>
+        <option value="hokupublic">北海道大学 ｜ 他大学・公的機関</option>
+        <option value="fukui">福井県工業技術センター ｜ 県内</option>
+        <option value="other">福井県工業技術センター ｜ 県外</option>
+        <option value="nagoya">名古屋大学 ｜ 日単位</option>
+        <option value="kyutech-large">九工大 ｜ 大型チャンバー</option>
+        <option value="kyutech-small">九工大 ｜ 小型チャンバー</option>
+        </optgroup>
+        <optgroup label="振動試験">
+        <option value="v-fukui">福井県 ｜ 振動・県内</option>
+        <option value="v-other">福井県 ｜ 振動・県外</option>
+        <option value="v-nagoya">名古屋大学 ｜ 振動</option>
+        <option value="v-kyutech">九工大 ｜ 振動</option>
+        <option value="v-tokyo-sme" data-rate="2590">都産技研 ｜ 振動・機器利用（中小）</option>
+        <option value="v-tokyo" data-rate="5080">都産技研 ｜ 振動・機器利用（一般）</option>
+        <option value="v-tokyo-request-sme" data-rate="7220">都産技研 ｜ 振動・依頼（中小）</option>
+        <option value="v-tokyo-request" data-rate="8870">都産技研 ｜ 振動・依頼（一般）</option>
+        </optgroup>
+      </select>
+    </label>
+    <div data-lab-units="hour">{{ field('duration','利用時間',4,'時間',1,9999) }}</div>
+    <div data-lab-units="day" hidden>{{ field('days','予約日数',1,'日',1,365) }}</div>
+    <div data-lab-advice>{{ field('advice','技術相談（別料金）',0,'時間',0,999) }}</div>
+    <label class="check-cost wide" data-lab-add><input type="checkbox" data-training checked>初回講習1回分を含める</label>
+    <label class="check-cost wide" data-k-choice="all" hidden><input type="checkbox" data-operator checked>毎日1人分の操作を依頼する</label>
+    <label class="check-cost wide" data-k-choice="all" hidden><input type="checkbox" data-consult>事前の打ち合わせが必要な場合の相談費を加える</label>
+    <label class="check-cost wide" data-k-choice="vibration" hidden><input type="checkbox" data-prepare>複雑な試験の事前準備費を加える</label>
+    <label class="check-cost wide" data-k-choice="vibration" hidden><input type="checkbox" data-iso>ISO/IEC 17025に基づく試験報告書を1件発行する</label>
+  </div>
+  {% elif tool == 'gas-cost' %}
+  <h3>九工大のアウトガス試験料を試算する</h3>
+  <div class="calc-grid">
+    {{ field('species','試料の種類数',2,'種',1,999) }}
+  </div>
+  {% elif tool == 'lab-size' %}
+  <h3>治具を含めた外形と公開寸法を比べる</h3>
+  <div class="calc-grid">
+    {{ field('width','幅（突起を含む）',250,'mm',0.1,9999,0.1) }}
+    {{ field('depth','奥行き（突起を含む）',200,'mm',0.1,9999,0.1) }}
+    {{ field('height','試験品の高さ',180,'mm',0.1,9999,0.1) }}
+    {{ field('base','治具などで増える高さ',80,'mm',0,9999,0.1) }}
+  </div>
+  {% elif tool == 'estimate' %}
+  <h3>試作と追加分を分けて計算する</h3>
+  <div class="calc-grid">
+    {{ field('setup','初回準備費',380000,'円') }}
+    {{ field('piece','1個あたりの製造費',63000,'円') }}
+    {{ field('qty','試作する個数',2,'個',1,99999) }}
+    {{ field('repeat','同じ仕様で追加する個数',5,'個',0,99999) }}
+    {{ field('lab','試作時の外部試験費など',0,'円') }}
+    {{ field('renew','追加時の再試験・再準備費など',0,'円') }}
+  </div>
+  {% elif tool == 'cashflow' %}
+  <h3>入金までに必要な手元資金を計算する</h3>
+  <div class="calc-grid">
+    {{ field('material','① 材料の支払い',20,'万円',0,999999,0.1) }}
+    {{ field('middle','② 材料支払い後の中間入金',30,'万円',0,999999,0.1) }}
+    {{ field('work','③ 加工・外注の支払い',30,'万円',0,999999,0.1) }}
+    {{ field('test','④ 試験・納入の支払い',10,'万円',0,999999,0.1) }}
+  </div>
+  {% elif tool == 'hours' %}
+  <h3>工程ごとに必要な時間を比べる</h3>
+  <div class="calc-grid">
+    {{ field('qty','台数',10,'台',1,10000) }}
+    {{ field('work','1台あたりの正味加工',6,'時間',0,10000,0.1) }}
+    {{ field('prep','1台あたりの段取り・手直し',4,'時間',0,10000,0.1) }}
+    {{ field('update','改訂で設備が止まる時間の合計',16,'時間',0,10000,0.1) }}
+    {{ field('insp','1台あたりの検査',2,'時間',0,10000,0.1) }}
+  </div>
+  {% elif tool == 'mass' %}
+  <h3>機器と構体を入れた後の余裕を計算する</h3>
+  <div class="calc-grid">
+    <label class="calc-field">構体の参考質量
+      <select data-frame>
+        {% for row in catalog.rows if row.id in ['mbf-1u','mbf-2u','mbf-3u'] %}
+        <option value="{{ row.specs['参考質量']|replace('g','') }}"{% if row.id == 'mbf-2u' %} selected{% endif %}>{{ row.id|upper }}　{{ row.specs['参考質量'] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {{ field('target','衛星全体の上限',2000,'g',1,999999) }}
+    {{ field('used','機器・配線などの合計',1500,'g',0,999999) }}
+    {{ field('reserve','予備として残す分',100,'g',0,999999) }}
+  </div>
+  {% elif tool == 'resolution' %}
+  <h3>対象が画像の何画素に相当するか</h3>
+  <div class="calc-grid">
+    {{ field('x','地上での横幅',60,'m',0.1,999999,0.1) }}
+    {{ field('y','地上での奥行き',40,'m',0.1,999999,0.1) }}
+    {{ field('res','地上の1画素の幅',10,'m',0.01,10000,0.01) }}
+    <div class="filter-row presets" aria-label="画素の幅を選ぶ">{% for width in [0.2, 10, 30] %}<button type="button" class="chip" data-res="{{ width }}">{{ width }}m</button>{% endfor %}</div>
+  </div>
+  {% endif %}
+  {% if tool == 'lab-size' %}<button type="button" class="chip" data-turn>幅と奥行きを入れ替える</button>{% endif %}
+  <div class="calc-output" role="status" aria-live="polite" aria-atomic="true">
+    <strong data-total></strong><div data-breakdown></div>
+  </div>
+  <div class="tool-foot"><span>入力は端末内で計算します。</span><button type="button" class="reset-link" data-calc-reset>例の数値に戻す</button></div>
+</div>
+{% elif tool == "noto" %}
+<figure class="before-after" id="noto">
+  <div class="noto-images">
+    <div><img loading="lazy" src="{{ base }}/static/img/guides/noto-20220110.webp" width="1811" height="1392" alt="2022年1月10日の皆月湾周辺。入り組んだ海岸沿いの暗い海。"><span>2022年1月10日</span></div>
+    <div><img loading="lazy" src="{{ base }}/static/img/guides/noto-20240117.webp" width="1811" height="1392" alt="2024年1月17日の同じ海岸。陸と海の境に明るい帯が見える。"><span>2024年1月17日</span></div>
+  </div>
+  <label class="js-only"><span>境目を動かして、同じ場所を比較</span>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="左の2022年の画像を表示する割合" data-noto></label>
+  <figcaption>能登半島西部の皆月湾周辺。左はLandsat 9、右はLandsat 8の画像。<a href="{{ g.img.source_url }}">{{ g.img.credit }}</a></figcaption>
+</figure>
+{% elif tool in ["worksheet", "parts-sheet", "bid-sheet", "trial-sheet"] %}
+{% include 'worksheet.html' %}
+{% endif %}
+{%- endmacro %}

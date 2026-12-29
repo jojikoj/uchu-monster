@@ -1,48 +1,71 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-{{ m.page_head(h1, '世界のロケット打ち上げ予定を、日本時間で並べています。The Space Devs が公開している Launch Library 2 の、これからの打ち上げ（近い順に100件）を3時間ごとに取り込んでいます。日時が出ている予定は' ~ (dated | length) ~ '件です。日本の打ち上げは枠の色を変え、公式発表と照らした日時を出しています。') }}
-
-<div class="section">
-{% if jnext %}
-<aside class="note" style="margin-top:18px">
-  <p>日本の次の打ち上げ：<a href="{{ base }}/launches/{{ jnext[0].slug }}/">{{ jnext[0].name }}</a>　{{ jnext[0].when }}</p>
-</aside>
-{% endif %}
-
+<header class="page-head directory-head">
+  <div>
+    <span class="kicker">LAUNCHES</span>
+    <h1>{{ h1 }}</h1>
+    <p class="page-sub">世界の予定を日本時間で掲載しています。日付が出ているのは{{ dated|length }}件です。</p>
+    <div class="directory-jumps"><a href="{{ base }}/launches/japan/">日本の打ち上げ →</a><a href="{{ base }}/kengaku/">見学・抽選の情報 →</a><a href="{{ base }}/calendar/world.ics">世界の予定を保存（.ics）</a></div>
+  </div>
+</header>
+<div class="section flight-board">
+  <div class="day-flight">
+    <section>
+      <h2>今日の打ち上げ</h2>
+      {% if today %}{% for x in today %}<a href="#launch-{{ x.id }}">{{ x.rocket_name }}　{{ x.when }}</a>{% endfor %}{% else %}<p>今日の予定はありません。</p>{% endif %}
+    </section>
+    {% if jnext %}<section>
+      <h2>日本の次の打ち上げ</h2><a href="{{ base }}/launches/{{ jnext[0].slug }}/">{{ jnext[0].name }} →</a>
+      <p>{{ jnext[0].state_label if jnext[0].changed else jnext[0].when }}</p>
+    </section>{% endif %}
+  </div>
+  <div class="finder js-only" role="search" aria-label="打ち上げの絞り込み" id="flight-filter">
+    <div class="finder-fields">
+      <label class="finder-text">ロケット・搭載物・事業者・射場
+        <span class="search-box">{{ m.search_icon() }}<input type="search" aria-label="打ち上げを検索" data-flight-q autocomplete="off" maxlength="120" placeholder="例　H3、種子島、SpaceX"></span>
+      </label>
+      <label>射場の国・地域
+        <select data-flight-country><option value="">すべて</option>{% for area in regions %}<option>{{ area }}</option>{% endfor %}</select>
+      </label>
+      <label>予定・実績
+        <select data-flight-group><option value="">すべて</option><option value="dated">日付あり</option><option value="undated">日付未定</option><option value="result">打ち上げ結果</option></select>
+      </label>
+    </div>
+    <div class="flight-quick">
+      <button type="button" class="chip" data-japan-only aria-pressed="false">日本の射場</button>
+      <button type="button" class="chip" data-video-only aria-pressed="false">中継リンクあり</button>
+      <button type="button" class="reset-link" data-flight-reset>条件をクリア</button>
+    </div>
+  </div>
+  <div class="flight-feedback js-only">
+    <strong role="status" data-flight-count></strong>
+    <div role="group" aria-label="表示形式">
+      <button type="button" data-layout="grid" aria-pressed="true">写真付き</button>
+      <button type="button" data-layout="list" aria-pressed="false">一覧</button>
+    </div>
+  </div>
+  <div class="empty-panel" data-flight-empty hidden>該当する打ち上げはありません。<button type="button" class="reset-link" data-flight-reset>条件をクリア</button></div>
+{% for group,label,flights in [('dated','日付が出ている予定',dated), ('undated','日付がまだ決まっていない予定',undated), ('result','最近の打ち上げ結果',results)] %}
+  {% if flights %}
+  <section class="sec flight-section" data-flight-section="{{ group }}">
+    <h2 class="grp">{{ label }} <span class="head-count" data-flight-hits>{{ flights|length }}件</span></h2>
+    {% if group == 'undated' %}<p>月や四半期などの見通しです。打ち上げ日を示すものではありません。</p>{% endif %}
+    {{ m.launch_grid(flights) }}
+    <div class="more-row js-only"><button type="button" class="soft-btn" data-flight-more hidden>続きを表示</button><button type="button" class="reset-link" data-flight-all hidden>全件表示</button><a class="sub-link" href="#flight-filter">条件を変える ↑</a></div>
+  </section>
+  {% endif %}
+{% endfor %}
 <section class="sec">
-  <h2 class="grp">今日の打ち上げ（日本時間）</h2>
-  {% if today %}{{ m.launch_grid(today) }}{% else %}<p>今日（日本時間）に日時が決まっている打ち上げはありません。</p>{% endif %}
-  <p class="small" style="margin-top:14px">中継のリンクは、Launch Library 2 に登録されている配信先です。公式の配信かどうかは、リンク先で確かめてください。</p>
-</section>
-
-<section class="sec">
-  <h2 class="grp">日時が出ている予定</h2>
-  {{ m.launch_grid(dated) }}
-</section>
-
-{% if undated %}
-<section class="sec">
-  <h2 class="grp">日付がまだ決まっていない予定</h2>
-  <p>月や年までしか出ていない予定です。打ち上げ日として扱わないでください。</p>
-  {{ m.launch_grid(undated) }}
-</section>
-{% endif %}
-
-<section class="sec">
-  <h2 class="grp">最近の打ち上げの結果</h2>
-  {{ m.launch_grid(results) }}
-</section>
-
-<section class="sec">
-  <h2 class="grp">「確定・暫定・未定」の意味</h2>
+  <h2 class="grp">予定の読み方</h2>
+  <p>中継リンクはLaunch Library 2に登録された配信先です。公式の配信かどうかは移動先で確かめてください。カレンダーには時刻未定の予定を含めていません。</p>
   <dl class="def">
     <div><dt>{{ m.status('公式発表', 'go') }}</dt><dd>日本の打ち上げで、打ち上げを行う会社・政府機関の発表と照らした日時です。</dd></div>
     <div><dt>{{ m.status('確定', 'go') }}</dt><dd>公式、または信頼できる情報源で日時が出ています（Launch Library 2 の判定）。</dd></div>
     <div><dt>{{ m.status('暫定', 'tbc') }}</dt><dd>公式の発表を待っていますが、日付はほぼ分かっています（同）。</dd></div>
     <div><dt>{{ m.status('未定', 'tbd') }}</dt><dd>確かでない情報からの見込みです。この日より早くは打ち上げない、という意味に近い日付です（同）。</dd></div>
   </dl>
-  <p>世界の打ち上げは、The Space Devs が公開している Launch Library 2 のデータを3時間ごとに取り込み、日本時間に直して載せています。日本の打ち上げは、別に公式発表と照らしています（<a href="{{ base }}/launches/japan/">日本の打ち上げ</a>）。</p>
+  <p>世界の打ち上げは、The Space Devs が公開している Launch Library 2 のデータを3時間ごとに取り込み、日本時間に直して載せています。「公式発表」と表示した日本の打ち上げは、事業者や政府の発表と照らしています（<a href="{{ base }}/launches/japan/">日本の打ち上げ</a>）。</p>
   <p class="ics-line"><a class="btn btn-ghost btn-sm" href="{{ base }}/calendar/world.ics">世界の打ち上げ予定をカレンダーに入れる（.ics）</a></p>
 </section>
 </div>

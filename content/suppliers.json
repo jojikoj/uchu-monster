@@ -1,0 +1,1337 @@
+{
+ "checked": "2026-12-29",
+ "companies": [
+  {
+   "id": "super-resin",
+   "name": "スーパーレジン工業",
+   "name_en": "Super Resin, Inc.",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "人工衛星の構造部材を製造します。小惑星探査機「はやぶさ」のタンク支持体や、月周回衛星「かぐや」のアンテナを支える構造体を手がけました。",
+   "products": [
+    "CFRP成形",
+    "太陽電池パドル基板",
+    "衛星構体の接着・組立"
+   ],
+   "url": "https://www.super-resin.co.jp/",
+   "sources": [
+    {
+     "title": "スーパーレジン工業の宇宙関連の製品・事例",
+     "url": "https://www.super-resin.co.jp/manufacturing/aerospace/"
+    }
+   ]
+  },
+  {
+   "id": "uchida",
+   "name": "UCHIDA",
+   "name_en": "UCHIDA Co., Ltd.",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "ダイモンの月面探査車「YAOKI」で、探査車本体と、探査車を降ろす装置（デプロイヤー）に使うカーボン部品の技術支援を行いました。",
+   "products": [
+    "CFRP部品",
+    "月面探査車の部品"
+   ],
+   "url": "https://uchida-k.co.jp/",
+   "sources": [
+    {
+     "title": "UCHIDAの宇宙関連の製品・事例",
+     "url": "https://uchida-k.co.jp/uchidanews/cfrp/%E6%9C%88%E9%9D%A2%E6%8E%A2%E6%9F%BB%E8%BB%8A%E3%80%8Cyaoki%E3%80%8D%E6%97%A5%E6%9C%AC%E3%81%AE%E6%B0%91%E9%96%93%E4%BC%81%E6%A5%AD%E3%81%A8%E3%81%97%E3%81%A6%E5%88%9D%E3%82%81%E3%81%A6%E6%9C%88/"
+    }
+   ]
+  },
+  {
+   "id": "hilltop",
+   "name": "HILLTOP",
+   "name_en": "HILLTOP Corporation",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "多品種の特注部品を少量ずつ切削加工します。民間月面探査計画「HAKUTO-R」では、探査車と着陸機に使う金属部品の試作とフライト品の加工を担当しました。",
+   "products": [
+    "金属部品の切削加工",
+    "探査車・着陸機の試作"
+   ],
+   "url": "https://hilltop21.co.jp/",
+   "sources": [
+    {
+     "title": "HILLTOPの宇宙関連の製品・事例",
+     "url": "https://hilltop21.co.jp/news/hilltop%e3%81%afhakuto-r%e3%81%ab%e9%83%a8%e5%93%81%e3%82%92%e3%82%b5%e3%83%9d%e3%83%bc%e3%83%88%e3%81%97%e3%81%a6%e3%81%84%e3%81%be%e3%81%99/"
+    }
+   ]
+  },
+  {
+   "id": "ogawa-kiko",
+   "name": "オガワ機工",
+   "name_en": "Ogawa Kiko Co., Ltd.",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "北部九州の企業でつくるe-SETを通じて、QPS研究所の小型レーダー衛星「QPS-SAR」の開発に参加。衛星の機械設計と組立を担当しています。",
+   "products": [
+    "衛星の機械設計",
+    "衛星組立",
+    "SAR衛星"
+   ],
+   "url": "https://www.ogawakiko.com/",
+   "sources": [
+    {
+     "title": "オガワ機工の宇宙関連の製品・事例",
+     "url": "https://www.ogawakiko.com/space-business"
+    }
+   ]
+  },
+  {
+   "id": "core-machinery",
+   "name": "コアマシナリー",
+   "name_en": "Core Machinery, Inc.",
+   "categories": [
+    "component"
+   ],
+   "what": "Space BDの宇宙往還プロジェクトでアルミプレートを製作しました。アルミの切削、レーザー加工とアルマイト処理を組み合わせた事例を公開しています。",
+   "products": [
+    "アルミ切削加工",
+    "アルマイト処理",
+    "レーザー加工"
+   ],
+   "url": "https://www.coremachinery.co.jp/",
+   "sources": [
+    {
+     "title": "コアマシナリーの宇宙関連の製品・事例",
+     "url": "https://www.coremachinery.co.jp/recruit/project/02.php"
+    }
+   ]
+  },
+  {
+   "id": "ishitoshi",
+   "name": "石敏鐵工",
+   "name_en": "Ishitoshi Machining",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "超小型衛星CubeSatの骨組みに使う一体型構体「MBF」を開発しました。アルミの塊から削り出す方式で、国際宇宙ステーションから放出された衛星に採用されています。",
+   "products": [
+    "超小型衛星の構体",
+    "アルミ削り出し",
+    "MBF"
+   ],
+   "url": "https://www.ishitoshi.co.jp/",
+   "sources": [
+    {
+     "title": "石敏鐵工の宇宙関連の製品・事例",
+     "url": "https://www.ishitoshi.co.jp/space/index.html"
+    }
+   ]
+  },
+  {
+   "id": "nomura-plating",
+   "name": "野村鍍金",
+   "name_en": "NOMURA PLATING CO., LTD.",
+   "categories": [
+    "component",
+    "launch"
+   ],
+   "what": "電気めっきで金属の形を作る銅電鋳を手がけます。H3のエンジン「LE-9」の燃焼室向けに試験生産設備を納入。民間ロケット「ZERO」用エンジンの燃焼器にも同社の技術が採用されました。",
+   "products": [
+    "銅電鋳",
+    "めっき・表面処理",
+    "燃焼室の製造設備"
+   ],
+   "url": "https://www.nomuramekki.com/",
+   "sources": [
+    {
+     "title": "野村鍍金の宇宙関連の製品・事例",
+     "url": "https://www.nomuramekki.com/works.html"
+    }
+   ]
+  },
+  {
+   "id": "sogo-spring",
+   "name": "相互発條",
+   "name_en": "SOGO SPRING Co.,Ltd.",
+   "categories": [
+    "component",
+    "launch"
+   ],
+   "what": "宇宙機器に使うばねを製造しています。H3やイプシロンなどのロケット、日本実験棟「きぼう」、人工衛星や探査機で使用された実績を公開しています。",
+   "products": [
+    "精密ばね",
+    "ロケット用ばね",
+    "衛星用ばね"
+   ],
+   "url": "https://sogospring.co.jp/",
+   "sources": [
+    {
+     "title": "相互発條の宇宙関連の製品・事例",
+     "url": "https://sogospring.co.jp/aviation-space/"
+    }
+   ]
+  },
+  {
+   "id": "sugiura-spring",
+   "name": "杉浦発条",
+   "name_en": "Sugiura Hatsujo Co., Ltd.",
+   "categories": [
+    "component"
+   ],
+   "what": "特注のばねを製作し、大学衛星や民間の衛星開発に部品を提供しています。リーマンサット・プロジェクトの人工衛星「RSP-03」に同社のばねが使われました。",
+   "products": [
+    "特注ばね",
+    "人工衛星用ばね"
+   ],
+   "url": "https://s-spring.jp/",
+   "sources": [
+    {
+     "title": "杉浦発条の宇宙関連の製品・事例",
+     "url": "https://s-spring.jp/space-art/"
+    }
+   ]
+  },
+  {
+   "id": "nagase-shibori",
+   "name": "ナガセ",
+   "name_en": "Nagase inc.",
+   "categories": [
+    "component",
+    "launch"
+   ],
+   "what": "回転する金属板を工具で押しながら形を作る「へら絞り」を手がけます。イプシロンロケットで衛星を覆うフェアリングの先端をこの方法で加工しています。",
+   "products": [
+    "へら絞り加工",
+    "板金",
+    "フェアリング"
+   ],
+   "url": "https://nagase-shibori.co.jp/",
+   "sources": [
+    {
+     "title": "ナガセの宇宙関連の製品・事例",
+     "url": "https://nagase-shibori.co.jp/spinning-category/"
+    }
+   ]
+  },
+  {
+   "id": "yasojima",
+   "name": "八十島プロシード",
+   "name_en": "Yasojima Proceed Co.,Ltd.",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "樹脂部品を加工しています。新型宇宙ステーション補給機「HTV-X」に使う空気の通り道（エアダクト）や、小惑星探査機のモーターケースを製作した事例を公開しています。",
+   "products": [
+    "樹脂加工",
+    "エアダクト",
+    "モーターケース"
+   ],
+   "url": "https://www.yasojima.co.jp/",
+   "sources": [
+    {
+     "title": "八十島プロシードの宇宙関連の製品・事例",
+     "url": "https://www.yasojima.co.jp/field-aerospace/"
+    }
+   ]
+  },
+  {
+   "id": "jampt",
+   "name": "日本積層造形",
+   "name_en": "JAMPT CORPORATION",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "金属粉末を積み重ねる3Dプリンターで、小型月着陸実証機「SLIM」の脚に付ける衝撃吸収材を製造。着陸時の衝撃を吸収する格子状の部品です。",
+   "products": [
+    "金属積層造形",
+    "金属3Dプリント",
+    "衝撃吸収材"
+   ],
+   "url": "https://jampt.jp/",
+   "sources": [
+    {
+     "title": "日本積層造形の宇宙関連の製品・事例",
+     "url": "https://jampt.jp/company/challenge-to-space/"
+    }
+   ]
+  },
+  {
+   "id": "heiwa-sangyo",
+   "name": "平和産業",
+   "name_en": "HEIWA SANGYO CO., LTD.",
+   "categories": [
+    "component",
+    "launch"
+   ],
+   "what": "ロケットや探査機向けの精密部品を加工しています。H-IIA・H-IIBのエンジンに使うターボポンプ部品の翼面加工を長年担当し、H3の開発にも参加しました。",
+   "products": [
+    "航空宇宙部品加工",
+    "ターボポンプ部品",
+    "翼面加工"
+   ],
+   "url": "https://www.heiwasangyo.co.jp/",
+   "sources": [
+    {
+     "title": "平和産業の宇宙関連の製品・事例",
+     "url": "https://www.heiwasangyo.co.jp/works/projects/"
+    }
+   ]
+  },
+  {
+   "id": "kato-aerospace",
+   "name": "加藤製作所",
+   "name_en": "KATO MANUFACTURING CO.,LTD.",
+   "categories": [
+    "component",
+    "launch"
+   ],
+   "what": "マシニングセンタやNC旋盤による航空宇宙部品の加工と寸法検査を行います。宇宙関連の製造実績にはH-IIA・H3ロケットや宇宙ステーション補給機HTVを挙げています。",
+   "products": [
+    "機械加工",
+    "旋盤加工",
+    "寸法検査"
+   ],
+   "url": "https://katoseisakusho.co.jp/",
+   "sources": [
+    {
+     "title": "加藤製作所の宇宙関連の製品・事例",
+     "url": "https://katoseisakusho.co.jp/business/"
+    }
+   ]
+  },
+  {
+   "id": "antenna-giken",
+   "name": "アンテナ技研",
+   "name_en": "ANTENNA GIKEN Co.,Ltd.",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "人工衛星や探査機に載せるアンテナを開発。小型衛星「ほどよし」や小惑星探査機「はやぶさ2」の探査ローバーに採用されました。地上での検証に使うアンテナも扱います。",
+   "products": [
+    "衛星搭載アンテナ",
+    "X帯・Ka帯アンテナ",
+    "地上検証用アンテナ"
+   ],
+   "url": "https://www.antenna-giken.co.jp/",
+   "sources": [
+    {
+     "title": "アンテナ技研の宇宙関連の製品・事例",
+     "url": "https://www.antenna-giken.co.jp/aerospace/"
+    }
+   ]
+  },
+  {
+   "id": "wako-elc",
+   "name": "ワコー電子",
+   "name_en": "WAKO Electronic Inc.",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "機器どうしをつなぐ配線の束（ワイヤーハーネス）を製作します。超小型探査機「OMOTENASHI」と技術実証衛星「TATARA-1R」のシステムハーネスを担当しました。",
+   "products": [
+    "衛星用システムハーネス",
+    "ワイヤーハーネス加工"
+   ],
+   "url": "https://www.wako-elc.co.jp/",
+   "sources": [
+    {
+     "title": "ワコー電子の宇宙関連の製品・事例",
+     "url": "https://www.wako-elc.co.jp/sub/jaxa.html"
+    }
+   ]
+  },
+  {
+   "id": "waka-rf",
+   "name": "ワカ製作所",
+   "name_en": "Waka Manufacturing Co.,Ltd.",
+   "categories": [
+    "component"
+   ],
+   "what": "高周波の信号を伝える同軸コネクタを製造しています。人工衛星に搭載する同軸コネクタの分野でJAXA認定を取得したことを公表しています。",
+   "products": [
+    "人工衛星搭載用同軸コネクタ",
+    "高周波部品"
+   ],
+   "url": "https://www.waka.co.jp/",
+   "sources": [
+    {
+     "title": "ワカ製作所の宇宙関連の製品・事例",
+     "url": "https://www.waka.co.jp/business/highfrequency/"
+    }
+   ]
+  },
+  {
+   "id": "junkosha",
+   "name": "潤工社",
+   "name_en": "Junkosha Inc.",
+   "categories": [
+    "component"
+   ],
+   "what": "人工衛星の制御機器や探査機のイオンエンジンなど、用途別に電線とケーブルを紹介しています。宇宙分野の製品にJAXA認定ケーブルや高周波同軸ケーブルがあります。",
+   "products": [
+    "JAXA認定ケーブル",
+    "高周波同軸ケーブル",
+    "PEEK絶縁電線"
+   ],
+   "url": "https://www.junkosha.com/jp",
+   "sources": [
+    {
+     "title": "潤工社の宇宙関連の製品・事例",
+     "url": "https://www.junkosha.com/jp/products/space"
+    }
+   ]
+  },
+  {
+   "id": "natsume-optics",
+   "name": "夏目光学",
+   "name_en": "NATSUME OPTICAL CORPORATION",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "精密な光学素子を製造します。木星の氷衛星を調べる探査機「JUICE」では、衛星の表面までの距離を測るレーザ高度計「GALA」に同社のレンズが採用されました。",
+   "products": [
+    "宇宙用レンズ",
+    "光学素子"
+   ],
+   "url": "https://www.natsume-optics.co.jp/business-introduction/aerospace/",
+   "sources": [
+    {
+     "title": "夏目光学の宇宙関連の製品・事例",
+     "url": "https://www.natsume-optics.co.jp/news/press_juice/"
+    }
+   ]
+  },
+  {
+   "id": "vision-sensing",
+   "name": "ビジョンセンシング",
+   "name_en": "Vision Sensing Co.,Ltd.",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "宇宙で使用する遠赤外線カメラを開発。人工衛星「UNIFORM-1」に搭載された実績があり、用途に合わせた宇宙向けカメラの受託開発も行っています。",
+   "products": [
+    "衛星搭載用遠赤外線カメラ",
+    "赤外線カメラの受託開発"
+   ],
+   "url": "https://www.vision-sensing.jp/",
+   "sources": [
+    {
+     "title": "ビジョンセンシングの宇宙関連の製品・事例",
+     "url": "https://www.vision-sensing.jp/products_ulvips_space.html"
+    }
+   ]
+  },
+  {
+   "id": "mach-corporation",
+   "name": "マッハコーポレーション",
+   "name_en": "Mach Corporation",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "放射線に強い地球観測カメラ「CF-CAM」を開発。次世代のCMOS撮像素子を軌道上で実証するため、小型実証衛星4号機「RAISE-4」に搭載されました。",
+   "products": [
+    "衛星搭載用光学機器",
+    "耐放射線カメラ",
+    "CF-CAM"
+   ],
+   "url": "https://www.machcorporation.com/",
+   "sources": [
+    {
+     "title": "マッハコーポレーションの宇宙関連の製品・事例",
+     "url": "https://www.machcorporation.com/news/?p=234"
+    }
+   ]
+  },
+  {
+   "id": "nanobridge",
+   "name": "ナノブリッジ・セミコンダクター",
+   "name_en": "NanoBridge Semiconductor, Inc.",
+   "categories": [
+    "component"
+   ],
+   "what": "電源を切っても設定を保持できる半導体「ナノブリッジFPGA」を開発しています。JAXAの小型実証衛星「RAPIS-1」に搭載して、軌道上での動作を確かめました。",
+   "products": [
+    "ナノブリッジFPGA",
+    "衛星向け半導体"
+   ],
+   "url": "https://nanobridgesemi.com/",
+   "sources": [
+    {
+     "title": "ナノブリッジ・セミコンダクターの宇宙関連の製品・事例",
+     "url": "https://nanobridgesemi.com/?page_id=1391"
+    }
+   ]
+  },
+  {
+   "id": "nishimura-opt",
+   "name": "西村製作所",
+   "name_en": "Nishimura Co., Ltd",
+   "categories": [
+    "ground"
+   ],
+   "what": "天体を観測したり、人工衛星を地上から追跡したりする大型光学機器を製作します。情報通信研究機構に、衛星追尾用の口径1メートルの反射望遠鏡を3台納入しました。",
+   "products": [
+    "衛星追尾用望遠鏡",
+    "天体望遠鏡",
+    "大型光学機器"
+   ],
+   "url": "https://www.nishimura-opt.co.jp/",
+   "sources": [
+    {
+     "title": "西村製作所の会社沿革・納入実績",
+     "url": "https://www.nishimura-opt.co.jp/company/corporate"
+    }
+   ]
+  },
+  {
+   "id": "ndk",
+   "name": "日本電波工業",
+   "name_en": "NIHON DEMPA KOGYO CO., LTD.",
+   "categories": [
+    "component"
+   ],
+   "what": "電子機器で周波数の基準を作る水晶振動子と水晶発振器を製造します。宇宙用の認定品について、形名ごとのJAXA認定番号、寸法、周波数範囲を公開しています。",
+   "products": [
+    "宇宙用水晶振動子",
+    "水晶発振器",
+    "電子部品"
+   ],
+   "url": "https://www.ndk.com/jp/products/application/space/index.html",
+   "sources": [
+    {
+     "title": "日本電波工業の宇宙関連の製品・事例",
+     "url": "https://www.ndk.com/jp/products/application/space/space_newspace.html"
+    }
+   ]
+  },
+  {
+   "id": "matsuo-electric",
+   "name": "松尾電機",
+   "name_en": "Matsuo Electric Co.,Ltd",
+   "categories": [
+    "component"
+   ],
+   "what": "宇宙システム向けの電子部品を製造します。電気を蓄えるチップタンタルコンデンサでは、JAXA認定品の267型Pシリーズについて寸法や静電容量を公表しています。",
+   "products": [
+    "宇宙用タンタルコンデンサ",
+    "267型Pシリーズ"
+   ],
+   "url": "https://www.ncc-matsuo.co.jp/",
+   "sources": [
+    {
+     "title": "松尾電機の宇宙関連の製品・事例",
+     "url": "https://www.ncc-matsuo.co.jp/product/product_uses/aerospace/"
+    }
+   ]
+  },
+  {
+   "id": "di-nikko",
+   "name": "大日光・エンジニアリング",
+   "name_en": "DI-NIKKO ENGINEERING CO., LTD.",
+   "categories": [
+    "component",
+    "satellite"
+   ],
+   "what": "電子機器や基板を製造しています。帝京大学の実験衛星「TeikyoSat-4」に搭載するために、故障に備えて冗長性を持たせた衛星用電源システムを開発・製作しました。",
+   "products": [
+    "衛星用電源システム",
+    "基板実装・組立"
+   ],
+   "url": "https://www.dne.co.jp/",
+   "sources": [
+    {
+     "title": "大日光・エンジニアリングの宇宙関連の製品・事例",
+     "url": "https://www.dne.co.jp/products/"
+    }
+   ]
+  },
+  {
+   "id": "aes",
+   "name": "エイ・イー・エス（AES）",
+   "name_en": "Advanced Engineering Services Co.,Ltd.",
+   "categories": [
+    "test"
+   ],
+   "what": "JAXA筑波宇宙センターの環境試験設備を運用。外部利用では設備の運転や技術面を支援し、一般の予約はオリックス・レンテックが受け付けます。",
+   "products": [
+    "熱真空試験設備",
+    "振動試験",
+    "宇宙用部品の要素試験"
+   ],
+   "url": "https://www.aes.co.jp/",
+   "sources": [
+    {
+     "title": "筑波宇宙センター利用拡大事業",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    },
+    {
+     "title": "宇宙用部品・要素試験",
+     "url": "https://www.aes.co.jp/service/elementtest/"
+    }
+   ]
+  },
+  {
+   "id": "imv",
+   "name": "IMV",
+   "name_en": "IMV CORPORATION",
+   "categories": [
+    "test"
+   ],
+   "what": "受託試験のテストラボを運営しています。日本大学の超小型人工衛星「てんこう3」では、機体が打ち上げ時の振動に耐えられるかを調べるランダム振動試験を受託しました。",
+   "products": [
+    "ランダム振動試験",
+    "衝撃試験",
+    "EMC試験"
+   ],
+   "url": "https://we-are-imv.com/",
+   "sources": [
+    {
+     "title": "テストラボ(受託試験) - IMV株式会社",
+     "url": "https://we-are-imv.com/business/testlab/"
+    },
+    {
+     "title": "超小型人工衛星「てんこう3」の振動試験",
+     "url": "https://we-are-imv.com/business/cases/item/71872/"
+    },
+    {
+     "title": "航空・宇宙のEMC試験 - IMV株式会社",
+     "url": "https://we-are-imv.com/business/cases/item/69293/"
+    }
+   ]
+  },
+  {
+   "id": "orix-rentec",
+   "name": "オリックス・レンテック",
+   "name_en": "ORIX Rentec Corporation",
+   "categories": [
+    "test"
+   ],
+   "what": "JAXA筑波宇宙センターの環境試験設備について、一般の利用や予約の窓口を担当しています。試験内容の打ち合わせや試験業務はエイ・イー・エスが担当します。",
+   "products": [
+    "熱真空試験の利用窓口",
+    "振動試験の利用窓口",
+    "計測器レンタル"
+   ],
+   "url": "https://www.orixrentec.jp/",
+   "sources": [
+    {
+     "title": "筑波宇宙センター環境試験設備 試験サービス",
+     "url": "https://www.orixrentec.jp/service/jaxa_test/index.html"
+    },
+    {
+     "title": "航空宇宙・防衛",
+     "url": "https://www.orixrentec.jp/service/measuring_solution/aerospace_defense/"
+    },
+    {
+     "title": "一般の利用・予約窓口の案内",
+     "url": "https://www.aes.co.jp/tksc_utilization/"
+    }
+   ]
+  },
+  {
+   "id": "nec-space",
+   "name": "NECスペーステクノロジー",
+   "name_en": "NEC Space Technologies, Ltd.",
+   "categories": [
+    "test",
+    "satellite"
+   ],
+   "what": "衛星やロケットの搭載機器を開発・製造。宇宙機器や精密機器の熱真空試験を受託しています。試験品の対応寸法を6通り示し、相談から試験・報告書の提出までの流れを公開しています。",
+   "products": [
+    "熱真空試験",
+    "衛星搭載機器",
+    "試験報告書"
+   ],
+   "url": "https://group.nec/space-technologies/ja/",
+   "sources": [
+    {
+     "title": "NECスペーステクノロジーの熱真空試験の受託",
+     "url": "https://group.nec/space-technologies/ja/services/thermal-vacuum-test"
+    },
+    {
+     "title": "事業内容と会社概要",
+     "url": "https://group.nec/space-technologies/ja/about/corporate/profile"
+    }
+   ]
+  },
+  {
+   "id": "oki-engineering",
+   "name": "沖エンジニアリング",
+   "name_en": "Oki Engineering Co.,Ltd.",
+   "categories": [
+    "test"
+   ],
+   "what": "小型衛星や測位衛星を含む宇宙・航空分野の部品評価を受託。正常な電子部品を解析して故障のリスクを調べる良品解析や、電子機器の熱特性評価を扱っています。",
+   "products": [
+    "電子部品の良品解析",
+    "熱特性評価",
+    "部品選定支援"
+   ],
+   "url": "https://www.oeg.co.jp/",
+   "sources": [
+    {
+     "title": "沖エンジニアリングの部品評価の相談",
+     "url": "https://www.oeg.co.jp/space.html"
+    }
+   ]
+  },
+  {
+   "id": "chemitox",
+   "name": "ケミトックス",
+   "name_en": "CHEMITOX, INC",
+   "categories": [
+    "test"
+   ],
+   "what": "小型衛星などで使う部品や材料を対象に、低い温度と圧力を組み合わせた環境試験を案内しています。試験装置の到達圧力や温度範囲を公開しています。",
+   "products": [
+    "低温減圧複合試験",
+    "宇宙環境評価"
+   ],
+   "url": "https://www.chemitox.co.jp/",
+   "sources": [
+    {
+     "title": "宇宙環境評価試験 - 株式会社ケミトックス",
+     "url": "https://www.chemitox.co.jp/business/aircraft-spacecraft/space_environment_test"
+    }
+   ]
+  },
+  {
+   "id": "emc-japan",
+   "name": "イー・エム・シー・ジャパン",
+   "name_en": "EMC Japan Corporation",
+   "categories": [
+    "test"
+   ],
+   "what": "電磁波による機器どうしの干渉を調べるEMC試験を行います。宇宙分野では「JERG-0-028」など、規格ごとの対応試験項目を公表しています。",
+   "products": [
+    "EMC試験",
+    "電磁環境試験",
+    "宇宙規格への対応"
+   ],
+   "url": "https://www.emcj.co.jp/",
+   "sources": [
+    {
+     "title": "対応規格",
+     "url": "https://www.emcj.co.jp/standard/"
+    }
+   ]
+  },
+  {
+   "id": "orbital-engineering",
+   "name": "オービタルエンジニアリング",
+   "name_en": "ORBITAL Engineering Inc.",
+   "categories": [
+    "test"
+   ],
+   "what": "宇宙機用機器の検査と環境試験を受託しています。熱真空試験では横浜のYHHにある設備を使い、温度サイクル試験や表面抵抗試験の相談にも対応しています。",
+   "products": [
+    "熱真空試験",
+    "温度サイクル試験",
+    "表面抵抗試験"
+   ],
+   "url": "https://tech.orbital-e.co.jp/",
+   "sources": [
+    {
+     "title": "検査・試験・測定サービス – ORBITAL Engineering Inc.",
+     "url": "https://tech.orbital-e.co.jp/technology/%e6%a4%9c%e6%9f%bb%e3%83%bb%e8%a9%a6%e9%a8%93/"
+    }
+   ]
+  },
+  {
+   "id": "smfl-rental",
+   "name": "SMFLレンタル",
+   "name_en": "SMFL Rental Company, Limited",
+   "categories": [
+    "test"
+   ],
+   "what": "小型衛星や搭載部品の開発で使う小型スペースチャンバーを貸し出しています。自社で熱真空試験や熱平衡試験を計画する際に、装置の仕様や貸出条件を相談できます。",
+   "products": [
+    "スペースチャンバーのレンタル",
+    "熱真空試験",
+    "熱平衡試験"
+   ],
+   "url": "https://www.smfl-r.co.jp/",
+   "sources": [
+    {
+     "title": "宇宙・航空",
+     "url": "https://www.smfl-r.co.jp/measure/solutions/aero_space/"
+    },
+    {
+     "title": "スペースチャンバーのレンタル",
+     "url": "https://www.smfl-r.co.jp/measure/solutions/aero_space/chamber_rental/"
+    },
+    {
+     "title": "熱真空試験/熱平衡試験",
+     "url": "https://www.smfl-r.co.jp/measure/solutions/aero_space/thermal_vacuum_test/"
+    }
+   ]
+  },
+  {
+   "id": "emic",
+   "name": "エミック",
+   "name_en": "EMIC CORPORATION",
+   "categories": [
+    "test"
+   ],
+   "what": "振動試験や衝撃試験、振動と温湿度を組み合わせる複合環境試験を受託しています。サービスの対象として人工衛星やロケットなど宇宙分野を挙げています。",
+   "products": [
+    "振動試験",
+    "衝撃試験",
+    "複合環境試験"
+   ],
+   "url": "https://www.emic-net.co.jp/",
+   "sources": [
+    {
+     "title": "受託試験・振動計測解析サービス概要",
+     "url": "https://www.emic-net.co.jp/business/service/outline/"
+    },
+    {
+     "title": "受託試験センター",
+     "url": "https://www.emic-net.co.jp/business/service/testing-centers/"
+    }
+   ]
+  },
+  {
+   "id": "djk",
+   "name": "DJK",
+   "name_en": "DJK Corporation",
+   "categories": [
+    "test"
+   ],
+   "what": "真空中で材料から放出されるガスを調べる試験の窓口です。ASTM E595に基づくアウトガス測定は、海外のISO/IEC 17025認定試験所に委託しています。",
+   "products": [
+    "アウトガス測定",
+    "ASTM E595",
+    "海外試験所への取次"
+   ],
+   "url": "https://www.djklab.com/",
+   "sources": [
+    {
+     "title": "真空環境下におけるアウトガス測定",
+     "url": "https://www.djklab.com/service/kaigai-3003/"
+    }
+   ]
+  },
+  {
+   "id": "seese",
+   "name": "SEESE",
+   "name_en": "SEESE Inc.",
+   "categories": [
+    "test"
+   ],
+   "what": "宇宙機器の環境試験で、複数の施設から条件に合う試験先を探すサービスを提供しています。振動や衝撃、熱真空などの試験を対象に、施設の選定や調整を支援します。",
+   "products": [
+    "環境試験先の選定",
+    "熱真空試験の調整",
+    "振動試験の調整"
+   ],
+   "url": "https://seese.jp/",
+   "sources": [
+    {
+     "title": "SEESE - 全ての環境試験のための共通プラットフォーム",
+     "url": "https://seese.jp/"
+    }
+   ]
+  },
+  {
+   "id": "astrex",
+   "name": "アストレックス",
+   "name_en": "AstreX Inc.",
+   "categories": [
+    "component",
+    "test"
+   ],
+   "what": "小型衛星向けの蓄電池モジュールを開発。ペルチェ式の熱真空試験も受託し、発熱する試験品は事前の連絡が必要です。",
+   "products": [
+    "リチウムイオン電池",
+    "電力制御・配電機器",
+    "熱真空試験"
+   ],
+   "url": "https://www.astrex-space.com/",
+   "sources": [
+    {
+     "title": "アストレックスの衛星搭載用電源・蓄電池",
+     "url": "https://www.astrex-space.com/products/"
+    },
+    {
+     "title": "熱真空試験サービスの仕様",
+     "url": "https://www.astrex-space.com/service/thermal-vacuum-testing-service/"
+    }
+   ]
+  },
+  {
+   "id": "ndk-machida",
+   "name": "内藤電誠町田製作所",
+   "name_en": "NAITO DENSEI MACHIDA MFG. CO., LTD.",
+   "categories": [
+    "component"
+   ],
+   "what": "宇宙関連の機器開発に携わる会社です。電子機器全般ではマイコンを使う装置の設計から量産までを受託し、無線センサーの開発例も公表しています。",
+   "products": [
+    "電子機器の開発受託",
+    "無線センサー",
+    "産業用制御機器"
+   ],
+   "url": "https://www.ndk-m.co.jp/",
+   "sources": [
+    {
+     "title": "電子機器の開発受託と事例",
+     "url": "https://www.ndk-m.co.jp/development-service/"
+    },
+    {
+     "title": "事業紹介と宇宙関連の開発",
+     "url": "https://www.ndk-m.co.jp/company/"
+    }
+   ]
+  },
+  {
+   "id": "hirec",
+   "name": "HIREC",
+   "name_en": "High-Reliability Engineering & Components Corporation",
+   "categories": [
+    "test",
+    "component"
+   ],
+   "what": "宇宙用部品などの評価や調達を支援します。製造元に出向いて工程の品質を確かめたり、受入検査を代行したりする源泉検査も扱います。",
+   "products": [
+    "部品評価",
+    "部品調達",
+    "源泉検査"
+   ],
+   "url": "https://www.hirec.co.jp/",
+   "sources": [
+    {
+     "title": "部品の評価・調達と源泉検査",
+     "url": "https://www.hirec.co.jp/service/behalf/"
+    }
+   ]
+  },
+  {
+   "id": "naito-densei",
+   "name": "内藤電誠工業",
+   "name_en": "NAITO DENSEI KOGYO CO., LTD.",
+   "categories": [
+    "test",
+    "component"
+   ],
+   "what": "宇宙用電子部品を対象に、初期不良を取り除くための試験や、部品を分解して内部を調べる破壊物理解析（DPA）を行います。",
+   "products": [
+    "部品のスクリーニング",
+    "耐放射線照射試験",
+    "破壊物理解析"
+   ],
+   "url": "https://www.lsi.ndk-grp.co.jp/home/about_us/",
+   "sources": [
+    {
+     "title": "評価解析事業部の宇宙分野の試験",
+     "url": "https://www.lab.ndk-grp.co.jp/field_2/index.html"
+    }
+   ]
+  },
+  {
+   "id": "tokuda",
+   "name": "徳田工業",
+   "name_en": "Tokuda Industries Co., Ltd.",
+   "categories": [
+    "component"
+   ],
+   "what": "風洞で空気の流れや力を調べるための試験模型を製作します。金属や樹脂を使い、航空機のほか車両や橋梁の模型にも対応します。",
+   "products": [
+    "風洞試験模型",
+    "金属加工",
+    "樹脂加工"
+   ],
+   "url": "https://www.tokuda.co.jp/",
+   "sources": [
+    {
+     "title": "航空宇宙関連の風洞試験模型",
+     "url": "https://www.tokuda.co.jp/product/aerospace/fudoh.html"
+    }
+   ]
+  },
+  {
+   "id": "nttdata-xam",
+   "name": "NTTデータザムテクノロジーズ",
+   "name_en": "NTT DATA XAM Technologies Corporation",
+   "categories": [
+    "component",
+    "launch"
+   ],
+   "what": "金属3Dプリンターを使う部品の選定と設計、材料や工程の開発を支援します。試作や量産、造形後の処理と検査を含め、どこまで頼むか相談できます。",
+   "products": [
+    "金属積層造形",
+    "AMbition",
+    "後処理・検査"
+   ],
+   "url": "https://www.nttdata-xam.com/",
+   "sources": [
+    {
+     "title": "金属積層造形の開発・製造受託",
+     "url": "https://www.nttdata-xam.com/ambition/"
+    }
+   ]
+  },
+  {
+   "id": "plus-engineering",
+   "name": "プラスエンジニアリング",
+   "name_en": "Plus Engineering Co., Ltd.",
+   "categories": [
+    "component",
+    "launch"
+   ],
+   "what": "マシニングセンターを使って、三次元形状や細かな穴の加工を手がけます。加工例には純チタンの模型や、工具鋼に小さな穴を並べた事例があります。",
+   "products": [
+    "マシニング加工",
+    "フライス加工",
+    "微細穴加工"
+   ],
+   "url": "https://www.pluseng.co.jp/",
+   "sources": [
+    {
+     "title": "マシニング・フライス加工の事例",
+     "url": "https://sol.pluseng.co.jp/technology/machining/"
+    }
+   ]
+  },
+  {
+   "id": "kanomax",
+   "name": "日本カノマックス",
+   "name_en": "KANOMAX JAPAN INC.",
+   "categories": [
+    "component",
+    "ground"
+   ],
+   "what": "風速や風温などを多くの測定点で同時に記録する計測器を扱います。風速を測れる範囲や応答時間は、接続するプローブによって変わります。",
+   "products": [
+    "風速計",
+    "多点計測",
+    "アネモマスター"
+   ],
+   "url": "https://www.kanomax.co.jp/",
+   "sources": [
+    {
+     "title": "多点式風速計の仕様とプローブ",
+     "url": "https://www.kanomax.co.jp/product/detail6803/"
+    }
+   ]
+  },
+  {
+   "id": "acmos",
+   "name": "アクモス",
+   "name_en": "ACMOS INC.",
+   "categories": [
+    "service",
+    "ground"
+   ],
+   "what": "宇宙関連のシステム開発やソフトウェア開発を手がけます。防災や自治体の業務を支えるシステムも扱っています。",
+   "products": [
+    "宇宙関連システム",
+    "ソフトウェア開発",
+    "防災システム"
+   ],
+   "url": "https://www.acmos.co.jp/",
+   "sources": [
+    {
+     "title": "宇宙・防災に関するシステム開発",
+     "url": "https://www.acmos.co.jp/about/business.html"
+    }
+   ]
+  },
+  {
+   "id": "mesw",
+   "name": "三菱電機ソフトウエア",
+   "name_en": "Mitsubishi Electric Software Corporation",
+   "categories": [
+    "ground",
+    "satellite"
+   ],
+   "what": "人工衛星の軌道を設計し、地上から通信できる時間帯などを解析します。運用計画の作成、実際の衛星運用、シミュレーターの開発も支援します。",
+   "products": [
+    "軌道設計",
+    "可視解析",
+    "衛星運用",
+    "シミュレーター"
+   ],
+   "url": "https://www.mesw.co.jp/",
+   "sources": [
+    {
+     "title": "衛星運用の支援とシミュレーター",
+     "url": "https://www.mesw.co.jp/solution/communication/satelliteoperation.html"
+    }
+   ]
+  },
+  {
+   "id": "jamss",
+   "name": "有人宇宙システム",
+   "name_en": "Japan Manned Space Systems Corporation",
+   "categories": [
+    "satellite",
+    "exploration"
+   ],
+   "what": "衛星と地上設備をつなぐ仕様や軌道を設計し、必要な推薬の量を解析します。信頼性や品質保証、熱や構造の解析も支援します。",
+   "products": [
+    "衛星設計",
+    "熱・構造解析",
+    "信頼性・品質保証"
+   ],
+   "url": "https://www.jamss.co.jp/",
+   "sources": [
+    {
+     "title": "衛星開発の設計・解析支援",
+     "url": "https://www.jamss.co.jp/consulting/satellite_project/"
+    }
+   ]
+  },
+  {
+   "id": "solafune",
+   "name": "Solafune",
+   "name_en": "Solafune",
+   "categories": [
+    "service"
+   ],
+   "what": "人工衛星や地理空間のデータをAIで解析します。洪水の範囲や被害を調べる用途、鉱山の状況を把握する用途などを紹介しています。",
+   "products": [
+    "衛星データ解析",
+    "洪水の把握",
+    "鉱山の監視"
+   ],
+   "url": "https://solafune.com/",
+   "sources": [
+    {
+     "title": "衛星データを使う解析の用途",
+     "url": "https://solafune.com/"
+    }
+   ]
+  },
+  {
+   "id": "space-sd",
+   "name": "宇宙システム開発",
+   "name_en": "Space Systems Development Corporation",
+   "categories": [
+    "ground",
+    "satellite"
+   ],
+   "what": "宇宙機の軌道や姿勢を計算するライブラリ「SDL」を提供します。運用の設計・解析や、地上システムで軌道や姿勢を求める処理に使います。",
+   "products": [
+    "宇宙機システムライブラリ",
+    "SDL",
+    "軌道・姿勢計算"
+   ],
+   "url": "https://space-sd.co.jp/index.php",
+   "sources": [
+    {
+     "title": "宇宙機の運用設計・解析とSDL",
+     "url": "https://space-sd.co.jp/business.html"
+    }
+   ]
+  },
+  {
+   "id": "fusic",
+   "name": "Fusic",
+   "name_en": "Fusic",
+   "categories": [
+    "ground",
+    "service"
+   ],
+   "what": "衛星へコマンドを送り、機器の状態を監視する管制システムを開発します。衛星データの基盤や地上システムで使うクラウド環境も構築します。",
+   "products": [
+    "衛星管制",
+    "衛星モニタリング",
+    "クラウド基盤"
+   ],
+   "url": "https://fusic.co.jp/",
+   "sources": [
+    {
+     "title": "衛星管制・衛星データ基盤の開発",
+     "url": "https://fusic.co.jp/service/space"
+    }
+   ]
+  },
+  {
+   "id": "toshiba-tetc",
+   "name": "東芝電波テクノロジー",
+   "name_en": "Toshiba Electronic Technologies Corporation",
+   "categories": [
+    "ground",
+    "service"
+   ],
+   "what": "準天頂衛星システム「みちびき」の開発に参画し、高精度の衛星測位に使うソフトウェアを手がけています。公開されたMADOCALIBやMALIBに同社のソフトウェアが使われています。",
+   "products": [
+    "GNSS",
+    "みちびき",
+    "測位ソフトウェア"
+   ],
+   "url": "https://www.toshiba.co.jp/tetc/",
+   "sources": [
+    {
+     "title": "宇宙機器と衛星測位に関する開発",
+     "url": "https://www.toshiba.co.jp/tetc/products/space-development.html"
+    }
+   ]
+  },
+  {
+   "id": "sanyo-techno-marine",
+   "name": "三洋テクノマリン",
+   "name_en": "SANYO TECHNO MARINE",
+   "categories": [
+    "service"
+   ],
+   "what": "人工衛星の画像から海岸付近の藻場や干潟の分布を調べる手法を、リモート・センシング技術センターと共同で開発しました。",
+   "products": [
+    "海域調査",
+    "衛星画像解析",
+    "藻場・干潟"
+   ],
+   "url": "https://www.stm.co.jp/",
+   "sources": [
+    {
+     "title": "衛星画像による藻場・干潟の分布調査",
+     "url": "https://www.stm.co.jp/news/detail/35"
+    }
+   ]
+  },
+  {
+   "id": "digital-spice",
+   "name": "デジタル・スパイス",
+   "name_en": "Digital Spice",
+   "categories": [
+    "satellite",
+    "exploration",
+    "component"
+   ],
+   "what": "宇宙機に使うコンピューター、基板、制御ソフトウェアを開発します。書き換え可能な電子回路（FPGA）への実装や、月面で働くロボットの制御も扱います。",
+   "products": [
+    "宇宙用電子基板",
+    "FPGA開発",
+    "月面ロボットの制御"
+   ],
+   "url": "https://www.digital-spice.co.jp/",
+   "sources": [
+    {
+     "title": "宇宙分野の電子機器と制御開発",
+     "url": "https://www.digital-spice.co.jp/space/space.html"
+    }
+   ]
+  },
+  {
+   "id": "sankyo-intl",
+   "name": "三協インタナショナル",
+   "name_en": "SANKYO INTERNATIONAL Co., Ltd.",
+   "categories": [
+    "component"
+   ],
+   "what": "計測用センサーを扱う会社です。角度を測るセンサーには、アンテナなどでの利用を想定した1軸の製品があります。",
+   "products": [
+    "傾斜センサー",
+    "角度計測",
+    "LCI"
+   ],
+   "url": "https://www.sankyointernational.co.jp/",
+   "sources": [
+    {
+     "title": "1軸傾斜センサーの仕様と用途",
+     "url": "https://www.sankyointernational.co.jp/products/inclination_snsr-1axis/item_340"
+    }
+   ]
+  },
+  {
+   "id": "tod",
+   "name": "トードインターナショナル",
+   "name_en": "Todo International Inc.",
+   "categories": [
+    "component"
+   ],
+   "what": "航空宇宙向けの材料や部品を扱う輸入商社です。接着剤や塗料、接着前の下地に使うプライマー、シーラントなどを取り扱います。",
+   "products": [
+    "接着剤",
+    "プライマー",
+    "シーラント",
+    "テープ"
+   ],
+   "url": "https://www.tod.co.jp/",
+   "sources": [
+    {
+     "title": "航空機向け接着剤などの取扱品",
+     "url": "https://www.tod.co.jp/chemical/"
+    }
+   ]
+  },
+  {
+   "id": "elecs",
+   "name": "エレックス工業",
+   "name_en": "Elecs Industry Co., Ltd.",
+   "categories": [
+    "satellite",
+    "ground"
+   ],
+   "what": "電波を受信し、輝度温度を測るマイクロ波放射計を開発しています。地球環境の研究、水蒸気の計測、雪や氷の状態の観測などに使う機器です。",
+   "products": [
+    "マイクロ波放射計",
+    "輝度温度計測",
+    "DSμRAD"
+   ],
+   "url": "https://elecs.co.jp/",
+   "sources": [
+    {
+     "title": "マイクロ波放射計の仕様と用途",
+     "url": "https://elecs.co.jp/product/dsu_rad/"
+    }
+   ]
+  },
+  {
+   "id": "san-technologies",
+   "name": "サンテクノロジー",
+   "name_en": "SAN TECHNOLOGIES CO., LTD.",
+   "categories": [
+    "launch",
+    "component"
+   ],
+   "what": "風洞で空気から受ける力を調べる試験模型を製作します。宇宙往還機HOPEや、ロケットと整備塔の模型などを手がけています。",
+   "products": [
+    "風洞試験模型",
+    "空気力測定",
+    "翼模型"
+   ],
+   "url": "https://www.santech.co.jp/",
+   "sources": [
+    {
+     "title": "風洞試験模型の寸法と材料",
+     "url": "https://www.santech.co.jp/business/test-research/hudoushikenmokei"
+    }
+   ]
+  },
+  {
+   "id": "poc-dc",
+   "name": "POC-DC",
+   "name_en": "POC-DC",
+   "categories": [
+    "ground",
+    "service"
+   ],
+   "what": "衛星測位を使う屋外の位置情報サービスに加え、無線やカメラによる屋内測位を扱います。位置情報の利用目的に応じて組み合わせを相談できます。",
+   "products": [
+    "GNSS",
+    "RTK",
+    "PPP",
+    "屋内測位"
+   ],
+   "url": "https://poc-dc.com/",
+   "sources": [
+    {
+     "title": "位置情報サービスの測位技術",
+     "url": "https://poc-dc.com/lbs/"
+    }
+   ]
+  }
+ ]
+}

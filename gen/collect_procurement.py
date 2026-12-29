@@ -21,9 +21,10 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import requests
 
@@ -54,14 +55,24 @@ def _save(name: str, payload) -> None:
 
 def wareki_to_iso(s: str) -> str | None:
     """「令和8年11月11日」→「2026-11-11」。"""
-    s = s.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
-    m = re.search(r"(令和|平成)\s*(元|\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日", s)
-    if m:
-        y = 1 if m.group(2) == "元" else int(m.group(2))
-        return f"{ERA[m.group(1)] + y:04d}-{int(m.group(3)):02d}-{int(m.group(4)):02d}"
-    m = re.search(r"(20\d\d)\s*年\s*(\d+)\s*月\s*(\d+)\s*日", s)
-    if m:
-        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    s = unicodedata.normalize("NFKC", s)
+    m = re.search(r"(令和|平成)\s*(元|\d{1,2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", s)
+    try:
+        if m:
+            y = 1 if m[2] == "元" else int(m[2])
+            if y < 1:
+                return None
+            actual = date(ERA[m[1]] + y, int(m[3]), int(m[4]))
+            if m[1] == "平成" and not date(1989, 1, 8) <= actual < date(2019, 5, 1):
+                return None
+            if m[1] == "令和" and actual < date(2019, 5, 1):
+                return None
+            return actual.isoformat()
+        m = re.search(r"(?<!\d)(20\d\d)\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", s)
+        if m:
+            return date(*(int(n) for n in m.groups())).isoformat()
+    except ValueError:
+        return None
     return None
 
 
@@ -85,6 +96,20 @@ def _jaxa_get(path: str) -> str:
                      headers={"User-Agent": config.USER_AGENT})
     r.raise_for_status()
     return r.content.decode("cp932", "replace")
+
+
+def changes(markup: str, page: str) -> dict:
+    """当初の公告と同じ欄に追記された訂正・取消へのリンクも拾う。"""
+    result = {}
+    for href, label in re.findall(r"""href=["']([^"']+\.pdf)["'][^>]*>(.*?)</a>""", markup, re.S | re.I):
+        title = re.sub(r"\s+", "", _clean(label))
+        key = ("cancellation" if re.search("取[り]?消|中止公告|取下げ公告", title) else
+               "correction" if re.search("訂正|変更公告|変更公示", title) else "")
+        if key:
+            url = urllib.parse.urljoin(urllib.parse.urljoin(config.JAXA_COMPE, page), href)
+            if url.startswith(config.JAXA_COMPE):
+                result[key] = url
+    return result
 
 
 def parse_jaxa_koukoku(html: str, page: str) -> list[dict]:
@@ -113,6 +138,7 @@ def parse_jaxa_koukoku(html: str, page: str) -> list[dict]:
             "qualification": _clean(cells[3]),
             "name": _clean(a.group(2)),
             "url": url,
+            **changes(cells[4], page),
         })
     return out
 
@@ -139,6 +165,7 @@ def parse_jaxa_list(html: str, page: str, method: str) -> list[dict]:
             "qualification": "",
             "name": name,
             "url": urllib.parse.urljoin(urllib.parse.urljoin(config.JAXA_COMPE, page), a_href),
+            **changes(row, page),
         })
     return out
 
@@ -196,7 +223,7 @@ def fetch_kkj(since: str) -> tuple[list[dict], list[str]]:
                 "org": org,
                 "issued": (sr.findtext("CftIssueDate") or "")[:10],
                 "contract_no": "",
-                "method": "",
+                "method": (sr.findtext("ProcedureType") or "").strip(),
                 "qualification": "",
                 "name": name,
                 "url": doc if doc.startswith(("http://", "https://")) else "",
@@ -232,7 +259,10 @@ def main() -> int:
             items[iid] = it
         else:
             first = items[iid].get("first_seen")
-            keep = {k: v for k, v in items[iid].items() if k in ("deadline", "deadline_time", "deadline_checked", "category")}
+            keep = {k: v for k, v in items[iid].items() if k in ("deadline", "deadline_time", "deadline_checked", "category", "notice")
+                    and items[iid].get("url") == it.get("url")}
+            if items[iid].get("cancellation"):
+                keep["cancellation"] = items[iid]["cancellation"]
             items[iid] = {**it, **keep, "first_seen": first}
         items[iid]["id"] = iid
         items[iid]["last_seen"] = now
@@ -253,20 +283,47 @@ def main() -> int:
 # 「期限：」の直後に日付が来る書き方のときだけ読む（参加者確認公募の様式）。
 # それ以外は締切を null のままにし、画面では「公告で確認」と出す。
 _DEADLINE_RE = re.compile(
-    r"期限\s*[：:]\s*((?:20\d\d|令和\s*\d+)\s*年\s*\d+\s*月\s*\d+\s*日)\s*(?:[（(][^）)]{1,3}[）)])?\s*(\d{1,2})?\s*(?:時|:)?\s*(\d{1,2})?")
+    r"(?:^|[\s。)])(?:提出)?期限\s*:\s*((?:20\d\d|令和\s*(?:元|\d{1,2}))\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)"
+    r"(?:\s*\(\s*([月火水木金土日])(?:曜(?:日)?)?\s*\))?", re.M)
+_CLOCK_RE = re.compile(
+    r"(午前|午後)?\s*(\d{1,2})\s*(?:時(?:\s*(\d{1,2})\s*分)?|:\s*(\d{2})(?!\d))")
 
 
 def extract_deadline(text: str) -> tuple[str | None, str | None]:
-    t = re.sub(r"[ \t　]+", " ", text.translate(str.maketrans("０１２３４５６７８９：", "0123456789:")))
-    m = _DEADLINE_RE.search(t)
-    if not m:
-        return None, None
-    d = wareki_to_iso(m.group(1).replace(" ", ""))
-    if not d:
-        return None, None
-    hh = m.group(2)
-    tm = f"{int(hh):02d}:{int(m.group(3) or 0):02d}" if hh and int(hh) < 24 else None
-    return d, tm
+    """参加者確認公募の明示された提出期限のみ。矛盾・曖昧な候補は人の確認に回す。"""
+    t = unicodedata.normalize("NFKC", text)
+    found = set()
+    for m in _DEADLINE_RE.finditer(t):
+        if re.search(r"(?:交付|配付|配布|閲覧|申込|申請|請求|受付|質問|質疑|回答)\s*$", t[max(0, m.start() - 12):m.start()]):
+            continue
+        d = wareki_to_iso(m[1])
+        if not d or (m[2] and "月火水木金土日"[date.fromisoformat(d).weekday()] != m[2]):
+            return None, None
+        tail = t[m.end():].lstrip()
+        marker = tail.startswith("正午")
+        if marker:
+            tail = tail[2:].lstrip()
+        h = _CLOCK_RE.match(tail)
+        clock = "12:00" if marker else None
+        if h:
+            part, hours, minutes, colon_minutes = h.groups()
+            hour, minute = int(hours), int(minutes or colon_minutes or 0)
+            if part:
+                if not 1 <= hour <= 12:
+                    return None, None
+                hour = hour % 12 + (12 if part == "午後" else 0)
+            if hour > 23 or minute > 59 or (marker and (hour, minute) != (12, 0)):
+                return None, None
+            clock = f"{hour:02d}:{minute:02d}"
+            after = tail[h.end():].lstrip()
+            if re.match(r"(?:半|頃|ごろ|[:~〜]|\d+\s*(?:分|時|秒)|(?:\(?\s*)(?:UTC|GMT|EST|PST))", after, re.I):
+                return None, None
+            if after.startswith("(正午)") and clock != "12:00":
+                return None, None
+        elif re.match(r"(?:午[前後]|\d{1,3}\s*[:時]|\([月火水木金土日])", tail):
+            return None, None
+        found.add((d, clock))
+    return found.pop() if len(found) == 1 else (None, None)
 
 
 def fill_deadlines(items: dict, limit: int = 30) -> int:
@@ -280,14 +337,17 @@ def fill_deadlines(items: dict, limit: int = 30) -> int:
     for it in sorted(items.values(), key=lambda x: x.get("issued") or "", reverse=True):
         if n >= limit:
             break
-        if it.get("deadline_checked") or it.get("source") != "jaxa" or not str(it.get("url", "")).endswith(".pdf"):
+        if it.get("cancellation") or it.get("correction") or it.get("deadline_checked") or it.get("source") != "jaxa" or not str(it.get("url", "")).endswith(".pdf"):
             continue
         n += 1
         try:
             r = requests.get(it["url"], timeout=config.HTTP_TIMEOUT, headers={"User-Agent": config.USER_AGENT})
             r.raise_for_status()
             text = "".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(r.content)).pages[:6])
-            d, tm = extract_deadline(text)
+            # 説明書の交付期限等を参加資料の締切と混同しない。
+            d, tm = extract_deadline(text) if it.get("method") == "参加者確認公募" else (None, None)
+            if it.get("method") == "コンピュータ製品・サービス" and "随意契約について公示" in re.sub(r"\s+", "", text):
+                it["notice"] = True
             it["deadline"] = d
             it["deadline_time"] = tm
             it["deadline_checked"] = True

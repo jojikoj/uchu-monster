@@ -26,7 +26,7 @@
 
 {# 打ち上げの写真（Launch Library 2 に登録されている、同じ型のロケットの写真） #}
 {% macro launch_photo(img, credit, name, eager=False) -%}
-{% if img %}<div class="card-media{% if img.bg %} is-tall" style="background:{{ img.bg }}{% endif %}"><img src="{{ base }}{{ img.src }}" width="{{ img.w }}" height="{{ img.h }}" alt="{{ name }}（同じ型のロケットの写真）"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"><span class="credit">写真：{{ credit or 'Launch Library 2' }}</span></div>{% endif %}
+{% if img %}<div class="card-media{% if img.bg %} is-tall" style="background:{{ img.bg }}{% endif %}"><img src="{{ base }}{{ img.src }}" width="{{ img.w }}" height="{{ img.h }}" alt="{{ name }}（同じ型のロケットの写真）"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"><span class="credit">参考写真　{{ credit or 'Launch Library 2' }}</span></div>{% endif %}
 {%- endmacro %}
 
 {# 射場・見学の写真（Wikimedia Commons・撮影者と許諾を必ず出す） #}
@@ -36,10 +36,10 @@
 
 {# 世界の打ち上げ1件（旧サイトの打ち上げカード） #}
 {% macro launch_card(x) -%}
-<article class="card launch-card{% if x.is_japan %} is-jp{% endif %}">
+<article id="launch-{{ x.id }}" tabindex="-1" data-region="{{ x.region }}" data-provider="{{ x.provider or '' }}" data-rocket="{{ (x.name or '').split(' | ')[0] }}" class="card launch-card{% if x.is_japan %} is-jp{% endif %}">
   {{ launch_photo(x.img, x.img_credit, x.rocket_name) }}
   <div class="card-body">
-    {% if x.is_japan %}<div class="card-meta"><span class="pill">日本</span></div>{% endif %}
+    <div class="card-meta">{{ status(x.status_label, x.status_class) }}{% if x.is_japan %}<span class="pill">日本</span>{% endif %}</div>
     <h3 class="card-title">{% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">{{ x.rocket_name }}</a>{% else %}{{ x.rocket_name }}{% endif %}</h3>
     <div class="launch-net">
       <span class="net-abs">{{ x.when }}</span>
@@ -64,14 +64,14 @@
 {# 日本の号機1件（公式発表と照らした日時） #}
 {% macro jp_card(p, viewing=None, guide=True, eager=False) -%}
 <article class="card jp-card is-jp">
-  {{ launch_photo(p.img, p.img_credit, p.name, eager) }}
+  {% if p.img and p.site != 'uchinoura' %}{{ launch_photo(p.img, p.img_credit, p.name, eager) }}{% else %}{{ site_photo(photos[p.site], eager=eager) }}{% endif %}
   <div class="card-body">
     <div class="card-meta">{{ status(p.state_label, p.state_class) }}<span class="pill ghost">{{ p.site_detail.split('（')[0].split(' ')[0] }}</span></div>
     <h3 class="card-title"><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }}</a></h3>
     {% if p.changed %}<p class="warn">{{ p.changed_note }}</p>{% endif %}
     <div class="launch-net">
       <span class="net-abs">{{ p.when }}</span>
-      {% if p.ws %}<span class="net-countdown" data-start="{{ p.window_start }}" data-fmt="short"></span>{% endif %}
+      {% if p.ws and not p.changed %}<span class="net-countdown" data-start="{{ p.window_start }}" data-end="{{ p.window_end }}" data-fmt="short"></span>{% endif %}
     </div>
     <dl class="launch-specs">
       <dt>場所</dt><dd>{{ p.site_detail }}</dd>
@@ -79,52 +79,61 @@
       <dt>搭載物</dt><dd>{% if p.payload %}{{ p.payload | map(attribute='name') | join('、') }}{% else %}{{ p.payload_note }}{% endif %}</dd>
       <dt>打ち上げ</dt><dd>{{ p.provider }}（{{ p.announced | replace('-', '/') }}に発表）</dd>
     </dl>
+    {% if path == "launches/japan/" %}{{ visit_due(p) }}{% endif %}
     <p class="card-links"><a class="card-link" href="{{ base }}/launches/{{ p.slug }}/">日時・見学・中継をくわしく →</a>{% if guide %}<a class="card-link" href="{{ base }}/kengaku/{{ p.site }}/">{% if viewing %}{{ viewing[p.site].name }}の{% endif %}見学ガイド →</a>{% endif %}</p>
   </div>
 </article>
 {%- endmacro %}
 
 {# 入札・公募1件（カード） #}
-{% macro proc_card(r) -%}
-<article class="proc-item">
-  <div class="proc-meta">
-    {% if r.source == 'jaxa' or '宇宙航空研究開発機構' in r.org %}<span class="pill accent">JAXA</span>{% endif %}
-    {% if r.method %}<span class="pill st-go">{{ r.method }}</span>{% endif %}
-    <span class="pill ghost">{{ r.category }}</span>
-    <time datetime="{{ r.issued }}">{{ r.issued | replace('-', '/') }} 掲載</time>
-    <span class="proc-org">{{ r.org }}</span>
+{% macro due(label, day, clock, class='', past=false) -%}
+<div class="due-part {{ class }}{% if past %} has-ended{% endif %}">
+  <span>{{ label }}</span>
+  <time datetime="{{ day }}{% if clock %}T{{ clock }}:00+09:00{% endif %}">{{ day|replace('-', '/') }}{% if clock %} <b>{{ clock }}</b>{% else %} <small>時刻の記載なし</small>{% endif %}</time>
+</div>
+{%- endmacro %}
+
+{% macro proc_card(r, compact=false, initially_hidden=false) -%}
+<article class="proc-item bid-card{% if compact %} compact-bid{% endif %}" id="bid-{{ r.id }}" data-bid-state="{{ r.state }}"{% if initially_hidden %} hidden{% endif %} data-ends="{{ r.ends }}" data-starts="{{ r.starts }}" data-required="{{ 1 if r.required else 0 }}" data-issuer="{{ r.org }}" data-field="{{ r.category }}" tabindex="-1">
+{% if compact %}
+  <div class="bid-heading"><span class="pill accent">{{ 'JAXA' if r.source == 'jaxa' else r.org }}</span><span class="pill ghost">{{ r.category }}</span></div>
+  <h3 class="proc-name"><a href="{{ base }}/nyusatsu/#bid-{{ r.id }}">{{ r.name }}</a></h3>
+  {% if r.next_date %}{{ due(r.next_label, r.next_date, r.next_time, 'soon' if r.advance and not r.advance_passed else '') }}{% else %}<span>期限は公告で確認</span>{% endif %}
+  {% if r.advance and not r.advance_passed and not r.required and r.deadline %}<div data-fallback-due hidden>{{ due(r.due_label, r.deadline, r.deadline_time) }}</div>{% endif %}
+  <a class="card-link" href="{{ base }}/nyusatsu/#bid-{{ r.id }}">手続きと公告を確認 →</a>
+{% else %}
+  <div class="bid-body">
+    <div class="bid-heading"><span class="bid-org">{{ r.org }}</span><span class="pill ghost">{{ r.category }}</span>{% if r.method %}<span class="pill">{{ r.method }}</span>{% endif %}</div>
+    <h3 class="proc-name"><a href="#bid-{{ r.id }}">{{ r.name }}</a></h3>
+    <div class="bid-facts">
+      {% if r.issued %}<time datetime="{{ r.issued }}">{{ r.issued | replace('-', '/') }} 掲載</time>{% endif %}
+      {% if r.contract_no %}<span>{{ '案件番号' if r.source=='kkj' else '管理番号' }} <b>{{ r.contract_no }}</b></span>{% endif %}
+      {% if r.eligibility or r.qualification %}<span>資格　{{ r.eligibility or r.qualification }}</span>{% endif %}
+    </div>
+    {% if r.note %}<p class="bid-note{% if r.caution or r.source_warning %} caution{% endif %}">{% if r.caution or r.source_warning %}<strong>公告に不整合あり　</strong>{% endif %}{{ r.note }}</p>{% endif %}
+    <div class="bid-links">
+      {% if r.cancellation %}<a href="{{ r.cancellation }}">取消公告（PDF）↗</a>{% elif r.correction %}<a href="{{ r.correction }}">訂正文（PDF）↗</a>{% endif %}
+      {% if r.url %}<a href="{{ r.url }}" rel="noopener" data-bid-link>{% if r.portal %}調達ポータルで検索{% elif '.pdf' in r.url | lower %}公告原文（PDF）{% else %}発注元の資料{% endif %} ↗</a>
+      {% elif r.expired_link %}<span>元の掲載先は公開終了</span><a href="https://www.kkj.go.jp/">官公需情報ポータルで探す ↗</a>
+      {% else %}<a href="https://www.kkj.go.jp/">官公需情報ポータルで探す ↗</a>{% endif %}
+      {% if r.kkj %}<a href="{{ r.kkj }}">官公需の公告データ（XML）↗</a>{% endif %}
+      {% if r.calendar %}<a href="{{ base }}/{{ r.calendar }}" data-bid-cal download>カレンダーに保存（.ics）</a>{% endif %}
+      {% if r.state in ['open','check','follow'] %}<a href="{{ base }}/guide/jaxa-nyusatsu/#worksheet">応募の準備シート →</a>{% endif %}
+      {% if r.reviewed %}<span>{{ r.reviewed|replace('-', '/') }} 照合</span>{% endif %}
+    </div>
   </div>
-  <h3 class="proc-name">{% if r.cancelled %}<span class="pill st-failure">取り消し</span> {% endif %}{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</h3>
-  {% if r.deadline %}
-  <p class="proc-deadline is-open">締切 <strong>{{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}</strong></p>
-  {% else %}
-  <p class="proc-deadline">締切 <strong>公告で確認</strong>{% if r.posting_end %}<span>掲載は{{ r.posting_end | replace('-', '/') }}まで</span>{% endif %}</p>
-  {% endif %}
+  <div class="bid-dates">
+    {% if r.state == 'closed' %}<span class="past-label">{{ r.reason }}</span>{% endif %}
+    {% if r.advance %}{{ due(r.advance_label, r.before_date, r.before_time, 'early', r.advance_passed) }}{% endif %}
+    {% if r.submission %}{{ due('提案書の送付', r.submission[:10], r.submission[11:], 'send', r.state == 'closed') }}{% endif %}
+    {% if r.deadline %}{{ due(r.due_label, r.deadline, r.deadline_time, 'final', r.state == 'closed') }}
+    {% elif r.state == "check" %}<strong>添付資料・公告で確認</strong>{% if r.posting_end %}<small>公開終了　{{ r.posting_end | replace('-', '/') }}</small>{% endif %}
+    {% elif r.state == 'notice' %}<strong>応募手続きの記載なし</strong>{% endif %}
+  </div>
+{% endif %}
 </article>
 {%- endmacro %}
 
-{# 入札・公募1件（1行・旧サイトのトップの TENDERS と同じ形） #}
-{% macro proc_row(r, show_deadline=False) -%}
-<a class="proc-row" href="{{ r.url or (base ~ '/nyusatsu/') }}"{% if r.url %} rel="noopener"{% endif %}>
-  <span class="proc-row-meta">
-    {% if r.source == 'jaxa' or '宇宙航空研究開発機構' in r.org %}<span class="pill accent">JAXA</span>{% endif %}
-    {% if r.method %}<span class="pill st-go">{{ r.method }}</span>{% endif %}
-    {% if r.cancelled %}<span class="pill st-failure">取り消し</span>{% endif %}
-    <span class="pill ghost">{{ r.category }}</span>
-    {% if show_deadline and r.deadline %}<span class="pill st-tbc">締切 {{ r.deadline | replace('-', '/') }}{% if r.deadline_time %} {{ r.deadline_time }}{% endif %}</span>{% endif %}
-    <time datetime="{{ r.issued }}">{{ r.issued | replace('-', '/') }}</time>
-    <span class="proc-org">{{ r.org }}</span>
-  </span>
-  <span class="proc-row-name">{{ r.name }}</span>
-</a>
-{%- endmacro %}
-
-{% macro proc_rows(rows, show_deadline=False) -%}
-<div class="proc-list proc-list-rows">
-{% for r in rows %}{{ proc_row(r, show_deadline) }}
-{% endfor %}
-</div>
-{%- endmacro %}
 
 {# 見学の射場1か所（写真つきのカード） #}
 {% macro site_card(key, s, ph, href, link_label, hx='h3') -%}
@@ -139,57 +148,129 @@
 {%- endmacro %}
 
 {# 企業データベース：分野のカード（旧サイトの DATABASE と同じ形・画像はイメージ） #}
+{% macro cat_image(c, cover=False) -%}
+{% set real = c.id == "test" %}
+<img src="{{ base }}/static/img/{{ 'guides/satellite-test-facilities-pace.webp' if real else ('cats/' ~ c.id ~ '.webp') }}" width="{{ 1280 if real else 800 }}" height="{{ 853 if real else 450 }}" alt="{{ '参考写真　米国NASAの熱真空試験槽に入る地球観測衛星PACE' if real else '' }}"{% if not cover %} loading="lazy"{% endif %} decoding="async">
+<span class="credit">{{ '米国の例　NASA / Katie Mellos' if real else 'イメージ' }}</span>
+{%- endmacro %}
 {% macro cat_card(c, n) -%}
 <a class="cat-card" href="{{ base }}/kigyo/{{ c.id }}/">
-  <span class="cat-media"><img src="{{ base }}/static/img/cats/{{ c.id }}.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><span class="cat-n">{{ n }}</span><span class="credit">イメージ</span></span>
+  <span class="cat-media">{{ cat_image(c) }}<span class="cat-n">{{ n }}</span></span>
   <span class="cat-name">{{ c.name }}</span>
 </a>
 {%- endmacro %}
 
 {# 企業データベース：1社のカード #}
+{% macro search_icon() -%}
+<svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
+{%- endmacro %}
+
 {% macro company_card(x, cat_name, hx='h3') -%}
-<article class="company-card" id="{{ x.id }}" data-cat="{{ x.categories | join(' ') }}" data-text="{{ (x.name ~ ' ' ~ (x.name_en or '') ~ ' ' ~ (x.hq or '') ~ ' ' ~ x.what ~ ' ' ~ (x.products | join(' '))) | lower }}">
+<article class="company-card" id="{{ x.id }}" tabindex="-1" data-cat="{{ x.categories|join(' ') }}" data-area="{{ x.prefectures|join(' ') }}" data-route="{{ x.contact.kinds | join(' ') if x.contact else '' }}" data-type="{{ x.contact.type if x.contact else '' }}" data-checked="{{ x.checked }}">
   <div class="company-head">
-    <{{ hx }} class="company-name">{{ x.name }}</{{ hx }}>
-    {% if x.name_en %}<span class="company-en">{{ x.name_en }}</span>{% endif %}
+    <div class="company-main">
+      <{{ hx }} class="company-name"><a href="#{{ x.id }}">{{ x.name }}</a></{{ hx }}>
+      {% if x.name_en %}<span class="company-en">{{ x.name_en }}</span>{% endif %}
+    </div>
+    <button type="button" class="choose js-only" data-choose aria-label="{{ x.name }}を比較" aria-pressed="false">＋ 比較</button>
   </div>
-  <div class="card-meta">
-    {% for c in x.categories %}<a class="pill{% if not loop.first %} ghost{% endif %}" href="{{ base }}/kigyo/{{ c }}/">{{ cat_name[c] }}</a>{% endfor %}
-  </div>
+  {% if x.office %}<a class="office" href="{{ x.office.source }}"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-6 6-10A6 6 0 0 0 4 8c0 4 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg><span>{{ x.office.area }}</span><small>{{ x.office.label }} ↗</small></a>{% endif %}
+  <div class="card-meta">{% for c in x.categories %}<a class="pill{% if not loop.first %} ghost{% endif %}" href="{{ base }}/kigyo/{{ c }}/">{{ cat_name[c] }}</a>{% endfor %}</div>
   <p class="company-what">{{ x.what }}</p>
   {% if x.products %}<ul class="company-products">{% for p in x.products %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
-  <dl class="launch-specs company-facts">
-    {% if x.hq %}<dt>本社</dt><dd>{{ x.hq }}</dd>{% endif %}
-    {% if x.listed %}<dt>上場</dt><dd>{{ x.listed }}</dd>{% endif %}
-  </dl>
-  <p class="company-links">
-    <a class="card-link" href="{{ x.url }}" rel="noopener">{{ x.website_label or '公式サイト' }} →</a>
-    {% if x.procurement_url %}<a class="card-link" href="{{ x.procurement_url }}" rel="noopener">資材調達 →</a>{% endif %}
-  </p>
-  {% if x.sources %}
-  <details class="company-sources">
-    <summary>出典</summary>
-    <ul>{% for source in x.sources %}
-      <li><a href="{{ source.url }}">{{ source.title }}</a></li>
-    {% endfor %}</ul>
-  </details>
+  {% if x.catalog %}
+  <div class="related-products"><b>仕様・事例を開く</b>
+    {% for p in x.catalog %}<a href="{{ base }}/products/#p-{{ p.id }}">{{ p.name }} →</a>{% endfor %}
+  </div>
   {% endif %}
+  {% if x.contracts %}<div class="related-products"><b>JAXAとの契約例</b>
+    {% for r in x.contracts %}<a href="{{ base }}/nyusatsu/results/#record-{{ r.id }}">{{ r.work }} →</a>{% endfor %}
+  </div>{% endif %}
+  {% if x.contact %}
+  <div class="contact-line contact-{{ x.contact.kind }}">
+    <a href="{{ x.contact.url }}">{{ x.contact.label }} ↗</a>
+    <span>{{ x.contact.note }}</span>
+  </div>
+  {% endif %}
+  <div class="company-links">
+    <a class="card-link" href="{{ x.url }}" rel="noopener">{{ x.website_label or '公式サイト' }} ↗</a>
+    <details class="company-sources">
+      <summary>根拠・確認日</summary>
+      <ul>{% for source in x.sources %}<li><a href="{{ source.url }}">{{ source.title }}</a></li>{% endfor %}</ul>
+      <p>事業内容は{{ x.checked | replace('-', '/') }}確認</p>
+    </details>
+  </div>
 </article>
 {%- endmacro %}
+
 
 {# 参入ガイドのカード（旧サイトの GUIDE と同じ形） #}
 {% macro guide_media(g, n, cls='guide-media', eager=False) -%}
 {% if g.img.kind == 'none' %}<span class="{{ cls }} type-cover"><span class="type-en">GUIDE</span><span class="type-t">{{ g.h1 }}</span><span class="guide-num">{{ '%02d' % n }}</span></span>
-{%- else %}<span class="{{ cls }}"><img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ '1440' if g.img.file else '1024' }}" height="{{ '810' if g.img.file else '576' }}" alt="{{ g.img.caption or '' }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">{% if n %}<span class="guide-num">{{ '%02d' % n }}</span>{% endif %}<span class="credit">{% if g.img.kind == 'photo' %}写真：{{ g.img.credit }}／{{ g.img.license }}{% elif g.img.kind == 'diagram' %}模式図{% else %}イメージ{% endif %}</span></span>{% endif %}
+{%- else %}<span class="{{ cls }}"><img src="{{ base }}/static/img/guides/{{ g.img.file or (g.slug ~ '.webp') }}" width="{{ g.img.w or (1440 if g.img.file else 1024) }}" height="{{ g.img.h or (810 if g.img.file else 576) }}" alt="{{ g.img.caption or '' }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"><span class="credit">{% if g.img.kind == 'photo' %}写真：{{ g.img.credit_short or g.img.credit }}{% elif g.img.kind == 'diagram' %}模式図{% else %}イメージ{% endif %}</span></span>{% endif %}
 {%- endmacro %}
 
 {% macro guide_card(g, n) -%}
-<a class="card guide-card" href="{{ base }}/guide/{{ g.slug }}/">
+<a class="card guide-card" href="{{ base }}/guide/{{ g.slug }}/"{% if path == "guide/" %} data-topic="{{ g.topic }}" data-key="{{ g.h1 }} {{ g.keywords or '' }} {{ g.description }}"{% endif %}>
   {{ guide_media(g, n) }}
   <span class="card-body">
-    <span class="card-title">{{ g.h1 }}</span>
+    <span class="guide-topic">{{ g.kind }}{% if g.publish %}<time datetime="{{ g.publish }}">{{ g.publish|replace('-', '/') }}</time>{% endif %}</span>
+    <span class="card-title">{{ g.short }}</span>
     <span class="guide-ex">{{ g.lead }}</span>
-    <span class="card-link">続きを読む →</span>
+    <span class="card-link">記事を読む{% if g.jump_label and "試算" in g.jump_label %}（試算付き）{% endif %} →</span>
   </span>
 </a>
+{%- endmacro %}
+{% macro visit_due(p) -%}
+{% if p.visit_due %}{% set d = p.visit_due %}
+<div class="visit-due" data-visit-until="{{ d.end }}">
+  <a href="{{ d.url }}">{{ d.label }} ↗</a>
+  <strong><time datetime="{{ d.end }}">{{ d.when }}</time> 締切</strong>
+  <span data-visit-passed{% if not d.passed %} hidden{% endif %}>申込期限を過ぎました</span>
+  {% if not d.passed %}<a class="save-date" href="{{ base }}/{{ d.file }}" data-visit-file download>申込期限を保存（.ics）</a>{% endif %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro visit_summary(p, show_title=True) -%}
+{% set v = p.viewing %}
+<div class="visit-row" id="visit-{{ p.slug }}">
+  {% if show_title %}
+  <div class="visit-top">
+    <h3><a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }} →</a></h3>
+    {{ status(p.state_label, p.state_class) }}
+  </div>
+  {% if p.changed %}<p class="small">{{ p.changed_note }}</p>{% endif %}
+  <strong class="visit-date"><time datetime="{{ p.window_start }}">{{ p.when_date }}</time> <span>{{ p.when_time }}</span></strong>
+  {% endif %}
+  <p>{{ v.summary }}</p>
+  {% if v.note and not show_title %}<p>{{ v.note }}</p>{% endif %}
+  {{ visit_due(p) }}
+  <div class="directory-jumps">
+    {% if not p.visit_due or v.url != p.visit_due.url %}<a href="{{ v.url }}">{{ v.label }} ↗</a>{% endif %}
+    {% if not show_title %}<a href="{{ base }}/kengaku/{{ p.site }}/#spots">駐車場と見学場所 →</a>
+    {% else %}<a href="{{ base }}/launches/{{ p.slug }}/">予備期間と中継 →</a>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro japan_timeline(items) -%}
+{% if items %}
+<ol class="flight-line">
+  {% for p in items %}
+  <li>
+    <time datetime="{{ p.window_start }}"><small>{{ p.ws.year }}年</small>{{ p.compact_date }}<span>{{ p.when_time }}</span></time>
+    <div>
+      <a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }} →</a>
+      <span>{{ p.site_detail.split('（')[0].split(' ')[0] }}</span>
+      {% if p.changed %}{{ status(p.state_label, p.state_class) }}{% else %}<small class="net-countdown" data-start="{{ p.window_start }}" data-end="{{ p.window_end }}" data-fmt="short"></small>{% endif %}
+    </div>
+    <div>
+      <a href="{{ base }}/kengaku/{{ p.site }}/#visit-{{ p.slug }}">見学方法 →</a>
+      <span>{{ p.viewing.short }}</span>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% endif %}
 {%- endmacro %}

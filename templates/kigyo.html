@@ -1,41 +1,79 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-{{ m.page_head(h1 ~ '（' ~ comps | length ~ '社）', '日本の宇宙産業に関わる会社を、打ち上げ・衛星・部品と素材・地上設備・衛星データ・探査の6つの分野に分けて紹介しています。宇宙の仕事を取りたい会社と、取引先を探す会社のための一覧です。各社が宇宙で何をしているかは、各社の公式サイト・発表で確かめて書いています。') }}
-
-<div class="section">
-<section class="sec">
-  <h2 class="grp">分野から探す</h2>
-  <div class="cat-cards">
-  {% for c in cats if c.members %}{{ m.cat_card(c, c.members | length) }}
-  {% endfor %}
-  </div>
-</section>
-
-<section class="sec" data-company-filter>
-  <h2 class="grp">すべての会社（{{ comps | length }}社）</h2>
-  <div class="company-filter">
-    <input class="cf-input" type="search" placeholder="社名・製品・地域で探す（例：衛星、エンジン、福岡）" aria-label="会社を探す" data-cf-q>
-    <div class="cf-areas">
-      <button type="button" class="chip on" data-cf-cat="">すべて<span class="cf-n">{{ comps | length }}</span></button>
-      {% for c in cats if c.members %}<button type="button" class="chip" data-cf-cat="{{ c.id }}">{{ c.name }}<span class="cf-n">{{ c.members | length }}</span></button>{% endfor %}
+<header class="page-head directory-head">
+  <div>
+    <span class="kicker">{{ cat.en if cat else 'DATABASE' }}</span>
+    <h1>{{ h1 }} <span class="head-count">{{ comps|length }}社</span></h1>
+    <p class="page-sub">{% if cat %}{{ cat.desc }}{% else %}技術や所在地から取引先を検索。最大3社の製品・実績・窓口を並べて比較できます。{% endif %}</p>
+    <div class="directory-jumps">
+      <a href="{{ base }}/products/">型番・仕様から探す →</a>
+      <a href="{{ base }}/guide/satellite-test-facilities/">試験設備・料金を比べる →</a>
     </div>
-    <p class="cf-result" data-cf-result hidden data-hit="{n}社が見つかりました" data-none="見つかりませんでした。言葉を変えて探してください。"></p>
+  </div>
+  {% if cat %}<figure class="section-cover">{{ m.cat_image(cat, true) }}</figure>{% endif %}
+</header>
+
+<div class="section directory" id="proposals" data-company-filter>
+  <div class="finder js-only" role="search" aria-label="企業の絞り込み" id="find-companies">
+    <div class="finder-fields">
+      <label class="finder-text">会社名・製品・技術
+        <span class="search-box">{{ m.search_icon() }}<input type="search" data-cf-q autocomplete="off" maxlength="120" aria-label="企業を検索" placeholder="例　{{ cat.brief.example if cat else '衛星 部品、福岡、QPS' }}"></span>
+      </label>
+      <label><span class="select-title">所在地</span>
+        <select data-cf-area><option value="">全都道府県</option>
+        {% for area in kigyo.prefs if area in (comps | map(attribute='prefectures') | sum(start=[])) %}<option>{{ area }}</option>{% endfor %}
+        </select>
+      </label>
+      <label><span class="select-title">窓口の種類</span>
+        <select data-cf-route><option value="">すべての窓口</option>
+        {% set choices = comps | selectattr('contact') | map(attribute='contact') | map(attribute='kinds') | sum(start=[]) %}
+        {% for kind, label in kigyo.contact_types.items() if kind in choices %}<option value="{{ kind }}">{{ label }}（{{ choices.count(kind) }}社）</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    {% if not cat %}
+    <select class="mobile-category" data-category aria-label="分野で絞り込み">
+      <option value="">すべての分野（{{ cats|length }}分野）</option>
+      {% for c in cats if c.members %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+    </select>
+    <div class="filter-row" aria-label="分野で絞り込み">
+      <button type="button" class="chip" data-cf-cat="" aria-pressed="true">すべて</button>
+      {% for c in cats if c.members %}<button type="button" class="chip" data-cf-cat="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if cat %}
+  <aside class="compare-guide"><strong>比べるときのポイント</strong> {{ cat.brief.ask }}{% if related %} <a href="{{ base }}/guide/{{ related.slug }}/">{{ related.short }} →</a>{% endif %}</aside>
+  {% endif %}
+  <div class="result-line">
+    <h2 class="result-title" data-cf-result role="status" aria-live="polite">{{ comps|length }}社</h2>
+    <button class="reset-link js-only" data-cf-reset type="button">条件をクリア</button>
+    <a class="sub-link" href="{{ base }}/guide/space-supplier-contacts/">技術提案の窓口を選ぶ →</a>
+  </div>
+  <div class="empty-panel" data-cf-empty hidden>
+    <strong>条件に合う会社がありません。</strong>
+    <p>地域や分野の条件を減らすか、製品名を短くしてみてください。</p>
+    <button type="button" data-cf-reset class="soft-btn">条件をすべて外す</button>
+    <button type="button" class="soft-btn" data-cf-search>記事・公募も探す</button>
   </div>
   <div class="company-grid">
-  {% for x in comps %}{{ m.company_card(x, cat_name) }}
-  {% endfor %}
+    {% for x in comps %}{{ m.company_card(x, cat_name) }}{% endfor %}
   </div>
-</section>
-
-<section class="sec">
-  <h2 class="grp">この一覧について</h2>
-  <ul>
-    <li>各社の公式サイト・ニュースリリース・IR で確かめたことだけを書いています（{{ kchecked | replace('-', '/') }} に確認）。売上や社員数などの数字は載せていません。</li>
-    <li>事業の中身は変わることがあります。取引の前には、各社の公式サイトで最新の情報を確かめてください。</li>
-    <li>載っていない会社・内容の誤りは、<a href="https://gtoe.info/contact/">株式会社TOE の問い合わせ窓口</a>から知らせてください。確かめて載せます（掲載は無料です）。</li>
-    <li>分野の画像はイメージです（実在の会社・現場の写真ではありません）。</li>
-  </ul>
-</section>
+  <div class="more-row js-only"><button type="button" class="soft-btn" data-cf-more hidden>続きを表示</button><button class="reset-link" type="button" data-cf-all hidden>全件表示</button><a class="sub-link" href="#find-companies">条件を変える ↑</a></div>
+  {% include "compare.html" %}
+  <section class="sec">
+    <h2 class="grp">{{ 'ほかの分野' if cat else '分野別の企業一覧' }}</h2>
+    <div class="cat-cards">
+    {% for c in cats if c.members and (not cat or c.id != cat.id) %}{{ m.cat_card(c, c.n) }}{% endfor %}
+    </div>
+  </section>
+  <section class="sec directory-notes">
+    <h2 class="grp">掲載情報の見方</h2>
+    <p>公式発表で確認した製品・事例を掲載しています。複数の分野を手がける企業は、それぞれの一覧に掲載しています。「試験・評価」の写真は<a href="https://images.nasa.gov/details/GSFC_20230601_PACE_017587">米国NASAの試験施設（NASA / Katie Mellos 撮影）</a>です。ほかの分野の画像はイメージです。</p>
+    <p>所在地は{{ kigyo.office_date|replace('-', '/') }}に各社の公開情報で確認した本社や拠点です。対応地域・製造拠点とは異なる場合があります。複数の用件を選べる窓口はそれぞれの区分に含めます。「製品・サービスの相談」は購入・利用する側、「技術・製品の提案」は自社の技術を紹介する側の窓口です。一般の問い合わせ先に営業を送ることはお控えください。</p>
+    <p>窓口は{{ kigyo.contact_date|replace('-', '/') }}に確認できた一部を掲載しています。掲載の有無は取引可否を示しません。企業の製品例と契約例は別々の資料に基づきます。契約に使われた型番は発注機関の原表で確かめてください。</p>
+    <p>比較する企業の組み合わせはリンクで共有でき、比較表はCSVや印刷で保存できます。掲載のご希望や訂正は<a href="https://gtoe.info/contact/">株式会社TOEの窓口</a>へお寄せください。掲載は無料です。</p>
+  </section>
 </div>
 {% endblock %}

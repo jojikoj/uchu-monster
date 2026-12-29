@@ -1,13 +1,17 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-{{ m.page_head(h1, '日本のロケットの打ち上げ予定を、日本時間で載せています。日時は、打ち上げを行う会社と政府機関の発表で確かめたものです。これまでの打ち上げの結果も、ロケットごとに並べました（H-IIA は最後の5機）。') }}
+<header class="page-head"><span class="kicker">JAPAN</span><h1>{{ h1 }}</h1>
+  <p class="page-sub">日本時間での打ち上げ予定です。号機を選ぶと、予備期間・見学・中継と公式の発表を確認できます。</p>
+  <div class="directory-jumps"><a href="#history-1">過去の打ち上げ結果 ↓</a><a href="{{ base }}/kengaku/">見学場所を比較 →</a><a href="{{ base }}/calendar/japan.ics">日程を保存（.ics）</a></div>
+</header>
 
 <div class="section">
+{{ m.japan_timeline(jpages) }}
 <section class="sec">
-  <h2 class="grp">日時が決まっている打ち上げ</h2>
+  <h2 class="grp">号機ごとの予定と予備期間</h2>
   {% if jpages %}
-  <div class="grid grid-jp">
+  <div class="grid grid-jp jp-dates">
   {% for p in jpages %}{{ m.jp_card(p, viewing) }}
   {% endfor %}
   </div>

@@ -1,11 +1,31 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block main %}
-{{ m.page_head(h1, '宇宙の仕事を取りたい会社のための手引きです。JAXA の入札・公募への参加のしかた、使える国の支援制度、宇宙で使う部品に求められる品質と試験を、公式の資料で確かめてまとめています。') }}
-<div class="section">
-<div class="guide-grid" style="margin-top:18px">
-{% for g in guides %}{{ m.guide_card(g, loop.index) }}
-{% endfor %}
-</div>
+<header class="page-head guide-heading">
+  <span class="kicker">GUIDE</span>
+  <h1>{{ h1 }} <span class="head-count">{{ guides|length }}本</span></h1>
+  <p class="page-sub">取引先を探すところから、試作の見積り、試験の依頼まで。実例を読みながら自社の条件で試算できます。</p>
+</header>
+<div class="section guide-library" data-guide-library>
+  <nav class="task-links" aria-label="目的別のガイド">
+    <a href="{{ base }}/guide/space-supplier-contacts/"><span>技術を売り込む</span><strong>17社の窓口を比べる →</strong></a>
+    <a href="{{ base }}/guide/space-entry-cost/"><span>見積書を作る</span><strong>試作品の原価を試算 →</strong></a>
+    <a href="{{ base }}/guide/satellite-test-facilities/"><span>試験を外注する</span><strong>国内10窓口を比べる →</strong></a>
+  </nav>
+  <div class="guide-filters js-only" role="search" aria-label="記事の絞り込み">
+    <div class="filter-row">
+      <button type="button" class="chip" data-guide-topic="" aria-pressed="true">すべて</button>
+      {% for key, topic in topics.items() %}<button type="button" id="{{ key }}" class="chip" data-guide-topic="{{ key }}" aria-pressed="false" title="{{ topic.intro }}">{{ topic.name }} <span>{{ topic.count }}</span></button>{% endfor %}
+    </div>
+    <label class="search-box">{{ m.search_icon() }}<input type="search" autocomplete="off" maxlength="100" aria-label="記事を検索" placeholder="記事を検索" data-guide-q></label>
+  </div>
+  <div class="result-line">
+    <h2 class="result-title" data-guide-count role="status" aria-live="polite">{{ guides|length }}本の記事</h2>
+    <button type="button" class="reset-link js-only" data-guide-reset>条件をクリア</button>
+  </div>
+  <div class="guide-grid">
+    {% for g in guides %}{{ m.guide_card(g, loop.index) }}{% endfor %}
+  </div>
+  <p hidden data-guide-none>該当する記事がありません。分野を「すべて」に戻すか、検索語を短くしてみてください。<button type="button" class="reset-link" data-guide-site>ほかのページも検索 →</button></p>
 </div>
 {% endblock %}
