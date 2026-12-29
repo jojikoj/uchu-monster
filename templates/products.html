@@ -7,6 +7,7 @@
     <h1>{{ h1 }} <span class="head-count">{{ catalog.total }}件</span></h1>
     <p class="page-sub">国内{{ catalog.makers }}社の型番・技術を検索。最大4件を比較し、製品ごとに問い合わせ文を作れます。</p>
     <div class="directory-jumps">
+      <a href="#by-field">分野別の選定表を見る ↓</a>
       <a href="{{ base }}/kigyo/">企業から探す →</a>
       <a href="{{ base }}/guide/satellite-parts-comparison/">仕様表の読み方 →</a>
       <a href="{{ base }}/guide/jaxa-certified-parts/">JAXAの認定を調べる →</a>
@@ -39,6 +40,9 @@
       <button type="button" class="chip" data-cf-cat="" aria-pressed="true">すべて</button>
       {% for k, v in catalog.groups.items() %}<button type="button" class="chip" data-cf-cat="{{ k }}" aria-pressed="false">{{ v }}</button>{% endfor %}
     </div>
+  </div>
+  <div class="field-context js-only" hidden>
+    {% for f in catalog.selection.values() %}{{ m.field_link(f, True) }}{% endfor %}
   </div>
   <nav class="pair-links js-only" aria-label="比較表の例">
     <strong>すぐに比較</strong>
@@ -76,7 +80,7 @@
   <div class="company-grid">
     {% for p in catalog.rows %}
     <article class="company-card product-card" id="p-{{ p.id }}" tabindex="-1" data-cat="{{ p.group }}" data-area="{{ p.prefectures|join(' ') }}" data-route="{{ p.kind }}" data-checked="{{ p.checked }}" data-en="{{ p.brand_en }}">
-      <div class="card-meta"><span class="pill{% if p.kind != '製品' %} ghost{% endif %}">{{ p.kind }}</span><span class="product-group">{{ p.label }}</span></div>
+      <div class="card-meta"><span class="pill{% if p.kind != '製品' %} ghost{% endif %}">{{ p.kind }}</span><a class="product-group" href="{{ base }}/products/{{ p.group }}/#model-{{ p.id }}">{{ p.label }}の選定表 →</a></div>
       <div class="company-head">
         <h3 class="company-name"><a href="#p-{{ p.id }}">{{ p.name }}</a></h3>
         <button type="button" class="choose js-only" data-choose aria-label="{{ p.name }}を比較" aria-pressed="false">＋ 比較</button>
@@ -88,6 +92,7 @@
       </dl>
       {% if p.note %}<p class="product-note">{{ p.note }}</p>{% endif %}
       <div class="product-ask"><b>見積り前に確認</b><span data-ask>{{ p.ask }}</span></div>
+      <div class="quick-request" id="request-p-{{ p.id }}"><button class="js-only" type="button" data-ask-product>問い合わせ文を作る</button></div>
       <div class="company-links">
         <a class="card-link" data-evidence href="{{ p.url }}">公式資料 ↗</a>
         {% if p.reference %}<a data-alt href="{{ p.reference }}">関連資料 ↗</a>{% endif %}
@@ -99,6 +104,13 @@
   </div>
   <div class="more-row js-only"><button type="button" class="soft-btn" data-cf-more hidden>続きを表示</button><button class="reset-link" type="button" data-cf-all hidden>全件表示</button><a class="sub-link" href="#find-companies">条件を変える ↑</a></div>
   {% include "compare.html" %}
+  <section class="field-index" id="by-field">
+    <h2 class="grp">分野別の選定表</h2>
+    <p>型番の違いや加工事例を、寸法・温度・質量などの条件から調べられます。写真は各分野の参考例です。</p>
+    <div class="field-tiles">
+    {% for f in catalog.selection.values() %}{{ m.field_link(f) }}{% endfor %}
+    </div>
+  </section>
   <section class="sec directory-notes" id="product-help">
     <h2 class="grp">掲載区分の見方</h2>
     <p><strong>製品</strong>は型番やシリーズごとに公表された仕様、<strong>開発・採用例</strong>は特定の計画や機器での事例、<strong>加工技術</strong>は企業が紹介する加工方法や加工例です。事例に書かれた数値は、そのときの条件に限ります。</p>

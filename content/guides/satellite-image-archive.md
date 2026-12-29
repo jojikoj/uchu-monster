@@ -24,7 +24,7 @@ teaser: 撮影日の探し方と、同じ海岸を捉えた2枚の画像
 | 古い建物や道路の位置 | [地理院地図](https://maps.gsi.go.jp/)で年代を切り替え、[地図・空中写真閲覧サービス](https://service.gsi.go.jp/map-photos/)で1枚ごとに確認 | 航空機の写真も含みます。最高画質でのオンライン閲覧には[無料の登録](https://service.gsi.go.jp/map-photos/app/help)が必要です。 |
 | 周囲の田畑や広い造成地が変わった時期 | [Copernicus Browser](https://dataspace.copernicus.eu/browser/)でSentinel-2を選択 | [無料アカウントが必要](https://documentation.dataspace.copernicus.eu/Applications/Browser.html)です。画素の幅はバンドによって[10m・20m・60m](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-2/facts-and-figures)と異なります。 |
 | 広域の土地利用や植生の長期変化 | 米国地質調査所（USGS）の[EarthExplorer](https://earthexplorer.usgs.gov/)でLandsatを選択 | [アーカイブからの取得は無料](https://www.usgs.gov/landsat-missions/landsat-data-access)です。[検索は登録不要、ダウンロードには無料アカウントが必要](https://www.usgs.gov/observatories/yvo/news/a-step-step-guide-accessing-satellite-images-yellowstone)です。[Landsat 8](https://www.usgs.gov/landsat-missions/landsat-8)と[9](https://www.usgs.gov/landsat-missions/landsat-9)の可視光の赤・緑・青は各30mです。 |
-| 海や陸の広範囲の観測データ | [JAXAのデータ案内](https://earth.jaxa.jp/ja/data/help/index.html)から[G-Portal](https://gportal.jaxa.jp/)へ | 「しきさい」などの中・低分解能データが中心です。個々の建物を調べる目的に合うかは、データごとに確かめます。 |
+| 海や陸の広範囲の観測データ | [JAXAのデータ案内](https://earth.jaxa.jp/ja/data/help/index.html)と[G-Portalの利用案内](https://earth.jaxa.jp/ja/data/2503/index.html) | 「しきさい」などの中・低分解能データが中心です。個々の建物を調べる目的に合うかは、データごとに確かめます。 |
 
 ## 何年前の衛星写真まで探せるか
 

@@ -8,6 +8,10 @@
   /kengaku/             ロケット打ち上げの見学ガイド（3射場）
   /kengaku/<射場>/       射場ごとの見学ガイド（見学場・駐車場・号機ごとの決まり）
   /nyusatsu/            宇宙関連の入札・公募（JAXA の参加者確認公募ほか）
+  /nyusatsu/results/    JAXAの契約実績・金額分布と事例
+  /kigyo/              企業検索・窓口・比較
+  /products/           型番・事例の検索と比較、分野ごとの選定表
+  /guide/              参入・技術・調達のガイド
   /about/               運営者・編集方針
   /calendar/*.ics       カレンダー配信
 
@@ -25,7 +29,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import awards, bids, config, industry
+from . import awards, bids, config, industry, selection
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -382,6 +386,7 @@ class Site:
         catalog = industry.catalog(comps)
         contracts = awards.load(comps)
         topics = industry.connect_guides(guides)
+        catalog["selection"] = selection.prepare(catalog, guides, contracts)
         self.has_kigyo = bool(comps)
         self.has_guides = bool(guides)
         if d.exists():
@@ -445,7 +450,7 @@ class Site:
 
         photos = load(config.CONTENT_DIR / "photos.json", {"sites": {}})["sites"]
         common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts)
-        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts)
+        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"])
 
         # トップ
         week_end = self.now + timedelta(days=7)
@@ -549,6 +554,11 @@ class Site:
                         jsonld=industry.collection("宇宙部品・加工事例", "products/",
                                                    ((p["name"], "products/#p-" + p["id"]) for p in catalog["rows"])),
                         **common)
+            for f in catalog["selection"].values():
+                self.render("selection.html", f["path"], title=f["title"] + "｜" + config.SITE_NAME,
+                            h1=f["h1"], description=f["lead"], field=f,
+                            crumbs=[("ホーム", ""), ("宇宙部品・加工事例", "products/"), (f["label"], f["path"])],
+                            jsonld=selection.schema(f), **common)
             self.render("kigyo.html", "kigyo/",
                         title=f"宇宙企業データベース｜日本の宇宙関連企業{len(comps)}社（ロケット・衛星・部品・データ）",
                         description=(f"日本の宇宙産業に関わる{len(comps)}社を、打ち上げ・衛星・部品と素材・試験と評価・地上設備・衛星データ・探査の7分野に分けて紹介。"
