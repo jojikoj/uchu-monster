@@ -30,7 +30,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import awards, bids, config, contract_stats, industry, labs, opportunities, selection, tender_sources, visits
+from . import awards, bids, config, contract_stats, flight_board, industry, labs, opportunities, selection, tender_sources, visits
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -42,7 +42,7 @@ WD = "月火水木金土日"
 #   Go  = 公式・信頼できる情報で日時が決まっている
 #   TBC = 公式発表を待っているが、日付はほぼ分かっている
 #   TBD = 確かでない情報からの見込み（この日より前には打ち上げない、という意味の日付）
-STATUS_JA = {"Go": ("確定", "go"), "TBC": ("暫定", "tbc"), "TBD": ("未定", "tbd"),
+STATUS_JA = {"Go": ("予定時刻あり", "go"), "TBC": ("暫定", "tbc"), "TBD": ("未定", "tbd"),
              "Hold": ("保留", "tbd"), "In Flight": ("飛行中", "go"),
              "Success": ("成功", "success"), "Failure": ("失敗", "failure"),
              "Partial Failure": ("一部失敗", "failure")}
@@ -166,7 +166,7 @@ def prepare_launch(it: dict, now: datetime) -> dict:
     fz = fuzzy_label(dt, it.get("net_precision")) if (dt and upcoming) else None
     it["fuzzy"] = fz
     # 日付だけ決まっていて時刻が決まっていない（00:00 UTC で入ってくる）
-    time_tbd = bool(dt and not fz and upcoming and dt.hour == 0 and dt.minute == 0
+    time_tbd = bool(dt and not fz and upcoming and dt.astimezone(timezone.utc).hour == 0 and dt.astimezone(timezone.utc).minute == 0 and dt.second == 0
                     and status in ("TBD", "TBC"))
     if dt is None:
         it["when"] = "日時未定"
@@ -229,7 +229,7 @@ def history_rows(history: dict, lid: str | None) -> list[dict]:
         seen = parse_iso(c["seen"])
         dt = parse_iso(c.get("net"))
         fz = fuzzy_label(dt, c.get("precision")) if dt else None
-        tbd = bool(dt and dt.hour == 0 and dt.minute == 0 and c.get("precision") in (None, "Day")
+        tbd = bool(dt and dt.astimezone(timezone.utc).hour == 0 and dt.astimezone(timezone.utc).minute == 0 and dt.second == 0 and c.get("precision") in (None, "Day")
                    and c.get("status") in ("TBD", "TBC", None))
         if dt is None:
             when = "日時未定"
@@ -426,10 +426,12 @@ class Site:
             x["mission_type_ja"] = ""
             x["provider_ja"] = p["provider"]
             x["page"] = p["slug"]
+            x["change_warning"] = p["changed"] or p["past"]
             if p.get("ws") and not p["changed"] and x.get("upcoming"):
                 x["dt"], x["when"] = p["ws"], p["when"]
                 x["md"] = p["compact_date"].split("（")[0]
-                x["window_end"] = p.get("window_end")
+                x["window_start"], x["window_end"] = p.get("window_start"), p.get("window_end")
+                x["official_time"] = p.get("when_time")
                 x["is_today"] = p["days_left"] == 0
                 x["time_tbd"], x["net_precision"], x["dated"] = False, "Minute", True
                 x["status_label"], x["status_class"] = "公式発表", "go"
@@ -451,17 +453,16 @@ class Site:
         photos = load(config.CONTENT_DIR / "photos.json", {"sites": {}})["sites"]
         common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts, testing=testing, business=business)
         board = visits.chart(jnext, viewing["sites"])
+        schedule = flight_board.prepare(dated, undated, results, history, self.now)
         industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"], testing, business)
 
         # トップ
-        week_end = self.now + timedelta(days=7)
-        this_week = [x for x in dated if self.now <= x["dt"] <= week_end or (x["is_today"] and x["time_tbd"])]
+        this_week = schedule["week"]
         self.render("home.html", "", title=f"{config.SITE_NAME}｜宇宙産業ポータル（宇宙の入札・公募、宇宙企業データベース、ロケット打ち上げ予定）",
                     description=self.home_desc(jnext, dated),
                     h1="宇宙産業ポータル",
                     jnext=jnext, this_week=[x for x in this_week if not x.get("page")][:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"], kigyo=kigyo, guides=guides, picks=[g for g in guides if g["img"]["kind"] == "photo"][:5],
-                    today=[x for x in dated if x.get("is_today")], results=results[:4],
-                    today_date=jst_date(self.now),
+                    schedule=schedule, results=results[:4],
                     jsonld=[self.ld_website(), self.ld_org()], **common)
 
         # 世界の打ち上げ予定
@@ -472,7 +473,7 @@ class Site:
                     h1="ロケット打ち上げ予定（日本時間）",
                     crumbs=[("ホーム", ""), ("ロケット打ち上げ予定", "launches/")],
                     dated=dated, undated=undated, results=results, jnext=jnext,
-                    today=[x for x in dated if x.get("is_today")], **common)
+                    schedule=schedule, **common)
 
         # 日本の打ち上げ
         self.render("japan.html", "launches/japan/",
@@ -690,10 +691,10 @@ class Site:
 
     def launches_desc(self, dated) -> str:
         s = f"世界のロケット打ち上げ予定{len(dated)}件を日本時間で一覧にしています。"
-        if dated:
-            x = dated[0]
-            s += f"次は{x['rocket_name'].split('（')[0]}（{x['when']}、{x['site_ja']}）。"
-        return s + "日時の確かさ（確定・暫定・未定）も表示。3時間ごとに更新。"
+        x = next((x for x in dated if x.get("target") and x["dt"] > self.now), None)
+        if x:
+            s += f"直近の予定は{x['short_name']}（{x['when']}、{x['site_ja']}）。"
+        return s + "今日の配信先、予定時刻と打ち上げ可能時間帯、日時の変更履歴と結果を確認できます。"
 
     def japan_desc(self, jnext) -> str:
         s = "日本のロケット（H3・カイロス・イプシロンSなど）の打ち上げ予定を日本時間で。"
@@ -782,12 +783,13 @@ class Site:
                      "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{self._ics_esc(name)}",
                      "X-WR-TIMEZONE:Asia/Tokyo", "REFRESH-INTERVAL;VALUE=DURATION:PT6H"]
             for uid, st, en, summ, loc, desc in events:
-                if not en or en <= st:
-                    en = st + (timedelta(minutes=30) if isinstance(st, datetime) else timedelta(days=1))
                 if isinstance(st, datetime):
-                    times = [f"DTSTART:{st.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-                             f"DTEND:{en.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"]
+                    times = [f"DTSTART:{st.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"]
+                    if en and en > st:
+                        times.append(f"DTEND:{en.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}")
                 else:
+                    if not en or en <= st:
+                        en = st + timedelta(days=1)
                     times = [f"DTSTART;VALUE=DATE:{st:%Y%m%d}", f"DTEND;VALUE=DATE:{en:%Y%m%d}"]
                 lines += ["BEGIN:VEVENT", f"UID:{uid}@{config.SITE_DOMAIN}", f"DTSTAMP:{stamp}", *times,
                           f"SUMMARY:{self._ics_esc(summ)}", f"LOCATION:{self._ics_esc(loc)}",
@@ -797,11 +799,19 @@ class Site:
 
         jev = [(p["slug"], p["ws"], p["we"], f"🚀 {p['name']} 打ち上げ予定時間帯", p["site_detail"],
                 f"予備期間 {p['reserve']}。最新は {self.url('launches/' + p['slug'] + '/')}") for p in jnext if p.get("ws") and not p["changed"]]
-        allev = [(x["id"], x["dt"], parse_iso(x.get("window_end")), f"{x['rocket_name']}（{x['mission_ja']}）",
-                  x["site_ja"], f"状態：{x['status_label']}。最新は {self.url('launches/')}")
-                 for x in dated if x.get("id") and not x.get("time_tbd")
-                 and (x.get("net_precision") in (None, "Minute", "Second", "Hour"))]
         (config.DIST_DIR / "calendar").mkdir(exist_ok=True)
+        allev = []
+        for x in dated:
+            if not x.get("single_ics"):
+                continue
+            link = self.url("launches/" + (x["page"] + "/" if x.get("page") else "#launch-" + x["id"]))
+            details = x.get("window_text") or x.get("official_time")
+            note = f"予定時間帯（日本時間）{details}。" if details else ""
+            event = (x["id"], x["dt"], parse_iso(x.get("until")), f"{x['rocket_name']}（{x['mission_ja']}）",
+                     x["site_ja"], f"{note}状態：{x['status_label']}。最新は {link}")
+            allev.append(event)
+            if not x.get("page"):
+                (config.DIST_DIR / x["single_ics"]).write_text(cal(x["short_name"], [event]), encoding="utf-8")
         # 個別に保存する予定は購読用のカレンダーに混ぜない。
         for p in jnext:
             if p.get("flight_file"):

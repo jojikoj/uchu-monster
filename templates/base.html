@@ -169,6 +169,7 @@ gtag('config','{{ ga_id }}');
 {% if comps is defined or path == 'products/' or lab is defined %}<script src="{{ base }}/static/directory.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if field is defined and field.columns %}<script src="{{ base }}/static/specmap.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if field is defined %}<script src="{{ base }}/static/selection.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if schedule is defined %}<script src="{{ base }}/static/launch-days.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'launches/' %}<script src="{{ base }}/static/launches.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if op is defined %}<script src="{{ base }}/static/opportunities.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'nyusatsu/statistics/' %}<script src="{{ base }}/static/contract-stats.js?v={{ asset_v }}" defer></script>{% endif %}

@@ -10,16 +10,7 @@
   </div>
 </header>
 <div class="section flight-board">
-  <div class="day-flight">
-    <section>
-      <h2>今日の打ち上げ</h2>
-      {% if today %}{% for x in today %}<a href="#launch-{{ x.id }}">{{ x.rocket_name }}　{{ x.when }}</a>{% endfor %}{% else %}<p>今日の予定はありません。</p>{% endif %}
-    </section>
-    {% if jnext %}<section>
-      <h2>日本の次の打ち上げ</h2><a href="{{ base }}/launches/{{ jnext[0].slug }}/">{{ jnext[0].name }} →</a>
-      <p>{{ jnext[0].state_label if jnext[0].changed else jnext[0].when }}</p>
-    </section>{% endif %}
-  </div>
+  {% include "flight_today.html" %}
   <div class="finder js-only" role="search" aria-label="打ち上げの絞り込み" id="flight-filter">
     <div class="finder-fields">
       <label class="finder-text">ロケット・搭載物・事業者・射場
@@ -58,10 +49,13 @@
 {% endfor %}
 <section class="sec">
   <h2 class="grp">予定の読み方</h2>
-  <p>中継リンクはLaunch Library 2に登録された配信先です。公式の配信かどうかは移動先で確かめてください。カレンダーには時刻未定の予定を含めていません。</p>
+  <p>予定時刻は現時点で打ち上げを見込む時刻です。「時間帯」は打ち上げが可能な時間の幅です。予定時刻や時間帯を過ぎても、結果が届くまで成否は表示しません。</p>
+  <p>「公式配信」と「公式情報」は、<a href="https://thespacedevs.com/llapi" rel="noopener">Launch Library 2</a> に Official Webcast、Official Page として登録されたリンクです。配信の有無や最新の延期情報は事業者の発表をご確認ください。</p>
+  <p>変更履歴には、UCHUが異なる予定を確認した直近6時点までを掲載します。発表時刻とはずれる場合があります。日本の号機は詳細ページで発表元をご確認ください。</p>
+  <p>カレンダーは分単位以上で開始時刻が分かる予定が対象です。端末に保存した予定には、後の変更が反映されないことがあります。</p>
   <dl class="def">
     <div><dt>{{ m.status('公式発表', 'go') }}</dt><dd>日本の打ち上げで、打ち上げを行う会社・政府機関の発表と照らした日時です。</dd></div>
-    <div><dt>{{ m.status('確定', 'go') }}</dt><dd>公式、または信頼できる情報源で日時が出ています（Launch Library 2 の判定）。</dd></div>
+    <div><dt>{{ m.status('予定時刻あり', 'go') }}</dt><dd>公式発表などで現時点の予定時刻を確認できるものです（<a href="https://ll.thespacedevs.com/2.3.0/config/launch_statuses/?format=api" rel="noopener">Launch Library 2 の Go</a>）。天候や機体の状況で変更があります。</dd></div>
     <div><dt>{{ m.status('暫定', 'tbc') }}</dt><dd>公式の発表を待っていますが、日付はほぼ分かっています（同）。</dd></div>
     <div><dt>{{ m.status('未定', 'tbd') }}</dt><dd>確かでない情報からの見込みです。この日より早くは打ち上げない、という意味に近い日付です（同）。</dd></div>
   </dl>

@@ -1,0 +1,50 @@
+<section class="day-flight" id="today" data-current-flights="{{ schedule.today }}" aria-label="今日の予定と結果">
+  <div class="today-world">
+    <div class="flight-day-heading">
+      <h2>今日の打ち上げ</h2>
+      <strong class="today-date" data-local-today>{{ schedule.label }}</strong>
+    </div>
+    <div data-today-summary>
+    {% for x in schedule.plans + schedule.done %}
+      <div class="daily-launch" data-daily-id="launch-{{ x.id }}">
+        <a href="#launch-{{ x.id }}"><b>{{ x.display_time }}</b><span>{{ x.short_name }} <span class="day-cargo">／ {{ x.mission_ja }}</span> →</span></a>
+        <div class="daily-detail">
+          <span>{{ x.status_label }}{% if x.site_ja %}　{{ x.site_ja }}{% endif %}</span>
+          {% if x.window_text %}<span>時間帯 {{ x.window_text }}</span>{% endif %}
+          {% if x.awaiting %}<span data-day-wait>予定経過・結果を確認中</span>{% endif %}
+        </div>
+        <div class="daily-links">
+          {% if x.official_stream and x.upcoming %}<a class="day-live" href="{{ x.official_stream.url }}" rel="noopener nofollow">公式配信（{{ x.official_stream.host }}）↗</a>{% endif %}
+          {% if x.page %}<a href="{{ base }}/launches/{{ x.page }}/">日時・見学・中継 →</a>{% elif x.source_url %}<a href="{{ x.source_url.url }}" rel="noopener nofollow">公式情報 ↗</a>{% endif %}
+          {% if x.single_ics %}<a data-daily-ics href="{{ base }}/{{ x.single_ics }}" download>予定を保存（.ics）</a>{% endif %}
+        </div>
+      </div>
+    {% else %}
+      <p>取得したデータに、今日付の予定や結果はありません。</p>
+    {% endfor %}
+    </div>
+  </div>
+  {% if jnext %}{% set p = jnext[0] %}
+  <div class="day-japan">
+    <h2>日本の次の打ち上げ</h2>
+    <a href="{{ base }}/launches/{{ p.slug }}/">{{ p.name }} →</a>
+    <p>{{ p.state_label if p.changed else p.when }}</p>
+    <a class="sub-live-link" href="{{ base }}/kengaku/{{ p.site }}/#visit-{{ p.slug }}">{{ p.site_detail.split('（')[0].split(' ')[0] }}の見学方法 →</a>
+  </div>
+  {% endif %}
+</section>
+<div class="calendar-strip js-only" id="week" data-flight-calendar>
+  <div class="date-controls">
+    <h2>日付で絞り込む</h2>
+    <label>別の日を指定<input type="date" data-flight-date></label>
+    <button type="button" data-clear-date class="reset-link" hidden>日付を解除</button>
+  </div>
+  <div class="date-steps" role="group" aria-label="日本時間の7日間。件数は予定と結果の合計">
+    {% for d in schedule.days %}
+    <button type="button" data-pick-date="{{ d.date }}" aria-pressed="false">
+      <span>{{ d.label }}</span><b>{{ d.count }}件</b>
+    </button>
+    {% endfor %}
+  </div>
+  <p class="date-caption" data-date-caption aria-live="polite">日付ごとの件数は取得した予定と結果の合計です。選択した日は下の検索条件と組み合わせられます。</p>
+</div>
