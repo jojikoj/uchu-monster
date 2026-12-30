@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2026-12-30",
-  "hash": "2be8617e79145949603383a5fde8f5a358b0a74e"
+  "hash": "d30daec28ae40bdaa61592195c90e496ac129fc7"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-30",
@@ -9,119 +9,123 @@
  },
  "https://uchu.monster/guide/": {
   "date": "2026-12-30",
-  "hash": "b39c33a54bd802b9d1858192c6ff1c12159bd8dc"
+  "hash": "bcfb4432a7b8f7c00fe27082c598dc1203c9990e"
  },
  "https://uchu.monster/guide/apex-ocean-glint/": {
   "date": "2026-12-30",
-  "hash": "6aa2bb5c819bb8c665288266cc2839b636f3f787"
+  "hash": "f4a3e8bc611c859204a8b45319ebf7a5a0a7d54a"
  },
  "https://uchu.monster/guide/how-rockets-reach-orbit/": {
   "date": "2026-12-30",
-  "hash": "39f4535ecacdfed070fcd6f965da70e48806190a"
+  "hash": "d01c67bf476ee56be4f0f1d83556d3e532674aa9"
+ },
+ "https://uchu.monster/guide/iss-pump-replacement-time/": {
+  "date": "2026-12-30",
+  "hash": "d9f9d39ae88f4adb14bdeda79009efac2d8f17af"
  },
  "https://uchu.monster/guide/japan-manufacturing-strengths/": {
   "date": "2026-12-30",
-  "hash": "3aa5f8b8b9e8a8ba6c9060f4fe43f035b5e0de13"
+  "hash": "8590e6069133626cdd69dcebccbfbad30ce82596"
  },
  "https://uchu.monster/guide/jaxa-certified-parts/": {
   "date": "2026-12-30",
-  "hash": "7ac8cc31a0f2fc93e6974c96fe4a3b1683911e76"
+  "hash": "fd9666f2cc4dda481710378393f9aed279409114"
  },
  "https://uchu.monster/guide/jaxa-nyusatsu/": {
   "date": "2026-12-30",
-  "hash": "7f828c8699a1cbc5176276def7e6bdaac1f12196"
+  "hash": "86f63569a2b5c2f4dd6748670600e1cb12f922d6"
  },
  "https://uchu.monster/guide/jem-sfcb-review/": {
   "date": "2026-12-30",
-  "hash": "0fb1939ed7a37bab37f3cfd96d18dcf7c84cc754"
+  "hash": "bf88b073b22ed65b47e5881da546300b5fd0e62d"
  },
  "https://uchu.monster/guide/jmr-012/": {
   "date": "2026-12-30",
-  "hash": "f44582b111c60786c9affd03ad6cb16cb0d449d9"
+  "hash": "846988e83f90e407c0d722464ed7306b7cb00602"
  },
  "https://uchu.monster/guide/landsat-9-bear-river-ndvi/": {
   "date": "2026-12-30",
-  "hash": "5cb83d98d1a74d20b64932e4e8bcbaf13312c652"
+  "hash": "9084c72d0c3d01e2bb63bc249400c3dbfca2383e"
  },
  "https://uchu.monster/guide/manufacturing-entry-guide/": {
   "date": "2026-12-30",
-  "hash": "2db90ccb953d7b18eac9874cf1f3cf014e410440"
+  "hash": "7fce82203e0a2c136e7456c50e0099afbf9f1680"
  },
  "https://uchu.monster/guide/mmx-camera-test/": {
   "date": "2026-12-30",
-  "hash": "027b33a2078fc0d33725c3663833b276c10b8740"
+  "hash": "1de2ecf8507d01ce6c49c1203648867e1bea7504"
  },
  "https://uchu.monster/guide/orbital-services-debris/": {
   "date": "2026-12-30",
-  "hash": "0020da3ef9a88b558f129dfc4683be2ab4517281"
+  "hash": "a7405d9acfa459e4b9a692227a5ac7703fc50a69"
  },
  "https://uchu.monster/guide/outgas-data/": {
   "date": "2026-12-30",
-  "hash": "cd770273d750bc26a3770fb9b00b59ebb016f1a0"
+  "hash": "f67747256b5bf52f43c44668f8c6086a8fff3493"
  },
  "https://uchu.monster/guide/satellite-image-archive/": {
   "date": "2026-12-30",
-  "hash": "10ab311780c0fff25884652dfd87bf4044965bc1"
+  "hash": "4756348a15648190f429c6d5e7453d81fdf10afb"
  },
  "https://uchu.monster/guide/satellite-interface-standard/": {
   "date": "2026-12-30",
-  "hash": "c79aa86be08db49e29658020b414776f730b5bbd"
+  "hash": "5a9c62ad3cf5aaee97e6d9e9a61f464934239fd8"
  },
  "https://uchu.monster/guide/satellite-mass-production/": {
   "date": "2026-12-30",
-  "hash": "821bfaede8ada5abd941d678c48572f8e18b2a21"
+  "hash": "356b2098cdf97b0c8c95240bde1f2c07963425cd"
  },
  "https://uchu.monster/guide/satellite-parts-comparison/": {
   "date": "2026-12-30",
-  "hash": "905216a2e7798cbfb4663d40f18a0525cf7702e6"
+  "hash": "c7d8be873b222c8396b2d4b45a577ca6ebfc64cc"
  },
  "https://uchu.monster/guide/satellite-test-facilities/": {
   "date": "2026-12-30",
-  "hash": "f66530b8eacf1ec3906a843650f639236306df3f"
+  "hash": "b9c45dc0a1f880e4b5392030a463c8ed0de413fe"
  },
  "https://uchu.monster/guide/space-2026-overview/": {
   "date": "2026-12-30",
-  "hash": "1a9e9b485b1d9b116a3b939e8fe6be22d9657d70"
+  "hash": "0add139d9bd31b54b7be97d97b64576894f90f79"
  },
  "https://uchu.monster/guide/space-entry-cost/": {
   "date": "2026-12-30",
-  "hash": "29dcc7fd9ec8db72f304a493557a32e2ee2bd8d8"
+  "hash": "1d2ce9643fb335c6f767e301107fc274b0b1effa"
  },
  "https://uchu.monster/guide/space-market-structure/": {
   "date": "2026-12-30",
-  "hash": "ac967f31ffe07424be1f491b06f9eb2d93182db9"
+  "hash": "7cd995ade80451ba6938e22bebea0064b0384796"
  },
  "https://uchu.monster/guide/space-order-cycle-cashflow/": {
   "date": "2026-12-30",
-  "hash": "7fff5fc4ee3e1e609b84ca8af353fe3bdb6f1ebe"
+  "hash": "2656a533c40f7efbb7494ccc7d5045b9de1d25d8"
  },
  "https://uchu.monster/guide/space-parts-materials/": {
   "date": "2026-12-30",
-  "hash": "582d96ac91a4de37706b86702f8fc85b2715ad7a"
+  "hash": "8a18e5f57eb9f22a2a2dc8e8581d9e9ac108e725"
  },
  "https://uchu.monster/guide/space-parts-visual-inspection/": {
   "date": "2026-12-30",
-  "hash": "966bc85212631fef9bb809dcefa48cd89ce31182"
+  "hash": "95dd5df7b19ada6dd4fcb0143a288c3b815dd6de"
  },
  "https://uchu.monster/guide/space-startup-approach/": {
   "date": "2026-12-30",
-  "hash": "da34c39ffa9d6e69a33640a7e4321ac073de6ad0"
+  "hash": "18adce29fb6c33c6e1c288c6221ca1dc3dcb5489"
  },
  "https://uchu.monster/guide/space-supplier-contacts/": {
   "date": "2026-12-30",
-  "hash": "aaf87ef67a3567b00d39f4a68513221cc3f6ca17"
+  "hash": "468f20eac29647a8b570c9b92ca68cdf80b74f2e"
  },
  "https://uchu.monster/guide/terra-image-handover/": {
   "date": "2026-12-30",
-  "hash": "c990a38e63afe22ed9483adbf0ad0101d7257479"
+  "hash": "64128e8b3a949159408ce34fa311d07f64ac8210"
  },
  "https://uchu.monster/guide/uchu-buhin-hinshitsu/": {
   "date": "2026-12-30",
-  "hash": "6c8c1d6f80fe1d25328fc956eb1b4beec284d37d"
+  "hash": "3b5cfb746d51b4821c964627bdd47757f037b818"
  },
  "https://uchu.monster/guide/uchu-shien/": {
   "date": "2026-12-30",
-  "hash": "e0be12e05c9494ddbfe69a7ea44d96aa553dd66f"
+  "hash": "497e55d023ee66b2bbaa7c8ecc7fa139b569483e"
  },
  "https://uchu.monster/kengaku/": {
   "date": "2026-12-30",
@@ -181,7 +185,7 @@
  },
  "https://uchu.monster/launches/": {
   "date": "2026-12-30",
-  "hash": "f9e5a39db476b13cbc62f8c18b5ba4b5024645bd"
+  "hash": "1e7a49a33e1e45fe47349d31ffc8f0f8926db391"
  },
  "https://uchu.monster/launches/epsilon-f7/": {
   "date": "2026-12-30",
