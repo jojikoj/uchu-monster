@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-30T01:33:26+00:00",
+ "generated_at": "2026-12-30T06:33:24+00:00",
  "items": [
   {
    "country": "USA",
@@ -18,7 +18,7 @@
      "url": "https://www.spacex.com/launches/sl-15-19"
     }
    ],
-   "last_updated": "2026-12-26T22:24:12Z",
+   "last_updated": "2026-12-30T03:13:06Z",
    "location": "Vandenberg SFB, CA, USA",
    "mission": "Starlink Group 15-19",
    "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -46,7 +46,7 @@
     },
     {
      "source": "x.com",
-     "title": "Starlink Mission",
+     "title": "Livestream on X",
      "type": "Official Webcast",
      "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa"
     }
