@@ -303,6 +303,18 @@
    "credit_short": "NASA",
    "license": "NASA 画像利用指針",
    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "oxygen-fabric-flammability": {
+   "kind": "photo",
+   "file": "oxygen-fabric-flammability-photo.webp",
+   "w": 974,
+   "h": 425,
+   "caption": "NASAが試験したグレーの難燃布。左が試験前、右が燃焼試験後の5枚。右のラベルは酸素43.0％・8.2 psiaと読めます。",
+   "source_url": "https://www.nasa.gov/wp-content/uploads/2026/12/tb-26-11.pdf",
+   "credit": "NASA（TB 26-11 図1）",
+   "credit_short": "NASA",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   }
  }
 }
