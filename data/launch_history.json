@@ -3183,6 +3183,17 @@
   ],
   "name": "Long March 6A | SpaceSail Polar Group #11"
  },
+ "5ec63207-4b41-4a8c-ad8b-1d8f1d9031fb": {
+  "changes": [
+   {
+    "net": "2027-01-10T02:45:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-30T17:01:54+00:00",
+    "status": "TBC"
+   }
+  ],
+  "name": "Falcon 9 Block 5 | USSF-xxx (\"R-10\")"
+ },
  "5ed6ab75-8c5b-4013-93e1-1deb56b14f1d": {
   "changes": [
    {
@@ -4756,6 +4767,12 @@
     "precision": "Minute",
     "seen": "2026-12-24T18:45:38+00:00",
     "status": "Go"
+   },
+   {
+    "net": "2027-01-31T00:00:00Z",
+    "precision": "Month",
+    "seen": "2026-12-30T17:01:54+00:00",
+    "status": "TBD"
    }
   ],
   "name": "Falcon 9 Block 5 | Starlink Group 15-19"
@@ -6780,6 +6797,12 @@
     "precision": "Month",
     "seen": "2026-11-29T17:53:47+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-01-07T23:49:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-30T17:01:54+00:00",
+    "status": "TBC"
    }
   ],
   "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)"
