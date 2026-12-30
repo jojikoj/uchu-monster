@@ -77,12 +77,13 @@ gtag('config','{{ ga_id }}');
 {% set mark %}<svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(28 16 16)"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>{% endset %}
 <div class="layout">
   <button type="button" class="menu-shade" tabindex="-1" aria-label="メニューを閉じる" hidden></button>
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="サイドナビゲーション">
     <button type="button" data-nav-close class="nav-close" aria-label="メニューを閉じる">×</button>
-    <a class="side-brand" href="{{ base }}/" aria-label="{{ site_name }} ホーム">
+    <a class="side-brand" href="{{ base }}/">
       <span class="side-mark">{{ mark }}</span>
       <span class="side-name">{{ site_name }}</span>
       <span class="side-tag">宇宙産業ポータル</span>
+      <span class="visually-hidden"> ホーム</span>
     </a>
     <button class="site-trigger js-only" type="button" aria-label="サイト内検索" aria-keyshortcuts="/" data-search-open>{{ m.search_icon() }}サイト内検索<kbd>/</kbd></button>
     <a class="side-tagbtn" href="webcal://{{ base | replace('https://', '') | replace('http://', '') }}/calendar/japan.ics" title="日本の打ち上げ予定をカレンダーのアプリに追加">カレンダーに追加</a>

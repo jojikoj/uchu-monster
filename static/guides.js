@@ -18,6 +18,8 @@
       }
       for (const t of filters) t.setAttribute("aria-pressed", String(topic === t.dataset.guideTopic));
       one("[data-guide-count]").textContent = n + "本の記事";
+      const status = one("[data-guide-status]");
+      if (status) status.textContent = n + "本の記事";
       one("[data-guide-none]").hidden = n !== 0;
     };
     const choose = key => {

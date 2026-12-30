@@ -260,7 +260,7 @@
   <a href="{{ d.url }}">{{ d.label }} ↗</a>
   <strong><time datetime="{{ d.end }}">{{ d.when }}</time> 締切</strong>
   <span data-visit-passed{% if not d.passed %} hidden{% endif %}>申込期限を過ぎました</span>
-  {% if not d.passed and not p.changed %}<a class="save-date" href="{{ base }}/{{ d.file }}" data-visit-file aria-label="{{ p.name }} {{ d.label }}の期限を保存（.ics）" download>申込期限を保存（.ics）</a>{% endif %}
+  {% if not d.passed and not p.changed %}<a class="save-date" href="{{ base }}/{{ d.file }}" data-visit-file aria-label="{{ p.name }} {{ d.label }}の申込期限を保存（.ics）" download>申込期限を保存（.ics）</a>{% endif %}
   {% if d.note %}<span>{{ d.note }}</span>{% endif %}
 </div>
 {% endfor %}

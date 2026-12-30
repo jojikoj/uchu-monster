@@ -49,7 +49,7 @@
   <div class="product-presets js-only">
   <nav class="pair-links" aria-label="比較表の例">
     <strong>すぐに比較</strong>
-    {% for e in catalog.examples %}<button type="button" data-groups="{{ e.groups|join(' ') }}" aria-label="{{ e.names|join('と') }}を比較" data-example="p-{{ e.ids|join(' p-') }}">{{ e.label }} <span aria-hidden="true">↗</span></button>{% endfor %}
+    {% for e in catalog.examples %}<button type="button" data-groups="{{ e.groups|join(' ') }}" aria-label="{{ e.label }}（{{ e.names|join('と') }}を比較）" data-example="p-{{ e.ids|join(' p-') }}">{{ e.label }} <span aria-hidden="true">↗</span></button>{% endfor %}
   </nav>
   <div class="mobile-pair">
     <label for="pair-select">比較例<span data-pair-total></span></label>
@@ -71,7 +71,8 @@
     </dl>
   </section>
   <div class="result-line">
-    <h2 class="result-title" data-cf-result role="status" aria-live="polite">{{ catalog.total }}件</h2>
+    <h2 class="result-title" data-cf-result>{{ catalog.total }}件</h2>
+    <span class="visually-hidden" role="status" aria-live="polite" data-cf-status></span>
     <button class="reset-link js-only" data-cf-reset type="button">条件をクリア</button>
     <a class="sub-link" href="#product-help">掲載区分の見方 ↓</a>
   </div>

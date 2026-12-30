@@ -19,7 +19,7 @@ publish: 2026-12-29
 
 ## 換算を忘れると候補が消える仮の例
 
-植生の緑の度合いを示すNDVIを調べる場合、公開画像の緑の強さだけでは、近赤外と赤の反射率の比は復元できません。数値を比べるなら、地上解像度30mの分析用バンドを取り寄せます。[USGSのNDVI解説](https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index)、[Earth Engineのデータセット表](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2)、[USGSのスケール係数FAQ](https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products)にある式は次のとおりです。
+植生の緑の度合いを示すNDVIを調べる場合、公開画像の緑の強さだけでは、近赤外と赤の反射率の比は復元できません。数値を比べるなら、地上解像度30mの分析用バンドを取り寄せます。目的に合う過去の衛星画像や空中写真の探し方は[過去の衛星画像はどこで探す？](/guide/satellite-image-archive/)で確認できます。[USGSのNDVI解説](https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index)、[Earth Engineのデータセット表](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2)、[USGSのスケール係数FAQ](https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products)にある式は次のとおりです。
 
 - NDVI ＝（Band 5 − Band 4）÷（Band 5 ＋ Band 4）
 - 地表面反射率 ＝ 整数値 × 0.0000275 − 0.2
@@ -51,7 +51,7 @@ publish: 2026-12-29
 2. D2に`=B2*0.0000275-0.2`、E2に`=C2*0.0000275-0.2`、F2に`=(D2-E2)/(D2+E2)`、G2に`=(B2-C2)/(B2+C2)`を入れ、`D2:G2`を3行目へコピーします。
 3. F列が約`0.458`と約`0.359`、G列がともに`0.25`になるか確かめます。
 
-実際の納品物は同じ地点の元の整数値と変換後の値を1組求め、手元の計算と照合します。
+実際の納品物は同じ地点の元の整数値と変換後の値を1組求め、手元の計算と照合します。雲や季節差を含む長期画像の比較と記録項目の残し方は[NASAのテラが約27年の観測を終了](/guide/terra-image-handover/)、衛星データの取引や検収条件の組み方は[宇宙産業の構造を仕事から見る](/guide/space-market-structure/)を参照してください。データの取得や解析を外部に相談する場合は[衛星データ・サービスの企業一覧](/kigyo/service/)から探せます。
 
 ## まとめ
 

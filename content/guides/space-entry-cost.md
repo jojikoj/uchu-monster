@@ -47,7 +47,7 @@ jump_label: 試作と追加分を試算
 - 専用治具の所有権を自社保有にするか、顧客買い取りにするか
 - 途中で仕様変更や再試験が起きた場合、追加の準備費を別枠で請求できるか
 
-研究開発などの資金確保については、制度や公募を案内する[支援制度のガイド](/guide/uchu-shien/)で対象を探せます。JAXAの事業連携や調達情報は[JAXA 産業競争力強化に係る取組](https://www.jaxa.jp/projects/biz/index_j.html)や[JAXA 契約・調達情報](https://stage.tksc.jaxa.jp/compe/index_j.html)に公開されています。
+研究開発などの資金確保については、制度や公募を案内する[支援制度のガイド](/guide/uchu-shien/)で対象を探せます。JAXAの事業連携や調達情報は[JAXA 産業競争力強化に係る取組](https://www.jaxa.jp/projects/biz/index_j.html)や[JAXA 契約・調達情報](https://stage.tksc.jaxa.jp/compe/index_j.html)に公開されています。金属加工などの具体的な事例は[切削・微細穴・3D造形の事例一覧](/products/process/)、国内企業の公開中の加工・試作案件は[公開ニーズ一覧](/nyusatsu/needs/)、JAXAの受付中の公募や過去の契約金額帯は[宇宙関連の入札・公募](/nyusatsu/)や[JAXAの契約実績と金額](/nyusatsu/results/)で確認できます。
 
 ### 公式資料
 

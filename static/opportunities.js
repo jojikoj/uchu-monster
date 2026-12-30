@@ -26,7 +26,7 @@
   if (!root) return;
   const q = one("[data-need-query]"), region = one("[data-need-source]"), field = one("[data-need-field]");
   const process = one("[data-need-process]"), buyer = one("[data-need-buyer]"), chips = all("[data-condition]");
-  const selects = [region, process, field, buyer], count = one("[data-need-count]");
+  const selects = [region, process, field, buyer], count = one("[data-need-count]"), live = one("[data-need-status]");
   const cards = all(".need", root).map(card => ({
     card, d: card.dataset, code: card.dataset.code, key: norm(card.dataset.search), label: one(".need-top a", card).textContent,
     title: one("h3", card).textContent, fact: one(".need-fact", card).textContent, tip: one(".need-tip span", card).textContent,
@@ -61,6 +61,7 @@
     const visible = new Set(hits.slice(0,limit));
     for (const x of cards) x.card.hidden = !visible.has(x);
     count.textContent = hits.length + "件" + (visible.size < hits.length ? "中 " + visible.size + "件を表示" : "");
+    if (live) live.textContent = count.textContent;
     one("[data-need-empty]").hidden = !!hits.length;
     one("[data-need-more-row]").hidden = visible.size >= hits.length;
     more.textContent = "さらに" + Math.min(step, hits.length - visible.size) + "件を表示";

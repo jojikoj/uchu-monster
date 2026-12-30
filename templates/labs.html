@@ -88,7 +88,8 @@
     </div>
   </div>
   <div id="labs" class="result-line">
-    <h2 class="result-title" data-cf-result role="status">{{ lab.count }}件</h2>
+    <h2 class="result-title" data-cf-result>{{ lab.count }}件</h2>
+    <span class="visually-hidden" role="status" aria-live="polite" data-cf-status></span>
     <button class="reset-link js-only" data-cf-reset type="button">条件をクリア</button>
     <button type="button" class="sub-link js-only" data-example="lab-{{ lab.example|join(' lab-') }}">{{ lab.exname }}を比較 →</button>
   </div>

@@ -12,7 +12,7 @@
   const query = one("[data-cf-q]"), region = one("[data-cf-area]"), route = one("[data-cf-route]");
   const category = one("[data-category]");
   const chips = all("[data-cf-cat]"), more = one("[data-cf-more]"), showAll = one("[data-cf-all]");
-  const info = one("[data-cf-result]"), empty = one("[data-cf-empty]");
+  const info = one("[data-cf-result]"), live = one("[data-cf-status]"), empty = one("[data-cf-empty]");
   const chosen = new Map(), bar = one("[data-compare-bar]"), sheet = one(".compare-sheet");
   const text = (parent, selector) => one(selector, parent)?.textContent.trim() || "";
   const href = (parent, selector) => one(selector, parent)?.href || "";
@@ -117,6 +117,7 @@
       all("[data-field-link]", guide).forEach(link => { link.hidden = link.dataset.fieldLink !== cat; });
     }
     info.textContent = hits.length + unit + (hits.length > shown ? "中 " + shown + unit + "を表示" : "を表示");
+    if (live) live.textContent = info.textContent;
     empty.hidden = hits.length !== 0;
     more.hidden = showAll.hidden = hits.length <= shown;
     more.textContent = "次の" + Math.min(12, Math.max(0, hits.length - limit)) + unit + "を表示";
