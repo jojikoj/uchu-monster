@@ -291,6 +291,18 @@
    "credit": "NASA / Isaac Watson",
    "license": "NASA 画像利用指針",
    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "iss-pump-replacement-time": {
+   "kind": "photo",
+   "file": "iss-pump-replacement-time-photo.webp",
+   "w": 1440,
+   "h": 810,
+   "caption": "故障したポンプモジュールを抱え、カナダのロボットアーム（カナダアーム2）で移動するNASAのアニル・メノン宇宙飛行士。2026年12月27日、2回目の船外活動で撮影。",
+   "source_url": "https://images.nasa.gov/details/iss075e0328656",
+   "credit": "NASA",
+   "credit_short": "NASA",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   }
  }
 }

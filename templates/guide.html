@@ -2,7 +2,7 @@
 {% import "macros.html" as m with context %}
 {% import "guide_tools.html" as tools with context %}
 {% block main %}
-<article class="reading">
+<div class="reading">
   <header class="article-head">
     <div class="headline">
       <a class="kicker" href="{{ base }}/guide/#{{ g.topic }}">GUIDE　/　{{ g.kind }}</a>
@@ -36,19 +36,19 @@
     </nav>
     {% endif %}
     <div class="article-text">
-      <div class="prose editorial">
+      <article class="prose editorial">
         {% for tool, html in g.parts %}
         {% if tool %}{{ tools.render(tool) }}{% endif %}
         {{ html | safe }}
         {% endfor %}
-      </div>
+      </article>
       <div class="article-tail">
         <a class="soft-btn" href="{{ base }}{{ g.topic_info.link }}">{{ g.topic_info.label }} →</a>
         <a class="sub-link" href="#main">記事の先頭へ ↑</a>
       </div>
     </div>
   </div>
-</article>
+</div>
 <section class="section reader-related">
   <div class="section-jump"><h2 class="grp">あわせて読みたい記事</h2><a class="sub-link" href="{{ base }}/guide/">ガイド一覧へ →</a></div>
   <div class="guide-grid">

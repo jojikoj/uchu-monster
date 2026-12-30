@@ -18,6 +18,7 @@
     "japan-manufacturing-strengths": ["price", "宇宙に飛ぶ部品と地上治具で違う見積り条件", "space-entry-cost", "uchu-buhin-hinshitsu", "space-parts-materials"],
     "space-order-cycle-cashflow": ["price", "検収と入金の前にいくら立て替える？", "space-entry-cost", "jaxa-nyusatsu", "satellite-mass-production"],
     "satellite-mass-production": ["price", "小型衛星10台分の加工に何時間かかる？", "space-entry-cost", "satellite-interface-standard", "space-order-cycle-cashflow"],
+    "iss-pump-replacement-time": ["price", "ISSのポンプ交換 約8日の内訳", "space-entry-cost", "jem-sfcb-review", "mmx-camera-test"],
     "satellite-parts-comparison": ["test", "小型衛星の部品は何を比べて選ぶ？", "jaxa-certified-parts", "satellite-interface-standard", "jmr-012"],
     "jmr-012": ["test", "JMR-012を指定された見積りの6項目", "jaxa-certified-parts", "satellite-test-facilities", "uchu-buhin-hinshitsu"],
     "jaxa-certified-parts": ["test", "JAXA認定部品はどこで探す？", "jmr-012", "satellite-parts-comparison", "outgas-data"],
