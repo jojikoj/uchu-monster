@@ -314,6 +314,12 @@
     "precision": "Month",
     "seen": "2026-12-29T23:41:34+00:00",
     "status": "TBD"
+   },
+   {
+    "net": "2027-01-04T00:11:00Z",
+    "precision": "Minute",
+    "seen": "2026-12-30T01:04:25+00:00",
+    "status": "Go"
    }
   ],
   "name": "Falcon 9 Block 5 | USSF-494"

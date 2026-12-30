@@ -1,6 +1,6 @@
 {
  "count": 200,
- "generated_at": "2026-12-29T23:41:34+00:00",
+ "generated_at": "2026-12-30T01:04:25+00:00",
  "items": [
   {
    "country": "USA",
@@ -53,6 +53,64 @@
    ],
    "window_end": "2027-01-02T21:38:00Z",
    "window_start": "2027-01-02T17:38:00Z"
+  },
+  {
+   "country": "USA",
+   "fail_reason": "",
+   "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
+   "image_credit": "SpaceX",
+   "image_license": "Unknown",
+   "image_license_url": "",
+   "info_urls": [
+    {
+     "source": "spacex.com",
+     "title": "SpaceX",
+     "type": "Official Page",
+     "url": "https://www.spacex.com/launches/ussf494"
+    }
+   ],
+   "last_updated": "2026-12-30T00:22:36Z",
+   "location": "Vandenberg SFB, CA, USA",
+   "mission": "USSF-494",
+   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
+   "mission_type": "Government/Top Secret",
+   "name": "Falcon 9 Block 5 | USSF-494",
+   "net": "2027-01-04T00:11:00Z",
+   "net_precision": "Minute",
+   "orbit": "Low Earth Orbit",
+   "pad": "Space Launch Complex 4E",
+   "pad_lat": "34.632",
+   "pad_lon": "-120.611",
+   "provider": "SpaceX",
+   "provider_country": "USA",
+   "rocket": "Falcon 9 Block 5",
+   "rocket_family": "Falcon",
+   "status": "Go",
+   "status_name": "Go for Launch",
+   "upcoming": true,
+   "vid_urls": [
+    {
+     "source": "youtube.com",
+     "title": "SpaceX USSF-494",
+     "type": "Unofficial Re-stream",
+     "url": "https://www.youtube.com/watch?v=uIQvVStUl_k"
+    },
+    {
+     "source": "youtube.com",
+     "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
+     "type": "Unofficial Webcast",
+     "url": "https://www.youtube.com/watch?v=kHD2ATjdk3g"
+    },
+    {
+     "source": "x.com",
+     "title": "USSF-494 Mission",
+     "type": "Official Webcast",
+     "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld"
+    }
+   ],
+   "window_end": "2027-01-04T04:11:00Z",
+   "window_start": "2027-01-04T00:11:00Z"
   },
   {
    "country": "JPN",
@@ -423,64 +481,6 @@
    "status_name": "To Be Determined",
    "upcoming": true,
    "vid_urls": [],
-   "window_end": "2027-01-31T00:00:00Z",
-   "window_start": "2027-01-31T00:00:00Z"
-  },
-  {
-   "country": "USA",
-   "fail_reason": "",
-   "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
-   "image_credit": "SpaceX",
-   "image_license": "Unknown",
-   "image_license_url": "",
-   "info_urls": [
-    {
-     "source": "spacex.com",
-     "title": "SpaceX",
-     "type": "Official Page",
-     "url": "https://www.spacex.com/launches/ussf494"
-    }
-   ],
-   "last_updated": "2026-12-29T23:17:13Z",
-   "location": "Vandenberg SFB, CA, USA",
-   "mission": "USSF-494",
-   "mission_description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to p",
-   "mission_type": "Government/Top Secret",
-   "name": "Falcon 9 Block 5 | USSF-494",
-   "net": "2027-01-31T00:00:00Z",
-   "net_precision": "Month",
-   "orbit": "Low Earth Orbit",
-   "pad": "Space Launch Complex 4E",
-   "pad_lat": "34.632",
-   "pad_lon": "-120.611",
-   "provider": "SpaceX",
-   "provider_country": "USA",
-   "rocket": "Falcon 9 Block 5",
-   "rocket_family": "Falcon",
-   "status": "TBD",
-   "status_name": "To Be Determined",
-   "upcoming": true,
-   "vid_urls": [
-    {
-     "source": "youtube.com",
-     "title": "SpaceX USSF-494",
-     "type": "Unofficial Re-stream",
-     "url": "https://www.youtube.com/watch?v=uIQvVStUl_k"
-    },
-    {
-     "source": "youtube.com",
-     "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
-     "type": "Unofficial Webcast",
-     "url": "https://www.youtube.com/watch?v=kHD2ATjdk3g"
-    },
-    {
-     "source": "x.com",
-     "title": "USSF-494 Mission",
-     "type": "Official Webcast",
-     "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld"
-    }
-   ],
    "window_end": "2027-01-31T00:00:00Z",
    "window_start": "2027-01-31T00:00:00Z"
   },
