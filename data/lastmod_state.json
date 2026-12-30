@@ -1,15 +1,15 @@
 {
  "https://uchu.monster/": {
   "date": "2026-12-31",
-  "hash": "ba9ad87d198ea463e0b7305b07b8ccdfa61d13b2"
+  "hash": "882d288275d73eb30731cbace133b4dd874e0c6d"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-30",
   "hash": "15c2134fa1dc7fae8f7db1923051cde8ce9b02bc"
  },
  "https://uchu.monster/guide/": {
-  "date": "2026-12-30",
-  "hash": "467687abfbc9ba06341c6f26111aaf543dcbc003"
+  "date": "2026-12-31",
+  "hash": "2fe8fa66511e16a86578bd386664ce4fedf57f23"
  },
  "https://uchu.monster/guide/apex-ocean-glint/": {
   "date": "2026-12-30",
@@ -62,6 +62,10 @@
  "https://uchu.monster/guide/outgas-data/": {
   "date": "2026-12-30",
   "hash": "e5e6446155bdfcf6ca83a3faea4b610487984968"
+ },
+ "https://uchu.monster/guide/oxygen-fabric-flammability/": {
+  "date": "2026-12-31",
+  "hash": "e36b29f3eeaff1919df8e843cf9ad446e1b02fed"
  },
  "https://uchu.monster/guide/satellite-image-archive/": {
   "date": "2026-12-30",
@@ -185,7 +189,7 @@
  },
  "https://uchu.monster/launches/": {
   "date": "2026-12-31",
-  "hash": "2812860ccee1de146b5d37ac9090c28673c2d83a"
+  "hash": "cde77e777c6472a8b054f1d7a3a8de44055a1fb6"
  },
  "https://uchu.monster/launches/epsilon-f7/": {
   "date": "2026-12-30",
