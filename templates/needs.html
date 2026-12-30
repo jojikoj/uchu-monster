@@ -48,7 +48,8 @@
     <strong>発注の確約や一般入札ではありません。</strong> 北海道は気球関連を含む交流会です。長野は参加対象に制限があり、航空のみの9件を含みます。長野の相談は事務局を通し、買い手へ直接連絡しないでください。<a href="{{ base }}/nyusatsu/matching/">参加条件を見る →</a>
   </div>
   <div id="needs" class="result-line">
-    <h2 class="result-title" role="status" data-need-count>全{{ op.count }}件</h2>
+    <h2 class="result-title" data-need-count>全{{ op.count }}件</h2>
+    <span class="visually-hidden" role="status" aria-live="polite" data-need-status></span>
     <button type="button" class="reset-link js-only" data-need-reset>条件をクリア</button>
     <button type="button" class="sub-link js-only" data-pair="h2-8 n7-d">検査だけの提案例を見る →</button>
   </div>
@@ -71,7 +72,7 @@
       <p class="need-fact">{{ x.fact }}</p>
       <p class="need-tip"><strong>提案の準備</strong>　<span>{{ x.tip }}</span></p>
       <div class="need-actions">
-        <a href="{{ x.pdf }}" class="need-pdf" rel="noopener" target="_blank" aria-label="{{ x.label }}の公開資料 PDF {{ x.page }}ページ">原文 p.{{ x.page }} ↗</a>
+        <a href="{{ x.pdf }}" class="need-pdf" rel="noopener" target="_blank" aria-label="原文 p.{{ x.page }}（{{ x.label }}の公開資料 PDF）">原文 p.{{ x.page }} ↗</a>
         <a class="need-meet" href="{{ base }}/nyusatsu/matching/#{{ x.source }}">手続き →</a>
         <button type="button" class="soft-btn js-only" data-pick-need aria-pressed="false" aria-label="{{ x.label }}を提案準備シートに追加">＋ シートに追加</button>
       </div>

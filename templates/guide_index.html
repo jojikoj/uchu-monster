@@ -21,7 +21,8 @@
     <label class="search-box">{{ m.search_icon() }}<input type="search" autocomplete="off" maxlength="100" aria-label="記事を検索" placeholder="記事を検索" data-guide-q></label>
   </div>
   <div class="result-line">
-    <h2 class="result-title" data-guide-count role="status" aria-live="polite">{{ guides|length }}本の記事</h2>
+    <h2 class="result-title" data-guide-count>{{ guides|length }}本の記事</h2>
+    <span class="visually-hidden" role="status" aria-live="polite" data-guide-status></span>
     <button type="button" class="reset-link js-only" data-guide-reset>条件をクリア</button>
   </div>
   <div class="guide-grid">

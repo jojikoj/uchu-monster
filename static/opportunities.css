@@ -18,7 +18,7 @@
 }
 .op-deadlines { gap:12px; margin:3px 0 13px; }
 .op-deadlines a { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 12px; padding:10px 14px; color:var(--text); background:var(--accent-soft); border-radius:12px; font-size:.85rem; }
-.op-deadlines strong, .op-deadlines time, .op-note a, .op-method a, .need-actions a, .case-grid a { color:var(--accent-ink); font-weight:700; }
+.op-deadlines strong, .op-deadlines time, .op-note a, .op-method a:not(.action-link), .need-actions a, .case-grid a { color:var(--accent-ink); font-weight:700; }
 .match-date, .need-top, .need-actions, .need-tags, .match-head, .match-links, .case-grid article > div, .plan-links { display:flex; flex-wrap:wrap; gap:7px 12px; align-items:center; }
 .match-date { gap:6px; font-size:.84rem; font-weight:700; line-height:1.55; }
 .match-date b { white-space:nowrap; }

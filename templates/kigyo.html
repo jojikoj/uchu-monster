@@ -60,10 +60,11 @@
     {% endif %}
   </div>
   {% if cat %}
-  <aside class="compare-guide"><strong>比べるときのポイント</strong> {{ cat.brief.ask }}{% if related %} <a href="{{ base }}/guide/{{ related.slug }}/">{{ related.short }} →</a>{% endif %}</aside>
+  <aside class="compare-guide" aria-label="比べるときのポイント"><strong>比べるときのポイント</strong> {{ cat.brief.ask }}{% if related %} <a href="{{ base }}/guide/{{ related.slug }}/">{{ related.short }} →</a>{% endif %}</aside>
   {% endif %}
   <div class="result-line">
-    <h2 class="result-title" data-cf-result role="status" aria-live="polite">{{ comps|length }}社</h2>
+    <h2 class="result-title" data-cf-result>{{ comps|length }}社</h2>
+    <span class="visually-hidden" role="status" aria-live="polite" data-cf-status></span>
     <button class="reset-link js-only" data-cf-reset type="button">条件をクリア</button>
     <a class="sub-link" href="{{ base }}/guide/space-supplier-contacts/">技術提案の窓口を選ぶ →</a>
   </div>

@@ -26,7 +26,7 @@
         <span class="board-range" hidden></span>
       </div>
       <div class="board-times"><strong>{{ p.compact_date }} <span class="trip-time">{{ p.when_time }}</span></strong><span>予備 {{ row.label }}</span></div>
-      <div class="board-actions"><span data-travel-overlap hidden></span><a href="{{ base }}/{{ p.flight_file }}" aria-label="{{ p.name }}の予定時間帯を保存（.ics）" download>予定を保存</a></div>
+      <div class="board-actions"><span data-travel-overlap hidden></span><a href="{{ base }}/{{ p.flight_file }}" aria-label="{{ p.name }}の予定を保存（.ics）" download>予定を保存</a></div>
     </div>
     {% endfor %}
   </div>

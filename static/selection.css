@@ -32,7 +32,7 @@
 .field-photo { margin:0; min-width:0; }
 .field-photo img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:14px; }
 .field-photo figcaption { color:var(--text-2); font-size:.72rem; line-height:1.55; margin-top:6px; }
-.field-photo a { color:var(--accent-ink); }
+.field-photo a { color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px; }
 .field-meta, .bench-links, .bench-footer, .spec-action > div, .field-group-title, .bench-title {
   display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 19px;
 }
@@ -110,6 +110,7 @@
 .spec-action b { font-size:.78rem; color:var(--text-2); }
 .spec-action > div { gap:4px 12px; margin:9px 0; }
 .spec-action a, .request-here { font-size:.82rem; font-weight:700; }
+.spec-action .back-to-plot { display:flex; width:fit-content; align-items:center; min-height:36px; padding:6px 0; }
 .request-here { border:0; text-align:left; background:none; color:var(--accent-ink); padding:6px 0; cursor:pointer; }
 .request-here:hover { text-decoration:underline; }
 @media (min-width:340px) and (max-width:780px) {

@@ -47,7 +47,7 @@ teaser: 国内10窓口と公開料金を比較
 | [名古屋大学・熱真空試験装置](https://coso.isee.nagoya-u.ac.jp/sero/equip-dtl/dtl-equip01.html) | 1日38,800円 | [振動試験装置](https://coso.isee.nagoya-u.ac.jp/sero/equip-dtl/dtl-equip02.html)は別の設備です。学外への適用、消費税の扱い、1日の利用時間は窓口で確認します。 |
 | [九工大・一般向け試験費用](https://kyutech-cent.net/pdf/ryokin01_2025.pdf) | 大型は機器1日20,000円と準備50,000円。小型は1日15,000円と準備30,000円 | このほかに成果譲渡料、操作を頼む場合のオペレータ料、消耗品などがかかります。 |
 
-北海道大学は[学外利用の案内](https://www.gfc.hokudai.ac.jp/wp-content/uploads/2026/08/All_HowtoUse_20250701v3.pdf#page=9)によると、申請の承認に1週間ほどかかる場合があります。初回講習を終えて装置管理者の処理が済むと予約できます。予約が課金の基準になるため、講習日の調整と[変更・取り消しの条件](https://www.gfc.hokudai.ac.jp/wp-content/uploads/2026/08/All_HowtoUse_20250701v3.pdf#page=21)も先に確かめます。
+北海道大学は[学外利用の案内](https://www.gfc.hokudai.ac.jp/wp-content/uploads/2026/08/All_HowtoUse_20250701v3.pdf#page=9)によると、申請の承認に1週間ほどかかる場合があります。初回講習を終えて装置管理者の処理が済むと予約できます。予約が課金の基準になるため、講習日の調整と[変更・取り消しの条件](https://www.gfc.hokudai.ac.jp/wp-content/uploads/2026/08/All_HowtoUse_20250701v3.pdf#page=21)も先に確かめます。各施設の熱真空設備の有効寸法や条件をまとめて比べる場合は[熱真空試験の設備・料金比較](/kigyo/test/thermal-vacuum/)が使えます。接着剤や樹脂の放出ガス測定については[アウトガスデータの読み方と測定費用](/guide/outgas-data/)も確認してください。
 
 ## 振動試験は自社で操作するか、試験を依頼するか
 
@@ -93,7 +93,7 @@ teaser: 国内10窓口と公開料金を比較
 | [JAXA小型衛星用振動試験設備](https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/9.GCA-2020013A_SSV_.pdf) | 正弦波かランダム波か、治具を含む質量、重心位置、加振方向を伝えます。 |
 | [名古屋大学の振動試験装置](https://coso.isee.nagoya-u.ac.jp/sero/equip-dtl/dtl-equip02.html) | 鉛直方向の単軸加振です。複数方向を試験する場合は、治具の付け替え方法と作業時間を確認します。 |
 
-周波数や最大加振力だけでは、発注者が指定した試験が実施できるかは判断できません。要求仕様書の該当箇所と治具図を設備担当者に示し、試験条件ごとに可否を確認してください。
+周波数や最大加振力だけでは、発注者が指定した試験が実施できるかは判断できません。要求仕様書の該当箇所と治具図を設備担当者に示し、試験条件ごとに可否を確認してください。周波数・搭載質量・波形から全国の設備を照合する場合は[振動試験の設備・料金比較](/kigyo/test/vibration/)で機種ごとの仕様を並べられます。
 
 ## 相談に添える条件を一枚にまとめる
 
