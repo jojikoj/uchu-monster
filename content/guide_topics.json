@@ -34,6 +34,7 @@
     "landsat-9-bear-river-ndvi": ["earth", "NASAの衛星画像に浮かぶ「4」と畑の緑", "satellite-image-archive", "terra-image-handover", "space-market-structure"],
     "space-market-structure": ["earth", "衛星データの代金は誰が何に払う？", "satellite-image-archive", "landsat-9-bear-river-ndvi", "space-order-cycle-cashflow"],
     "terra-image-handover": ["earth", "衛星テラが27年間観測した海岸", "satellite-image-archive", "landsat-9-bear-river-ndvi", "apex-ocean-glint"],
+    "artemis-iii-tanking-test-countdown": ["flight", "アルテミスIII 燃料試験の見どころ", "how-rockets-reach-orbit", "space-2026-overview", "iss-pump-replacement-time"],
     "orbital-services-debris": ["flight", "宇宙ごみは近づけばつかめる？", "how-rockets-reach-orbit", "space-2026-overview", "japan-manufacturing-strengths"],
     "how-rockets-reach-orbit": ["flight", "ロケットが軌道に乗るしくみ", "space-2026-overview", "orbital-services-debris", "mmx-camera-test"],
     "space-2026-overview": ["flight", "H3・MMX・ADRAS-Jは何に成功した？", "mmx-camera-test", "how-rockets-reach-orbit", "orbital-services-debris"],
