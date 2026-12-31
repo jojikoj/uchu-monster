@@ -1,19 +1,23 @@
 {
  "https://uchu.monster/": {
   "date": "2027-01-01",
-  "hash": "7eca5c4a9456991046c6ec434cad4d5cf10f2d4b"
+  "hash": "e6c73c9ef13191b32bc3c50a3ba2abf2c67fa304"
  },
  "https://uchu.monster/about/": {
   "date": "2026-12-30",
   "hash": "15c2134fa1dc7fae8f7db1923051cde8ce9b02bc"
  },
  "https://uchu.monster/guide/": {
-  "date": "2026-12-31",
-  "hash": "2fe8fa66511e16a86578bd386664ce4fedf57f23"
+  "date": "2027-01-01",
+  "hash": "31ffd870fa41c86724130e33993c268ff4af4a47"
  },
  "https://uchu.monster/guide/apex-ocean-glint/": {
   "date": "2026-12-30",
   "hash": "79c7aac836bf349e64ab6f9974bf4e17953a7cab"
+ },
+ "https://uchu.monster/guide/artemis-iii-tanking-test-countdown/": {
+  "date": "2027-01-01",
+  "hash": "48fa10dd93345f9f96ec7c3b237ad34dd7014fba"
  },
  "https://uchu.monster/guide/how-rockets-reach-orbit/": {
   "date": "2026-12-30",
@@ -189,7 +193,7 @@
  },
  "https://uchu.monster/launches/": {
   "date": "2027-01-01",
-  "hash": "c153554acf6ef7a20c85079fa5f3dea277cab7d2"
+  "hash": "5ac6f7317b57c5c91ff9c076fdf7146a50a81702"
  },
  "https://uchu.monster/launches/epsilon-f7/": {
   "date": "2026-12-31",
