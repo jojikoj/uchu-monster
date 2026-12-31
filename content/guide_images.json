@@ -315,6 +315,18 @@
    "credit_short": "NASA",
    "license": "NASA 画像利用指針",
    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "artemis-iii-tanking-test-countdown": {
+   "kind": "photo",
+   "file": "artemis-iii-tanking-test-countdown-photo.webp",
+   "w": 1440,
+   "h": 810,
+   "caption": "燃料充填試験に向けて、発射台へ移動するアルテミスIIIのショートスタック構成（コアステージと固体ロケットブースター2本）と移動発射台。2026年12月28日撮影。",
+   "source_url": "https://images.nasa.gov/details/KSC_12282026_Artemis%20III_Short%20Stack_Rollout-5",
+   "credit": "NASA/Brandon Hancock",
+   "credit_short": "NASA",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   }
  }
 }
