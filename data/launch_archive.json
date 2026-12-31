@@ -11130,14 +11130,21 @@
   "image_credit": "SpaceX",
   "image_license": "CC BY-NC 2.0",
   "image_license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
-  "info_urls": [],
-  "last_updated": "2026-12-30T15:24:03Z",
+  "info_urls": [
+   {
+    "source": "spacex.com",
+    "title": "SpaceX",
+    "type": "Official Page",
+    "url": "https://www.spacex.com/launches/lf-05"
+   }
+  ],
+  "last_updated": "2026-12-31T18:03:25Z",
   "location": "Cape Canaveral SFS, FL, USA",
   "mission": "Amazon Leo (LF-05)",
-  "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+  "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
   "mission_type": "Communications",
   "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
-  "net": "2027-01-07T23:49:00Z",
+  "net": "2027-01-07T23:59:00Z",
   "net_precision": "Minute",
   "orbit": "Low Earth Orbit",
   "pad": "Space Launch Complex 40",
@@ -11147,12 +11154,25 @@
   "provider_country": "USA",
   "rocket": "Falcon 9 Block 5",
   "rocket_family": "Falcon",
-  "status": "TBC",
-  "status_name": "To Be Confirmed",
+  "status": "Go",
+  "status_name": "Go for Launch",
   "upcoming": true,
-  "vid_urls": [],
-  "window_end": "2027-01-08T03:06:00Z",
-  "window_start": "2027-01-07T23:49:00Z"
+  "vid_urls": [
+   {
+    "source": "youtube.com",
+    "title": "SpaceX Amazon Leo (LF-05)",
+    "type": "Unofficial Re-stream",
+    "url": "https://www.youtube.com/watch?v=OieIynvKKUs"
+   },
+   {
+    "source": "x.com",
+    "title": "LF-05 Mission",
+    "type": "Official Webcast",
+    "url": "https://x.com/i/broadcasts/2ReNZvEprgWVBZ"
+   }
+  ],
+  "window_end": "2027-01-08T04:10:00Z",
+  "window_start": "2027-01-07T23:59:00Z"
  },
  "c3f48f48-0e0a-4bca-917e-de494cfca35b": {
   "country": "USA",
