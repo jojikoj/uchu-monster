@@ -91,7 +91,7 @@
     <thead><tr><th scope="col">号機</th><th scope="col">日（日本時間）</th><th scope="col">搭載物</th><th scope="col">結果</th></tr></thead>
     <tbody>
     {% for r in rocket_hist | sort(attribute='date_jst', reverse=True) %}
-    <tr><td data-label="号機" class="unit"><strong>{{ r.unit }}</strong></td><td data-label="日" class="mono">{{ r.date_jst | replace('-', '/') }}</td><td data-label="搭載物">{{ r.payload }}</td><td data-label="結果">{% if '成功' in r.result %}{{ m.status(r.result, 'success') }}{% else %}{{ m.status(r.result, 'failure') }}{% endif %}</td></tr>
+    <tr><td data-label="号機" class="unit"><strong>{{ r.unit }}</strong></td><td data-label="日" class="mono">{{ r.date_jst | replace('-', '/') }}</td><td data-label="搭載物">{{ r.payload }}{% for x in r.payload_refs %} <a href="{{ x[1] }}" rel="noopener">（{{ x[0] }}）</a>{% endfor %}</td><td data-label="結果">{% if '成功' in r.result %}{{ m.status(r.result, 'success') }}{% else %}{{ m.status(r.result, 'failure') }}{% endif %}</td></tr>
     {% endfor %}
     </tbody>
   </table>
