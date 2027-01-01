@@ -792,9 +792,9 @@
   },
   "sharp": {
    "kind": "product",
-   "label": "太陽光発電の購入前相談",
-   "note": "法人向けフォーム。宇宙用3接合型シートの製品名を記入し、対応の可否を確認。",
-   "url": "https://cgi.jp.sharp/business/contact/solar/"
+   "label": "宇宙用太陽電池の問い合わせ（英語）",
+   "note": "宇宙用太陽電池を紹介する英語ページの問い合わせ先。必要な電力、セルやシートの種類、希望数量を伝えて対応の可否を確認。",
+   "url": "https://cgi.global.sharp/support/smailto.html"
   },
   "letara": {
    "kind": "product",

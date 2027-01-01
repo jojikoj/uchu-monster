@@ -175,8 +175,8 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
             "売上高 推移 世界 日本 成長率 宇宙経済 宇宙市場 衛星産業 統計 データ 兆円 産業規模 市場動向")
         add("統計・資料", "宇宙産業の統計とCSV", hub["path"] + "#downloads", "市場・予算・企業・技術開発・契約の資料",
             "宇宙 産業データ 統計データ ダウンロード 表 一覧 集計 市場規模 推移 調査 資料 出典 予算 データセット")
-        add("業界地図", "政府は宇宙産業を何兆円にするのか", hub["path"] + "#policy", "2020年に4兆円、2030年代早期に8兆円が目標。内閣府の試算と区別。",
-            "宇宙産業 市場目標 市場規模 拡大 成長 倍増 宇宙政策 官公庁 政府 宇宙基本計画 工程表 閣議決定 2033年度 2030年 2040年 予測 13.6兆円 宇宙経済 事業 計画")
+        add("業界地図", "宇宙基本計画の工程表と政府の市場目標", hub["path"] + "#policy", "2026年12月25日決定の工程表と、2030年代早期に8兆円を目指す政策。",
+            "宇宙産業 市場目標 市場規模 拡大 成長 倍増 宇宙政策 官公庁 政府 宇宙基本計画 工程表 最新 改訂 令和8年度 決定 閣議決定 2033年度 2030年 2040年 予測 13.6兆円 宇宙経済 事業 計画")
         for s in hub["sectors"]:
             add("業界地図", s["name"], hub["path"] + "#" + s["id"], s["label"] + " ・ 事業の仕組みと契約例",
                 "宇宙産業 " + s["keywords"] + " " + " ".join(c["name"] for c in s["players"]))
@@ -316,11 +316,11 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
                     row["org"]+" ・ 2027年度"+row["stage"]+" "+row["value"]+"億円",row["search"])
         if "earth" in hub:
             earth = hub["earth"]
-            add("観測データ", earth["title"], earth["path"], "目的から選ぶ公開地図と入手方法", earth["keywords"]+" 地球観測データ")
-            add("観測データ", "区画の大きさを画素数に換算する", earth["path"]+"#size",
+            add("観測データ", earth["title"]+"と無料で見られる衛星画像", earth["path"], "目的から選ぶ公開地図と入手方法", earth["keywords"]+" 地球観測データ")
+            add("観測データ", "衛星画像の解像度から区画の画素数を計算する", earth["path"]+"#size",
                 "横と縦の長さから格子の細かさを比較", "衛星画像 衛星データ 解像度 分解能 何メートル 画素 計算 ピクセル")
             for row in earth["rows"]:
-                add("観測データ", row["purpose"], earth["path"]+"#"+row["id"], row["title"]+" ・ "+row["access"], row["search"])
+                add("観測データ", row["title"], earth["path"]+"#"+row["id"], row["purpose"]+" ・ "+row["access"], row["search"])
         if "cases" in hub:
             cases = hub["cases"]
             add("活用事例", cases["title"], cases["path"], "衛星データ・通信・測位と宇宙実験", cases["keywords"]+" 自治体 農業 漁業 林業 保険 建設")

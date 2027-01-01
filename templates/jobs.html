@@ -69,7 +69,7 @@
       <div class="work-links">
         <a href="{{ r.url }}" data-col="公式の募集要項" data-href>募集要項 ↗</a>
         <a href="{{ r.more }}" data-col="公式の採用一覧" data-href>{{ '新卒採用・日程' if r.more==r.url else '最新の採用一覧' }} ↗</a>
-        {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}">製品と実績 →</a>{% endif %}
+        {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}">{{ "グループ企業の情報" if r.group else "製品と実績" }} →</a>{% endif %}
       </div>
       <div class="job-take js-only" role="group" aria-label="{{ r.title }}を比較">
         <button type="button" data-put="A" aria-pressed="false">比較 A に入れる</button>

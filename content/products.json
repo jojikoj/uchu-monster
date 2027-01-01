@@ -331,8 +331,8 @@
    },
    "ask": "必要なシート寸法、封止と放射線試験の条件",
    "url": "https://jp.sharp/business/solar/ifdesign/",
-   "contact": "https://cgi.jp.sharp/business/contact/solar/",
-   "note": "宇宙用3接合型シートの値です。窓口は法人向け太陽光発電の購入前相談で、依頼内容は512文字以内です。"
+   "contact": "https://cgi.global.sharp/support/smailto.html",
+   "note": "宇宙用3接合型シートの値です。問い合わせ先は宇宙用太陽電池の製品ページから案内される英語フォームです。"
   },
   {
    "id": "sharp-glass",
@@ -348,8 +348,8 @@
    },
    "ask": "表面保護材と実装時の曲げ条件",
    "url": "https://jp.sharp/business/solar/ifdesign/",
-   "contact": "https://cgi.jp.sharp/business/contact/solar/",
-   "note": "宇宙用3接合型シートの値です。窓口は法人向け太陽光発電の購入前相談で、依頼内容は512文字以内です。"
+   "contact": "https://cgi.global.sharp/support/smailto.html",
+   "note": "宇宙用3接合型シートの値です。問い合わせ先は宇宙用太陽電池の製品ページから案内される英語フォームです。"
   },
   {
    "id": "slim-sheet",

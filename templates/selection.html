@@ -81,7 +81,7 @@
     </div>
     <div class="sheet-body">
       <div class="inquiry">
-        <p>{% if field.calc == 'ranges' %}入力条件を宛先ごとに反映します。範囲を外れた場合は代替案を尋ねる文面になります。{% else %}入力条件と試算結果を反映した下書きです。実際の材料や加工条件を補ってください。{% endif %}{% if field.key == "power" %} シャープの依頼内容は512文字以内です。{% endif %}</p>
+        <p>{% if field.calc == 'ranges' %}入力条件を宛先ごとに反映します。範囲を外れた場合は代替案を尋ねる文面になります。{% else %}入力条件と試算結果を反映した下書きです。実際の材料や加工条件を補ってください。{% endif %}{% if field.key == "power" %} シャープの窓口は英語です。送信前に製品名と条件を英語でまとめてください。{% endif %}</p>
         <label>製品・事例と宛先
           <select data-template>
           {% for x in field.evidence_items %}

@@ -9,7 +9,7 @@ publish: 2026-12-29
 order: -20261229
 priority: 5
 heading_break: 接着剤のアウトガスは|同じ製品でも変わる？
-keywords: アウトガス 放出ガス 真空 エポキシ 接着剤 有機材料 材料データベース JMR-010A NASA TML CVCM WVR RML 低アウトガス JERG-0-040C
+keywords: アウトガス 樹脂材料 基準 目安 測定方法 選定 試験方法 放出ガス 真空 エポキシ 接着剤 有機材料 材料データベース JMR-010A NASA TML CVCM WVR RML 低アウトガス JERG-0-040C
 jump: gas-cost
 jump_label: 測定費用を試算する
 teaser: NASAの測定記録から、配合と硬化条件を読み取る

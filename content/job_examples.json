@@ -481,6 +481,26 @@
       "url": "https://jaxacareer.snar.jp/jobboard/detail.aspx?id=eQ6OasdI3CgwM9rNbMbSow",
       "more": "https://www.jaxa.jp/about/employ/career_j.html",
       "other": "宇宙分野以外での実務も対象"
+    },
+    {
+      "id": "astroscale-japan-graduate",
+      "title": "日本法人の新卒エンジニア",
+      "company": "アストロスケール",
+      "firm": "astroscale",
+      "group": true,
+      "field": "新卒の技術職など",
+      "name": "Astroscale 新卒エンジニア",
+      "location": "東京都墨田区（錦糸）",
+      "work": "宇宙機の姿勢制御や航法、組み込みソフトウェア、画像認識など。職種別の採用で、経験や得意分野に合わせて配属を決める",
+      "must": "新卒で入社できること／技術職に関係する分野の学位／研究やプロジェクトをチームで進めた経験／ビジネスレベルの日本語／輸出管理に関して募集要項に列挙された国の出身であること（個別の通知がある場合を除く）",
+      "welcome": "衛星設計コンテストやロボコン等の出場経験、TOEIC 700点程度の英語力",
+      "study": "エンジニア職と関連の深い分野での学士・修士・博士のいずれか",
+      "words": "姿勢・軌道制御、航法・誘導・制御（GNC）、組み込み、コンピュータービジョン",
+      "status": "日本法人の募集。履歴書・論文・志望理由書を提出。予定は10月ごろから書類選考、2月ごろから面接、4月ごろ内定。年度の記載がないため、対象の卒業年と受付状況は同社に確認。",
+      "url": "https://astroscale.bamboohr.com/careers/713",
+      "more": "https://www.astroscale.com/ja/careers",
+      "date": "2026-09-26",
+      "date_kind": "掲載データの日付"
     }
   ]
 }

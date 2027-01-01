@@ -13,6 +13,8 @@ ONGOING = (
      "https://humans-in-space.jaxa.jp/event/", "ISS JAXA 技術セミナー 利用説明会 研究者 企業 イベント一覧"),
     ("co-create", "J-SPARCの事前対話", "JAXAと組んで事業を作りたい企業向け。事業の構想と、どの部分でJAXAと協力したいかを整理して相談します。",
      "https://aerospacebiz.jaxa.jp/solution/j-sparc/outline/","JAXA 新事業 共創 事業提案 共同開発 宇宙ビジネス"),
+    ("kibo-materials", "「きぼう」の静電浮遊炉で行う材料研究", "試料1種類、3個を基本とする有償の宇宙実験です。締切はなく、具体的な実験日はJAXAと調整します。",
+     "https://humans-in-space.jaxa.jp/kibouser/subject/invitation/elf/68551.html", "JAXA 材料実験 ISS ELF 微小重力 民間利用 通年募集 金属 熱物性"),
     ("orbit-test", "革新的衛星技術実証の通年公募", "新しい部品や技術を宇宙で試したいときに。募集の単位や各号機の選定時期は、JAXAの案内を確認してください。",
      "https://www.kenkai.jaxa.jp/kakushin/index.html", "JAXA 実証 軌道上 衛星部品 実験"),
     ("rfi", "宇宙探査イノベーションハブへの情報提供", "探査に使える技術やアイデアを伝える窓口です。情報提供（RFI）と研究提案の募集（RFP）には異なる手続きがあります。",
