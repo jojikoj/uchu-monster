@@ -7004,6 +7004,17 @@
   ],
   "name": "Minotaur IV | STP-S29A"
  },
+ "ca680864-788f-4096-93e2-c09f1b2193c9": {
+  "changes": [
+   {
+    "net": "2027-12-31T00:00:00Z",
+    "precision": "Quarter 4",
+    "seen": "2027-01-01T22:11:03+00:00",
+    "status": "TBD"
+   }
+  ],
+  "name": "LVM-3 | Gaganyaan G2"
+ },
  "cb0c27fd-496c-4f74-aa04-9c0e5af33e3c": {
   "changes": [
    {
@@ -7844,7 +7855,7 @@
     "status": "TBD"
    }
   ],
-  "name": "LVM-3 | Gaganyaan-1"
+  "name": "LVM-3 | Gaganyaan G1"
  },
  "dfcabb3c-078b-4f5b-a47c-0161f248cee9": {
   "changes": [
