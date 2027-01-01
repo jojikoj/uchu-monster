@@ -179,6 +179,14 @@
     const dst = document.getElementById(id);
     if (!id) {clear(); refresh(); return;}
     if (!dst || !root.contains(dst)) return;
+    if (dst.hasAttribute("data-track")) {
+      dst.open=true;
+      refresh();
+      const title=one("summary",dst);
+      title.focus({preventScroll:true});
+      dst.scrollIntoView({block:"start",behavior:"instant"});
+      return;
+    }
     if (dst.dataset.jump) {
       clear();
       set(dst.dataset.jump,dst.dataset.choice);
@@ -292,7 +300,7 @@
     if (dst.hasAttribute("data-research-item") && !dst.hidden && root.contains(a)) {
       dst.focus({preventScroll:true});
       dst.scrollIntoView({block:"start",behavior:"instant"});
-    } else if (dst.dataset.jump || dst.hasAttribute("data-research-item")) go();
+    } else if (dst.matches("[data-jump], [data-research-item], [data-track]")) go();
     else dst.scrollIntoView({block:"start",behavior:"instant"});
     remember();
   });
@@ -353,7 +361,7 @@
   clear();
   if (!resume()) {
     const dst=document.getElementById(location.hash.slice(1));
-    if (dst && root.contains(dst) && dst.matches("[data-jump], [data-research-item]")) go();
+    if (dst && root.contains(dst) && dst.matches("[data-jump], [data-research-item], [data-track]")) go();
     else refresh();
   }
 })();

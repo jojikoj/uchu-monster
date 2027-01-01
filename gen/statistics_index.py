@@ -152,6 +152,8 @@ def prepare(hub, stats, needs):
         info = hub["financing"]
         hub["downloads"].insert(1,("資金調達と上場",[
             ("国内の資金調達", "同じラウンドや融資枠の重複に注意。引受先・内訳と公表資料。",info["file"],info["path"]+"#list",len(info["rows"])),
+            ("資金調達企業の年表", "企業ごとの調達発表、基金の採択課題、競争入札の契約日と原資料。",
+             info["compare"]["file"],info["path"]+"#compare",len(info["compare"]["events"])),
             ("上場時の公表資料", "連結決算を掲載した会社の上場日・証券コードと発表資料。",info["list_file"],info["path"]+"#listings",len(info["listings"]))]))
     if "japan_results" in hub:
         results = hub["japan_results"]

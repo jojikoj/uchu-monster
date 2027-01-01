@@ -86,10 +86,11 @@
       <div class="deal-firm">{% if x.company %}<a class="party" href="{{ base }}/kigyo/#{{ x.company }}">{{ x.party }}</a>{% else %}<span class="party">{{ x.party or '名義の表示を省略' }}</span>{% endif %}{% if x.area %}<small>{{ x.area }}</small>{% endif %}</div>
       <div class="payment"><b>{{ '{:,}'.format(x.price) }}円</b><small>{{ x.method }}</small></div>
       <a class="original" href="{{ x.url }}">No.{{ x.no }}<small>p.{{ x.page }} ↗</small></a>
-      {% if x.plan or x.example or x.startup or x.party=="スカパーJSAT株式会社" and x.year=="2022" %}<div class="deal-links">
+      {% if x.plan or x.example or x.startup or x.track or x.party=="スカパーJSAT株式会社" and x.year=="2022" %}<div class="deal-links">
         {% if x.party=="スカパーJSAT株式会社" and x.year=="2022" %}<a href="https://www.skyperfectjsat.space/jp/news/20260401">2026年の合併前の旧法人です ↗</a>{% endif %}
         {% if x.plan %}<a href="{{ base }}/nyusatsu/forecast/#{{ x.plan }}">近い仕事の公告予定 →</a>{% endif %}
         {% if x.id == 'contract-2026-807' %}<a href="{{ base }}/industry/startups/#lans">概念設計の契約と比べる →</a>{% endif %}
+        {% if x.track %}<a href="{{ base }}/industry/financing/#{{ x.track }}">この企業の資金調達と契約の年表 →</a>{% endif %}
         {% if x.startup %}<a href="{{ base }}/industry/startups/#{{ x.startup }}">J-Startupの企業情報 →</a>{% endif %}
         {% if x.example %}<a href="{{ base }}/nyusatsu/results/#record-{{ x.no }}">2026年の契約事例 →</a>{% endif %}
       </div>{% endif %}

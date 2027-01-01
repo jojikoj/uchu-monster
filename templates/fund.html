@@ -50,6 +50,7 @@
         {% if x.company %}<a href="{{ base }}/kigyo/#{{ x.company }}">{{ x.firm }}の企業情報 →</a>{% endif %}
         {% if x.id == 'fund-64' %}<a href="{{ base }}/industry/updates/#imv-kanagawa-test-site">川崎の試験所の開業予定 →</a>{% endif %}
         {% if x.id == 'fund-16' %}<a href="{{ base }}/industry/startups/#lans">月の測位に使う受信機の契約2件 →</a>{% endif %}
+        {% if x.track %}<a href="{{ base }}/industry/financing/#{{ x.track }}">この代表機関の資金調達と採択を時系列で見る →</a>{% endif %}
         {% if x.startup %}<a href="{{ base }}/industry/startups/#{{ x.startup }}">J-Startup掲載の事業と資料 →</a>{% endif %}
         {% for name,slug in x.local_projects %}<a href="{{ base }}/industry/regions/#{{ slug }}">{{ name }}の関連事業 →</a>{% endfor %}
         {% if x.buyer %}<a href="{{ base }}/nyusatsu/needs/#buyer-{{ x.company }}">同社の公開ニーズ →</a>{% endif %}

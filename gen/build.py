@@ -493,7 +493,7 @@ class Site:
         research.render(self, hub["terms"])
         hub["startups"] = startups.prepare(hub, firms, sectors, articles)
         hub["startups"]["lunar"] = startups.lunar_example(hub)
-        hub["financing"] = financing.prepare(firms, sectors, articles, hub["startups"], hub["sales"])
+        hub["financing"] = financing.prepare(firms, sectors, articles, hub["startups"], hub["sales"], hub["fund"], hub["history"])
         hub["jobs"] = occupations.prepare(firms, articles, self.now)
         research.render(self, hub["jobs"])
         occupations.write(hub["jobs"])

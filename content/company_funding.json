@@ -1,6 +1,81 @@
 {
   "checked": "2027-01-01",
   "year": 2026,
+  "organizations": {
+    "インターステラテクノロジズ": {
+      "name": "インターステラテクノロジズ株式会社"
+    },
+    "ワープスペース": {
+      "name": "株式会社ワープスペース",
+      "number": "5050001041447"
+    },
+    "Space BD": {
+      "name": "Space BD株式会社",
+      "number": "4010401114096"
+    },
+    "アークエッジ・スペース": {
+      "name": "株式会社アークエッジ・スペース",
+      "number": "1010001193527"
+    },
+    "AstroX": {
+      "name": "AstroX株式会社"
+    },
+    "将来宇宙輸送システム": {
+      "name": "将来宇宙輸送システム株式会社"
+    },
+    "Orbital Lasers": {
+      "name": "株式会社Orbital Lasers"
+    },
+    "New Space Intelligence": {
+      "name": "株式会社New Space Intelligence"
+    },
+    "MJOLNIR SPACEWORKS": {
+      "name": "株式会社MJOLNIR SPACEWORKS"
+    },
+    "オーレオンスペースシステムズ": {
+      "name": "株式会社オーレオンスペースシステムズ"
+    },
+    "ElevationSpace": {
+      "name": "株式会社ElevationSpace"
+    },
+    "Star Signal Solutions": {
+      "name": "Star Signal Solutions株式会社"
+    },
+    "cosmobloom": {
+      "name": "株式会社cosmobloom"
+    },
+    "Letara": {
+      "name": "Letara株式会社"
+    },
+    "Tellus Global": {
+      "name": "株式会社Tellus Global"
+    },
+    "Space Quarters": {
+      "name": "株式会社Space Quarters"
+    },
+    "Chart": {
+      "name": "Chart株式会社"
+    },
+    "Amateras Space": {
+      "name": "Amateras Space株式会社"
+    },
+    "SUiCTE": {
+      "name": "SUiCTE株式会社"
+    },
+    "Kick Space Technologies": {
+      "name": "キックスペーステクノロジーズ株式会社"
+    },
+    "Solafune": {
+      "name": "株式会社Solafune",
+      "number": "5360001027200"
+    },
+    "Space Tech Accelerator": {
+      "name": "Space Tech Accelerator株式会社"
+    },
+    "JAOPS": {
+      "name": "株式会社JAOPS"
+    }
+  },
   "rows": [
     {
       "id": "interstellar-20260116",
@@ -47,6 +122,20 @@
       "firm": "space-bd"
     },
     {
+      "id": "amateras-20260127",
+      "date": "2026-01-27",
+      "title": "Amateras Space",
+      "sector": "orbit",
+      "stage": "次世代宇宙服の開発",
+      "method": "第三者割当増資",
+      "amount": "非公表",
+      "parties": "堀江貴文氏、藤野英人氏、浅田一憲氏、谷家衛氏など",
+      "purpose": "船内用の与圧服などを開発する人員を増やし、事業化を進める。",
+      "note": "発表に引受先の記載があります。増資額と出資者ごとの内訳は示していません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000007.000166430.html",
+      "syndicated": true
+    },
+    {
       "id": "arkedge-20260203",
       "date": "2026-02-03",
       "title": "アークエッジ・スペース",
@@ -75,6 +164,53 @@
       "aggregate": "prior",
       "firm": "astrox",
       "syndicated": true
+    },
+    {
+      "id": "suicte-20260218",
+      "date": "2026-02-18",
+      "title": "SUiCTE",
+      "sector": "component",
+      "stage": "シード",
+      "method": "出資・公的支援",
+      "amount": "1.4億円",
+      "parties": "クオンタムリープベンチャーズ、インキュベイトファンド",
+      "purpose": "衛星用の半導体イメージセンサーとカメラの開発。",
+      "note": "浜松市ファンドサポート事業の採択と合わせて公表した総額です。出資だけの金額は分けて示していません。",
+      "url": "https://www.suicte.co.jp/?p=756",
+      "aggregate": "support"
+    },
+    {
+      "id": "kick-space-20260224",
+      "date": "2026-02-24",
+      "title": "Kick Space Technologies",
+      "sector": "satellite",
+      "stage": "超小型衛星の製造",
+      "method": "新株予約権",
+      "amount": "約6,000万円",
+      "parties": "HERO Impact Capital、East Ventures、NYC、中村貴裕氏など",
+      "purpose": "九州の製造企業と協力し、超小型衛星の開発から製造・試験・運用までを担う。",
+      "note": "同社サイトは2月24日付。翌日の発表でJ-KISS型新株予約権と引受先を確認しました。同じ調達として1件にまとめています。",
+      "url": "https://kickspacetech.com/finace_1",
+      "more": "https://prtimes.jp/main/html/rd/p/000000006.000170697.html",
+      "more_label": "2月25日の調達方法と引受先"
+    },
+    {
+      "id": "solafune-20260310",
+      "date": "2026-03-10",
+      "title": "Solafune",
+      "sector": "data",
+      "stage": "シリーズA",
+      "method": "出資・融資枠",
+      "amount": "50億円超",
+      "parties": "Globis Capital Partners、Boost Capital、みずほ銀行、三菱UFJ銀行、三井住友銀行など",
+      "purpose": "衛星画像などを解析し、地理空間情報を利用するための基盤を開発する。",
+      "note": "第三者割当増資と銀行の借入枠などを含む総額です。実際に借りた金額や出資額の合計には使えません。",
+      "url": "https://prtimes.com/main/html/rd/p/000000057.000065306.html",
+      "syndicated": true,
+      "firm": "solafune",
+      "aggregate": "ceiling",
+      "more": "https://solafune.com/news/solafune-raises-over-30-million-in-series-a-funding",
+      "more_label": "英語版の会社発表"
     },
     {
       "id": "innovative-space-carrier-20260311",
@@ -193,6 +329,22 @@
       "syndicated": true
     },
     {
+      "id": "space-tech-accelerator-20260715",
+      "date": "2026-07-15",
+      "title": "Space Tech Accelerator",
+      "sector": "data",
+      "stage": "シード",
+      "method": "第三者割当増資",
+      "amount": "2億円",
+      "parties": "Frontier Innovations 1号投資事業有限責任組合",
+      "purpose": "衛星で産地の変化を捉え、現地での調査と組み合わせてパーム油の調達を支援する。",
+      "note": "7月13日にファンドの運営会社が出資を公表。15日に調達した会社が発表した同じ資金と照合し、1件にまとめました。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000162991.html",
+      "syndicated": true,
+      "more": "https://prtimes.jp/main/html/rd/p/000000015.000159386.html",
+      "more_label": "出資した側の発表"
+    },
+    {
       "id": "cosmobloom-20260807",
       "date": "2026-08-07",
       "title": "cosmobloom",
@@ -233,6 +385,22 @@
       "note": "第三者割当増資などによる調達。経営陣による株式取得の金額とは区別します。",
       "url": "https://global.tellusxdp.com/news/press-release-ja/859/",
       "firm": "tellus-global"
+    },
+    {
+      "id": "jaops-20261001",
+      "date": "2026-10-01",
+      "title": "JAOPS",
+      "sector": "ground",
+      "stage": "シード",
+      "method": "手法の記載なし",
+      "amount": "2.6億円",
+      "parties": "UntroD Capital、Midtown Frontier Fund",
+      "purpose": "衛星などの運用を請け負う管制センターや、運用の訓練・検証に使うシミュレーターの開発。",
+      "note": "シードの引受先2社を公表。配分と金融商品の種類は発表に記載がありません。従来の公的支援とは分けています。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000158023.html",
+      "syndicated": true,
+      "more": "https://www.jaops.com/events/jaops-closes-260-million-seed-round-to-build-operations-as-a-service-for-space-missions",
+      "more_label": "会社サイトの発表（英語）"
     },
     {
       "id": "space-quarters-20261113",

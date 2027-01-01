@@ -392,9 +392,9 @@ class ResearchTest(unittest.TestCase):
         grant=research.fund(self.firms,self.sectors,self.guides)
         companies=startups.prepare({"fund":grant,"history":history},self.firms,self.sectors,self.guides)
         annual=sales.prepare(self.firms,self.sectors,self.guides)
-        page=financing.prepare(self.firms,self.sectors,self.guides,companies,annual)
-        self.assertEqual((len(page["rows"]),page["firms"],page["previous"],page["undisclosed"]),(19,17,3,3))
-        self.assertEqual(sum("financing" in c for c in self.firms.values()),11)
+        page=financing.prepare(self.firms,self.sectors,self.guides,companies,annual,grant,history)
+        self.assertEqual((len(page["rows"]),page["firms"],page["previous"],page["undisclosed"]),(25,23,3,4))
+        self.assertEqual(sum("financing" in c for c in self.firms.values()),12)
         self.assertEqual(sum("financing" in c for c in companies["rows"]),5)
         self.assertEqual(sum("financing" in c and "startup" in c for c in self.firms.values()),4)
         articles={r["id"]:r for r in page["rows"]}
@@ -404,6 +404,38 @@ class ResearchTest(unittest.TestCase):
         self.assertEqual(articles["mjolnir-20260529"]["aggregate"],"ceiling")
         self.assertEqual([x["code"] for x in page["listings"]],["9348","186A","290A","402A","464A"])
         self.assertEqual(page["listings"][-1]["sales"],"sales-qps")
+
+    def test_financing_public_work_by_organization(self):
+        history=trade.history(self.firms,awards.load(list(self.firms.values())),self.guides)
+        grant=research.fund(self.firms,self.sectors,self.guides)
+        source=industry.read("company_funding")
+        idx={}
+        for r in reversed(source["rows"]):
+            idx.setdefault(r["title"],[]).append(r)
+        orgs=source["organizations"]
+        data=financing.compare(orgs,idx,grant,history)
+        self.assertEqual((len(data["rows"]),len(data["others"]),data["funded"],data["vendors"],data["both"]),
+                         (11,12,11,4,4))
+        self.assertEqual(Counter(e["label"] for _,_,e in data["events"]),
+                         {"基金採択":17, "競争入札":12, "資金調達":25})
+        self.assertEqual(len({e["path"] for _,_,e in data["events"]}),54)
+        self.assertTrue(all(not e["amount"] for _,_,e in data["events"] if e["label"]=="基金採択"))
+        seq=next(r["timeline"] for r in data["rows"] if r["firm"]=="solafune")
+        self.assertEqual([r["amount"] for r in seq],["","4,785,000円","50億円超","44,000,000円"])
+        self.assertEqual([r["date"] for r in seq],sorted(r["date"] for r in seq))
+        self.assertEqual(set(r["track"] for r in grant["rows"] if "track" in r),{x["id"] for x in data["rows"]})
+        self.assertEqual(sum("track" in r for r in history["rows"]),12)
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            (Path(tmp)/financing.PATH).mkdir(parents=True)
+            financing.write_comparison(data,source["checked"])
+            with (Path(tmp)/financing.TIMELINE).open(encoding="utf-8-sig") as stream:
+                rows=list(csv.DictReader(stream))
+            self.assertEqual(len(rows),54)
+            self.assertTrue(all(r["資料"].startswith("https://") and r["UCHU"].startswith(config.SITE_BASE_URL)
+                                and r["資料確認日"]==source["checked"] for r in rows))
+        orgs["Solafune"]["number"]=orgs["Space BD"]["number"]
+        with self.assertRaisesRegex(ValueError,"法人番号"):
+            financing.compare(orgs,idx,grant,history)
 
     def test_business_sales(self):
         data=sales.prepare(self.firms,self.sectors,self.guides)

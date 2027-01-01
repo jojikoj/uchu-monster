@@ -669,3 +669,39 @@ a.sales-plot:hover {background:var(--surface-2)}
   .funding-amount div {display:flex;align-items:baseline;text-align:left;gap:0 12px;flex-wrap:wrap}
   .funding-amount strong {font-size:1.24rem}
 }
+
+/* 企業別の調達・採択・契約 */
+.funding-compare > .hub-fine {margin:10px 0 20px}
+.finance-chain {border-top:1px solid var(--line);scroll-margin-top:88px;font-variant-numeric:tabular-nums}
+.finance-chain:last-of-type {border-bottom:1px solid var(--line)}
+.finance-chain summary {display:grid;grid-template-columns:1.7fr 1fr .95fr 1.1fr auto;align-items:center;gap:10px;padding:15px 12px;cursor:pointer;list-style:none}
+.finance-chain summary::-webkit-details-marker {display:none}
+.finance-chain summary::after {content:"＋";color:var(--accent-ink);font-weight:800}
+.finance-chain[open] summary::after {content:"−"}
+.finance-chain summary:hover,.finance-chain[open] summary {background:var(--accent-soft)}
+.finance-chain summary span {font-size:.85rem;font-weight:700}
+.finance-chain summary .none {font-weight:500;color:var(--text-2)}
+.finance-chain ol {list-style:none;margin:0 12px;padding:0 0 16px}
+.finance-chain li {display:grid;align-items:baseline;grid-template-columns:6em 4.4em minmax(0,1fr) 7.8em 5em;gap:9px;border-top:1px solid var(--line);font-size:.87rem;line-height:1.55;padding:12px 0}
+.finance-chain li strong,.finance-chain li a:last-child {text-align:right}
+.finance-chain a {color:var(--accent-ink);font-weight:700}
+.finance-chain a:hover {text-decoration:underline}
+.finance-chain .chain-links {display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px;font-size:.88rem}
+.finance-chain .chain-links a:first-child {color:var(--text-2)}
+.finance-chain[open]:target summary {box-shadow:inset 4px 0 var(--accent)}
+@media (max-width:850px),(min-width:1001px) and (max-width:1119px) {
+  .finance-chain summary {grid-template-columns:auto auto auto 1fr;gap:5px 12px;padding:13px 8px}
+  .finance-chain summary strong {grid-column:1/4}
+  .finance-chain summary span {grid-row:2;font-size:.79rem}
+  .finance-chain summary::after {grid-column:4;grid-row:1;text-align:right}
+  .finance-chain li {grid-template-columns:6em auto 1fr;gap:5px 8px}
+  .finance-chain ol {margin:0 8px}
+  .finance-chain li a:first-of-type {grid-column:1/4;grid-row:2;padding-block:4px}
+  .finance-chain li strong {grid-column:3;grid-row:1}
+  .finance-chain li a:last-child {grid-column:1/4;grid-row:3;text-align:left}
+}
+@media (max-width:389px) {
+  .finance-chain summary {gap:4px 8px}
+  .finance-chain summary span {font-size:.74rem}
+  .finance-chain li {font-size:.82rem}
+}
