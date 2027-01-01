@@ -35,7 +35,7 @@
       <h2>営業損益と受注残</h2>
       <a class="sub-link" href="{{ base }}/{{ hub.path }}sales.csv" download>決算と受注残のCSV ↓</a>
     </div>
-    <p class="hub-blurb">仕事を受けてから売上に計上するまで、何年もかかることがあります。通期の営業損益と期末の受注残を並べると、営業赤字でも受注が残っている会社が分かります。</p>
+    <p class="hub-blurb">宇宙事業を主力とする上場企業5社の比較です。仕事を受けてから売上に計上するまで、何年もかかることがあります。通期の営業損益と期末の受注残を並べると、営業赤字でも受注が残っている会社が分かります。</p>
     <table class="sales-compare backlog-table">
       <caption>5社の連結決算　単位は億円。マイナスは営業損失</caption>
       <thead><tr><th scope="col">企業・決算期</th><th scope="col">営業損益</th><th scope="col">期末受注残</th></tr></thead>
@@ -91,6 +91,7 @@
         {% if x.op_url!=x.url %}<a href="{{ x.op_url }}">営業損益の資料 ↗</a>{% endif %}
         <a href="{{ x.backlog_url }}">{{ '受注生産の説明' if x.segment else '期末受注残' }} p.{{ x.backlog_url.split('#page=')[-1] }}（PDF）↗</a>
         {% if x.metric %}<a href="{{ x.metric.url }}">{{ x.metric.label }}の定義（PDF）↗</a>{% endif %}
+        <a href="{{ x.ir }}">{{ 'IRライブラリー' if x.firm=='ispace' else '適時開示一覧' if x.firm=='qps' else 'IRニュース一覧' }} ↗</a>
         {% for label,url in x.refs %}<a href="{{ url }}">{{ label }}{% if '#page=' in url %} p.{{ url.split('#page=')[-1] }}{% endif %} ↗</a>{% endfor %}
       </div>
       <div class="directory-jumps">

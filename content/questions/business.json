@@ -82,6 +82,10 @@
         [
           "上場企業の受注残と損益",
           "industry/business/#backlog"
+        ],
+        [
+          "ISTへの出資と業務提携をたどる",
+          "industry/business/#interstellar-partners"
         ]
       ]
     },
@@ -90,7 +94,7 @@
       "topic": "受注残と損益",
       "title": "上場宇宙企業の受注残が大きくても、営業赤字が出るのはなぜ？",
       "lead": "受注残は決算日時点でまだ収益に計上していない契約などの金額です。営業損益はその期間の売上と営業にかかった費用などから決まります。例えばSynspectiveは2025年12月期に受注残249.61億円、営業損失41.38億円でした。",
-      "keywords": "上場宇宙企業 宇宙関連銘柄 上場企業 受注残高 受注残 営業赤字 営業利益 営業損失 営業損益 黒字 売上 受注 会社 業績 決算 速報 業界 動向 補助金 最新 バックログ Backlog",
+      "keywords": "上場宇宙企業 宇宙関連銘柄 上場企業 受注残高 受注残 営業赤字 営業利益 営業損失 営業損益 黒字 売上 受注 会社 業績 決算 速報 業界 動向 補助金 最新 バックログ Backlog 上場 ベンチャー 宇宙ベンチャー 宇宙スタートアップ 上場銘柄 適時開示 IR情報",
       "evidence": [
         {
           "item": "Synspective　どの決算に防衛省の契約が入るか",
@@ -199,7 +203,7 @@
           ]
         }
       ],
-      "check": "会社同士を比べる前に、金額を集計した日、契約の範囲、補助金や内定分を含むかをそろえます。億円表示は原数値から小数第2位に丸めています。",
+      "check": "会社同士を比べる前に、金額を集計した日、契約の範囲、補助金や内定分を含むかをそろえます。億円表示は原数値から小数第2位に丸めています。 各社の決算比較には、集計後に公表された契約変更や訂正を確認できるIR一覧も付けました。",
       "links": [
         [
           "5社の通期の営業損益と受注残を比べる",
@@ -216,6 +220,10 @@
         [
           "ispaceの月面着陸計画の経緯",
           "industry/business/#lunar-landing"
+        ],
+        [
+          "アストロスケールの日英米の契約",
+          "industry/business/#astroscale-government"
         ]
       ]
     },
@@ -421,8 +429,8 @@
       "id": "satellite-network",
       "topic": "衛星網の契約",
       "title": "防衛省の衛星コンステレーション事業は、どの会社が受注した？",
-      "lead": "防衛省が2026年2月19日に契約した相手は、特別目的会社のトライサット・コンステレーションです。事業に参加する7社には、代表企業、構成員、協力企業の区別があります。",
-      "keywords": "防衛省 PFI 衛星コンステ 衛星コンステレーション 受注企業 落札 金額 契約金額 契約相手 参画 受注額 協力企業 トライサット 国 防衛関連 衛星網 整備 運営",
+      "lead": "防衛省が2026年2月19日に契約した相手は、特別目的会社のトライサット・コンステレーションです。事業に参加する7社には、代表企業、構成員、協力企業の区別があります。 民間が衛星網を整備・運営し、防衛省が衛星画像を利用するPFI事業です。",
+      "keywords": "防衛省 PFI 衛星コンステ 衛星コンステレーション 受注企業 落札 金額 契約金額 契約相手 参画 受注額 協力企業 トライサット 国 防衛関連 衛星網 整備 運営 安全保障 防衛目的 整備事業 利用事業 事業会社 設立 出資比率 SPC 業務委託",
       "evidence": [
         {
           "item": "2025年12月24日　落札者の公表",
@@ -435,6 +443,20 @@
             [
               "企業ごとの区分（p.5）",
               "https://www.mod.go.jp/j/budget/release/pfi/satellite_constellation/pdf/20260311b_01.pdf#page=5"
+            ]
+          ]
+        },
+        {
+          "item": "2026年1月　基本協定と会社設立",
+          "text": "1月19日に基本協定を結び、26日にトライサットを設立。出資比率は三菱電機とスカパーJSATが各45％、三井物産が10％です。この段階の公表資料では、防衛省との事業契約は2月の予定でした。",
+          "refs": [
+            [
+              "設立時点の開示（p.2）",
+              "https://ssl4.eir-parts.net/doc/9412/tdnet/2743958/00.pdf#page=2"
+            ],
+            [
+              "3社の出資比率と契約の発表",
+              "https://www.mitsubishielectric.co.jp/ja/pr/2026/pdf/0220.pdf#page=1"
             ]
           ]
         },
@@ -457,16 +479,32 @@
           ]
         },
         {
-          "item": "参加企業の開示額を重ねて足さない",
-          "text": "例えば、Synspectiveは税込と税抜の契約額、QPSホールディングスは子会社のQPS研究所の税抜売上見込み、アクセルスペースは税込金額を公表しています。同じ事業の中で結ぶ契約があり、国の契約額に追加して市場規模を求めることはできません。",
+          "item": "Synspectiveの開示は委託契約額",
+          "text": "2月19日にトライサット、三菱電機と画像データ取得業務の委託契約を結びました。契約額は税抜960億7,344万7,000円、税込1,056億8,079万1,700円です。",
           "refs": [
             [
               "Synspectiveの契約（p.3）",
               "https://www2.jpx.co.jp/disc/290A0/140120260220566315.pdf#page=3"
-            ],
+            ]
+          ]
+        },
+        {
+          "item": "QPS研究所の開示は売上見込み",
+          "text": "QPSホールディングスが公表した子会社の売上見込みは税抜697億3,100万円。各種手数料を含まない数字です。トライサット、スカパーJSATとの契約で、2027年5月期から2031年5月期にかけて分けて計上する予定です。",
+          "refs": [
             [
               "QPSホールディングスの開示（p.1）",
               "https://ssl4.eir-parts.net/doc/464A/tdnet/2766384/00.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "アクセルスペースの開示は上限付き",
+          "text": "トライサット、三井物産エアロスペースとの契約金額は税込480億6,900万円。役務の対価はこの金額を上限に売上高へ計上する見込みです。各社の数字は国の事業の内訳にあたるため、国の契約額に加えると重複します。",
+          "refs": [
+            [
+              "アクセルスペースHDの開示（p.2）",
+              "https://www2.jpx.co.jp/disc/402A0/140120260220566779.pdf#page=2"
             ],
             [
               "アクセルスペースの発表",
@@ -477,6 +515,10 @@
       ],
       "check": "受注した会社と決算を開示した会社が同じか、金額は税込か税抜か、何年にわたる契約かを先に確認します。複数年の契約額が契約年度にすべて売上となるわけではありません。",
       "links": [
+        [
+          "衛星網の受注が決算にどう表れるか",
+          "industry/business/#backlog"
+        ],
         [
           "上場企業の売上と補助金",
           "industry/sales/#compare"
@@ -610,7 +652,497 @@
         [
           "月の測位衛星をめぐる企業の仕事",
           "industry/startups/#lans"
+        ],
+        [
+          "着陸船の月保険を比較",
+          "industry/business/#lunar-insurance"
         ]
+      ]
+    },
+    {
+      "id": "astroscale-government",
+      "topic": "日英米の受注",
+      "title": "アストロスケールの政府・公的機関の案件は、誰といくらで契約した？",
+      "lead": "日本法人がJAXAと結んだ宇宙ごみ除去実証の第2段階は税抜120億円。英国と米国でも現地の子会社が契約しています。日英米の6例を、締結日と当事者、原通貨で追います。",
+      "keywords": "アストロスケールホールディングス Astroscale 186A 政府案件 官公庁 契約金額 契約額 受注 受注額 JAXA 宇宙ごみ スペースデブリ 商業デブリ除去実証 CRD2 英国宇宙庁 COSMIC 英国国防省 米国 子会社 税抜 税込",
+      "check": "税抜と税込の併記、契約変更、後から判明した案件名は同じ契約の情報です。受注額、決算期末の受注残、すでに計上した売上、補助金の上限額はそれぞれ別に確認します。",
+      "links": [
+        [
+          "アストロスケールHDの決算と受注残",
+          "industry/sales/#sales-astroscale"
+        ],
+        [
+          "ADRAS-Jの運用終了",
+          "industry/updates/#astroscale-adras-j-reentry"
+        ],
+        [
+          "会社の概要と案件",
+          "kigyo/#astroscale"
+        ],
+        [
+          "上場企業5社の決算を読む",
+          "industry/business/#backlog"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "日本　接近・観測は19億4,000万円",
+          "text": "日本法人がJAXAと取り組んだ商業デブリ除去実証（CRD2）のフェーズⅠは税抜19億4,000万円。契約期間は2020年3月から2025年3月までです。ADRAS-Jで接近・観測を実証し、2025年2月25日に契約完了を発表しました。",
+          "refs": [
+            [
+              "フェーズⅠの完了と契約額",
+              "https://contents.xj-storage.jp/xcontents/AS82438/52f9de57/31cb/4ff4/870e/b8915a4e064e/140120250225582066.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "日本　除去実証は120億円",
+          "text": "2024年8月20日にJAXAと日本法人がフェーズⅡの契約を締結。税抜120億円と税込約132億円は同じ契約です。2026年9月1日にはADRAS-J2を打ち上げるための民間契約を公表し、JAXAとの契約総額には変更がないと説明しました。",
+          "refs": [
+            [
+              "JAXAの締結発表",
+              "https://www.jaxa.jp/press/2024/08/20240820-1_j.html"
+            ],
+            [
+              "税抜額と期間",
+              "https://contents.xj-storage.jp/xcontents/AS82438/0e8fa4be/d390/40b9/b602/556b3fca4cb9/140120240819573350.pdf#page=1"
+            ],
+            [
+              "税込額",
+              "https://www.astroscale.com/ja/news/astroscale-japan-secures-contract-for-phase-ii-of-jaxas-commercial-removal"
+            ],
+            [
+              "打ち上げ契約と総額の確認",
+              "https://contents.xj-storage.jp/xcontents/AS82438/87c1682f/74c0/4e3f/8ab9/7eec4b844999/140120260831528456.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "英国　195万ポンドから202万ポンドへ",
+          "text": "英国子会社は2024年9月5日、英国宇宙庁と衛星除去に必要な技術を開発するCOSMICフェーズ2を契約。税抜195万ポンドが、変更を経て税抜202万ポンドになりました。2025年5月27日に完了を発表。後続の衛星除去本体について英国政府が2026年10月に公表した産業側の相手はClearSpace UKです。",
+          "refs": [
+            [
+              "当初の開示",
+              "https://contents.xj-storage.jp/xcontents/AS82438/4a1cdec9/e52b/4ed5/939b/a075b544d683/140120240911583684.pdf#page=1"
+            ],
+            [
+              "完了時の変更後金額",
+              "https://contents.xj-storage.jp/xcontents/AS82438/59d5ca1f/8aaa/456a/901b/a23e21f3f656/140120250526566065.pdf#page=1"
+            ],
+            [
+              "英国宇宙庁の年次報告",
+              "https://assets.publishing.service.gov.uk/media/6a54a2162467584757371d8c/UK_Space_Agency_A_R_2025-26__online_brochure_.pdf#page=23"
+            ],
+            [
+              "後続の実施企業（英国政府）",
+              "https://www.gov.uk/government/news/world-first-mission-puts-uk-expertise-to-work-to-help-clean-up-space"
+            ]
+          ]
+        },
+        {
+          "item": "英国　BAE Systems経由で515万ポンド",
+          "text": "英国国防省の研究機関Dstlによる宇宙天気などの観測計画Orpheus。英国子会社がBAE Systemsと2025年1月13日に締結した税抜515万ポンドの契約です。6月16日に公表した案件名と1月の契約は同じものです。",
+          "refs": [
+            [
+              "1月の契約開示",
+              "https://contents.xj-storage.jp/xcontents/AS82438/3b6e92df/48b3/4fd8/9568/98fa112b9758/140120250113549832.pdf#page=1"
+            ],
+            [
+              "6月の案件名開示",
+              "https://contents.xj-storage.jp/xcontents/AS82438/9699dd6d/3caa/46fa/b0a2/4f441bfc5eb1/140120250616590587.pdf#page=1"
+            ],
+            [
+              "英国政府の発表",
+              "https://www.gov.uk/government/news/dstl-announces-orpheus-satellite-mission-contract"
+            ]
+          ]
+        },
+        {
+          "item": "英国　国防省と1,500万ポンド",
+          "text": "英国子会社が2026年9月29日に英国国防省と契約。税抜1,500万ポンドで、期間は複数年です。契約時の開示ではサービスの詳細は明かされていません。",
+          "refs": [
+            [
+              "9月30日の契約開示",
+              "https://contents.xj-storage.jp/xcontents/AS82438/c41d4ed7/4ead/470e/a707/86ccade7ccc9/140120260928541476.pdf#page=1"
+            ],
+            [
+              "英国子会社の公表内容",
+              "https://www.astroscale.com/ja/news/astroscale-awarded-gbp15-million-mod-contract-as-uk-government-strengthens-focus-on-resilience-in-space"
+            ]
+          ]
+        },
+        {
+          "item": "米国　防衛機関と2,610万米ドル",
+          "text": "米国子会社が2026年12月18日（現地時間）に契約し、22日に公表。自律運用やドッキングの技術を高める案件で、金額は税抜2,610万米ドルです。契約相手の機関名は明かされていません。",
+          "refs": [
+            [
+              "12月22日の契約開示",
+              "https://contents.xj-storage.jp/xcontents/AS82438/04017dbd/625a/4281/9c01/10e64a9ac946/140120261222500646.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "補助金　受注額に含めない例",
+          "text": "日本法人が宇宙戦略基金に採択された燃料補給技術の開発は、4年間で支援上限15億円。中間審査までの2年分として交付が決まった12億5,000万円はその範囲内です。",
+          "refs": [
+            [
+              "採択と支援上限",
+              "https://contents.xj-storage.jp/xcontents/AS82438/c41a5b88/7041/4aa9/a853/516993f5256c/140120260129541366.pdf#page=1"
+            ],
+            [
+              "中間審査までの交付決定",
+              "https://contents.xj-storage.jp/xcontents/AS82438/dd0fbe84/ab91/4f0f/942c/0ff138ac5f65/140120260410501273.pdf#page=1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qps-fleet",
+      "topic": "衛星の運用機数",
+      "title": "QPS研究所の衛星は今、何機が動いている？",
+      "lead": "2026年12月21日のQPSホールディングスの開示では、軌道上で運用中の衛星は13機。うち11月に打ち上げた2機は商用運用に向けた初期運用中です。13機すべてで商用画像を販売しているとは読み取れません。",
+      "keywords": "QPS研究所 iQPS QPS-SAR 小型SAR衛星 衛星の数 衛星コンステレーション 運用状況 機数 稼働機数 商用運用 初期運用 累計 初画像 ファーストライト 打上げ 失敗 観測衛星",
+      "check": "19号機より20号機の方が先に打ち上がっています。末尾の番号や、打ち上げた回数では運用機数を数えられません。実際に発注する際は、必要な地域での撮影機会と納期を販売窓口に確認します。",
+      "links": [
+        [
+          "QPSの衛星画像を買うには",
+          "industry/field/#qps-imagery"
+        ],
+        [
+          "QPSホールディングスの決算",
+          "industry/sales/#sales-qps"
+        ],
+        [
+          "QPS研究所の会社情報",
+          "kigyo/#qps"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "12月21日　軌道上で13機を運用",
+          "text": "12月の会社回答では、8月に打ち上げた13・18号機がデータの提供を始め、11月に打ち上げた20・19号機は初期運用中です。商用運用中の合計はこの回答に明記されていません。",
+          "refs": [
+            [
+              "QPS HDの稼働状況（p.3）",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2932123/00.pdf#page=3"
+            ],
+            [
+              "13・18号機のデータ提供（p.2）",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2932123/00.pdf#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "11月　打ち上げた商用機は累計14機に",
+          "text": "11月3日に20号機、14日に19号機を打ち上げ、商用機の打ち上げ成功は累計14機となりました。この数には運用を終えた6号機も含まれます。20号機は最初の画像を公開した後も、12月の資料では初期運用の扱いです。",
+          "refs": [
+            [
+              "20号機の打ち上げ",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2903977/00.pdf#page=1"
+            ],
+            [
+              "19号機の打ち上げと累計",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2918633/00.pdf#page=1"
+            ],
+            [
+              "20号機が撮影した初画像",
+              "https://i-qps.net/news/4179/"
+            ]
+          ]
+        },
+        {
+          "item": "10月14日　運用11機のうち商用9機",
+          "text": "11月の打ち上げ前に公表した一覧では、商用運用中は5・7〜12・14・15号機の9機。13・18号機はこの時点ではまだ初期運用中でした。5号機は2026年2月に商用運用を再開しています。",
+          "refs": [
+            [
+              "10月の号機別一覧（p.9）",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2895002/00.pdf#page=9"
+            ],
+            [
+              "5号機の商用運用再開",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2758413/00.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "実証機も含めると搭載18機",
+          "text": "同社の打ち上げ履歴に11月の2機を加えると、ロケットに載せた衛星は18機。3・4号機が軌道に入らず、投入できたのは実証機2機と商用機14機です。実証機の1・2号機と再突入した6号機は、現在の運用機数には含めません。",
+          "refs": [
+            [
+              "QPS研究所の開発・打ち上げ履歴",
+              "https://i-qps.net/project/#report"
+            ],
+            [
+              "実証機と運用を終えた衛星",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2895002/00.pdf#page=9"
+            ],
+            [
+              "11月の追加分を含む商用機の累計",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2918633/00.pdf#page=1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interstellar-partners",
+      "topic": "ISTの出資者",
+      "title": "インターステラテクノロジズに出資した会社は？ 業務提携との違いは？",
+      "lead": "ウーブン・バイ・トヨタ、丸紅、NTTドコモ、三井住友銀行などが出資を公表しています。トヨタ自動車は量産を支援する提携先です。発表時点の関係を追うと、同じ企業が時期を変えて資金と技術の両方で関わる例が見つかります。",
+      "keywords": "インターステラテクノロジズ IST 出資 出資者 出資企業 株主 投資家 投資会社 提携先 資本業務提携 パートナー 丸紅 SMBC Woven by Toyota 株式 引受先 商工中金 融資 ロケット ZERO",
+      "check": "公表時点の出資・提携の例で、現在の全株主や持株比率の一覧ではありません。事業上の協力関係だけで部品の供給や発注が決まったとも言えません。どちらが何を引き受けたか、契約ごとに確認します。",
+      "links": [
+        [
+          "シリーズFの調達内訳",
+          "industry/financing/#interstellar-20260116"
+        ],
+        [
+          "商工中金との融資契約",
+          "industry/financing/#interstellar-20261210"
+        ],
+        [
+          "ドコモとの実証の検討内容",
+          "industry/updates/#interstellar-docomo-direct-to-device"
+        ],
+        [
+          "会社情報と参入分野",
+          "kigyo/#interstellar"
+        ],
+        [
+          "別事業の衛星編隊飛行の採択課題",
+          "industry/fund/#fund-30"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "丸紅　販売協力から資本提携へ",
+          "text": "2016年から国内外でロケットの販売を支援。新株予約権の行使により2019年11月1日に資本提携し、11日に公表しました。",
+          "refs": [
+            [
+              "丸紅の出資と業務提携の経緯",
+              "https://www.marubeni.com/jp/news/2019/release/201911112J.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "NTTドコモ　出資と事業化検討は別の時期",
+          "text": "2024年8月6日公表のシリーズEで、SBIグループやNTTドコモなどが増資を引き受けました。31億円はりそな銀行からの融資枠などを含む合計です。2026年12月17日の発表は、衛星とスマホの直接通信の事業化を検討する基本合意です。",
+          "refs": [
+            [
+              "シリーズEの引受先と融資",
+              "https://www.istellartech.com/news/releases/9107"
+            ],
+            [
+              "衛星通信の基本合意",
+              "https://www.istellartech.com/news/releases/11551"
+            ]
+          ]
+        },
+        {
+          "item": "トヨタグループ　誰が出資し、誰が現場を支えるか",
+          "text": "2025年1月7日に約70億円の出資決定を発表したのはウーブン・バイ・トヨタです。8月4日にはトヨタ自動車も加わる3社の業務提携を公表。トヨタから出向者を迎え、ロケットの量産体制を整えます。",
+          "refs": [
+            [
+              "出資決定と資本業務提携",
+              "https://www.istellartech.com/news/releases/9670"
+            ],
+            [
+              "量産に向けた3社の合意",
+              "https://www.istellartech.com/news/releases/10174"
+            ],
+            [
+              "トヨタの発表",
+              "https://global.toyota/jp/newsroom/corporate/43160579.html"
+            ]
+          ]
+        },
+        {
+          "item": "三井住友銀行・野村不動産　出資と業務提携",
+          "text": "三井住友銀行は2025年7月10日に出資と供給網づくりの支援を公表。ISTが同日に発表した89億円は複数社の増資65億円と融資24億円です。9月17日には野村不動産も出資と資本業務提携を発表しました。",
+          "refs": [
+            [
+              "三井住友銀行の提携内容",
+              "https://www.smbc.co.jp/news/pdf/j20250710_01.pdf#page=1"
+            ],
+            [
+              "7月の資金の内訳",
+              "https://www.istellartech.com/news/releases/10103"
+            ],
+            [
+              "野村不動産の発表",
+              "https://www.nomura-re.co.jp/news/pdf/n2025091806389.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "201億円のうち148億円が増資",
+          "text": "2026年1月16日に公表したシリーズFの総額201億円は、2025年の発表分も含む増資148億円と融資53億円です。12月10日に公表した商工中金との30億円の融資契約は別件で、出資に含めません。",
+          "refs": [
+            [
+              "シリーズF完了時の内訳",
+              "https://www.istellartech.com/news/releases/11034"
+            ],
+            [
+              "商工中金との融資契約",
+              "https://www.istellartech.com/news/releases/11543"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jsat-penguin",
+      "topic": "地球観測への投資",
+      "title": "スカパーJSATが地球観測衛星に投じる金額は？ 調達先と打ち上げ時期は？",
+      "lead": "米Planetから光学観測衛星Pelicanを10機調達し、グループ会社が「JSAT Penguin」の名前で保有する計画です。投資発表は約2億3,000万米ドル。2026年12月の資料では、打ち上げは2027年前半から順次、サービス開始はその後としています。",
+      "keywords": "スカパーJSAT スカパーＪＳＡＴ SKY Perfect JSAT 自社保有 投資額 設備投資 光学衛星 地球観測衛星 調達 パートナー 提携先 Planet Labs プラネット ペリカン ペンギン 低軌道 コンステレーション 運用開始 打上げ",
+      "check": "衛星を保有する会社、製造・運用を担当する会社、打ち上げる会社は別です。2026年4月の段階運用開始は防衛省向け事業で、自社の光学観測衛星のサービス開始日ではありません。",
+      "links": [
+        [
+          "1号機の出荷前検査",
+          "industry/updates/#jsat-penguin-1-inspection"
+        ],
+        [
+          "同社の宇宙事業の業績",
+          "industry/sales/#sales-skyperfect-jsat"
+        ],
+        [
+          "防衛省向けの別事業での役割",
+          "industry/business/#satellite-network"
+        ],
+        [
+          "会社の事業と資料",
+          "kigyo/#skyperfect-jsat"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "Planetが製造と運用、米国のグループ会社が保有",
+          "text": "2025年2月5日にスカパーJSAT側が投資を発表。3月の米国当局への提出資料でPlanetは、米国子会社との複数年契約により10機を製造・運用すると公表しました。JSAT側の保有会社はJSAT Beyond Innovationです。",
+          "refs": [
+            [
+              "投資決定と米国子会社（p.2）",
+              "https://ssl4.eir-parts.net/doc/9412/tdnet/2557147/00.pdf#page=2"
+            ],
+            [
+              "Planetが公表した機数と契約範囲（英語）",
+              "https://www.sec.gov/Archives/edgar/data/1836833/000183683325000039/exhibit991q42025.htm"
+            ],
+            [
+              "保有会社と衛星の名称（p.2）",
+              "https://ssl4.eir-parts.net/doc/9412/tdnet/2931795/00.pdf#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "概算約400億円と有価証券報告書の370億円",
+          "text": "2026年3月の事業説明では10機で総額約400億円。3月末時点の有価証券報告書では、1ドル156.54円で換算した「光学観測衛星等」の投資予定額が370億円、既支払額が162億100万円です。同じ事業を異なる資料で示した金額です。",
+          "refs": [
+            [
+              "10機分の説明（p.6）",
+              "https://assets.studio-site.com/studio-design-asset-files/projects/7kadAYozW3/s-1x1_8e46be22-185d-4126-88ee-f923545cabfc.pdf#page=6"
+            ],
+            [
+              "設備の新設計画と換算条件（p.42）",
+              "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBNS.pdf#page=42"
+            ]
+          ]
+        },
+        {
+          "item": "通信衛星を含む1,490億円と区別",
+          "text": "12月8日の説明資料で示す1,490億円には、Pelicanのほかに光学望遠鏡や通信衛星のSuperbird-9、JSAT-31、JSAT-32も含まれます。投資先ごとの内訳は有価証券報告書で分かります。",
+          "refs": [
+            [
+              "主要設備の全体額（p.12）",
+              "https://assets.studio-site.com/studio-design-asset-files/projects/7kadAYozW3/s-1x1_37cad8e8-aa23-4dae-be22-37c14a08a911.pdf#page=12"
+            ],
+            [
+              "設備ごとの投資予定額（p.42）",
+              "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBNS.pdf#page=42"
+            ]
+          ]
+        },
+        {
+          "item": "12月21日　1号機の出荷準備が完了",
+          "text": "1号機は出荷前検査を終え、SpaceXの相乗り便Transporter-19で打ち上げる予定です。12月22日付の資料でも10機を2027年前半から打ち上げる計画で、サービス開始の確定日は示されていません。",
+          "refs": [
+            [
+              "スカパーJSATの検査完了の発表",
+              "https://www.skyperfectjsat.space/jp/news/20261221"
+            ],
+            [
+              "12月22日の会社説明会（p.7）",
+              "https://assets.studio-site.com/studio-design-asset-files/projects/7kadAYozW3/s-1x1_407ab588-8c63-43aa-88cd-76b13f5d5e89.pdf#page=7"
+            ],
+            [
+              "サービス開始までの順序（p.13）",
+              "https://ssl4.eir-parts.net/doc/9412/ir_material_for_fiscal_ym10/217247/00.pdf#page=13"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lunar-insurance",
+      "topic": "月保険の補償範囲",
+      "title": "ispaceの月保険は、なぜミッション1だけ保険金を受け取った？",
+      "lead": "三井住友海上と結んだ月保険の補償が、ミッション1は月面着陸まで、ミッション2は月周回軌道での制御確認までだったためです。着陸を達成できなかった場合の扱いが違いました。",
+      "keywords": "ispace 月保険 月着陸船 ミッション1 ミッション2 三井住友海上 月面 着陸 成否 保険責任期間 保険金額 受領 宇宙保険",
+      "check": "「保険金額」は契約上の補償額、「受領した保険金」は事象が起きてから受け取った実額です。次のミッションで同じ条件になるかは、新たな契約の発表を確認します。",
+      "links": [
+        [
+          "今後の着陸計画の変更点",
+          "industry/business/#lunar-landing"
+        ],
+        [
+          "国内の宇宙保険と対象になる損害",
+          "industry/mission/#space-insurance"
+        ],
+        [
+          "ispaceの業績",
+          "industry/sales/#sales-ispace"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "ミッション1　37億9,300万円を受領",
+          "text": "打ち上げから月面着陸までのリスクを対象にしました。着陸を確認できなかったことに伴い、ispaceは2023年8月18日に保険金を受領したと開示しました。",
+          "refs": [
+            [
+              "三井住友海上の発表",
+              "https://www.ms-ins.com/news/fy2022/pdf/1007_1.pdf#page=1"
+            ],
+            [
+              "ispaceの受取額（p.1）",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/06/%E4%BF%9D%E9%99%BA%E9%87%91%E3%81%AE%E5%8F%97%E9%A0%98%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "ミッション2　着陸は補償期間の後",
+          "text": "2024年12月18日に開示した保険金額は21億6,084万円。打ち上げから月周回円軌道での軌道制御の確認完了までが保険責任期間です。月面着陸の未達はその範囲外で、保険金を受け取っていません。",
+          "refs": [
+            [
+              "契約条件（p.2）",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/06/%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3-2-%E3%81%AB%E4%BF%82%E3%82%8B%E3%80%8C%E6%9C%88%E4%BF%9D%E9%99%BA%E3%80%8D%E5%A5%91%E7%B4%84%E7%B7%A0%E7%B5%90%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.pdf#page=2"
+            ],
+            [
+              "有価証券報告書の説明",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/06/2026%E5%B9%B43%E6%9C%88%E6%9C%9F-%E6%9C%89%E4%BE%A1%E8%A8%BC%E5%88%B8%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=37"
+            ]
+          ]
+        },
+        {
+          "item": "次のミッション　検討と契約を区別",
+          "text": "2026年11月13日の半期報告書では、ミッション3以降も保険の利用を検討すると説明しています。この記載だけで補償の範囲や金額は決まりません。",
+          "refs": [
+            [
+              "半期報告書（p.10）",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/11/2027%E5%B9%B43%E6%9C%88%E6%9C%9F-%E5%8D%8A%E6%9C%9F%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=10"
+            ]
+          ]
+        }
       ]
     }
   ]

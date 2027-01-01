@@ -620,6 +620,14 @@
         [
           "研究や試用で使えるSARデータ",
           "industry/research/#sar-data"
+        ],
+        [
+          "打ち上げた機数と運用中の機数",
+          "industry/business/#qps-fleet"
+        ],
+        [
+          "衛星画像の販売と取扱認定",
+          "industry/field/#sensing-records"
         ]
       ],
       "evidence": [
@@ -895,6 +903,98 @@
           "志布志市などの農地・森林調査の課題",
           "industry/local/#municipal-data"
         ]
+      ]
+    },
+    {
+      "id": "sensing-records",
+      "topic": "画像の販売と認定",
+      "title": "衛星画像を仕入れて販売するには国の認定がいる？",
+      "lead": "衛星画像すべてに一律の販売免許があるわけではありません。衛星リモセン法の対象になる記録を民間の販売会社が仕入れる場合は、原則としてその区分の取扱認定が必要です。販売先に渡せるかも別に確かめます。",
+      "keywords": "衛星リモートセンシング記録取扱認定 衛星リモセン法 衛星データ販売 記録を取り扱う者 許認可 装置使用許可 認定事業者 一覧 内閣府 取扱者 認定証 再販売 再提供 衛星画像の購入 生データ 標準データ SAR 光学センサー",
+      "check": "販売会社の案内や過去のニュースだけで、現在の認定の有無や区分は確認できません。取引前に、センサーの種類、対象物判別精度、撮像日、加工の内容、入手元、提供先を整理し、判断に迷う場合は内閣府のリモセン法担当に相談してください。契約上の再販売条件も別に確認します。",
+      "links": [
+        [
+          "衛星画像の購入先と利用条件",
+          "industry/field/#qps-imagery"
+        ],
+        [
+          "人工衛星の管理許可との違い",
+          "industry/mission/#management-permit"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "まず画像の種類と撮像日を調べる",
+          "text": "対象物判別精度の基準は、生データなら光学2m以下、SARは3m以下。標準データなら光学25cm未満、SARは24cm未満です。いずれも撮像から5年以内の記録についての基準です。標準データに加工した時点から数えるわけではありません。ほかのセンサーの基準は施行規則で確認します。",
+          "refs": [
+            [
+              "施行規則第3条",
+              "https://laws.e-gov.go.jp/law/429M60000002041"
+            ],
+            [
+              "内閣府の対象記録の表（p.17）",
+              "https://www8.cao.go.jp/space/application/rs/documents/guideline.pdf#page=17"
+            ],
+            [
+              "撮像日からの数え方（p.17）",
+              "https://www8.cao.go.jp/space/application/rs/documents/faqr.pdf#page=17"
+            ]
+          ]
+        },
+        {
+          "item": "装置を使う許可と画像を扱う認定",
+          "text": "国内の操作用無線設備から対象の装置を使う事業者は、原則として装置ごとに使用許可を受けます。対象記録を他社から受けて販売・加工する際の取扱認定は、センサーの種類とデータの段階による区分ごとです。装置の許可を持っていても、他社から異なる区分の記録を受け取る場合は認定を確認します。",
+          "refs": [
+            [
+              "法律第4条・第18条・第21条",
+              "https://laws.e-gov.go.jp/law/428AC0000000077"
+            ],
+            [
+              "装置の使用者がほかの記録を扱う場合（p.9）",
+              "https://www8.cao.go.jp/space/application/rs/documents/faqr.pdf#page=9"
+            ],
+            [
+              "販売も取扱いに含まれる（p.37）",
+              "https://www8.cao.go.jp/space/application/rs/documents/faqr.pdf#page=37"
+            ]
+          ]
+        },
+        {
+          "item": "販売先の認定証も確認する",
+          "text": "規制対象の記録を提供できる相手は、原則として該当区分の認定者、当該装置の使用者、特定取扱機関です。認定者には認定証の提示を求めて区分を照合します。例えば光学の生データの認定だけでは光学の標準データを受け取れません。記録の区分を伝え、所定の方法で提供します。",
+          "refs": [
+            [
+              "認定証の提示と提供方法（pp.55〜56）",
+              "https://www8.cao.go.jp/space/application/rs/documents/faqr.pdf#page=55"
+            ],
+            [
+              "提供先別の確認事項（pp.14〜15）",
+              "https://www8.cao.go.jp/space/application/rs/documents/guideline.pdf#page=15"
+            ],
+            [
+              "法律第18条の提供制限と例外",
+              "https://laws.e-gov.go.jp/law/428AC0000000077"
+            ]
+          ]
+        },
+        {
+          "item": "公表例　QPS研究所とFusic",
+          "text": "QPS研究所が公表したのは装置の使用許可。Fusicが同社の衛星データを扱うクラウドシステムについて公表したのは記録を取り扱う者の認定です。内閣府の申請案内で認定者を網羅する公開名簿は確認できなかったため、ここでは両社が公表した取得例を示します。",
+          "refs": [
+            [
+              "QPS研究所の使用許可",
+              "https://i-qps.net/news/125/"
+            ],
+            [
+              "Fusicの取扱認定",
+              "https://fusic.co.jp/news/456"
+            ],
+            [
+              "内閣府の申請・相談先と現行資料",
+              "https://www8.cao.go.jp/space/application/rs/application.html"
+            ]
+          ]
+        }
       ]
     }
   ]

@@ -300,7 +300,7 @@ class ResearchTest(unittest.TestCase):
     def test_log_semantics(self):
         page = timeline.prepare(self.company_timeline(),self.firms,self.guides)
         firms = {r["firm"]: r for r in page["rows"]}
-        self.assertEqual((len(firms),page["total"],page["undated"],page["merged"]), (34,449,2,3))
+        self.assertEqual((len(firms),page["total"],page["undated"],page["merged"]), (35,455,2,3))
         for key, log in firms.items():
             self.assertGreaterEqual(len(log["counts"]), 2)
             self.assertEqual(self.firms[key]["timeline"], len(log["events"]))
@@ -529,7 +529,20 @@ class ResearchTest(unittest.TestCase):
 
     def test_brief_keeps_a_domestic_announcement(self):
         news=research.updates(self.firms,self.sectors,self.guides)
-        self.assertEqual(news["origins"],{"国内":16,"海外":5})
+        self.assertEqual(news["origins"],{"国内":27,"海外":5})
+        month = next(m for m in news["months"] if m["key"]=="2026-12")
+        self.assertEqual(month["label"], "2026年12月")
+        self.assertEqual(month["count"], 17)
+        groups = month["groups"]
+        ids = [r["id"] for group in groups.values() for r in group]
+        self.assertEqual(len(set(ids)),month["count"])
+        self.assertEqual([r["id"] for r in groups["基本合意の続報"]], ["iddk-jamss-lab"])
+        self.assertEqual(len(groups["企業間の提携・共同検討"]), 8)
+        self.assertEqual(len(groups["開発・サービス契約"]), 3)
+        self.assertIn("pacific-synspective-flood",ids)
+        self.assertNotIn("pale-blue-axelspace-termination",ids)
+        self.assertTrue(all(r["date"].startswith(month["key"]) and r["origin"]=="国内"
+                            for group in groups.values() for r in group))
         self.assertEqual(len(news["digest"]),3)
         self.assertIn("国内",{x["origin"] for x in news["digest"]})
         self.assertEqual([r["date"] for r in news["rows"]],sorted((r["date"] for r in news["rows"]),reverse=True))

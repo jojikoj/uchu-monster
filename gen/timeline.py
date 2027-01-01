@@ -112,6 +112,8 @@ def collect(hub, firms):
                 event["extra_url"] = r["url"]
             continue
         name = r["org"]
+        if r.get("cooperation"):
+            name = r["cooperation"]["parties"] + "（発表元は" + r["org"] + "）"
         if r["id"] == "astroscale-adras-j-reentry":
             name = "株式会社アストロスケール（国内事業会社）"
         add("updates", r, firm, name, r["title"], r["fact"])

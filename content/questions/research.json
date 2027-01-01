@@ -74,6 +74,10 @@
       "check": "打上げと放出には時間差があります。研究期間、機体の引渡し時期、軌道上で必要な実験期間を分け、遅延時の扱いまで確認します。",
       "links": [
         [
+          "公募の状況と商用の相談先",
+          "industry/sourcing/#rideshare-calls"
+        ],
+        [
           "相乗り打上げの実績と仲介先",
           "industry/sourcing/#rideshare"
         ],

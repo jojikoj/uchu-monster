@@ -35,6 +35,7 @@
       <div class="work-links">
         {% for c in x.firms %}<a href="{{ base }}/kigyo/#{{ c.id }}">{{ c.name }}の企業情報 →</a>{% endfor %}
         {% set route={"aomori-rice-navi":"farm-growth","iwamizawa-snow-guidance":"positioning","shimizu-tunnel-starlink":"remote-site","kddi-noto-starlink":"remote-site","nilim-dam-sar":"subsidence","gsi-noto-uplift":"subsidence"}.get(x.id) %}
+        {% if x.id=='kameyama-water-risk' %}<a href="{{ base }}/industry/local/#water-contracts">自治体の導入事例と情報管理の続報 →</a>{% endif %}
         {% if route %}<a href="{{ base }}/industry/field/#{{ route }}">現場で試す方法と注意点 →</a>{% endif %}
         <a href="{{ base }}/industry/#{{ x.use }}">{{ x.sector }}の商流 →</a>
         {% if x.sample %}<a href="{{ base }}/industry/data/#{{ x.sample.id }}">参考に見る別データ・{{ x.sample.short }} →</a>{% endif %}
@@ -52,6 +53,7 @@
     <span class="kicker">FIELD NOTES</span>
     <h2>漏水調査で5市が分かったこと</h2>
     <p class="hub-blurb">どれだけ範囲を絞れたか。絞った先で漏水が見つかったか。5市の公表資料を、現地調査の前後に分けて読みます。</p>
+    <a class="sub-link" href="{{ base }}/industry/local/#water-contracts">天地人の委託事例と情報管理の続報を読む →</a>
     <div class="market-facts">
       <a href="#toyota-water-leak"><small>豊田市　調査距離</small><strong>約1/10</strong>従来と比べた距離 ↑</a>
       <a href="#wakayama-water-leak"><small>和歌山市　現地調査の進捗</small><strong>約22<span>%</span></strong>候補613か所のうち134か所 ↑</a>
