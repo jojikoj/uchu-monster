@@ -210,7 +210,7 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
             start = hub["startups"]
             add("スタートアップ", start["title"], start["path"], "J-Startup掲載の航空・宇宙分野と異業種から探す",
                 "宇宙ベンチャー 一覧 日本 国内 宇宙スタートアップ 企業一覧 宇宙ビジネス 宇宙企業 比較 宇宙産業 J-Startup ベンチャー企業 新興企業")
-            add("企業", "J-Startupの航空・宇宙分野で企業情報を比較", "kigyo/#j-startup",
+            add("企業", "J-Startupの航空・宇宙分野の企業一覧", "kigyo/#j-startup",
                 f"企業データベースの{start['in_directory']}社から選ぶ", "宇宙ベンチャー 一覧 宇宙スタートアップ 企業一覧")
             add("スタートアップ", "ABEJAの音声認識が軌道上で動くまで", start["path"]+"#voice",
                 "「きぼう」船内ロボットと440万円の契約","JAXA 宇宙 ISS AI 参入事例 Int-Ball2 きぼう 音声認識")
@@ -229,7 +229,7 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
             add("決算",sales["title"],sales["path"],"宇宙企業の通期決算と補助金収入",
                 "宇宙産業 宇宙ビジネス 宇宙企業 上場企業 売上高 決算書 データ 利用 事業収益 業績")
             add("決算","上場企業の営業損益と受注残",sales["path"]+"#backlog","各社の決算期と通期後の内訳",
-                "宇宙企業 上場宇宙企業 受注残高 営業利益 営業赤字 決算 比較 業績 補助金")
+                "宇宙企業 上場宇宙企業 上場 宇宙ベンチャー 宇宙スタートアップ 受注残高 営業利益 営業赤字 決算 比較 業績 補助金 IR 適時開示")
             for r in sales["rows"]:
                 add("決算", r["title"]+"の"+r["label"], sales["path"]+"#"+r["id"],
                     r["term"]+" ・ "+r["scope"]+" ・ "+r["value_oku"]+"億円",
@@ -240,6 +240,10 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
                 "ニュース 宇宙産業 宇宙ニュース 産業ニュース 宇宙開発 宇宙政策 最新ニュース 時事 動向 プレスリリース")
             add("発表","海外の宇宙産業のニュース",updates["path"]+"#overseas","企業・機関の発表から探す",
                 "世界 国際 海外の動き 宇宙ビジネス 海外 ニュース 契約 打ち上げ 政策 記事")
+            for m in updates["months"]:
+                add("発表",m["label"]+"の宇宙ビジネスの提携・契約発表",updates["path"]+"#alliances-"+m["key"],
+                    f"日本企業と相手先の発表 {m['count']}件 ・ 合意、契約、続報を区別",
+                    m["label"]+" "+m["key"]+" 宇宙産業 企業間 提携 発表 月別 ニュース 業務提携 協業 事業連携 共同研究 基本合意 出資 契約 一覧")
             for row in updates["rows"]:
                 add("発表", row["title"], updates["path"]+"#"+row["id"],
                     " ・ ".join([row["date"], row["tag"], row["org"]]), row["search"])

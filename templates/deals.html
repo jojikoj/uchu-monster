@@ -79,6 +79,7 @@
       {% if r.product or r.further %}
         <div class="work-links">
           {% if r.product %}<a href="{{ base }}/products/#p-{{ r.product }}">製品・加工例　{{ r.product_name }} →</a>{% endif %}
+          {% if r.id.startswith('water-') %}<a href="{{ base }}/industry/updates/#tenchijin-report-dec28">宇宙水道局の情報管理に関する続報 →</a>{% endif %}
           {% if r.further %}<a href="{{ base }}/{{ r.further[1] }}">{{ r.further[0] }} →</a>{% endif %}
         </div>
       {% endif %}

@@ -7,6 +7,7 @@
 <div class="section hub" data-research="fund" data-page-size="16" data-checked="{{ hub.checked }}">
   <div class="research-notice" id="applications">
     <b>宇宙戦略基金で公募中のテーマは{{ hub.applications.count }}件</b><span>{{ hub.applications.checked|replace('-', '/') }}にJAXAの募集一覧を確認しました。下の採択課題は応募を締め切ったものです。</span>
+    {% if hub.pending %}<a href="#pending">締切後、採択結果を待つ{{ hub.pending|length }}件と公表予定 ↓</a>{% endif %}
     <a href="{{ base }}/industry/sbir/">文科省のSBIR採択と交付上限を見る →</a>
     <a href="{{ base }}/industry/mission/#satellite-grants">衛星開発に使えるほかの制度 →</a>
     <a href="{{ hub.applications.url }}">最新の公募を確認 ↗</a>

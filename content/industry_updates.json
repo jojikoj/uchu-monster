@@ -60,6 +60,27 @@
       ]
     },
     {
+      "id": "tenchijin-report-dec28",
+      "date": "2026-12-28",
+      "org": "天地人",
+      "company": "tenchijin",
+      "sector": "data",
+      "stage": "取引・運用",
+      "tag": "利用者への報告",
+      "title": "天地人が宇宙水道局に関する不正アクセスの第二報を公表",
+      "fact": "天地人は、自治体などから預かったデータの一部に個人情報が含まれていたと発表しました。12月28日現在、第三者が取得した事実は確認されていませんが、閲覧や取得の可能性は否定できないとしています。",
+      "next": "影響の範囲を調べる場合は、企業と委託した自治体の双方で、発表日と調査の進み具合を照合します。",
+      "url": "https://tenchijin.co.jp/ja/notice/6993e84b-3b3e-4aa9-960c-03cc2383f3de/",
+      "more": "https://www.city.fukushima.fukushima.jp/suido/jogesuidojigyo/koho/21142.html",
+      "extra": "福島市の12月28日の発表",
+      "supplement": "https://www.city.fukuoka.lg.jp/suido/gyoumuitakusakihenofuseiakusesu_2026.html",
+      "supplement_label": "福岡市の12月28日の発表",
+      "related": [
+        "industry/local/#water-contracts",
+        "契約とデータ管理の注意点"
+      ]
+    },
+    {
       "id": "space-plan-2026",
       "date": "2026-12-25",
       "sector": "",
@@ -132,7 +153,11 @@
       "related": [
         "nyusatsu/contracts/#contract-2026-896",
         "同社による燃焼試験用部品の製作実績"
-      ]
+      ],
+      "cooperation": {
+        "kind": "自治体との連携",
+        "parties": "NTTデータ ザムテクノロジーズ、島根県、出雲市"
+      }
     },
     {
       "id": "takara-standard-jaxa-regolith",
@@ -145,7 +170,11 @@
       "fact": "月の砂に由来する釉薬を使ったホーローの実用化を目指し、JAXAと共同研究契約を結んだ。月面環境に適用できるかを基礎的な段階から検証する。",
       "next": "同社は実現できるかどうかを確かめる段階としています。砂から釉薬の原料を作る試験と、金属表面に焼き付ける試験の結果に注目します。",
       "url": "https://www.takara-standard.co.jp/files/news/press_release/RELEASE_20261224.pdf",
-      "stage": "提携・計画"
+      "stage": "提携・計画",
+      "cooperation": {
+        "kind": "研究・性能評価",
+        "parties": "タカラスタンダード、JAXA"
+      }
     },
     {
       "id": "china-missions-2027",
@@ -168,6 +197,27 @@
       ]
     },
     {
+      "id": "softbank-spacex-mobile-v2",
+      "date": "2026-12-24",
+      "org": "ソフトバンク",
+      "company": "",
+      "sector": "ground",
+      "tag": "利用契約",
+      "title": "ソフトバンクとSpaceX、次世代の衛星直接通信で契約",
+      "fact": "ソフトバンクは、次世代衛星「Starlink Mobile V2」の国内商用展開に合わせ、スマートフォン向けの高速データ通信を提供する方針を示した。音声通話やIoT機器との直接通信にも取り組む。",
+      "next": "2026年4月に提供を始めたのは第1世代のサービスです。第2世代の提供開始日、対応端末と料金は別に確認しましょう。",
+      "url": "https://www.softbank.jp/corp/news/press/sbkk/2026/20261224_01/",
+      "stage": "取引・運用",
+      "cooperation": {
+        "kind": "開発・サービス契約",
+        "parties": "ソフトバンク、SpaceX"
+      },
+      "related": [
+        "industry/updates/#interstellar-docomo-direct-to-device",
+        "ドコモとISTの実証に向けた合意"
+      ]
+    },
+    {
       "id": "mitsubishi-electric-starlab",
       "date": "2026-12-23",
       "org": "三菱電機",
@@ -182,7 +232,32 @@
       "related": [
         "industry/fund/#fund-143",
         "同社が開発する軌道間輸送機の採択資料"
-      ]
+      ],
+      "cooperation": {
+        "kind": "出資",
+        "parties": "三菱電機、Starlab Space"
+      },
+      "more": "https://starlab-space.com/press-releases/starlab-announces-strategic-investment-from-mitsubishi-electric/",
+      "extra": "Starlabの発表（英語）"
+    },
+    {
+      "id": "iddk-jamss-lab",
+      "date": "2026-12-22",
+      "org": "IDDK",
+      "company": "",
+      "sector": "orbit",
+      "tag": "続報",
+      "title": "IDDKとJAMSS、民間ステーションでの実験に向けた検討内容を公表",
+      "fact": "8月25日に基本合意を発表し、合意書の交換式を行った両社が12月に内容を掲載した。IDDKが実験装置の開発を、JAMSSが民間宇宙ステーションに搭載する方法を検討する。",
+      "next": "8月に公表した合意の続報です。実験の募集や搭載の決定は、今後の発表で確認します。",
+      "url": "https://prtimes.com/main/html/rd/p/000000039.000053748.html",
+      "stage": "提携・計画",
+      "cooperation": {
+        "kind": "基本合意の続報",
+        "parties": "IDDK、有人宇宙システム（JAMSS）"
+      },
+      "more": "https://www.jamss.co.jp/news/detail.php?id=zbtp7_etlz",
+      "extra": "JAMSSの掲載内容（12月25日）"
     },
     {
       "id": "jsat-penguin-1-inspection",
@@ -195,7 +270,11 @@
       "fact": "グループ会社が保有する地球観測衛星の名称を「JSAT Penguin」と発表。米Planetから調達した1号機は出荷前検査を終え、SpaceXの相乗り便で打ち上げる計画とした。",
       "next": "検査完了の発表時点では打ち上げ前です。打ち上げ後の初期運用と、観測データの検証結果が公表されるかを追います。",
       "url": "https://www.skyperfectjsat.space/jp/news/20261221",
-      "stage": "試験・準備"
+      "stage": "試験・準備",
+      "related": [
+        "industry/business/#jsat-penguin",
+        "衛星10機の投資額と調達先"
+      ]
     },
     {
       "id": "pale-blue-axelspace-termination",
@@ -229,9 +308,13 @@
       "url": "https://prtimes.com/main/html/rd/p/000000091.000043667.html",
       "stage": "提携・計画",
       "related": [
-        "industry/fund/#fund-30",
-        "同社が進める別の開発課題（衛星の編隊飛行）"
-      ]
+        "industry/business/#interstellar-partners",
+        "ドコモなどの出資と協業の経緯"
+      ],
+      "cooperation": {
+        "kind": "企業間の提携・共同検討",
+        "parties": "インターステラテクノロジズ、NTTドコモ"
+      }
     },
     {
       "id": "isc-engine-full-power",
@@ -264,7 +347,11 @@
       ],
       "more": "https://we-are-imv.com/news/press/item/72152/",
       "schedule": "https://we-are-imv.com/assets/downloads/about/ir/event/session/IMV_2026_09.pdf#page=27",
-      "extra": "試験拠点の計画"
+      "extra": "試験拠点の計画",
+      "cooperation": {
+        "kind": "自治体との連携",
+        "parties": "IMV、神奈川県"
+      }
     },
     {
       "id": "tenchijin-osaka-water",
@@ -279,8 +366,8 @@
       "url": "https://tenchijin.co.jp/ja/pressrelease/630417d6-40d8-4e94-9667-97c7eb818683/",
       "stage": "取引・運用",
       "related": [
-        "industry/cases/#compare",
-        "他の5市で分かったことと現地調査の日数"
+        "industry/local/#water-contracts",
+        "自治体の契約事例と情報管理の続報"
       ]
     },
     {
@@ -315,7 +402,11 @@
       "url": "https://digitalpr.jp/r/150771",
       "stage": "試験・準備",
       "more": "https://www.ispace-inc.com/2026/12/15/ispace-and-bridgestone-begin-ground-testing-of-mission-3-rover-equipped-with-lunar-rover-tires-targeting-a-2028-moon-landing/",
-      "extra": "ispaceの英語版発表"
+      "extra": "ispaceの英語版発表",
+      "cooperation": {
+        "kind": "研究・性能評価",
+        "parties": "ispace、ブリヂストン"
+      }
     },
     {
       "id": "core-gnss-software-license",
@@ -353,6 +444,27 @@
       ]
     },
     {
+      "id": "sora-materials-jalux-argo",
+      "date": "2026-12-11",
+      "org": "ソラマテリアル",
+      "company": "",
+      "sector": "moon",
+      "tag": "業務委託契約",
+      "title": "月へ運ぶ荷物を守る緩衝材、JALUXがソラマテリアルに開発を委託",
+      "fact": "JALUXと日本航空が進める月面輸送サービス「ARGO PROJECT」に向け、ソラマテリアルが振動や衝撃を和らげる材料を開発する。試験用のモデルを開発中で、2027年に飛行用のモデルの開発・製造を計画している。",
+      "next": "飛行用のモデルを製造した後、実際の輸送に何を載せるか、緩衝材をどの便で使うかに注目します。",
+      "url": "https://sora-materials.com/2026/12/11/%e6%a0%aa%e5%bc%8f%e4%bc%9a%e7%a4%bejalux%e3%81%a8%e6%9c%88%e9%9d%a2%e8%bc%b8%e9%80%81%e7%94%a8%e7%b7%a9%e8%a1%9d%e6%9d%90%e3%81%ae%e9%96%8b%e7%99%ba%e3%81%ab%e9%96%a2%e3%81%99%e3%82%8b%e6%a5%ad/",
+      "stage": "取引・運用",
+      "cooperation": {
+        "kind": "開発・サービス契約",
+        "parties": "ソラマテリアル、JALUX"
+      },
+      "related": [
+        "industry/updates/#jal-elevationspace-transport",
+        "JALグループとElevationSpaceの基本合意"
+      ]
+    },
+    {
       "id": "space-compass-ant61-loi",
       "date": "2026-12-09",
       "org": "Space Compass",
@@ -367,6 +479,155 @@
       "related": [
         "industry/fund/#fund-115",
         "同社の光データ中継の採択課題"
+      ],
+      "cooperation": {
+        "kind": "企業間の提携・共同検討",
+        "parties": "Space Compass、ANT61"
+      }
+    },
+    {
+      "id": "bull-loft-horn",
+      "date": "2026-12-09",
+      "org": "BULL",
+      "company": "bull",
+      "sector": "orbit",
+      "tag": "提携",
+      "title": "BULLの衛星用装置「HORN」、米Loft Orbital機で実証へ",
+      "fact": "両社が提携し、衛星の運用終了後に膜を広げて軌道を下げる装置をLoftの衛星に載せる。米国側は現地時間12月8日に、実証と技術認定を進め、標準装置として原則採用する方針を示した。",
+      "next": "何機に搭載するか、いつ出荷するかは示されていません。実証機の打ち上げや量産機向けの発注が次の確認点です。",
+      "url": "https://prtimes.com/main/html/rd/p/000000040.000113020.html",
+      "stage": "提携・計画",
+      "cooperation": {
+        "kind": "企業間の提携・共同検討",
+        "parties": "BULL、Loft Orbital"
+      },
+      "more": "https://loftorbital.com/loft-orbital-and-bull-partner-to-deploy-horn-debris-mitigating-solution-onboard-loft-satellite/",
+      "extra": "Loft Orbitalの発表（英語）",
+      "supplement": "https://bull-space.com/pr/pr_20261209",
+      "supplement_label": "BULLの英語版"
+    },
+    {
+      "id": "synspective-ubotica-phantom",
+      "date": "2026-12-03",
+      "org": "Synspective",
+      "company": "synspective",
+      "sector": "data",
+      "tag": "基本合意（LOI）",
+      "title": "Synspectiveなど3社、観測データを衛星間で渡してAI解析へ",
+      "fact": "Synspectiveの米国子会社が、アイルランドのUbotica、米Phantom Spaceと基本合意書に署名した。StriXのレーダー画像を別の衛星へ直接送り、UboticaのAIで解析する実証を目指す。",
+      "next": "短時間で結果が必要になる災害時にどれだけ役立つか。実証で使う衛星や、地上で解析する場合と比べた時間が分かると判断しやすくなります。",
+      "url": "https://prtimes.com/main/html/rd/p/000000115.000052943.html",
+      "stage": "提携・計画",
+      "cooperation": {
+        "kind": "企業間の提携・共同検討",
+        "parties": "Synspective USA、Ubotica、Phantom Space"
+      },
+      "more": "https://www.ubotica.com/news/ubotica-phantom-space-and-synspective-to-demonstrate-distributed-orbital-compute-to-enable-ai-powered-synthetic-aperture-radar-intelligence",
+      "extra": "Uboticaの発表（英語）",
+      "supplement": "https://www.prnewswire.com/news-releases/phantom-space-partners-with-ubotica-and-synspective-for-ai-powered-satellite-mission-302956399.html",
+      "supplement_label": "Phantom Spaceの発表（英語）"
+    },
+    {
+      "id": "japan-leo-das-gravity",
+      "date": "2026-12-03",
+      "org": "日本低軌道社中",
+      "company": "",
+      "sector": "orbit",
+      "tag": "覚書",
+      "title": "航空機での約20秒の実験から宇宙へ、微小重力の利用で2社が連携",
+      "fact": "両社が覚書を結んだ。航空機の放物線飛行で1回約20秒間つくる微小重力を使った実験から、軌道上の長い実験へと段階的に進められるサービスを検討する。",
+      "next": "航空機で試した実験装置を宇宙でも使える条件や、各段階の費用、申し込みの窓口が具体化するかに注目します。",
+      "url": "https://japan-leo-shachu.com/190/",
+      "stage": "提携・計画",
+      "cooperation": {
+        "kind": "企業間の提携・共同検討",
+        "parties": "日本低軌道社中、ダイヤモンドエアサービス"
+      },
+      "more": "https://www.mhi.com/jp/group/das/news/20261209.html",
+      "extra": "ダイヤモンドエアサービスの発表"
+    },
+    {
+      "id": "space-data-arca",
+      "date": "2026-12-03",
+      "org": "スペースデータ",
+      "company": "space-data",
+      "sector": "orbit",
+      "tag": "覚書",
+      "title": "スペースデータとイタリアのARCA、衛星の動きを捉える技術で連携へ",
+      "fact": "12月1日に覚書に署名し、3日に公表した。宇宙から他の衛星を観測するARCA Dynamicsのデータに、周辺の状況を立体的に捉えるスペースデータの技術を組み合わせる。",
+      "next": "現在は技術の検討や試作の段階です。実際の観測データを使った検証と、衛星を運用する企業向けの提供時期を追います。",
+      "url": "https://prtimes.com/main/html/rd/p/000000305.000080352.html",
+      "stage": "提携・計画",
+      "cooperation": {
+        "kind": "企業間の提携・共同検討",
+        "parties": "スペースデータ、ARCA Dynamics"
+      }
+    },
+    {
+      "id": "jal-elevationspace-transport",
+      "date": "2026-12-01",
+      "org": "日本航空ほか3社",
+      "company": "elevationspace",
+      "sector": "orbit",
+      "tag": "基本合意",
+      "title": "JALグループとElevationSpace、低軌道への物資輸送で協業へ",
+      "fact": "4社が地球低軌道への輸送で基本合意した。まず無人で物資を運ぶため、機体の健全性の検証や部品・材料の調達、荷物を載せる枠の販売代理などで協力する。",
+      "next": "搭載枠の販売は協業項目の一つです。利用者が申し込める時期や、実際に運べる物の条件が公表されるかを確認します。",
+      "url": "https://press.jal.co.jp/ja/release/202612/009831.html",
+      "stage": "提携・計画",
+      "cooperation": {
+        "kind": "企業間の提携・共同検討",
+        "parties": "日本航空、JALエンジニアリング、JALUX、ElevationSpace"
+      },
+      "more": "https://elevation-space.com/posts/news_20261201",
+      "extra": "ElevationSpaceの発表",
+      "related": [
+        "industry/updates/#sora-materials-jalux-argo",
+        "月面輸送でJALUXが発注した緩衝材の開発"
+      ]
+    },
+    {
+      "id": "jtb-astrogate-visit",
+      "date": "2026-12-01",
+      "org": "JTB",
+      "company": "",
+      "sector": "launch",
+      "tag": "覚書",
+      "title": "JTBとASTRO GATE、宇宙産業に参入する企業向けの視察を企画",
+      "fact": "宇宙分野で連携する覚書を結んだ。第一弾として米国フロリダ州のケネディ宇宙センターなどを訪れる法人向けの視察プログラムを共同で開発する。宇宙教育や人材育成でも協力する。",
+      "next": "視察を検討するなら、訪問先の確定、参加条件や日程、料金が載った募集要項を待ちましょう。",
+      "url": "https://www.jtbcorp.jp/jp/newsroom/2026/12/01_jtb_astrogate_mou.html",
+      "stage": "提携・計画",
+      "cooperation": {
+        "kind": "企業間の提携・共同検討",
+        "parties": "JTB、ASTRO GATE"
+      },
+      "more": "https://astrogate.jp/news/20261201-jtb-mou/",
+      "extra": "ASTRO GATEの発表"
+    },
+    {
+      "id": "pacific-synspective-flood",
+      "date": "2026-12-01",
+      "org": "パシフィックコンサルタンツ",
+      "company": "synspective",
+      "sector": "data",
+      "tag": "提供契約",
+      "title": "衛星で見た浸水域を道路の復旧判断に、解析結果の提供契約を公表",
+      "fact": "両社は9月までに概念実証を終えた。一定規模以上の水害が起きたときに、衛星画像から解析した浸水域を道路の被害把握や復旧の優先順位の検討に使う。Synspectiveは11月30日に先に発表している。",
+      "next": "今回は既存の提携先へのサービス提供契約です。水害発生から結果を届けるまでの時間と、現地で確認した被害との一致度を追います。",
+      "url": "https://www.pacific.co.jp/news/2026/20261201-002841.html",
+      "stage": "取引・運用",
+      "cooperation": {
+        "kind": "開発・サービス契約",
+        "parties": "パシフィックコンサルタンツ、Synspective"
+      },
+      "more": "https://prtimes.com/main/html/rd/p/000000114.000052943.html",
+      "extra": "提供側の発表（11月30日）",
+      "supplement": "https://en.pacific.co.jp/news/2021/20211012-002302.html",
+      "supplement_label": "戦略提携の発表（2021年）",
+      "related": [
+        "industry/local/#sar-flood",
+        "千葉県の浸水域を画像と地図で照合"
       ]
     }
   ]

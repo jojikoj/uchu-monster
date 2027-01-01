@@ -37,7 +37,7 @@ def prepare(firms, sectors, articles):
                 if type(r[prop]) != int or r[prop] < 0:
                     raise ValueError("公表額の数値 " + r["id"])
                 r[prop+"_oku"] = display(r[prop], r["unit"])
-        urls = [r["url"],r["op_url"],r["backlog_url"],*(x[1] for x in r["refs"])]
+        urls = [r["ir"],r["url"],r["op_url"],r["backlog_url"],*(x[1] for x in r["refs"])]
         if type(r["operating"])!=int or not r["basis"]:
             raise ValueError("営業損益と受注の集計範囲 " + r["id"])
         r["op_oku"] = display(r["operating"],r["unit"])
@@ -80,7 +80,7 @@ def write(sales):
                          "指標の出典", "事業内訳の出典", "補足",
                          "通期営業損益（表示単位、損失は負）", "期末受注残（表示単位）", "受注残の範囲",
                          "営業損益の出典", "期末受注残の出典", "通期後の公表日", "通期後の受注残基準日",
-                         "通期後の受注残", "通期後の単位", "通期後の注意点", "通期後の資料", "資料確認", "UCHU"])
+                         "通期後の受注残", "通期後の単位", "通期後の注意点", "通期後の資料", "資料確認", "UCHU", "IR情報一覧"])
         for r in sales["rows"]:
             m = r.get("metric", {})
             u = r.get("followup", {})
@@ -90,4 +90,4 @@ def write(sales):
                              r["operating"], r["backlog"], r["basis"], r["op_url"], r["backlog_url"],
                              u.get("published"), u.get("day"), u.get("amount"), u.get("unit"), u.get("note"),
                              " ".join(x[1] for x in u.get("refs", [])),
-                             sales["checked"], config.SITE_BASE_URL + "/" + PATH + "#" + r["id"]])
+                             sales["checked"], config.SITE_BASE_URL + "/" + PATH + "#" + r["id"], r["ir"]])

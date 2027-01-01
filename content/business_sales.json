@@ -57,7 +57,8 @@
             "https://www2.jpx.co.jp/disc/93480/140120261111574197.pdf#page=23"
           ]
         ]
-      }
+      },
+      "ir": "https://www.ispace-inc.com/ja/investor-relation-home-jp/library-jp/"
     },
     {
       "id": "sales-astroscale",
@@ -118,7 +119,8 @@
         "day": "2026-10-31",
         "amount": 28643765,
         "unit": "千円"
-      }
+      },
+      "ir": "https://www.astroscale.com/ja/ir/news"
     },
     {
       "id": "sales-qps",
@@ -175,7 +177,8 @@
             "https://www2.jpx.co.jp/disc/464A0/140120261014550627.pdf#page=7"
           ]
         ]
-      }
+      },
+      "ir": "https://qpshd.com/investors/library/timely-disclosure/"
     },
     {
       "id": "sales-synspective",
@@ -236,7 +239,8 @@
         "day": "2026-09-30",
         "amount": 120565449,
         "unit": "千円"
-      }
+      },
+      "ir": "https://www.synspective.com/jp/ir/news/"
     },
     {
       "id": "sales-axelspace",
@@ -301,7 +305,8 @@
         "day": "2026-08-31",
         "amount": 51759,
         "unit": "百万円"
-      }
+      },
+      "ir": "https://www.axelspacehd.com/ja/ir/news/"
     },
     {
       "id": "sales-skyperfect-jsat",
@@ -341,7 +346,8 @@
       "op_url": "https://www2.jpx.co.jp/disc/94120/140120260427512455.pdf#page=19",
       "backlog": null,
       "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBNS.pdf#page=38",
-      "basis": "会社は受注生産を行っていないため、受注実績を記載していません。"
+      "basis": "会社は受注生産を行っていないため、受注実績を記載していません。",
+      "ir": "https://www.skyperfectjsat.space/ir/ir_news"
     }
   ]
 }

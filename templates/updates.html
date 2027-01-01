@@ -2,7 +2,7 @@
 {% import "research_tools.html" as tool with context %}
 {% block main %}
 {% call tool.header('INDUSTRY BRIEFING', '企業と公的機関が発表した内容を、事業がどこまで進んだかで整理しました。日付は公表日です。各項目で原資料と、次に確かめたいことを読めます。') %}
-  <a href="#find" class="js-only">分野から探す ↓</a><a href="#follow">推進機の続報を追う ↓</a><a href="#analysis">新しい解説 ↓</a><a href="{{ base }}/industry/budget/">国の宇宙予算 →</a><a href="#feed">新着を購読 ↓</a>
+  <a href="#find" class="js-only">分野から探す ↓</a>{% if hub.months %}<a href="#alliances-{{ hub.months[0].key }}">{{ hub.months[0].label }}の提携と契約 ↓</a>{% endif %}<a href="#follow">推進機の続報を追う ↓</a><a href="#analysis">新しい解説 ↓</a><a href="{{ base }}/industry/budget/">国の宇宙予算 →</a><a href="#feed">新着を購読 ↓</a>
 {% endcall %}
 <div class="section hub" data-research="updates" data-page-size="18" data-checked="{{ hub.checked }}">
   {% call tool.controls("企業・機関・技術", "Pale Blue、月面、水道") %}
@@ -13,20 +13,38 @@
       {% for key,n in hub.stages.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
     </select></label>
   {% endcall %}
-  <div class="work-topics js-only" role="group" aria-label="発表元を絞る">
+  <div class="work-topics js-only" role="group" aria-label="発表元や月別の特集で絞る">
     {% for key,label in [('japan','国内'),('overseas','海外')] %}
     <button type="button" class="chip" id="{{ key }}" data-filter="origin" data-value="{{ label }}" data-jump="origin" data-choice="{{ label }}" aria-pressed="false">{{ label }}の発表 {{ hub.origins[label] }}件</button>
     {% endfor %}
+    {% for m in hub.months %}
+    <button type="button" class="chip" data-filter="alliance" data-value="{{ m.key }}" aria-pressed="false">{{ m.label }}の提携・契約・続報 {{ m.count }}件</button>
+    {% endfor %}
   </div>
   <p class="hub-fine">資料確認 {{ hub.checked|replace('-', '/') }}。合意の時期と発表日は異なる場合があります。確認日までに公表された資料から編集部が選んでいます。</p>
+  {% for m in hub.months %}
+  <div id="alliances-{{ m.key }}" class="month-brief" data-jump="alliance" data-choice="{{ m.key }}">
+    <details>
+      <summary>{{ m.label }}の提携・契約など {{ m.count }}件を種類別に見る</summary>
+      <p>日本企業の公表日で整理し、複数社が発表した同じ案件は一度だけ載せています。契約、出資、過去の合意の続報も分けて読めます。</p>
+      {% for kind,group in m.groups|dictsort %}
+      <h3>{{ kind }}　{{ group|length }}件</h3>
+      {% for x in group %}
+      <a href="#{{ x.id }}"><time datetime="{{ x.date }}">{{ x.date[5:]|replace('-', '/') }}</time><span><b>{{ x.cooperation.parties }}</b>{{ x.title }} ↓</span></a>
+      {% endfor %}
+      {% endfor %}
+    </details>
+  </div>
+  {% endfor %}
   {{ tool.filter_summary() }}
   {{ tool.count() }}
   <div class="bulletin">
     {% for x in hub.rows %}
-    <article id="{{ x.id }}" tabindex="-1" class="research-hit bulletin-row" data-research-item data-stage="{{ x.stage }}" data-origin="{{ x.origin }}" data-field="{{ x.field }}">
+    <article id="{{ x.id }}" tabindex="-1" class="research-hit bulletin-row" data-research-item data-stage="{{ x.stage }}" data-origin="{{ x.origin }}" data-field="{{ x.field }}"{% if x.cooperation %} data-alliance="{{ x.date[:7] }}"{% endif %}>
       <div>
         <div class="work-labels"><b data-col="公表の内容">{{ x.tag }}</b><time data-col="公表日" datetime="{{ x.date }}">{{ x.date|replace('-', '/') }}</time><span data-col="発表元の区分">{{ x.origin }}</span><span data-col="発表元">{{ x.org }}</span></div>
         <h3><a href="#{{ x.id }}" data-col="見出し">{{ x.title }}</a></h3>
+        {% if x.cooperation %}<div class="work-labels"><b data-col="協力関係の区分">{{ x.cooperation.kind }}</b><span data-col="当事者">{{ x.cooperation.parties }}</span></div>{% endif %}
         <p data-col="発表の要点">{{ x.fact }}</p>
         <div class="work-links">
           <a data-col="一次資料" data-href href="{{ x.url }}">発表を読む{{ '（PDF）' if '.pdf' in x.url else '' }} ↗</a>

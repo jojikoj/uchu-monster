@@ -168,6 +168,7 @@ def updates(players, sectors, articles):
     doc = industry.read("industry_updates")
     rows = sorted(doc["updates"], key=lambda x:x["date"], reverse=True)
     validate(rows, doc["checked"])
+    months = {}
     for r in rows:
         if not r["fact"] or not r["next"]:
             raise ValueError(r["id"] + " 発表内容")
@@ -185,6 +186,17 @@ def updates(players, sectors, articles):
             raise ValueError(r["id"]+" 補足資料")
         r["origin"]="海外" if r.get("overseas") else "国内"
         r["search"] = " ".join([r["title"],r["org"],r["field"],r["tag"],r["fact"],r["origin"],"宇宙産業 企業発表 ニュース"])
+        if "cooperation" in r:
+            info = r["cooperation"]
+            if not info["kind"] or "、" not in info["parties"] or r.get("overseas"):
+                raise ValueError(r["id"] + " 提携発表の当事者・区分")
+            # 一件に複数の資料がある場合も、国内の主資料の公表月に一度だけ載せる。
+            key = r["date"][:7]
+            month = months.setdefault(key, dict(key=key, label=f"{key[:4]}年{int(key[5:])}月",
+                                                groups={}, count=0))
+            month["groups"].setdefault(info["kind"], []).append(r)
+            month["count"] += 1
+            r["search"] += " " + " ".join([info["kind"], info["parties"], month["label"]])
     latest = sorted([g for g in articles.values() if g.get("publish")],key=lambda g:g["publish"],reverse=True)
     # トップは直近3件に国内の発表がなければ3枠目を直近の国内発表にする。
     digest=rows[:3]
@@ -193,7 +205,7 @@ def updates(players, sectors, articles):
         if domestic:
             digest[-1]=domestic
     return dict(key="updates", title="宇宙産業の動き", path=UPDATES, rows=rows, checked=doc["checked"],digest=digest,
-                origins=Counter(r["origin"] for r in rows),
+                origins=Counter(r["origin"] for r in rows), months=list(months.values()),
                 meta="宇宙産業のニュースと事業の進捗｜契約・実証・運用を追う｜UCHU",
                 description="国内外の宇宙企業や公的機関の発表から、合意・出資・実証・サービス開始・契約変更を区別して整理。"
                             "続報、関係企業、技術開発、次に確かめたい点を分野別に調べられます。",

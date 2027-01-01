@@ -344,6 +344,10 @@
       "check": "寸法・質量と電池や推進剤の有無、最低限必要な軌道、希望時期を1枚にまとめます。分離機構、試験、輸送、延期時の保管料は、打上げ代と分けて見積もりを頼みます。",
       "links": [
         [
+          "公募の状況と商用の相談先",
+          "industry/sourcing/#rideshare-calls"
+        ],
+        [
           "衛星本体から打ち上げまでの費用",
           "industry/mission/#satellite-cost"
         ],
@@ -697,6 +701,98 @@
           "衛星メーカーの採用例",
           "industry/deals/#grus-wheel"
         ]
+      ]
+    },
+    {
+      "id": "rideshare-calls",
+      "topic": "打ち上げの募集",
+      "title": "超小型衛星の相乗り打ち上げ、国内で申込先や次の募集を探すには？",
+      "lead": "2027年1月1日にJAXAとUNISECの募集案内を確認した範囲では、超小型衛星の相乗り・放出で受付中の専用公募は確認できませんでした。商用の相乗りや「きぼう」からの放出は、事業者に見積もりを相談できます。",
+      "keywords": "超小型衛星 相乗り打上げ ロケット 国内 募集 搭載機会 募集中 いつ ライドシェア JAXA-STEPS 公募 大学 企業 きぼう ISS 放出 CubeSat H3 ZERO 共同研究",
+      "check": "見積もりには、衛星の寸法・質量、希望する時期、試験の完了予定、予算を添えます。公開された搭載実績や予約フォームがあっても、特定の便に空きがあるとは限りません。",
+      "links": [
+        [
+          "相乗りの実績と料金の目安",
+          "industry/sourcing/#rideshare"
+        ],
+        [
+          "大学向けJ-CUBEの要件",
+          "industry/research/#cube-release"
+        ],
+        [
+          "打ち上げ時期から準備を逆算",
+          "industry/mission/#launch-window"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "商用の相乗り　相談できる窓口",
+          "text": "Space BDは国内外のロケットで相乗りと専用便を扱います。インターステラテクノロジズも小型ロケットZEROの予約窓口を公開しています。ZEROは開発段階です。搭載の可否、打ち上げ月、費用は事業者に確認します。",
+          "refs": [
+            [
+              "Space BDの打ち上げ支援",
+              "https://www.space-bd.com/ja/business/infrastructure/launch.html"
+            ],
+            [
+              "ZEROの案内と予約窓口",
+              "https://www.istellartech.com/launch/zero/"
+            ]
+          ]
+        },
+        {
+          "item": "ISSからの放出　利用者と事業者の契約",
+          "text": "「きぼう」まで輸送してから放出する方法があります。CubeSatや50kg級が対象で、Space BDと三井物産エアロスペースがサービスを提供します。ロケットから直接切り離す相乗り便とは、輸送経路も利用条件も異なります。",
+          "refs": [
+            [
+              "JAXAの放出条件と事業者",
+              "https://humans-in-space.jaxa.jp/kibouser/provide/j-ssod/"
+            ],
+            [
+              "三井物産エアロスペースの案内",
+              "https://mba-space.com/"
+            ],
+            [
+              "きぼうの募集・利用状況",
+              "https://humans-in-space.jaxa.jp/kibouser/subject/invitation/"
+            ]
+          ]
+        },
+        {
+          "item": "大学の国際協力枠　2026年度分は締切済み",
+          "text": "UNISEC加盟の国内大学・高専などと海外機関が共同で取り組むJ-CUBEの国際協力枠は、2026年8月13日に締め切りました。この枠の要項には、2027年度以降は原則募集しないとあります。",
+          "refs": [
+            [
+              "UNISECの募集期間",
+              "https://unisec.jp/service/j-cube"
+            ],
+            [
+              "公募要項（p.1）",
+              "https://unisec.jp/site/wp-content/uploads/legacy-unisec-production-root/j-cube/matchmaking_registration2026.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "JAXA-STEPS　研究開発の相談と公募を区別",
+          "text": "2026年10月20日の説明では次の研究開発公募の開始時期は未定で、要領公表から約2か月で締め切る予定です。JAXAと民間企業や大学などの連携体制が必要で、公募期間外にも連携先探しを相談できます。教育目的の公募も同日の資料では実施未定です。",
+          "refs": [
+            [
+              "次回公募の考え方（p.6）",
+              "https://www.kenkai.jaxa.jp/jaxa-steps/tech/data/JAXA-STEPS_FY2025-Callresults_report.pdf#page=6"
+            ],
+            [
+              "教育目的の公募（p.37）",
+              "https://www.kenkai.jaxa.jp/jaxa-steps/tech/data/JAXA-STEPS_FY2025-Callresults_report.pdf#page=37"
+            ],
+            [
+              "次回の課題の範囲",
+              "https://www.kenkai.jaxa.jp/jaxa-steps/tech/FY2026call.html"
+            ],
+            [
+              "公募前の相談窓口",
+              "https://www.kenkai.jaxa.jp/jaxa-steps/support/"
+            ]
+          ]
+        }
       ]
     }
   ]

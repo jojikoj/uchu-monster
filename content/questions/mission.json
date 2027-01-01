@@ -196,6 +196,10 @@
       "check": "見積書には、打ち上げ日の幅、申込と引渡しの期限、主衛星の延期で便が変わるときの扱いをそろえてもらいます。運用を始める日時は分離または放出から考えます。",
       "links": [
         [
+          "公募の状況と商用の相談先",
+          "industry/sourcing/#rideshare-calls"
+        ],
+        [
           "周波数の申請の流れ",
           "industry/research/#frequency"
         ],
@@ -393,6 +397,10 @@
         [
           "ISSへの輸送と放出",
           "industry/research/#cube-release"
+        ],
+        [
+          "宇宙ロケットの許可対象の変更",
+          "industry/mission/#launch-law"
         ]
       ]
     },
@@ -850,6 +858,166 @@
           "各公募の提出先と締切",
           "nyusatsu/calendar/"
         ]
+      ]
+    },
+    {
+      "id": "launch-law",
+      "topic": "ロケットの許可",
+      "title": "民間ロケットの打ち上げ許可は、改正宇宙活動法で何が変わる？",
+      "lead": "改正法は2026年6月11日に成立し、同月17日に公布されました。施行日は2027年4月1日です。法律の定義に当てはまる宇宙ロケットは、衛星を載せない場合や切り離さない場合も打ち上げ許可の対象に加わります。",
+      "keywords": "許可ルール 規制 打ち上げ 民間企業 ロケット 許認可 変更 検討 成立 法案 国会 公布 内閣府 人工衛星 いつから 打上げ施設 改正前 新旧 宇宙活動法 法律 令和8年法律第39号 施行",
+      "check": "民間の試験飛行でも、機体が法律の定義に当てはまるか、どの施設を使うか、施行日をまたぐかを確認します。許可が必要かは具体的な計画を添えて内閣府の宇宙活動法担当に相談してください。",
+      "links": [
+        [
+          "衛星の投入が4月以降にずれた場合",
+          "industry/mission/#amendment"
+        ],
+        [
+          "搭載する衛星の管理許可",
+          "industry/mission/#management-permit"
+        ],
+        [
+          "国内の射場と利用窓口",
+          "industry/mission/#launch-sites"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "成立・公布と施行は別の日",
+          "text": "参議院が4月24日、衆議院が6月11日に可決し、2026年6月17日に令和8年法律第39号として公布。施行日を定める政令で2027年4月1日と決まりました。",
+          "refs": [
+            [
+              "参議院の審議経過と公布日",
+              "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/221/meisai/m221080221040.htm"
+            ],
+            [
+              "施行日を定める政令の説明",
+              "https://www8.cao.go.jp/space/application/space_activity/kakugi/kakugi.html"
+            ]
+          ]
+        },
+        {
+          "item": "何を打ち上げると許可の対象になるか",
+          "text": "改正前は「人工衛星等の打上げ」に対する許可です。改正後は、地球を回る軌道、その外、または地球以外の天体に達する推力を持ち、地球から発射するロケットを「宇宙ロケット」と定義します。衛星の搭載や分離を伴わない打ち上げにも制度を広げ、落下などによる損害の賠償制度にも加えます。",
+          "refs": [
+            [
+              "改正前の法律と改正の履歴",
+              "https://laws.e-gov.go.jp/law/428AC0000000076"
+            ],
+            [
+              "公布された法律の定義（p.2）",
+              "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/221/pdf/s0802210402210.pdf#page=2"
+            ],
+            [
+              "内閣府の改正概要（PDF p.1）",
+              "https://www.cao.go.jp/houan/pdf/221/221_2gaiyou.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "先に許可を受けている場合",
+          "text": "内閣府は、例外となる衛星を除き、改正法の施行後は改めて許可が必要と案内しています。打ち上げを行う側と衛星を管理する側で、必要な許可と提出資料が異なります。",
+          "refs": [
+            [
+              "内閣府の施行案内・経過措置・申請窓口",
+              "https://www8.cao.go.jp/space/application/space_activity/application.html"
+            ],
+            [
+              "改正法 附則",
+              "https://laws.e-gov.go.jp/law/508AC0000000039"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "space-insurance",
+      "topic": "宇宙保険",
+      "title": "国内のどの損保が宇宙保険を取り扱う？ 打ち上げ前、軌道上、月面の違いは？",
+      "lead": "三井住友海上、東京海上日動、損保ジャパンに公表例があります。衛星自体の損害を補う契約、打ち上げをやり直す費用に備える仕組み、第三者への賠償を扱う契約は分けて調べます。",
+      "keywords": "国内 日本 宇宙保険 取扱 保険会社 損保 損害保険ジャパン 損害保険 人工衛星保険 打上げ保険 ロケット 月保険 月面探査 補償 軌道上保険 寿命保険 保険金 再打上げ リフライト 宇宙賠償責任保険",
+      "check": "契約先には、いつからいつまでが補償期間か、どの不具合を損害と認めるか、再調達・再打ち上げ・第三者への賠償のどこまでが対象かを確認します。掲載したのは公表時点の例で、現在の引受条件や保険料は機体と契約によって異なります。",
+      "links": [
+        [
+          "月保険を2つの飛行で比べる",
+          "industry/business/#lunar-insurance"
+        ],
+        [
+          "相乗り打ち上げの費用",
+          "industry/sourcing/#rideshare"
+        ],
+        [
+          "打ち上げ許可の制度改正",
+          "industry/mission/#launch-law"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "三井住友海上・損保ジャパン　保険の種類",
+          "text": "打ち上げ前の地上での損害、打ち上げ時の損害、打ち上げ後に運用する衛星の損害を扱う保険があります。打ち上げ後の一定期間まで打ち上げ保険に含む契約もあります。第三者への損害賠償には別に宇宙賠償責任保険があります。",
+          "refs": [
+            [
+              "三井住友海上の補償の区分",
+              "https://www.ms-ins.com/special/space/"
+            ],
+            [
+              "損保ジャパンの商品案内",
+              "https://www.sompo-japan.jp/company/initiatives/space_insurance/pc/"
+            ]
+          ]
+        },
+        {
+          "item": "東京海上日動　実証衛星の打ち上げ",
+          "text": "アクセルスペースは実証衛星PYXISの打上保険で、2024年8月29日に東京海上日動から1億円を受け取ったと開示しています。所定の軌道に入らない場合や、ロケットから分離できない場合などの損害に備えた契約です。",
+          "refs": [
+            [
+              "アクセルスペースHDの上場時開示",
+              "https://www.jpx.co.jp/listing/stocks/new/um3qrc000001qhs3-att/08AxelspaceHoldings-1s.pdf#page=157"
+            ]
+          ]
+        },
+        {
+          "item": "損保ジャパン　再打ち上げの費用",
+          "text": "2022年8月3日、Space BDとリフライト保証制度を発表。打ち上げが失敗したときに再び打ち上げる機会を提供する仕組みで、その費用を損保ジャパンが引き受けます。衛星本体の価値をいくら補うかとは別の話です。",
+          "refs": [
+            [
+              "Space BDとの発表（p.2）",
+              "https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2022/20220803_1.pdf#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "軌道上の補償　通信衛星を保有する側の例",
+          "text": "スカパーJSATは2026年6月の有価証券報告書で、通信衛星について通常1年間の打ち上げ保険の後、軌道上の保険に切り替えると説明しています。機能不全に伴う収益の喪失や第三者への賠償などは、この軌道上の保険の対象外です。保険会社名は記されていません。",
+          "refs": [
+            [
+              "打ち上げ時の契約",
+              "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBNS.pdf#page=30"
+            ],
+            [
+              "運用中の補償と対象外の損害",
+              "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBNS.pdf#page=31"
+            ]
+          ]
+        },
+        {
+          "item": "月面　探査車と着陸船で対象が違う",
+          "text": "東京海上日動は2022年4月、英Beazleyと月面探査車YAOKIの故障や通信障害に備える保険を発表。三井住友海上は同年10月、ispaceと打ち上げから月面着陸までを補償する月保険を開発したと公表しました。",
+          "refs": [
+            [
+              "東京海上日動の月面探査保険",
+              "https://www.tokiomarine-nichido.co.jp/company/release/pdf/220421_01.pdf#page=1"
+            ],
+            [
+              "ダイモンの契約発表",
+              "https://dymon.co.jp/news/202204-lunar-insurance/"
+            ],
+            [
+              "三井住友海上とispaceの月保険",
+              "https://www.ms-ins.com/news/fy2022/pdf/1007_1.pdf#page=1"
+            ]
+          ]
+        }
       ]
     }
   ]
