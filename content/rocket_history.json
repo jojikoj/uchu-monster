@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2027-01-01",
  "_note": "過去の打ち上げ実績（JAXA・三菱重工業・スペースワンの公式ページで確認）。",
  "rockets": {
   "H3": [
@@ -198,6 +198,7 @@
     "detail": null,
     "site": "内之浦宇宙空間観測所",
     "sources": [
+     "https://www.jaxa.jp/press/2013/09/20130914_epsilon_j.html",
      "https://www.jaxa.jp/projects/result_j.html"
     ]
    },
@@ -210,6 +211,7 @@
     "detail": null,
     "site": "内之浦宇宙空間観測所",
     "sources": [
+     "https://www.jaxa.jp/press/2016/12/20161220_epsilon2_j.html",
      "https://www.jaxa.jp/projects/result_j.html"
     ]
    },
@@ -222,6 +224,7 @@
     "detail": null,
     "site": "内之浦宇宙空間観測所",
     "sources": [
+     "https://www.jaxa.jp/press/2018/01/20180118_epsilon3_j.html",
      "https://www.jaxa.jp/projects/result_j.html"
     ]
    },
@@ -234,6 +237,7 @@
     "detail": null,
     "site": "内之浦宇宙空間観測所",
     "sources": [
+     "https://www.jaxa.jp/press/2019/01/20190118_epsilon4_j.html",
      "https://www.jaxa.jp/projects/result_j.html"
     ]
    },
@@ -325,6 +329,7 @@
     "detail": "飛行の途中で、飛行中断の措置がとられました（スペースワン）。",
     "site": "スペースポート紀伊",
     "sources": [
+     "https://www.space-one.co.jp/news/news_20240313_02_01.pdf",
      "https://www.space-one.co.jp/news/news_20240313_02.html",
      "https://www.space-one.co.jp/news/news_20240311.html",
      "https://www.cas.go.jp/jp/houdou/pdf/241026sate.pdf"
@@ -339,6 +344,7 @@
     "detail": "飛行の途中で、飛行中断の措置がとられました（スペースワン）。",
     "site": "スペースポート紀伊",
     "sources": [
+     "https://www.space-one.co.jp/news/news_20241218_02.pdf",
      "https://www.space-one.co.jp/news/news_20241218_02.html",
      "https://www.space-one.co.jp/news/news_20241112.html"
     ]
@@ -352,6 +358,7 @@
     "detail": "延期を重ねたあと3月5日に打ち上げましたが、飛行の途中で飛行中断の措置がとられました（スペースワン）。",
     "site": "スペースポート紀伊",
     "sources": [
+     "https://www.space-one.co.jp/news/news_20260305_02_1.pdf",
      "https://www.space-one.co.jp/news/news_20260305_02.html",
      "https://www.space-one.co.jp/news/news_20250831.html",
      "https://www.space-one.co.jp/news/news_20260304_02.html",

@@ -64,6 +64,7 @@
 {% if lab is defined %}<link rel="stylesheet" href="{{ base }}/static/labs.css?v={{ asset_v }}">{% endif %}
 {% if op is defined %}<link rel="stylesheet" href="{{ base }}/static/opportunities.css?v={{ asset_v }}">{% endif %}
 {% if not path or path == 'industry/' or (hub is defined and hub.key == 'answers') %}<link rel="stylesheet" href="{{ base }}/static/answers.css?v={{ asset_v }}">{% endif %}
+{% if path == 'launches/japan/results/' %}<link rel="stylesheet" href="{{ base }}/static/flight-results.css?v={{ asset_v }}">{% endif %}
 {% if path == 'industry/jobs/' %}<link rel="stylesheet" href="{{ base }}/static/jobs.css?v={{ asset_v }}">{% endif %}
 {% if path == 'industry/regions/' %}<link rel="stylesheet" href="{{ base }}/static/regions.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/statistics/' %}<link rel="stylesheet" href="{{ base }}/static/contract-stats.css?v={{ asset_v }}">{% endif %}
@@ -186,6 +187,7 @@ gtag('config','{{ ga_id }}');
           <a href="{{ base }}/nyusatsu/results/">契約の具体例と内訳</a>
           <a href="{{ base }}/launches/">ロケット打ち上げ予定</a>
           <a href="{{ base }}/launches/japan/">日本の打ち上げ</a>
+          <a href="{{ base }}/launches/japan/results/">国内の打ち上げ実績</a>
           <a href="{{ base }}/kengaku/">打ち上げの見学</a>
         </div>
         <div class="footer-col">

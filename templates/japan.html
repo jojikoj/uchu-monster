@@ -3,7 +3,7 @@
 {% block main %}
 <header class="page-head"><span class="kicker">JAPAN</span><h1>{{ h1 }}</h1>
   <p class="page-sub">日本時間での打ち上げ予定です。号機を選ぶと、予備期間・見学・中継と公式の発表を確認できます。</p>
-  <div class="directory-jumps">{% if board %}<a href="#travel-dates">旅行日・予備期間を照合 ↓</a>{% endif %}<a href="#undated">日付の発表前 ↓</a><a href="#history-1">過去の打ち上げ結果 ↓</a><a href="{{ base }}/kengaku/">見学場所を比較 →</a><a href="{{ base }}/calendar/japan.ics">日程を保存（.ics）</a></div>
+  <div class="directory-jumps">{% if board %}<a href="#travel-dates">旅行日・予備期間を照合 ↓</a>{% endif %}<a href="#undated">日付の発表前 ↓</a><a href="{{ base }}/launches/japan/results/">ロケットの打ち上げ成否を調べる →</a><a href="#history-1">機種別の実績 ↓</a><a href="{{ base }}/kengaku/">見学場所を比較 →</a><a href="{{ base }}/calendar/japan.ics">日程を保存（.ics）</a></div>
 </header>
 
 <div class="section">
@@ -36,6 +36,7 @@
   </div>
 </section>
 
+<div class="directory-jumps"><a class="action-link" href="{{ base }}/launches/japan/results/">国内の打ち上げを年・機種・成否で絞る →</a><a href="{{ base }}/launches/japan/results/#by-year">年ごとの打ち上げ回数 →</a></div>
 {% set labels = {'H3': 'H3ロケット', 'カイロス': 'カイロスロケット', 'イプシロン': 'イプシロンロケット', 'H-IIA': 'H-IIAロケット（最後の5機）'} %}
 {% for key in ['H3', 'カイロス', 'イプシロン', 'H-IIA'] %}
 {% set rows = rhist.rockets[key] %}

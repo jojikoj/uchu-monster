@@ -153,6 +153,11 @@ def prepare(hub, stats, needs):
         hub["downloads"].insert(1,("資金調達と上場",[
             ("国内の資金調達", "同じラウンドや融資枠の重複に注意。引受先・内訳と公表資料。",info["file"],info["path"]+"#list",len(info["rows"])),
             ("上場時の公表資料", "連結決算を掲載した会社の上場日・証券コードと発表資料。",info["list_file"],info["path"]+"#listings",len(info["listings"]))]))
+    if "japan_results" in hub:
+        results = hub["japan_results"]
+        hub["downloads"].append(("国内ロケットの実績", [
+            ("打ち上げ日と成否", "衛星・探査機を打ち上げた号機、実施機関、射場、結果と出典。",
+             results["file"],results["path"]+"#method",len(results["rows"]))]))
     if "jobs" in hub:
         roles = hub["jobs"]
         hub["downloads"].append(("職種と採用情報", [

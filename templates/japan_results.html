@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% set ref=hub.source %}
+{% block main %}
+{% call tool.header("FLIGHT RECORDS",hub.description) %}
+  <a href="#find" class="js-only">条件で絞る ↓</a><a href="#list">号機別の結果 ↓</a><a href="#by-year">年別の回数 ↓</a><a href="#method">資料と集計方法 ↓</a>
+  <a href="{{ base }}/launches/japan/">次の打ち上げ予定 →</a>
+{% endcall %}
+<div class="section hub" data-research="flights" data-checked="{{ hub.checked }}" data-page-size="16">
+  <section class="flight-snapshot" aria-labelledby="by-kind">
+    <div class="hub-line"><h2 id="by-kind">{{ hub.start }}〜{{ hub.end }}年の打ち上げ</h2><a class="sub-link" href="{{ base }}/{{ hub.file }}" download>全{{ hub.rows|length }}回のCSV ↓</a></div>
+    <div class="startup-numbers">
+      <a href="#list"><b>{{ hub.rows|length }}回</b>国内の記録 ↓</a>
+      <a href="#successful" id="successful" data-jump="result" data-choice="成功"><b>{{ hub.success }}回</b>成功 ↓</a>
+      <a href="#failed" id="failed" data-jump="result" data-choice="失敗"><b>{{ hub.failures }}回</b>失敗 ↓</a>
+    </div>
+    <p class="hub-fine">確認 {{ hub.checked|replace('-','/') }}　／　失敗には飛行中断の3回を含みます。延期・発射前の中止・地上試験は含めません。打ち上げ後の衛星や探査機の運用結果は別に扱います。</p>
+    <div class="flight-groups">
+      {% for x in hub.launchers %}
+      <a id="family-{{ x.slug }}" href="#family-{{ x.slug }}" data-jump="family" data-choice="{{ x.name }}"><b>{{ x.name }}</b><strong>{{ x.total }}回</strong><small>成功 {{ x.success }}　失敗 {{ x.failures }}</small></a>
+      {% endfor %}
+      <a href="#by-year"><b>年別の推移</b><span>各年の内訳を見る ↓</span></a>
+    </div>
+    <p class="hub-fine">機種ごとの回数は掲載期間内の値です。M-Vは2003年以降の4回、SS-520は衛星打ち上げに挑んだ2回を集計しています。</p>
+  </section>
+  {% call tool.controls("機種・号機・実施者","H3 8号機、三菱重工業") %}
+    <label>打ち上げ年<select data-facet="year">
+      <option value="">すべての年</option>{% for y in hub.years if y.total %}<option value="{{ y.year }}">{{ y.year }}年（{{ y.total }}回）</option>{% endfor %}
+    </select></label>
+    <label>機種<select data-facet="family">
+      <option value="">すべての機種</option>{% for x in hub.launchers %}<option value="{{ x.name }}">{{ x.name }}</option>{% endfor %}
+    </select></label>
+    <label>射場<select data-facet="site">
+      <option value="">すべての射場</option>{% for k,n in hub.sites.items() %}<option value="{{ k }}">{{ k }}（{{ n }}回）</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="結果で絞り込む">
+    <button class="chip" type="button" data-filter="result" data-value="成功" aria-pressed="false">成功のみ</button>
+    <button class="chip" type="button" data-filter="result" data-value="失敗" aria-pressed="false">失敗・飛行中断のみ</button>
+  </div>
+  {{ tool.filter_summary() }}{{ tool.count("回") }}
+  <p class="hub-fine">日本時間で新しい順。事業者・機関は打ち上げを担当した組織です。<a href="#operator">H3の輸送サービスとの違い ↓</a></p>
+  <div class="flight-archive">
+    {% for r in hub.rows %}
+    <article class="research-hit flight-attempt" id="{{ r.id }}" tabindex="-1" data-research-item
+             data-family="{{ r.kind }}" data-year="{{ r.year }}" data-result="{{ r.result }}" data-site="{{ r.site }}" data-words="{{ r.search }}">
+      <div class="flight-date">
+        <time data-col="打ち上げ日（日本時間）" data-raw="{{ r.date }}" datetime="{{ r.date }}">{{ r.date|replace('-','/') }}</time>
+        {{ m.status(r.result, 'success' if r.result=='成功' else 'fail') }}
+      </div>
+      <div>
+        <h3><a href="#{{ r.id }}"><span data-col="機種">{{ r.kind }}</span> <span data-col="号機">{{ r.unit }}</span></a></h3>
+        <span class="visually-hidden" data-col="成否">{{ r.result }}</span>
+        <p class="flight-payload" data-col="主な搭載物">{{ r.detail }}</p>
+        <p><span data-col="射場">{{ r.site }}</span>　／　<span data-col="打上げ事業者・実施機関">{{ r.owner }}</span></p>
+        {% if r.note %}<p class="hub-fine" data-col="補足">{{ r.note }}</p>{% endif %}
+      </div>
+      <div class="work-links">
+        <a href="{{ r.url }}" data-col="打ち上げ結果の出典" data-href>{{ '三菱重工の実績表' if r.url==ref.mhi else '結果発表（PDF）' if '.pdf' in r.url else '打ち上げ結果' }} ↗</a>
+        {% if r.more %}<a href="{{ r.more }}" data-col="その他の資料" data-href>関連資料{{ '（PDF）' if '.pdf' in r.more }} ↗</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section class="hub-block" id="by-year">
+    <div class="hub-line"><h2>年ごとの打ち上げ回数</h2><a href="#by-kind" class="sub-link">機種別の内訳 ↑</a></div>
+    <p class="hub-blurb">全{{ hub.rows|length }}回を年ごとに集計。年を選ぶと、その年の号機と結果を読めます。</p>
+    <div class="flight-years">
+      {% for y in hub.years %}
+      <a id="year-{{ y.year }}" href="#year-{{ y.year }}" data-jump="year" data-choice="{{ y.year }}">
+        <b>{{ y.year }}年</b><span class="flight-plot" aria-hidden="true">{% for n in range(hub.peak) %}<i class="{{ 'ok' if n < y.success else 'failed' if n < y.total }}"></i>{% endfor %}</span>
+        <strong>{{ y.total }}回</strong><small>成功 {{ y.success }}　失敗 {{ y.failures }}</small>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="hub-block" id="method">
+    <h2>対象と判定方法</h2>
+    <p class="hub-blurb">日本の3射場から人工衛星・探査機を軌道に送る打ち上げと、その実証を対象にしました。ロケットの成否は実施者の記録を基に区分しました。カイロスは事業者が飛行中断を発表した3件です。SS-520の通常の観測飛行は数えていません。</p>
+    <p class="hub-blurb">ロケットの成功と搭載物の成否は別に扱います。例えば<a href="#h2a-2">H-IIA試験機2号機</a>は、三菱重工の結果欄で成功とされています。一方で、搭載した<a href="{{ ref.dash }}">実験機DASHの分離は失敗しました ↗</a>。</p>
+    <p class="hub-blurb">打ち上げ日と結果は、号機ごとの発表と実績表で確認しました。搭載物は主なものを記載しています。打ち上げの経緯は<a href="{{ base }}/launches/japan/#history-1">機種別の解説</a>でも読めます。過去の機関名は当時の名称を、射場は現在の名称を使っています。</p>
+    <h3 id="operator">打ち上げを担った組織の見方</h3>
+    <p class="hub-blurb">H-IIAは13号機から、H-IIBは4号機から三菱重工業に打ち上げ事業が移りました。JAXAは安全監理などを担当。2003年10月のJAXA発足前は宇宙開発事業団と宇宙科学研究所の記録です。</p>
+    <p class="hub-blurb">H3は10号機までJAXAが打ち上げを実施しました。4号機以降は試験機の6号機を除いて三菱重工業が輸送サービスを提供。2026年11月20日の発表で、今後は特定の機体構成で同社が打ち上げも実施することが示されています。</p>
+    <div class="directory-jumps">
+      <a href="{{ ref.service }}">JAXA・H3の実施体制 ↗</a>
+      <a href="{{ ref.transferA }}">H-IIAの事業移管 ↗</a><a href="{{ ref.transferB }}">H-IIBの事業移管 ↗</a>
+      <a href="{{ ref.agency }}">JAXAの打上げ実績 ↗</a><a href="{{ ref.mhi }}">三菱重工の実績表 ↗</a>
+      <a href="{{ ref.nasda }}">宇宙開発事業団の年表 ↗</a><a href="{{ ref.mv }}">M-Vと科学衛星 ↗</a>
+      <a href="{{ base }}/industry/#launch">輸送を支える企業 →</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

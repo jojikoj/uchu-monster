@@ -31,7 +31,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import agenda, answers, awards, bids, budget, config, contract_stats, earth, feed, financing, fiscal, flight_board, industry, labs, market, occupations, opportunities, regions, research, routes, sales, selection, startups, statistics_index, tender_sources, terms, trade, vendors, visits, work_stats
+from . import agenda, answers, awards, bids, budget, config, contract_stats, earth, feed, financing, fiscal, flight_board, industry, japan_results, labs, market, occupations, opportunities, regions, research, routes, sales, selection, startups, statistics_index, tender_sources, terms, trade, vendors, visits, work_stats
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -471,6 +471,9 @@ class Site:
         research.render(self, hub["vendors"], research.BUY)
         hub["forecast"] = trade.forecast(hub["history"], articles, self.now.astimezone(JST).date())
         research.render(self, hub["forecast"], research.BUY)
+        hub["japan_results"] = japan_results.prepare(rhist, photos)
+        research.render(self, hub["japan_results"], ("日本の打ち上げ予定", "launches/japan/"))
+        japan_results.write(hub["japan_results"])
         hub["agenda"] = agenda.prepare(proc, business, self.now, self._ics_esc)
         research.render(self, hub["agenda"], research.BUY)
         hub["fund"] = research.fund(firms, sectors, articles)

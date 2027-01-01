@@ -376,6 +376,9 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
     add("打ち上げ", "今日の打ち上げ", "launches/#today", "本日の予定と結果", "今日 ロケット 打ち上げ予定 日本時間")
     add("打ち上げ", "今後7日間の打ち上げ", "launches/#week", "今日から7日間の予定", "今週の打ち上げ ロケット 打ち上げ予定 一週間")
     add("打ち上げ", "日本のロケット打ち上げ予定", "launches/japan/", "日本の射場別・機体別の予定と実績", "H3 予定 日付 種子島 内之浦 串本")
+    if hub and "japan_results" in hub:
+        from . import japan_results
+        japan_results.index(hub["japan_results"],add)
     for u in plans:
         if u.get("anchor"):
             add("打ち上げ", u["name"], "launches/japan/#" + u["anchor"], "日付の発表前・公式の見通し",

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from gen import agenda, answers, awards, bids, budget, build, config, earth, financing, fiscal, industry, labs, market, occupations, opportunities, qualified, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
+from gen import agenda, answers, awards, bids, budget, build, config, earth, financing, fiscal, industry, japan_results, labs, market, occupations, opportunities, qualified, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
 
 
 def fixtures():
@@ -422,6 +422,41 @@ class ResearchTest(unittest.TestCase):
         self.assertEqual(data["rows"][4]["unit"],"千円")
         self.assertEqual(data["rows"][4]["followup"]["unit"],"百万円")
         self.assertNotIn("backlog_oku",data["rows"][-1])
+
+    def test_domestic_flights_exclude_static_tests_and_keep_roles(self):
+        photos=industry.read("photos")["sites"]
+        history=industry.read("rocket_history")
+        page=japan_results.prepare(history,photos)
+        flights=page["rows"]
+        self.assertEqual((len(flights),page["success"],page["failures"]),(84,76,8))
+        self.assertEqual([r["date"] for r in flights],sorted([r["date"] for r in flights],reverse=True))
+        self.assertEqual(sum(y["failures"] for y in page["years"]),8)
+        self.assertEqual(sum(v["total"] for v in page["launchers"]),84)
+        self.assertFalse(any("試験の経過" in r["kind"] for r in flights))
+        lookup={r["id"]:r for r in flights}
+        self.assertEqual(lookup["h2a-5"]["owner"],"宇宙開発事業団")
+        self.assertEqual(lookup["h2a-6"]["result"],"失敗")
+        for key in ["h2a-12","h2b-3","h3-9","ss520-5"]:
+            self.assertEqual(lookup[key]["owner"],"JAXA")
+        for key in ["h2a-13","h2b-4"]:
+            self.assertEqual(lookup[key]["owner"],"三菱重工業")
+        self.assertIn("三菱重工業",lookup["h3-9"]["note"])
+        self.assertFalse(lookup["h3-6"]["note"])
+        self.assertEqual(lookup["ss520-4"]["result"],"失敗")
+        self.assertEqual(lookup["mv-5"]["owner"],"宇宙科学研究所")
+        with TemporaryDirectory() as tmp,patch.object(config,"DIST_DIR",Path(tmp)):
+            japan_results.write(page)
+            with (Path(tmp)/japan_results.FILE).open(encoding="utf-8-sig") as f:
+                rows=list(csv.reader(f))[1:]
+            self.assertEqual(len(rows),84)
+            self.assertEqual(sum(row[6]=="失敗" for row in rows),8)
+            self.assertTrue(all(row[8].startswith("https://") for row in rows))
+        first=history["rockets"]["H3"][0]
+        for wrong in [{"result":"予定"},{"date_jst":"2027-01-11"},{"unit":"3号機"}]:
+            broken=deepcopy(history)
+            broken["rockets"]["H3"][0]=dict(first,**wrong)
+            with self.assertRaises(ValueError):
+                japan_results.prepare(broken,photos)
 
     def test_qualified_parts_are_source_rows_not_sales(self):
         page=dict(checked="2027-01-01",path=qualified.PATH,datasets=[])
