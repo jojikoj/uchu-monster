@@ -18,7 +18,7 @@
     {% if r.deadlines %}<ul class="qa-cutoff">{% for d in r.deadlines %}<li>
       <b>{{ d.label }}</b><time data-close-time="{{ d.expires }}" datetime="{{ d.date }}">{{ d.day }}</time>
       <strong {% if not d.past %}hidden{% endif %}>記載期限を経過</strong>
-      {% if d.calendar %}<a class="qa-ics" href="{{ base }}/{{ d.calendar }}" download aria-label="{{ d.label }}の期限をカレンダーに保存">期限を保存（ICS）↓</a>{% endif %}
+      {% if d.calendar %}<a class="qa-ics" href="{{ base }}/{{ d.calendar }}" download aria-label="期限を保存（ICS） {{ d.label }}の予定をカレンダーに登録">期限を保存（ICS）<span aria-hidden="true">↓</span></a>{% endif %}
     </li>{% endfor %}</ul>{% endif %}
     {% if r.lab %}{% set fee=r.lab %}
     <form class="lab-quote js-only" data-price-model='{{ fee|tojson }}' aria-label="熱真空と振動試験の費用を試算" autocomplete="off">

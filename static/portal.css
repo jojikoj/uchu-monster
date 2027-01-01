@@ -19,7 +19,7 @@ body:has(dialog[open]), .nav-active { overflow:hidden; }
 .soft-btn:hover { background:#dbe6ff; }
 .action-row, .sheet-buttons, .more-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px 22px; margin-top:20px; }
 .more-row { justify-content:center; }
-a.action-link, .action-link, .sec > p a.action-link { color:white; background:var(--accent); border:0; text-decoration:none; }
+a.action-link, .action-link, .sec > p a.action-link, .directory-jumps a.action-link { color:white; background:var(--accent); border:0; text-decoration:none; }
 .action-link:hover { background:var(--accent-ink); }
 .reset-link, .sub-link { background:transparent; border:0; color:var(--accent-ink); font-size:.84rem; font-weight:700; padding:7px 0; }
 .reset-link { color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
