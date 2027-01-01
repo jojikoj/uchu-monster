@@ -159,6 +159,10 @@ def prepare(hub, stats, needs):
             ("宇宙産業の職種例", "仕事内容、必要な経験、歓迎条件と各社の公式資料。確認日時点の掲載例です。",
              roles["file"],roles["path"]+"#method",len(roles["rows"]))]))
     if "answers" in hub:
+        if "parts" in hub["answers"]:
+            z = hub["answers"]["parts"]["qualified"]
+            hub["downloads"].append(("部品の認定と調達", [
+                (z["title"], "品種、メーカー名、認定の有効期限ごとの掲載行数。",z["file"],z["path"],z["count"])]))
         hub["downloads"].append(("仕事の疑問と出典", [
             (p["label"], p["title"]+"。資料別の要点と参照先。",p["file"],p["path"]+"#sources",
              sum(r["refs"] for r in p["rows"])) for p in hub["answers"].values()]))

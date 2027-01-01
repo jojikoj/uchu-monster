@@ -6,9 +6,9 @@ from datetime import date, datetime, timedelta
 import re
 from urllib.parse import urlsplit
 
-from . import config, industry, research, statistics_index
+from . import config, industry, qualified, research, statistics_index
 
-GROUPS = ("entry", "sourcing", "research", "local", "business", "field", "mission", "careers")
+GROUPS = ("entry", "parts", "sourcing", "research", "local", "business", "field", "mission", "careers")
 PREFIX = "industry/"
 
 
@@ -124,6 +124,8 @@ def prepare(articles, testing, now):
                 "読者の問い別に一次資料や事業者の公表内容と確認日を整理。1件の資料を複数の問いで参照する場合があります。",
                 page["path"]+"#sources", [(page["label"]+"・資料一覧",page["file"])],
                 sorted(sources), ["テーマ","問い","確認したこと","参照した資料","確認日"])]
+        if code=="parts":
+            qualified.prepare(page)
         pages[code] = page
     menu = [(p["path"],p["label"]) for p in pages.values()]
     for page in pages.values():
@@ -134,6 +136,8 @@ def prepare(articles, testing, now):
 def write(page):
     out=config.DIST_DIR/page["file"]
     out.parent.mkdir(parents=True,exist_ok=True)
+    if "qualified" in page:
+        qualified.write(page["qualified"])
     with out.open("w",encoding="utf-8-sig",newline="") as stream:
         w=csv.writer(stream)
         w.writerow(["テーマ","問い","確認したこと","要点","資料名","出典","確認日","UCHU"])
@@ -150,5 +154,11 @@ def index(pages, add):
     for p in pages.values():
         add("仕事の疑問",p["title"],p["path"]," ・ ".join(r["topic"] for r in p["rows"]),
             p["label"]+" "+p["meta"]+" "+p["lead"])
+        if "qualified" in p:
+            z = p["qualified"]
+            for g in z["groups"]:
+                add("認定部品",g["group"]+"のJAXA認定メーカー",p["path"]+"#cert-"+g["id"],
+                    f"認定一覧の{g['n']}社・{g['total']}行と有効期限",
+                    "宇宙用部品 認定部品一覧 QML QPL " + " ".join(dict.fromkeys(x["name"] for x in g["rows"])))
         for r in p["rows"]:
             add("仕事の疑問",r["title"],p["path"]+"#"+r["id"],r["lead"],r["search"])

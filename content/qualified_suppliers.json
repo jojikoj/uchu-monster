@@ -1,0 +1,250 @@
+{
+  "checked": "2027-01-01",
+  "source": "https://ssl.tksc.jaxa.jp/eeepitnl/parts_db/html/jp/parts_list.html",
+  "summary": "https://ssl.tksc.jaxa.jp/eeepitnl/jp/parts/JAXA_Parts_List.pdf",
+  "edition": "2026-09-30",
+  "items": 103,
+  "groups": [
+    {
+      "group": "抵抗器",
+      "id": "resistor",
+      "page": 4,
+      "rows": [
+        {
+          "name": "北陸電気工業株式会社",
+          "expiry": "2029-03-02",
+          "count": 8
+        },
+        {
+          "name": "セイデンテクノ株式会社",
+          "expiry": "2029-06-13",
+          "count": 6
+        },
+        {
+          "name": "株式会社立山科学デバイステクノロジー",
+          "expiry": "2029-03-25",
+          "count": 5
+        },
+        {
+          "name": "真田KOA株式会社",
+          "expiry": "2029-12-02",
+          "count": 5
+        },
+        {
+          "name": "真田KOA株式会社",
+          "expiry": "2028-11-26",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "group": "コネクタ",
+      "id": "connector",
+      "page": 6,
+      "rows": [
+        {
+          "name": "日本マルコ株式会社",
+          "expiry": "2028-03-12",
+          "count": 8
+        },
+        {
+          "name": "株式会社アイティティキャノン",
+          "expiry": "2028-01-12",
+          "count": 6
+        },
+        {
+          "name": "日本航空電子工業株式会社",
+          "expiry": "2027-06-21",
+          "count": 5
+        },
+        {
+          "name": "株式会社ワカ製作所",
+          "expiry": "2028-03-03",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "group": "コンデンサ",
+      "id": "capacitor",
+      "page": 3,
+      "rows": [
+        {
+          "name": "株式会社福井村田製作所",
+          "expiry": "2028-07-03",
+          "count": 11
+        },
+        {
+          "name": "松尾電機株式会社",
+          "expiry": "2027-03-29",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "group": "トランス・コイル",
+      "id": "coil",
+      "page": 6,
+      "rows": [
+        {
+          "name": "株式会社タムラ製作所",
+          "expiry": "2027-05-28",
+          "count": 5
+        },
+        {
+          "name": "株式会社タムラ製作所",
+          "expiry": "2029-03-27",
+          "count": 3
+        },
+        {
+          "name": "入一通信工業株式会社",
+          "expiry": "2027-11-19",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "group": "プリント配線板",
+      "id": "board",
+      "page": 7,
+      "rows": [
+        {
+          "name": "OKIサーキットテクノロジー株式会社",
+          "expiry": "2029-10-23",
+          "count": 7
+        },
+        {
+          "name": "株式会社エイト工業",
+          "expiry": "2027-06-27",
+          "count": 1
+        },
+        {
+          "name": "株式会社メイコー",
+          "expiry": "2029-01-26",
+          "count": 1
+        },
+        {
+          "name": "日本シイエムケイ株式会社",
+          "expiry": "2029-02-17",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "group": "集積回路",
+      "id": "ic",
+      "page": 2,
+      "rows": [
+        {
+          "name": "日本電波工業株式会社",
+          "expiry": "2028-03-28",
+          "count": 1
+        },
+        {
+          "name": "三菱重工業株式会社",
+          "expiry": "2028-08-04",
+          "count": 1
+        },
+        {
+          "name": "福島アビオニクス株式会社",
+          "expiry": "2029-03-21",
+          "count": 1
+        },
+        {
+          "name": "HIREC株式会社",
+          "expiry": "",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "group": "太陽電池セル",
+      "id": "cell",
+      "page": 2,
+      "rows": [
+        {
+          "name": "シャープエネルギーソリューション株式会社",
+          "expiry": "2029-10-29",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "group": "センサ",
+      "id": "sensor",
+      "page": 5,
+      "rows": [
+        {
+          "name": "三菱重工業株式会社",
+          "expiry": "2027-09-17",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "group": "水晶振動子",
+      "id": "crystal",
+      "page": 5,
+      "rows": [
+        {
+          "name": "日本電波工業株式会社",
+          "expiry": "2027-09-24",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "group": "サーミスタ",
+      "id": "thermistor",
+      "page": 5,
+      "rows": [
+        {
+          "name": "株式会社立山科学デバイステクノロジー",
+          "expiry": "2029-03-25",
+          "count": 1
+        },
+        {
+          "name": "株式会社立山科学デバイステクノロジー",
+          "expiry": "2029-03-30",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "group": "ヒューズ",
+      "id": "fuse",
+      "page": 5,
+      "rows": [
+        {
+          "name": "株式会社立山科学デバイステクノロジー",
+          "expiry": "2029-08-03",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "group": "電線・ケーブル",
+      "id": "cable",
+      "page": 6,
+      "rows": [
+        {
+          "name": "株式会社潤工社",
+          "expiry": "2029-05-14",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "group": "熱制御材料",
+      "id": "thermal",
+      "page": 7,
+      "rows": [
+        {
+          "name": "株式会社カネカ",
+          "expiry": "2028-11-19",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

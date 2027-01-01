@@ -18,6 +18,48 @@
     document.addEventListener("visibilitychange",()=>{if (!document.hidden) deadlines();});
     setInterval(deadlines,60000);
   }
+  const panel=one("#by-maker");
+  if (panel) {
+    const groups=all("[data-cert]",panel), kind=one("[data-cert-kind]",panel);
+    const maker=one("[data-cert-maker]",panel), result=one("[data-cert-state]",panel);
+    function filter() {
+      const names=new Set();
+      let total=0,n=0;
+      for (const group of groups) {
+        let count=0;
+        const firms=new Set();
+        for (const row of all("[data-maker]",group)) {
+          const name=row.dataset.maker;
+          row.hidden=!!((kind.value && kind.value!==group.dataset.cert) || (maker.value && maker.value!==name));
+          if (!row.hidden) {
+            firms.add(name); names.add(name);
+            count+=Number(row.dataset.rows);
+          }
+        }
+        group.hidden=!count;
+        group.open=!!(count && (kind.value || maker.value));
+        if (count) {
+          one("[data-cert-amount]",group).textContent=firms.size+"社・"+count+"行";
+          one("meter",group).value=count;
+          n++; total+=count;
+        }
+      }
+      result.textContent=total ? n+"品種　"+names.size+"社　"+total+"行" :
+        "この組み合わせは掲載がありません。品種かメーカーのどちらかを「全て」に戻してください。";
+    }
+    function reset() { kind.value=""; maker.value=""; filter(); }
+    function reveal() {
+      const group=groups.find(x=>"#"+x.id===location.hash);
+      if (!group) return;
+      reset(); group.open=true;
+      requestAnimationFrame(()=>group.scrollIntoView({block:"start"}));
+    }
+    for (const el of [maker,kind]) el.addEventListener("change",filter);
+    one("[data-cert-reset]",panel).addEventListener("click",reset);
+    window.addEventListener("hashchange",reveal);
+    window.addEventListener("pageshow",event=>{if (!event.persisted) reveal();});
+    filter(); reveal();
+  }
   for (const schedule of all("[data-launch-plan]")) {
     const {year,month}=schedule.elements;
     const marks=all("[data-earlier]",schedule);

@@ -2,7 +2,7 @@
 {% import "research_tools.html" as tool with context %}
 {% block main %}
 {% call tool.header(hub.tag, hub.lead) %}
-  <a href="#contents">質問を選ぶ ↓</a><a href="#sources">出典一覧とCSV ↓</a>
+  <a href="#contents">質問を選ぶ ↓</a>{% if hub.qualified %}<a href="#by-maker">認定メーカーを探す ↓</a>{% endif %}<a href="#sources">出典一覧とCSV ↓</a>
   <a href="{{ base }}/industry/#questions">ほかの目的から探す →</a>
 {% endcall %}
 <div class="section hub practical">
@@ -66,6 +66,7 @@
       </ol>
       <p>各月は準備の目安です。予約や申請は行いません。許認可や個別契約で別に期限が定まる場合は、その日程を優先してください。</p>
     </form>{% endif %}
+    {% if r.supplier_table %}{% with data = hub.qualified %}{% include "qualified.html" %}{% endwith %}{% endif %}
     <div class="qa-facts">
       {% for ex in r.evidence %}
       <section>

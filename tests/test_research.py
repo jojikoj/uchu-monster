@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from gen import agenda, answers, awards, bids, budget, build, config, earth, financing, fiscal, industry, labs, market, occupations, opportunities, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
+from gen import agenda, answers, awards, bids, budget, build, config, earth, financing, fiscal, industry, labs, market, occupations, opportunities, qualified, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
 
 
 def fixtures():
@@ -422,6 +422,26 @@ class ResearchTest(unittest.TestCase):
         self.assertEqual(data["rows"][4]["unit"],"千円")
         self.assertEqual(data["rows"][4]["followup"]["unit"],"百万円")
         self.assertNotIn("backlog_oku",data["rows"][-1])
+
+    def test_qualified_parts_are_source_rows_not_sales(self):
+        page=dict(checked="2027-01-01",path=qualified.PATH,datasets=[])
+        qualified.prepare(page)
+        z=page["qualified"]
+        self.assertEqual((len(z["groups"]),len(z["makers"]),z["count"],z["items"],z["missing"]),
+                         (13,23,30,103,1))
+        inductors=next(g for g in z["groups"] if g["id"]=="coil")
+        self.assertEqual((inductors["total"],inductors["n"]),(10,2))
+        self.assertEqual(sum(g["total"] for g in z["groups"]),103)
+        with TemporaryDirectory() as tmp,patch.object(config,"DIST_DIR",Path(tmp)):
+            (Path(tmp)/qualified.PATH).mkdir(parents=True)
+            qualified.write(z)
+            with (Path(tmp)/qualified.FILE).open(encoding="utf-8-sig") as f:
+                rows=list(csv.reader(f))[1:]
+                self.assertEqual(sum(int(x[3]) for x in rows),103)
+                self.assertEqual([x[1] for x in rows if not x[2]],["HIREC株式会社"])
+        z["groups"][0]["rows"].append(z["groups"][0]["rows"][0])
+        with patch.object(industry,"read",return_value=z),self.assertRaises(ValueError):
+            qualified.prepare(page)
 
     def test_questions_sources_and_expiration(self):
         firms, _, guides = fixtures()
