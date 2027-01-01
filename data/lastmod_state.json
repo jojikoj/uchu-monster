@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2027-01-02",
-  "hash": "cdfad95841b27543b0d20c5f6c75e14b9a26a6f7"
+  "hash": "30a805d156e055d9f3263feec02afd20727473f7"
  },
  "https://uchu.monster/about/": {
   "date": "2027-01-02",
@@ -9,7 +9,7 @@
  },
  "https://uchu.monster/guide/": {
   "date": "2027-01-02",
-  "hash": "15d8fa7c310952f2e2a0f1030953cb4d5d363d8e"
+  "hash": "fa3e94950738ae1f576155e09072c7018a85f201"
  },
  "https://uchu.monster/guide/apex-ocean-glint/": {
   "date": "2027-01-02",
@@ -74,6 +74,10 @@
  "https://uchu.monster/guide/oxygen-fabric-flammability/": {
   "date": "2027-01-02",
   "hash": "b6b0dcdeec068c030b1c3ea0c679a932da14cf25"
+ },
+ "https://uchu.monster/guide/quadrantids-2027-japan-time/": {
+  "date": "2027-01-02",
+  "hash": "a4f6cfdf938e4aa58cf4c9f8a7b716cd53f458a0"
  },
  "https://uchu.monster/guide/satellite-image-archive/": {
   "date": "2027-01-02",
@@ -245,7 +249,7 @@
  },
  "https://uchu.monster/industry/updates/": {
   "date": "2027-01-02",
-  "hash": "1c17edbaa2a554cc63e06fd97c37a0d6074d481e"
+  "hash": "6d149ea05bea98b2541eb0398c93490013be2de3"
  },
  "https://uchu.monster/kengaku/": {
   "date": "2027-01-02",
