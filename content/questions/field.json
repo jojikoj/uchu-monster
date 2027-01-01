@@ -1,0 +1,501 @@
+{
+  "key": "field",
+  "label": "衛星を現場で使う",
+  "title": "衛星で現場の何が分かる？",
+  "meta": "衛星画像・測位・通信の使い方｜農地、工事、浸水、地盤沈下",
+  "tag": "SATELLITES AT WORK",
+  "lead": "現場で必要な精度や利用できるまでの時間から、衛星を選びます。画像の入手先、電波を受ける機材、測れないものまで、実際に使った事例と公表資料で確かめます。",
+  "image": "satellite-image-archive",
+  "pick": "大雨の後、浸水した場所はいつ分かる？",
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "positioning",
+      "topic": "測位の精度",
+      "title": "衛星測位の仕組みは？　数メートルの誤差をセンチメートルまで縮められる？",
+      "lead": "普通の受信機と、補正情報を使う受信機では精度が違います。農機を同じ経路に戻したい場合は、機器に「みちびき対応」とだけ書かれていても必要な精度が出るか判断できません。",
+      "keywords": "衛星測位 GPS GNSS 準天頂衛星 高精度測位 精度 誤差 補正 補強情報 CLAS SLAS 受信機 必要な機器 センチメートル 自動操舵 建機 農業",
+      "evidence": [
+        {
+          "item": "1台で位置を求める",
+          "text": "衛星の位置と、電波が届くまでの時間から距離を計算します。原則4機以上から同時に受信して位置を求めます。国土地理院が解説する単独測位では誤差は約10m。電波が建物などで反射すると、距離の計算にずれが生じます。",
+          "refs": [
+            [
+              "国土地理院の測位の原理",
+              "https://www.gsi.go.jp/denshi/denshi45009.html"
+            ],
+            [
+              "反射と衛星の配置",
+              "https://qzss.go.jp/overview/services/sv04_pnt.html"
+            ]
+          ]
+        },
+        {
+          "item": "みちびきのサブメータ級補強（SLAS）",
+          "text": "L1Sの補強情報を使える受信機が必要です。仕様上、領域1の水平誤差は1m以内、領域2は2m以内で、それぞれ95％の値です。対象地域と条件は公式の地図で確認できます。",
+          "refs": [
+            [
+              "SLASの受信条件",
+              "https://qzss.go.jp/overview/services/sv05_slas.html"
+            ],
+            [
+              "提供地域と精度",
+              "https://qzss.go.jp/technical/system/l1s.html"
+            ]
+          ]
+        },
+        {
+          "item": "センチメータ級補強（CLAS）",
+          "text": "電子基準点の観測を基に作った補正情報を使います。L6D信号に対応した受信機が必要です。所定の条件で水平誤差は静止時6cm以内、移動時12cm以内。垂直方向はそれぞれ12cm以内、24cm以内です。いずれも95％の値です。",
+          "refs": [
+            [
+              "補強情報の作り方",
+              "https://qzss.go.jp/overview/services/sv06_clas.html"
+            ],
+            [
+              "CLASの精度と前提条件",
+              "https://qzss.go.jp/technical/system/l6.html"
+            ]
+          ]
+        },
+        {
+          "item": "建物や樹木で空が隠れる現場",
+          "text": "CLASの精度の前提には、信号を切れずに追跡できた補強対象の衛星が5機以上あることや、反射の影響が小さいことが含まれます。建物沿いで測る場合は、作業時刻に実際の経路で試します。",
+          "refs": [
+            [
+              "精度を満たすための利用条件（注2）",
+              "https://qzss.go.jp/technical/system/l6.html"
+            ]
+          ]
+        }
+      ],
+      "check": "水平と高さのどちらを、静止中と走行中のどちらで測るかを決めます。作業の許容誤差に加え、一時的に信号が途切れた後の復帰時間も受信機の提供元に尋ねます。",
+      "links": [
+        [
+          "GPS・GNSS・RTKの違い",
+          "industry/terms/#gnss"
+        ],
+        [
+          "岩見沢市の除雪車の例",
+          "industry/cases/#iwamizawa-snow-guidance"
+        ],
+        [
+          "測位の製品と取引先",
+          "industry/#navigation"
+        ]
+      ]
+    },
+    {
+      "id": "free-imagery",
+      "topic": "無料の衛星画像",
+      "title": "衛星画像は無料でどこまで仕事に使える？",
+      "lead": "土地の色や植生を調べるならSentinel-2やLandsat、夜や雲の下も観測したいならレーダーのSentinel-1が候補です。配布済みの観測データを業務で利用できます。地図サービスの画面全体や民間の別製品には、それぞれの条件があります。",
+      "keywords": "無料の衛星画像 入手先 衛星写真 衛星データ ビジネス 業務利用 商用利用 解像度 分解能 撮影頻度 再訪 出典 表示 ライセンス 取得 方法 ダウンロード",
+      "evidence": [
+        {
+          "item": "Sentinel-2　土地の色や植生",
+          "text": "波長により1画素10m、20m、60m。標準的な2機体制で赤道付近の再訪は5日ごとです。地面が雲に隠れる日は除きます。無料の利用者登録後、Copernicus Browserで日時と場所を指定し、原データを取得できます。",
+          "refs": [
+            [
+              "観測の条件",
+              "https://sentiwiki.copernicus.eu/web/s2-mission"
+            ],
+            [
+              "能登半島周辺の画像を開く",
+              "https://browser.dataspace.copernicus.eu/?zoom=12&lat=37.27&lng=136.75"
+            ],
+            [
+              "登録方法",
+              "https://documentation.dataspace.copernicus.eu/Registration.html"
+            ]
+          ]
+        },
+        {
+          "item": "Sentinel-1　地表や水面の変化",
+          "text": "広い範囲を観測するIWモードの公称分解能は5m×20m。1機が同じ軌道に戻るのは12日ごと、標準的な2機体制なら6日ごとです。撮影の注文とは異なり、対象地域がその周期で必ず撮影されるわけではありません。",
+          "refs": [
+            [
+              "レーダーの仕様",
+              "https://sentiwiki.copernicus.eu/web/s1-mission"
+            ],
+            [
+              "東京湾周辺のデータを探す",
+              "https://browser.dataspace.copernicus.eu/?zoom=11&lat=35.55&lng=139.85&datasetId=S1_CDAS_IW_VVVH"
+            ]
+          ]
+        },
+        {
+          "item": "Sentinelの出典を付ける",
+          "text": "商用の資料に含める際は、元のデータに「Copernicus Sentinel data [Year]」、加工した画像に「Contains modified Copernicus Sentinel data [Year]」を記載します。[Year]は対象年です。サイトの背景地図や写真には条件が異なるものがあります。",
+          "refs": [
+            [
+              "データの利用と出典表記",
+              "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+            ],
+            [
+              "配布サイトの利用条件",
+              "https://dataspace.copernicus.eu/terms-and-conditions"
+            ]
+          ]
+        },
+        {
+          "item": "Landsat 8・9　広い範囲を長く見る",
+          "text": "可視光などの主要なバンドは1画素30m。1機で16日ごと、2機を合わせて8日ごとに同じ軌道を通ります。米国地質調査所が公開するLandsatデータは業務にも使えます。同所はデータの提供元を記すよう求めています。",
+          "refs": [
+            [
+              "観測の頻度",
+              "https://www.usgs.gov/landsat-missions/landsat-8"
+            ],
+            [
+              "USGSからの取得",
+              "https://www.usgs.gov/landsat-missions/landsat-data-access"
+            ],
+            [
+              "利用と出典に関するFAQ",
+              "https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data"
+            ]
+          ]
+        }
+      ],
+      "check": "画像の製品名、撮影日、処理の有無、利用条件を記録してください。配布サイトの取得枠や、外部の計算サービスで大量に処理する費用は別に確認します。",
+      "links": [
+        [
+          "衛星画像の解像度を比べる",
+          "industry/data/#size"
+        ],
+        [
+          "レーダー画像を研究に使う",
+          "industry/research/#sar-data"
+        ],
+        [
+          "Landsatの画像と入手方法",
+          "industry/data/#landsat-hls"
+        ]
+      ]
+    },
+    {
+      "id": "farm-growth",
+      "topic": "農地と生育",
+      "title": "衛星データで農地の生育状況を確認するには？",
+      "lead": "衛星画像の日付をそろえて、同じ作物を育てる区画の中で生育にむらがある場所を探します。気になる区画の現地確認に使えます。画像だけで病気の原因や収穫量は決まりません。",
+      "keywords": "農業 田んぼ 水田 畑 衛星画像 無料 作物 生育状況 農地 確認 稲 水稲 色づき 収量 NDVI 正規化植生指数 圃場 農家 雲 制約",
+      "evidence": [
+        {
+          "item": "赤色と近赤外の反射を比べる",
+          "text": "葉は赤色の光をよく吸収し、近赤外をよく反射します。この差を使うのが正規化植生指数（NDVI）です。植生の広がりや活動の程度を表す指標で、裸地や水面の多い田植え直後と収穫前をそのまま比べると判断を誤ります。",
+          "refs": [
+            [
+              "JAXAの植生指数の説明",
+              "https://earth.jaxa.jp/ja/eo-knowledge/product/index.html"
+            ]
+          ]
+        },
+        {
+          "item": "雲や境界が混じる画素を外す",
+          "text": "Sentinel-2の赤と近赤外の代表的なバンドは1画素10m。幅20mの農地なら幅方向は単純計算で2画素です。水路や隣の畑、雲が重なっていないか、同じ時期の自然色の画像も一緒に見ます。",
+          "refs": [
+            [
+              "Sentinel-2の波長と分解能",
+              "https://sentiwiki.copernicus.eu/web/s2-mission"
+            ],
+            [
+              "青森県が挙げる欠測の条件",
+              "https://www.pref.aomori.lg.jp/soshiki/nourin/nosui/files/R1s1.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "指導や日々の管理に使う",
+          "text": "青森県の「青天ナビ」はブランド米の生産指導で、出荷実績と衛星画像を使い、収穫適期や施肥の判断を支援した例です。農地を自分で管理する場合、民間のSagriには生育状況や土壌の解析を地図で見る機能があります。",
+          "refs": [
+            [
+              "青森県産業技術センターの開発事例",
+              "https://www.aomori-itc.or.jp/_files/00178853/seiten_navi.pdf"
+            ],
+            [
+              "Sagriのサービス紹介",
+              "https://sagri.tokyo/sagri/"
+            ]
+          ]
+        }
+      ],
+      "check": "区画ごとに品種、移植日、前回の施肥量を地図と照らし合わせます。次に、指数が低い所と高い所を両方見て、葉色や生育の違いを記録します。",
+      "links": [
+        [
+          "青天ナビの指導結果と限界",
+          "industry/cases/#aomori-rice-navi"
+        ],
+        [
+          "衛星画像を開いてみる",
+          "industry/data/#sentinel-2"
+        ],
+        [
+          "農地に入る画素数を試算する",
+          "industry/data/#size"
+        ],
+        [
+          "植生指数の用語解説",
+          "industry/terms/#ndvi"
+        ]
+      ]
+    },
+    {
+      "id": "remote-site",
+      "topic": "圏外の通信費",
+      "title": "携帯が圏外の山間部の建設現場に、衛星通信を導入するといくらかかる？",
+      "lead": "KDDIが国内法人に提供するStarlink Businessの例では、国内陸上用の50GBプランに必須のサポートを加えて月額42,000円です。端末、使用契約料、工事などは別です。アンテナから空が見えるかも先に確かめます。",
+      "keywords": "山間部 建設現場 携帯圏外 圏外 山奥 工事現場 トンネル 衛星通信 導入 費用 月額 料金 法人 端末 機材 業務用 Starlink スターリンク KDDI 現場事務所 通信回線 利用条件 設置",
+      "evidence": [
+        {
+          "item": "月額9,000円のほかに何を払うか",
+          "text": "2027年1月1日確認のLocalプランは50GBで月9,000円（免税）、必須のKDDIサポートパックは33,000円（税込）。500GBなら基本料23,000円で、サポートを加えると月56,000円です。国内陸上用は3月18日からBusinessプランに名称変更予定です。",
+          "refs": [
+            [
+              "KDDIの料金表と注6",
+              "https://biz.kddi.com/service/starlink/#charge"
+            ],
+            [
+              "名称変更の案内",
+              "https://biz.kddi.com/service/starlink/"
+            ]
+          ]
+        },
+        {
+          "item": "設置場所と利用条件",
+          "text": "専用のアンテナ、電源、接続ケーブルと現場用のネットワーク機器が必要です。山の斜面や樹木などで視界が遮られると通信が途切れることがあります。このプランではキットを静止させて使います。地域の混雑などにより契約できない場合もあります。",
+          "refs": [
+            [
+              "設置ガイド（p.4）",
+              "https://starlink.com/public-files/installation_guide_performance_kit_ja-JP.pdf#page=4"
+            ],
+            [
+              "国内陸上プランの注3・4",
+              "https://biz.kddi.com/service/starlink/#charge"
+            ]
+          ]
+        },
+        {
+          "item": "端末を選ぶ",
+          "text": "公表の端末代金はMINIが71,390円、PERFORMANCE第3世代が347,050円です。いずれも税込、納品時の配送料を含みます。機材の固定や配線、電源の延長を依頼するなら、現地条件を伝えて見積もりを取ります。",
+          "refs": [
+            [
+              "端末の仕様・設置支援・見積もり",
+              "https://biz.kddi.com/service/starlink/"
+            ]
+          ]
+        },
+        {
+          "item": "トンネルの中にどう届けるか",
+          "text": "清水建設などは、au Starlink Stationを利用して約4kmの坑内に通信エリアを構築し、ドローン映像の遠隔確認を試しました。上記の月額はこの実証の費用ではありません。坑内に電波を届ける設備を含め、必要な区間を分けて見積もります。",
+          "refs": [
+            [
+              "山岳トンネルの実証（清水建設）",
+              "https://www.shimz.co.jp/company/about/news-release/2026/2025054.html"
+            ]
+          ]
+        }
+      ],
+      "check": "候補地点の空の見え方、同時に使う人数、映像の送信時間、工期、電源の有無を確認します。元請け以外の会社にも回線を提供するなら、第三者の利用条件を契約前に確認します。",
+      "links": [
+        [
+          "トンネルで確認できた効果",
+          "industry/cases/#shimizu-tunnel-starlink"
+        ],
+        [
+          "衛星回線を使った能登の事例",
+          "industry/cases/#kddi-noto-starlink"
+        ],
+        [
+          "地上局と衛星通信の会社",
+          "industry/#ground"
+        ]
+      ],
+      "calculator": "satcom",
+      "plan": {
+        "fees": [
+          [
+            "50GB",
+            9000
+          ],
+          [
+            "500GB",
+            23000
+          ],
+          [
+            "1TB",
+            39000
+          ],
+          [
+            "2TB",
+            73000
+          ],
+          [
+            "5TB",
+            173000
+          ],
+          [
+            "6TB",
+            207000
+          ]
+        ],
+        "support": 33000,
+        "terminals": [
+          [
+            "端末代を除く",
+            0
+          ],
+          [
+            "MINI",
+            71390
+          ],
+          [
+            "PERFORMANCE 第3世代",
+            347050
+          ]
+        ]
+      }
+    },
+    {
+      "id": "flood",
+      "topic": "浸水と提供時間",
+      "title": "大雨の後、浸水した範囲を衛星でいつ調べられる？",
+      "lead": "雨や雲が残る夜にも観測できるレーダー衛星が使われます。災害発生からの一律の待ち時間はありません。衛星が現地を撮影できる時刻と、受信した画像から浸水域を推定する時間は別です。",
+      "keywords": "大雨 災害 風水害 水害 豪雨 浸水 洪水 浸水範囲 浸水推定図 浸水域 いつ 被害 被災地 夜間 悪天候 自治体 衛星で調べる 災害対応 提供時間 SAR 観測 取得 だいち 推定",
+      "evidence": [
+        {
+          "item": "観測から提供までの目安",
+          "text": "国交省のガイドでは、「だいち2号」で正午に撮る例で14時ごろに速報図作成、15時ごろに判読図作成を想定しています。観測の機会がなければ撮影を見送る場合があります。",
+          "refs": [
+            [
+              "国交省の想定時刻（PDF p.6）",
+              "https://www.mlit.go.jp/river/shishin_guideline/bousai/jinkoueisei/guidebook_suigai_r509.pdf#page=6"
+            ],
+            [
+              "北海道豪雨での見送り例（PDF p.18）",
+              "https://www.mlit.go.jp/river/shishin_guideline/bousai/jinkoueisei/guidebook_suigai_r509.pdf#page=18"
+            ]
+          ]
+        },
+        {
+          "item": "2023年6月2日　愛知県周辺の例",
+          "text": "国交省からJAXAへの緊急観測要請が18時、衛星の観測は23時44分、解析結果の提供は翌2時40分。時刻欄から計算すると、要請から8時間40分、観測から2時間56分です。同じページの本文には観測の約2時間半後とあり、時刻欄とは差があります。",
+          "refs": [
+            [
+              "国交省の実績と時刻欄",
+              "https://www.mlit.go.jp/river/gijutsu/dx/example/satellite.html"
+            ]
+          ]
+        },
+        {
+          "item": "自治体と一般の閲覧先",
+          "text": "自治体の場合は所属先の防災部門を通じて、国の新総合防災情報システム（SOBO-WEB）などで共有された情報を確認します。災害ごとに資料の有無や範囲は違います。一般向けには国土地理院が災害別に浸水推定図などを公開します。",
+          "refs": [
+            [
+              "国の防災情報の共有基盤",
+              "https://www.bousai.go.jp/taisaku/soboweb/"
+            ],
+            [
+              "国の情報集約支援チーム",
+              "https://www.bousai.go.jp/oyakudachi/isut/gaiyo.html"
+            ],
+            [
+              "公開の例　2026年台風25号",
+              "https://www.gsi.go.jp/BOUSAI/R8_taihuu25gou.html"
+            ]
+          ]
+        },
+        {
+          "item": "地図の色と観測時刻を読む",
+          "text": "浸水推定図にはヘリからの写真や標高データを使ったものもあります。地図の作成方法、観測時刻、凡例、対象外の場所を確認します。色のない場所の安全を示す地図ではありません。",
+          "refs": [
+            [
+              "国土地理院の作成方法と注意点",
+              "https://www.gsi.go.jp/BOUSAI/R8_taihuu25gou.html"
+            ]
+          ]
+        }
+      ],
+      "check": "速報の用途は、現地調査の優先順位を決めるなどの初動支援です。個別の道路が通れるか、いまも水が残っているかは、自治体や道路管理者などの最新の案内を確認してください。",
+      "links": [
+        [
+          "自治体が災害時に使った例",
+          "industry/local/#disaster"
+        ],
+        [
+          "無料のレーダー画像を確認",
+          "industry/data/#sentinel-1"
+        ],
+        [
+          "合成開口レーダー（SAR）とは",
+          "industry/terms/#sar"
+        ]
+      ]
+    },
+    {
+      "id": "subsidence",
+      "topic": "地盤沈下",
+      "title": "地盤が少しずつ沈んでいないか、衛星で調べるには？",
+      "lead": "国土地理院の公開図で、地面が長い期間にどの向きに動いたかを確認できます。周辺と比べて動きが続く場所を見つけ、現地で測る範囲を絞る使い方です。",
+      "keywords": "地盤沈下 地盤が沈む 地面 沈み 沈降 地盤変動 沈下量 変位速度 工事影響 地盤沈下調査 衛星 測量 InSAR 干渉SAR 時系列 変化 監視 モニタリング 調べたい 見たい 委託 解析依頼 地理院地図",
+      "evidence": [
+        {
+          "item": "地理院地図で色の意味を見る",
+          "text": "地図を開き、変位速度の図が表示されるまで待ちます。選択中の地図の情報ボタンで、色と変位速度の対応を確認します。色が示すのは、解析した期間での1年あたりの平均的な変化です。",
+          "refs": [
+            [
+              "準上下方向の全国図を開く",
+              "https://maps.gsi.go.jp/#8/36.2/140.0/&base=std&base_grayscale=1&ls=std%7Cmerge_sbas_regular_japan_20260331_qu_u16&blend=0&disp=11&lcd=merge_sbas_regular_japan_20260331_qu_u16&vs=c0g1j0h0k0l0u0t0z0r0s0m0f1&d=m"
+            ],
+            [
+              "凡例と変位速度の見方",
+              "https://maps.gsi.go.jp/sar/mechanism/interpretation_tsa.html"
+            ]
+          ]
+        },
+        {
+          "item": "衛星から遠ざかる動きと沈下を分ける",
+          "text": "同じ場所を繰り返し観測する干渉SARは、衛星に近づいたか、遠ざかったかを捉えます。一方向からの観測では上下の動きと水平方向の動きを切り分けられません。地表の状態や大気による誤差もあります。",
+          "refs": [
+            [
+              "観測方向による違い",
+              "https://maps.gsi.go.jp/sar/mechanism/interpretation_tsa.html"
+            ],
+            [
+              "国土地理院の注意事項",
+              "https://www.gsi.go.jp/uchusokuchi/gsi_sar_seika.html"
+            ]
+          ]
+        },
+        {
+          "item": "工事前後を比べる解析を頼む",
+          "text": "パスコは地下工事や埋立地を対象に、地盤変動の範囲と傾向を地図で示すサービスを案内しています。相談には対象範囲の緯度経度または図面と観測期間を用意します。契約前に現地条件を評価します。",
+          "refs": [
+            [
+              "パスコの解析サービスと事前評価",
+              "https://www.pasco.co.jp/biz/service/chika-kouji/"
+            ],
+            [
+              "測量成果のダウンロード",
+              "https://sarprod.gsi.go.jp/"
+            ]
+          ]
+        }
+      ],
+      "check": "監視したい場所と期間を図面に記し、衛星の観測方向や現場の水準測量と照らし合わせます。建物の安全性や沈下の原因を画像だけで判断することはできません。",
+      "links": [
+        [
+          "全国図の対象期間と使い方",
+          "industry/data/#gsi-insar"
+        ],
+        [
+          "ダム19基で地上測量と比べた例",
+          "industry/cases/#nilim-dam-sar"
+        ],
+        [
+          "干渉SARの仕組み",
+          "industry/terms/#insar"
+        ]
+      ]
+    }
+  ]
+}

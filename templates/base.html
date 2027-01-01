@@ -5,8 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.className="js"</script>
+{% if path == "nyusatsu/contracts/" %}<script>window.addEventListener("load",function(){document.querySelector(".history-list")?.classList.add("ready")})</script>{% endif %}
 <meta name="robots" content="max-image-preview:large">
 <title>{{ title }}</title>
+<link rel="alternate" type="application/rss+xml" title="UCHU 宇宙産業の動きと実務ガイド" href="{{ base }}/industry/feed.xml">
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
 <meta property="og:type" content="{{ 'article' if g is defined or p is defined or s is defined else 'website' }}">
@@ -15,7 +17,12 @@
 {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
 {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
 <meta property="og:locale" content="ja_JP">
-{% if op is defined %}
+{% if hub is defined %}
+<meta property="og:image" content="{{ base }}/static/img/{{ hub.image.folder|default('guides') }}/{{ hub.image.file }}">
+<meta property="og:image:width" content="{{ hub.image.w }}">
+<meta property="og:image:height" content="{{ hub.image.h }}">
+<meta property="og:image:alt" content="{{ hub.image.caption }}">
+{% elif op is defined %}
 <meta property="og:image" content="{{ base }}/static/img/needs/{{ op.key }}.webp">
 <meta property="og:image:width" content="{{ op.img.w }}">
 <meta property="og:image:height" content="{{ op.img.h }}">
@@ -50,11 +57,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <link rel="stylesheet" href="{{ base }}/static/site.css?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ base }}/static/portal.css?v={{ asset_v }}">
+{% if hub is defined %}<link rel="stylesheet" href="{{ base }}/static/industry.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith('products/') or op is defined or not path or path.startswith('kigyo/test/') %}<link rel="stylesheet" href="{{ base }}/static/selection.css?v={{ asset_v }}">{% endif %}
 {% if field is defined and field.columns %}<link rel="stylesheet" href="{{ base }}/static/specmap.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith(('launches/', 'kengaku/')) %}<link rel="stylesheet" href="{{ base }}/static/travel.css?v={{ asset_v }}">{% endif %}
 {% if lab is defined %}<link rel="stylesheet" href="{{ base }}/static/labs.css?v={{ asset_v }}">{% endif %}
 {% if op is defined %}<link rel="stylesheet" href="{{ base }}/static/opportunities.css?v={{ asset_v }}">{% endif %}
+{% if not path or path == 'industry/' or (hub is defined and hub.key == 'answers') %}<link rel="stylesheet" href="{{ base }}/static/answers.css?v={{ asset_v }}">{% endif %}
+{% if path == 'launches/japan/results/' %}<link rel="stylesheet" href="{{ base }}/static/flight-results.css?v={{ asset_v }}">{% endif %}
+{% if path == 'industry/jobs/' %}<link rel="stylesheet" href="{{ base }}/static/jobs.css?v={{ asset_v }}">{% endif %}
+{% if path == 'industry/regions/' %}<link rel="stylesheet" href="{{ base }}/static/regions.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/statistics/' %}<link rel="stylesheet" href="{{ base }}/static/contract-stats.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/results/' %}<link rel="stylesheet" href="{{ base }}/static/results.css?v={{ asset_v }}">{% endif %}
 {% if path.startswith('guide/') %}<link rel="stylesheet" href="{{ base }}/static/guides.css?v={{ asset_v }}">{% endif %}
@@ -75,6 +87,7 @@ gtag('config','{{ ga_id }}');
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 {% set mark %}<svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(28 16 16)"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>{% endset %}
+{% set bookmark %}<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></svg>{% endset %}
 <div class="layout">
   <button type="button" class="menu-shade" tabindex="-1" aria-label="メニューを閉じる" hidden></button>
   <aside class="sidebar" id="sidebar" aria-label="サイドナビゲーション">
@@ -86,15 +99,29 @@ gtag('config','{{ ga_id }}');
       <span class="visually-hidden"> ホーム</span>
     </a>
     <button class="site-trigger js-only" type="button" aria-label="サイト内検索" aria-keyshortcuts="/" data-search-open>{{ m.search_icon() }}サイト内検索<kbd>/</kbd></button>
-    <a class="side-tagbtn" href="webcal://{{ base | replace('https://', '') | replace('http://', '') }}/calendar/japan.ics" title="日本の打ち上げ予定をカレンダーのアプリに追加">カレンダーに追加</a>
+    <button type="button" class="open-pins js-only" data-pins-open aria-haspopup="dialog">{{ bookmark }}調査リスト <span data-pin-count>0</span></button>
+    <a class="side-tagbtn" href="webcal://{{ base | replace('https://', '') | replace('http://', '') }}/calendar/japan.ics" title="日本の打ち上げ予定をカレンダーのアプリに追加">日本の打ち上げを保存</a>
     <nav class="side-nav" aria-label="サイト内の主な場所">
       <a href="{{ base }}/" class="{{ 'on' if path == '' }}">ホーム</a>
-      {% if has_kigyo %}<a href="{{ base }}/kigyo/" class="{{ 'on' if path.startswith('kigyo') and not path.startswith('kigyo/test/') }}">企業データベース</a>
+      <a href="{{ base }}/industry/" class="{{ 'on' if path in ('industry/','industry/terms/') }}">産業マップ・市場規模</a>
+      <a href="{{ base }}/industry/#questions" class="{{ 'on' if hub is defined and hub.key == 'answers' }}">仕事の疑問から探す</a>
+      <a href="{{ base }}/industry/regions/" class="{{ 'on' if path == 'industry/regions/' }}">都道府県別の宇宙産業</a>
+      <a href="{{ base }}/industry/updates/" class="{{ 'on' if path == 'industry/updates/' }}">企業発表・政策の動き</a>
+      <a href="{{ base }}/industry/budget/" class="{{ 'on' if path == 'industry/budget/' }}">日本の宇宙関係予算</a>
+      <a href="{{ base }}/industry/jobs/" class="{{ 'on' if path == 'industry/jobs/' }}">求人と職種の比較</a>
+      <a href="{{ base }}/industry/financing/" class="{{ 'on' if path == 'industry/financing/' }}">資金調達と上場</a>
+      <a href="{{ base }}/industry/sales/" class="{{ 'on' if path == 'industry/sales/' }}">売上・損益と受注残</a>
+      <a href="{{ base }}/industry/fund/" class="{{ 'on' if path == 'industry/fund/' }}">宇宙戦略基金の採択</a>
+      <a href="{{ base }}/industry/cases/" class="{{ 'on' if path == 'industry/cases/' }}">宇宙技術の活用事例</a>
+      <a href="{{ base }}/industry/data/" class="{{ 'on' if path == 'industry/data/' }}">衛星データの入手先</a>
+      {% if has_kigyo %}<a href="{{ base }}/kigyo/" class="{{ 'on' if path == 'industry/startups/' or (path.startswith('kigyo') and not path.startswith('kigyo/test/')) }}">企業データベース</a>
       <a href="{{ base }}/products/" class="{{ 'on' if path.startswith('products') }}">製品・加工事例</a>
       <a href="{{ base }}/kigyo/test/" class="{{ 'on' if path.startswith('kigyo/test/') }}">試験設備・料金</a>{% endif %}
       <a href="{{ base }}/nyusatsu/" class="{{ 'on' if path == 'nyusatsu/' }}">入札・公募</a>
+      <a href="{{ base }}/nyusatsu/forecast/" class="{{ 'on' if path == 'nyusatsu/forecast/' }}">JAXAの公告予定</a>
+      <a href="{{ base }}/nyusatsu/calendar/" class="{{ 'on' if path == 'nyusatsu/calendar/' }}">締切・イベント</a>
       <a href="{{ base }}/nyusatsu/needs/" class="{{ 'on' if op is defined }}">公開ニーズ・商談会</a>
-      <a href="{{ base }}/nyusatsu/results/" class="{{ 'on' if path in ('nyusatsu/results/', 'nyusatsu/statistics/') }}">契約実績と金額</a>
+      <a href="{{ base }}/nyusatsu/contracts/" class="{{ 'on' if path in ('nyusatsu/results/', 'nyusatsu/statistics/', 'nyusatsu/contracts/', 'nyusatsu/vendors/', 'nyusatsu/routes/') }}">契約実績と金額</a>
       {% if has_guides %}<a href="{{ base }}/guide/" class="{{ 'on' if path.startswith('guide') }}">参入ガイド</a>{% endif %}
       <a href="{{ base }}/launches/" class="{{ 'on' if path == 'launches/' }}">打ち上げ予定</a>
       <a href="{{ base }}/launches/japan/" class="{{ 'on' if path.startswith('launches/') and path != 'launches/' }}">日本の打ち上げ</a>
@@ -107,6 +134,7 @@ gtag('config','{{ ga_id }}');
   <div class="main-col">
     <header class="mobile-bar">
       <a class="mb-brand" href="{{ base }}/">{{ mark }}{{ site_name }}</a>
+      <button class="bar-pins js-only" type="button" data-pins-open aria-label="調査リスト" aria-haspopup="dialog">{{ bookmark }}<span data-pin-count>0</span></button>
       <button class="mobile-search js-only" type="button" data-search-open aria-label="サイト内検索">{{ m.search_icon() }}</button>
       <button class="nav-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
     </header>
@@ -127,28 +155,50 @@ gtag('config','{{ ga_id }}');
           <p class="footer-desc">JAXAや省庁が出す宇宙関連の入札・公募、日本の宇宙企業、参入の手引き、世界のロケット打ち上げ予定をまとめています。宇宙の仕事を取りたい会社や取引先を探す方に向けて、企業や制度は公式の発表で照合し、打ち上げ予定は日本時間で掲載しています。</p>
         </div>
         <div class="footer-col">
-          <h2>サイト内</h2>
-          <a href="{{ base }}/launches/">ロケット打ち上げ予定</a>
-          <a href="{{ base }}/launches/japan/">日本の打ち上げ</a>
-          <a href="{{ base }}/kengaku/">打ち上げの見学</a>
-          <a href="{{ base }}/nyusatsu/">宇宙関連の入札・公募</a>
-          <a href="{{ base }}/nyusatsu/needs/">宇宙・航空の公開ニーズ</a>
-          <a href="{{ base }}/nyusatsu/matching/">商談会と技術提案の締切</a>
-          <a href="{{ base }}/nyusatsu/results/">JAXAの契約実績と金額</a>
+          <h2>業界を調べる</h2>
+          <a href="{{ base }}/industry/">宇宙産業マップ・市場規模</a>
+          <a href="{{ base }}/industry/#questions">仕事の疑問と出典</a>
+          <a href="{{ base }}/industry/terms/">宇宙産業の用語集</a>
+          <a href="{{ base }}/industry/updates/">企業発表・政策の動き</a>
+          <a href="{{ base }}/industry/budget/">日本の宇宙関係予算</a>
+          <a href="{{ base }}/industry/jobs/">宇宙の求人と職種を比べる</a>
+          <a href="{{ base }}/industry/financing/">資金調達と上場</a>
+          <a href="{{ base }}/industry/sales/">企業の売上・営業損益と受注残</a>
+          <a href="{{ base }}/industry/fund/">宇宙戦略基金の採択課題</a>
+          <a href="{{ base }}/industry/cases/">宇宙技術の活用事例</a>
+          <a href="{{ base }}/industry/data/">衛星データの入手先</a>
           {% if has_kigyo %}<a href="{{ base }}/kigyo/">宇宙企業データベース</a>
           <a href="{{ base }}/products/">製品・加工事例</a>
           <a href="{{ base }}/kigyo/test/">試験設備・料金</a>{% endif %}
           {% if has_guides %}<a href="{{ base }}/guide/">宇宙産業への参入ガイド</a>{% endif %}
-          <a href="{{ base }}/about/">運営者と編集方針</a>
+        </div>
+        <div class="footer-col">
+          <h2>仕事と日程を探す</h2>
+          <a href="{{ base }}/nyusatsu/">宇宙関連の入札・公募</a>
+          <a href="{{ base }}/nyusatsu/calendar/">締切とイベント</a>
+          <a href="{{ base }}/nyusatsu/forecast/">JAXAの公告予定</a>
+          <a href="{{ base }}/nyusatsu/needs/">宇宙・航空の公開ニーズ</a>
+          <a href="{{ base }}/nyusatsu/matching/">商談会と技術提案の締切</a>
+          <a href="{{ base }}/nyusatsu/contracts/">JAXAの契約実績と金額</a>
+          <a href="{{ base }}/industry/startups/">宇宙スタートアップ</a>
+          <a href="{{ base }}/industry/regions/">都道府県別の宇宙産業</a>
+          <a href="{{ base }}/nyusatsu/vendors/">契約先別の年度集計</a>
+          <a href="{{ base }}/nyusatsu/routes/">企画競争と技術提案方式</a>
+          <a href="{{ base }}/nyusatsu/results/">契約の具体例と内訳</a>
+          <a href="{{ base }}/launches/">ロケット打ち上げ予定</a>
+          <a href="{{ base }}/launches/japan/">日本の打ち上げ</a>
+          <a href="{{ base }}/launches/japan/results/">国内の打ち上げ実績</a>
+          <a href="{{ base }}/kengaku/">打ち上げの見学</a>
         </div>
         <div class="footer-col">
           <h2>データの出どころ</h2>
           <a href="https://thespacedevs.com/llapi" rel="noopener">The Space Devs（Launch Library 2）</a>
           <a href="https://stage.tksc.jaxa.jp/compe/index_j.html" rel="noopener">JAXA 契約・調達情報</a>
-          <a href="https://www.kkj.go.jp/" rel="noopener">官公需情報ポータルサイト</a>
-        </div>
-        <div class="footer-col">
+          <a href="https://www.kkj.go.jp/s/" rel="noopener">官公需情報ポータルサイト</a>
+          <a href="https://fund.jaxa.jp/jigyou/">宇宙戦略基金 採択事業</a>
           <h2>運営</h2>
+          <a href="{{ base }}/about/">運営者と編集方針</a>
+          <a href="{{ base }}/industry/feed.xml">新着を読む（RSS）</a>
           <a href="{{ company_url }}">{{ company }}</a>
           <a href="https://gtoe.info/contact/">誤りを知らせる</a>
         </div>
@@ -163,7 +213,25 @@ gtag('config','{{ ga_id }}');
   {% include "search.html" %}
 </dialog>
 {% endif %}
+<dialog class="sheet pin-sheet" aria-labelledby="pin-title">
+  <div class="sheet-top"><h2 id="pin-title">調査リスト</h2><button class="sheet-close" type="button" data-close aria-label="リストを閉じる">×</button></div>
+  <div class="sheet-body">
+    <p class="pin-explain">企業や見積りの参考資料、申込期限をまとめて保存できます。<span data-save-info>このブラウザだけに保存されます。</span></p>
+    <div class="pin-tools"><button type="button" data-saved-searches class="reset-link" hidden>保存した検索を見る</button><button type="button" data-save-page class="soft-btn">このページを保存</button><button type="button" data-pins-export class="reset-link" disabled>CSVで保存 ↓</button></div>
+    <p role="status" class="pin-feedback" data-pins-status></p>
+    <div data-pins-list></div>
+  </div>
+</dialog>
+<template id="pin-icon">{{ bookmark }}</template>
+<p role="status" class="pin-reply" data-pin-reply hidden></p>
 <script src="{{ base }}/static/portal.js?v={{ asset_v }}" defer></script>
+{% if path == 'industry/regions/' %}<script src="{{ base }}/static/regions.js?v={{ asset_v }}" defer></script>
+{% elif path == 'nyusatsu/vendors/' %}<script src="{{ base }}/static/vendors.js?v={{ asset_v }}" defer></script>
+{% elif hub is defined and hub.key == 'answers' %}<script src="{{ base }}/static/answers.js?v={{ asset_v }}" defer></script>
+{% elif hub is defined and hub.key %}<script src="{{ base }}/static/research.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if path == 'industry/jobs/' %}<script src="{{ base }}/static/jobs.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if path == 'industry/data/' %}<script src="{{ base }}/static/footprint.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if path == 'industry/' %}<script src="{{ base }}/static/industry.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path.startswith('guide/') %}<script src="{{ base }}/static/guides.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path.startswith('products/') or lab is defined %}<script src="{{ base }}/static/inquiry.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if lab is defined %}<script src="{{ base }}/static/labs.js?v={{ asset_v }}" defer></script>{% endif %}
@@ -177,5 +245,7 @@ gtag('config','{{ ga_id }}');
 {% if path == 'nyusatsu/results/' %}<script src="{{ base }}/static/results.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if proc is defined %}<script src="{{ base }}/static/bids.js?v={{ asset_v }}" defer></script>{% endif %}
 <script src="{{ base }}/static/site.js?v={{ asset_v }}" defer></script>
+<script src="{{ base }}/static/pins.js?v={{ asset_v }}" defer></script>
+<script src="{{ base }}/static/watch.js?v={{ asset_v }}" defer></script>
 </body>
 </html>

@@ -12,6 +12,7 @@ from .bids import fold_line
 NEEDS = "nyusatsu/needs/"
 MATCHING = "nyusatsu/matching/"
 CSV_FILE = NEEDS + "index.csv"
+CONDITION_FILE = NEEDS + "conditions.csv"
 LABELS = dict(entry="申込・提案期限", event="開催", notice="通知予定", optional="受講期限", next="提出期限")
 
 
@@ -44,6 +45,52 @@ def timeline(t, now):
 
 def options(labels, counts):
     return [{"id": key, "name": name, "count": counts[key]} for key, name in labels.items() if counts[key]]
+
+
+def condition_tables(needs):
+    """航空だけの案件と気球を含む全件表、宇宙関連4分野の内訳を別々に出す。"""
+    focus = {"ロケット・宇宙機", "人工衛星", "宇宙", "航空宇宙"}
+    items = needs["rows"]
+    if {r["field"] for r in items} != focus | {"航空", "成層圏気球"}:
+        raise ValueError("公開ニーズの集計対象を見直してください")
+    tags, flags = needs["tags"], needs["flags"]
+    scopes = []
+    for key, label in [("space", "宇宙関連4分野"), ("all", "全6分野")]:
+        rows = [r for r in items if key == "all" or r["field"] in focus]
+        table = []
+        for tag, name in [("any", "全工程"), *tags.items()]:
+            group = [r for r in rows if tag == "any" or tag in r["tags"]]
+            counts = []
+            for code, flag in [("total", "すべての条件"), *flags.items()]:
+                n = sum(code == "total" or code in r["flags"] for r in group)
+                anchor = f"skill-{key}-{tag}-{code}" if n else ""
+                counts.append(dict(code=code, n=n, anchor=anchor, label=f"{label}　{name}　{flag}"))
+            table.append(dict(tag=tag, name=name, cells=counts,
+                              n=len(group), buyers=len({r["buyer"] for r in group})))
+        scopes.append(dict(key=key, label=label, rows=table, total=len(rows),
+                           overlap=[r["id"] for r in rows if {"r","a"}.issubset(r["flags"])]))
+    # 本文で扱う例と分類がずれたら公開前に見直す。
+    if (scopes[0]["total"] != 54 or scopes[0]["overlap"]
+            or set(scopes[1]["overlap"]) != {f"n1-{k}" for k in "abcdef"}
+            or any(r["field"] != "航空" for r in items if r["id"] in scopes[1]["overlap"])):
+        raise ValueError("公開ニーズの実績・認証の内訳が変わっています")
+    return scopes
+
+
+def write_conditions(needs):
+    url = config.SITE_BASE_URL + "/" + NEEDS
+    with (config.DIST_DIR / CONDITION_FILE).open("w", encoding="utf-8-sig", newline="") as stream:
+        w = csv.writer(stream)
+        w.writerow(["集計範囲", "工程・技術（重複あり）", "項目数", "掲載名の数",
+                    *needs["flags"].values(), "集計条件", "北海道資料", "長野資料", "資料確認日", "項目の一覧"])
+        for scope in needs["cross"]:
+            for row in scope["rows"][1:]:
+                cells = row["cells"]
+                w.writerow([scope["label"], row["name"], row["n"], row["buyers"],
+                            *(x["n"] for x in cells[1:]),
+                            "4分野は全6分野から航空のみと成層圏気球を除外。条件の0は明記なし。発注件数ではない。",
+                            needs["sources"]["hokkaido"]["url"], needs["sources"]["nagano"]["url"],
+                            needs["checked"], url + "#" + (cells[0]["anchor"] or "requirements")])
 
 
 def prepare(now):
@@ -96,6 +143,7 @@ def prepare(now):
         case["items"] = [by_id[k] for k in case["pair"]]
     count = len(by_id)
     needs.update(path=NEEDS, key="needs", by_id=by_id, count=count, csv=CSV_FILE,
+                 cross=condition_tables(needs), cross_csv=CONDITION_FILE,
                  buyers=buyers, fields=fields, tag_options=options(needs["tags"], tags),
                  flag_options=options(needs["flags"], flags), flag_counts=flags,
                  h1=f"宇宙・航空の公開ニーズ{count}件",
@@ -156,6 +204,7 @@ def export(pages, now, escape):
             write([x["label"], x["buyer"], x["field"], x["title"], "、".join(x["processes"]), "、".join(x["conditions"]),
                    x["pdf"], pages["needs"]["checked"], config.SITE_BASE_URL + "/" + NEEDS + "#need-" + x["id"],
                    config.SITE_BASE_URL + "/" + MATCHING + "#" + x["source"]])
+    write_conditions(pages["needs"])
 
 
 def schema(page):
@@ -179,4 +228,11 @@ def schema(page):
                    "variableMeasured": ["公開番号", "掲載名", "分野", "工程・技術", "条件"],
                    "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv",
                                     "contentUrl": config.SITE_BASE_URL + "/" + CSV_FILE}})
+        ld.append({"@context":"https://schema.org", "@type":"Dataset",
+                   "name":"宇宙・航空の公開ニーズを工程と参加条件で比較",
+                   "description":"公表された16工程と6条件の組み合わせ。全分野と、航空のみ・気球を除いた4分野を別に集計しました。",
+                   "url":url+"#requirements", "citation":refs, "inLanguage":"ja", "isAccessibleForFree":True,
+                   "creator":ld[-1]["creator"], "variableMeasured":["工程", "項目数", *page["flags"].values()],
+                   "distribution":{"@type":"DataDownload","encodingFormat":"text/csv",
+                                   "contentUrl":config.SITE_BASE_URL+"/"+CONDITION_FILE}})
     return ld

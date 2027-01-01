@@ -184,3 +184,71 @@
   .plan-print { white-space:pre-wrap; overflow-wrap:anywhere; display:block; margin-top:2mm; min-height:27mm; border:1px solid #a2b1c9; border-radius:2mm; padding:2mm; font-size:10pt; font-weight:400; }
   .plan-links a:last-child::after { content:"  " attr(href); font-size:9pt; }
 }
+
+.need-date {font-size:.81rem;display:grid;gap:6px;padding:10px 0;align-self:stretch}
+.need-date a {font-weight:700;color:var(--accent-ink)}
+.need-date small {font-size:.8rem;line-height:1.7}
+.need-date time {white-space:nowrap}
+
+/* 商談会で確認できる条件。工程の件数と条件の件数を同じ行で読む。 */
+.need-conditions p {max-width:56em;color:var(--text-2)}
+.need-conditions :is(p,div:not(.action-row)) a,.result-skill a {color:var(--accent-ink);font-weight:700}
+.requirement-examples {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px;padding:20px 0;margin:20px 0 28px;border-block:1px solid var(--line-strong)}
+.requirement-examples>div+div {border-left:1px solid var(--line);padding-left:28px}
+.requirement-examples h3 {font-size:1.06rem}
+.requirement-examples a {display:inline-flex;align-items:center;margin-right:12px;min-height:36px;font-size:.89rem}
+.need-conditions h3+p,.need-conditions .requirement-note {margin-top:8px}
+.needs-switch {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.needs-switch button {min-height:39px}
+.needs-switch .chip[aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:white}
+.result-skill:not([hidden])+#needs [data-pair] {display:none}
+@media screen {
+  .needs-totals thead {position:sticky;top:0;z-index:1}
+  .needs-totals td a {scroll-margin-block:90px 44px}
+}
+@media screen and (max-width:1000px) {
+  .needs-totals thead {top:54px}
+  .needs-totals td a {scroll-margin-top:140px}
+}
+.needs-column,.js .count-print {display:none}
+.requirement-note {font-size:.85rem}
+.needs-totals {border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;margin:12px 0 0;border-bottom:1px solid var(--line-strong)}
+.needs-totals caption {font-size:.94rem;font-weight:760;color:var(--ink);text-align:left;padding:6px 0 10px}
+.needs-totals :is(th,td) {border-top:1px solid var(--line);text-align:center;padding:0 2px}
+.needs-totals th {font-size:.88rem;line-height:1.55;font-weight:650;padding:8px 4px}
+.needs-totals th:first-child {width:22%;text-align:left;padding-left:10px}
+.needs-totals th:nth-child(2) {width:8%}
+.needs-totals thead {background:var(--surface-2)}
+.needs-totals thead th {font-size:.84rem;word-break:keep-all;overflow-wrap:anywhere}
+.needs-totals tbody tr:first-child {background:var(--accent-soft)}
+.needs-totals tbody tr:first-child th,.needs-totals tbody td:first-of-type {font-weight:800}
+.needs-totals td {color:var(--muted);padding:1px}
+.needs-totals td a {display:block;font-weight:700;color:var(--accent-ink);padding:7px 0;min-height:36px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.needs-totals tbody tr:hover {background:var(--surface-2)}
+.needs-totals td a:hover {background:var(--accent-soft);border-radius:var(--r-sm)}
+.needs-totals .cond-name {display:none}
+.result-skill {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 16px;background:var(--accent-soft);border-radius:var(--r-sm);margin:18px 0 4px;font-size:.92rem}
+.result-skill a {display:inline-flex;align-items:center;min-height:36px}
+@media screen and (max-width:760px) {
+  .requirement-examples {grid-template-columns:1fr;padding:16px 0;margin:14px 0 21px}
+  .requirement-examples>div+div {border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+  .requirement-examples a {min-height:40px}
+  .needs-column {display:grid;gap:5px;font-size:.86rem;font-weight:700;margin:10px 0}
+  .needs-column select {padding:7px 10px;font-size:1rem;min-height:42px;max-width:100%;border-radius:var(--r-sm);color:var(--ink);border:1px solid var(--line-strong);background:var(--surface)}
+  .js .needs-totals [data-cond]:not(.active-col),.js .needs-totals .cond-short {display:none}
+  .js .needs-totals .cond-name {display:inline}
+  .js .needs-totals th:first-child {width:45%;padding-left:4px}
+  .js .needs-totals th:nth-child(2) {width:17%}
+  .js .needs-totals td a {min-height:44px;padding:9px 0}
+  .needs-switch {gap:6px}
+  .needs-switch .chip {font-size:.82rem;min-height:40px;padding:7px 10px}
+  .no-js .needs-totals :is(td,th) {font-size:.77rem;padding-inline:1px}
+  .no-js .needs-totals th:first-child {width:30%;padding-left:1px}
+}
+@media print {
+  .need-conditions {break-before:page}
+  .needs-totals {break-inside:avoid}
+  .needs-totals :is(td,th) {padding:3px 1px;font-size:9pt}
+  .js .count-print {display:inline}
+  .needs-switch,.needs-column,.need-conditions .action-row {display:none}
+}

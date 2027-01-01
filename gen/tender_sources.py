@@ -45,6 +45,10 @@ def summarize(status: dict, items: dict, now: datetime) -> dict:
         row = dict(key=key, title=name, ok=healthy,
                    label=dt.astimezone(JST).strftime("%Y/%m/%d %H:%M") if dt else "取得日時不明",
                    timestamp=dt.astimezone(JST).isoformat() if dt else None)
+        # 中小企業庁のポータルが掲示した休止期間だけ表示。復旧時には即座に消す。
+        if (key == "kkj" and not healthy
+                and "2026-12-30" <= now.astimezone(JST).date().isoformat() <= "2027-01-03"):
+            row["maintenance"] = "公式のメンテナンス期間は12月30日〜1月3日です。"
         rows.append(row)
         if not healthy:
             stale.append(row)

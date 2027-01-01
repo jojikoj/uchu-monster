@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% set facts = hub.facts %}
+{% block main %}
+<header class="page-head hub-head">
+  <div>
+    <span class="kicker">SPACE INDUSTRY</span>
+    <h1>{{ h1 }}</h1>
+    <p class="hub-lead">衛星を組む会社、打ち上げる会社、画像を使う会社。{{ hub.sectors|length }}つの分野を選ぶと、お金の流れと実際の仕事が分かります。</p>
+    <div class="directory-jumps"><a href="#questions">仕事の疑問から探す ↓</a><a href="#sectors">分野を選ぶ ↓</a><a href="{{ base }}/industry/regions/">都道府県から探す →</a><a href="#market">市場規模と推移 ↓</a><a href="{{ base }}/industry/sales/">売上と受注残 →</a><a href="{{ base }}/industry/financing/">資金調達と上場 →</a><a href="{{ base }}/industry/startups/">宇宙スタートアップ →</a><a href="{{ base }}/industry/budget/">宇宙予算 →</a><a href="{{ base }}/industry/jobs/">求人・職種の比較 →</a><a href="{{ base }}/industry/terms/">宇宙産業の用語集 →</a><a href="#policy">国の計画を読む ↓</a><a href="#downloads">統計とCSV ↓</a></div>
+  </div>
+  {% set photo=hub.image %}{% include "hub_photo.html" %}
+</header>
+<div class="section hub">
+  <nav aria-label="分野を選ぶ" id="sectors" class="sector-nav">
+    {% for s in hub.sectors %}<a href="#{{ s.id }}" data-select-sector="{{ s.id }}"><small>{{ '%02d'|format(loop.index) }}　{{ s.label }}</small><strong>{{ "軌道上サービス" if s.id=="orbit" else s.name }}</strong></a>{% endfor %}
+  </nav>
+  <div class="sector-stack" data-sector-stack>
+    {% for s in hub.sectors %}
+    <section id="{{ s.id }}" class="sector-panel" aria-labelledby="title-{{ s.id }}" tabindex="-1" data-sector>
+      <div class="hub-line"><h2 id="title-{{ s.id }}"><span>{{ '%02d'|format(loop.index) }}</span> {{ s.name }}</h2><a class="sub-link" href="#sectors">分野を変える ↑</a></div>
+      <div class="sector-story">
+        <div><h3>誰が何を買うのか</h3><p>{{ s.business }}</p></div>
+        <div><h3>条件で変わること</h3><p>{{ s.decision }}</p></div>
+      </div>
+      <p class="sector-ask"><b>商談で聞くこと</b>{{ s.question }}</p>
+      <div class="sector-links">
+        <div>
+          <h3>この分野の企業 <span>事業内容・公式資料</span></h3>
+          <div class="sector-players">{% for c in s.players %}<a href="{{ base }}/kigyo/#{{ c.id }}">{{ c.name }} →</a>{% endfor %}</div>
+          <a href="{{ base }}/kigyo/{{ s.cat }}/" class="sub-link">{{ s.category.name }}の{{ s.category.n }}社を見る →</a>
+          {% if s.products %}<h3>関連する製品・事例</h3>
+          {% for item in s.products %}<a class="sector-row" href="{{ base }}/products/#p-{{ item.id }}"><small>{{ item.brand }}　／　{{ item.kind }}</small>{{ item.name }}</a>{% endfor %}{% endif %}
+        </div>
+        <div>
+          <h3>JAXAの契約例 <span>2026年度の公表分から</span></h3>
+          {% if s.id == 'moon' %}<a class="sector-row" href="{{ base }}/industry/startups/#lans"><small>月の測位　／　受信機</small>開発と概念設計、2件の契約を比べる →</a>{% endif %}
+          {% if s.id == 'launch' %}<a class="sector-row" href="{{ base }}/nyusatsu/routes/#video"><small>企画競争　／　打ち上げ中継</small>番組制作と記録撮影の契約額・業務範囲を見る →</a>{% endif %}
+          {% for a in s.awards %}<a class="sector-row amount" href="{{ base }}/nyusatsu/results/#record-{{ a.id }}"><small>{{ a.date|replace('-', '/') }}　{{ a.party }}</small>{{ a.work }}<b>{{ '{:,}'.format(a.price) }}円</b></a>{% endfor %}
+          {% if s.needs %}<h3>企業が公表したニーズ</h3>
+          {% for n in s.needs %}<a class="sector-row" href="{{ base }}/nyusatsu/needs/#need-{{ n.id }}"><small>{{ n.buyer }}　／　{{ n.label }}</small>{{ n.title }}</a>{% endfor %}{% endif %}
+        </div>
+      </div>
+      {% if s.id == "data" %}
+      <div class="directory-jumps"><a href="{{ base }}/industry/data/">無料で見られる衛星データを探す →</a><a href="{{ base }}/industry/data/#size">区画の大きさを画素数に換算する →</a></div>
+      {% endif %}
+      {% if s.sales %}<section class="sector-projects">
+        <div class="hub-line"><h3>決算書から読む売上</h3><a class="sub-link" href="{{ base }}/industry/sales/">6社の内訳を見る →</a></div>
+        {% for x in s.sales %}<a class="sector-row" href="{{ base }}/industry/sales/#{{ x.id }}"><small>{{ x.name }}　／　{{ x.term }}　{{ x.scope }}</small>{{ x.topic }}</a>{% endfor %}
+      </section>{% endif %}
+      {% if s.budget %}<section class="sector-projects">
+        <div class="hub-line"><h3>2027年度の政府案</h3><a class="sub-link" href="{{ base }}/industry/budget/">府省別の内訳と事業の目標 →</a></div>
+        {% for x in s.budget %}<a class="sector-row" href="{{ base }}/industry/budget/#{{ x.id }}"><small>{{ x.org }}　／　{{ x.stage }}　{{ x.value }}億円</small>{{ x.title }} →</a>{% endfor %}
+      </section>{% endif %}
+      {% if s.updates %}<section class="sector-projects">
+        <div class="hub-line"><h3>この分野の動き</h3><a class="sub-link" href="{{ base }}/industry/updates/">発表と続報を見る →</a></div>
+        {% for x in s.updates[:3] %}<a class="sector-row" href="{{ base }}/industry/updates/#{{ x.id }}"><small>{{ x.date|replace('-', '/') }}　／　{{ x.org }}　{{ x.tag }}</small>{{ x.title }}</a>{% endfor %}
+      </section>{% endif %}
+      {% if s.cases %}<section class="sector-projects">
+        <div class="hub-line"><h3>利用者の現場</h3><a class="sub-link" href="{{ base }}/industry/cases/">活用事例を比較 →</a></div>
+        {% for x in s.cases[:2] %}<a class="sector-row" href="{{ base }}/industry/cases/#{{ x.id }}"><small>{{ x.user }}　／　{{ x.mode }}</small>{{ x.title }}</a>{% endfor %}
+      </section>{% endif %}
+      {% if s.projects %}<section class="sector-projects">
+        <div class="hub-line"><h3>関連する宇宙戦略基金の採択例</h3><a class="sub-link" href="{{ base }}/industry/fund/">すべての課題 →</a></div>
+        {% for x in s.projects %}<a class="sector-row" href="{{ base }}/industry/fund/#{{ x.id }}"><small>{{ x.org }}　／　{{ x.date|replace('-', '/') }} 採択結果の公表</small>{{ x.title }}</a>{% endfor %}
+      </section>{% endif %}
+      <p class="hub-fine">分野が近い例を編集部が選びました。企業・製品・契約例の間に個別の取引関係があるとは限りません。公開ニーズは商談資料で、発注の確約や受付中を示すものではありません。</p>
+      <div class="directory-jumps"><a href="{{ base }}/guide/{{ s.guide }}/">{{ s.article }} →</a><a href="{{ base }}/{{ s.extra[0] }}">{{ s.extra[1] }} →</a></div>
+    </section>
+    {% endfor %}
+  </div>
+  <section class="hub-block" id="questions" aria-labelledby="questions-title">
+    <span class="kicker">PRACTICAL QUESTIONS</span>
+    <h2 id="questions-title">仕事の疑問から探す</h2>
+    <p class="hub-blurb">取り組みたい仕事や、取引の前に確かめたい条件を選んでください。各項目から公式資料の該当箇所を開けます。</p>
+    <div class="questions-list">
+      {% for book in hub.answers.values() %}
+      <section class="question-set">
+        <h3><a href="{{ base }}/{{ book.path }}">{{ book.label }} →</a></h3>
+        <ul>{% for r in book.rows %}
+          <li><a href="{{ base }}/{{ book.path }}#{{ r.id }}"><small>{{ '%02d'|format(loop.index) }}</small>{{ r.title }}</a></li>
+        {% endfor %}</ul>
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="hub-block" aria-labelledby="market">
+    <span class="kicker">MARKET DATA</span>
+    <h2 id="market">宇宙産業の市場規模</h2>
+    <p class="hub-lead">国内の機器売上と、サービスまで含む政府目標は範囲が違います。数字を資料に使うときは、対象と時点を一緒に記してください。</p>
+    <div class="market-facts">
+      <a href="#domestic"><small>日本の宇宙機器 ｜ 2024年度</small><strong>3,839.5<span>億円</span></strong>回答企業の売上高 ↓</a>
+      <a href="#world"><small>世界の商業衛星産業 ｜ 2025年</small><strong>3,030<span>億米ドル</span></strong>衛星関連の4分野 ↓</a>
+      <a href="#policy"><small>日本の政策目標 ｜ 2030年代早期</small><strong>8<span>兆円</span></strong>宇宙機器と宇宙ソリューション ↓</a>
+    </div>
+    <div class="hub-line">
+      <h3 id="domestic">国内の宇宙機器産業</h3>
+      <div class="hub-switch js-only" role="group" aria-label="売上高グラフの表示">
+        <button type="button" aria-pressed="true" data-sales="yen">売上高</button>
+        <button type="button" aria-pressed="false" data-sales="share">構成比</button>
+      </div>
+    </div>
+    <p class="hub-blurb">2023年度は調査がなく、2024年度に調査内容が変わりました。集計された売上高は2022年度から2024年度に約141億円減りました。内訳を見ると、飛翔体は約446億円、地上施設は約101億円減った一方、ソフトウェアは約405億円増え、売上に占める割合は<b>13.8%から24.9%</b>に上昇しました。</p>
+    <figure class="sales-chart" data-sales-chart>
+      <figcaption>分野別売上高の推移 <span data-sales-unit>（億円）</span></figcaption>
+      <div class="sales-key">{% for name in facts.labels %}<span class="seg{{ loop.index }}">{{ name }}</span>{% endfor %}</div>
+      {% for y in facts.years %}
+      {% if y.total %}<a class="sales-plot" href="#sales-{{ y.year }}" data-annual="{{ y.year }}">
+        <span>{{ y.year }}</span>
+        <span class="sales-total" style="--relative:{{ y.relative }}%">{% for val in y.shares %}<i class="seg{{ loop.index }}" style="width:{{ val }}%"></i>{% endfor %}</span>
+        <b>{{ '{:,.1f}'.format(y.total / 100) }}<span class="visually-hidden">億円、年度別の内訳を表で見る</span></b><span class="share-values" hidden>{{ y.shares[2] }}%<span class="visually-hidden">がソフトウェアの割合。年度別の内訳を表で見る</span></span>
+      </a>{% else %}<div class="sales-plot gap"><span>{{ y.year }}</span><span>調査なし</span></div>{% endif %}
+      {% endfor %}
+      <p class="hub-fine" data-sales-note>棒の長さは年度ごとの売上高です。年度を選ぶと金額と構成比の表に移ります。</p>
+    </figure>
+    <details class="sales-detail" id="sales-table">
+      <summary>各年度の売上高と構成比を表で見る</summary>
+      <table>
+        <caption>単位は億円、かっこ内は各年度の売上高に占める割合です。</caption>
+        <thead><tr><th scope="col">年度</th>{% for name in facts.labels %}<th scope="col">{{ name }}</th>{% endfor %}<th scope="col">合計</th></tr></thead>
+        <tbody>{% for y in facts.years %}
+          <tr tabindex="-1" id="sales-{{ y.year }}"><th scope="row">{{ y.year }}</th>{% if y.total %}{% for n in y.parts %}<td>{{ '{:,.2f}'.format(n/100) }}<small>（{{ y.shares[loop.index0] }}%）</small></td>{% endfor %}<td>{{ '{:,.2f}'.format(y.total/100) }}</td>{% else %}<td colspan="4">調査なし</td>{% endif %}</tr>
+        {% endfor %}</tbody>
+      </table>
+    </details>
+    <p class="hub-fine">日本航空宇宙工業会の調査（会員企業中心）。飛翔体には打ち上げ輸送サービスを含みます。2023年度は調査がなく、2024年度から調査内容が見直されています。各年度の回答企業が同じとは限らず、単純な前年比や市場全体の伸び率には使えません。表1の百万円単位の値から換算しており、表示上の丸めで内訳が一致しない場合があります。</p>
+    <div class="directory-jumps"><a href="{{ facts.source.survey }}">日本航空宇宙工業会・表1（PDF 3ページ）↗</a><a href="{{ base }}/{{ facts.csv }}" download>分野別売上・構成比のCSV ↓</a></div>
+    <h3 id="world">世界の商業衛星産業</h3>
+    <p class="hub-blurb">米国の衛星産業協会（SIA）が集計した2025年の世界の宇宙経済は4,290億米ドル。その約71%に当たる商業衛星産業では、衛星測位の受信機などを含む地上機器が半分を超えています。</p>
+    <p class="hub-fine">SIAの4区分で集計した金額です。下のリンク先は、関連する仕事の例です。個々の業種の市場規模を示すものではありません。</p>
+    <div class="world-chart">{% for x in facts.global_rows %}<div class="world-item"><span>{{ x.name }}</span><span class="world-bar"><i style="width:{{ x.share }}%"></i></span><b>{{ '{:,}'.format(x.value) }}億米ドル</b><span>{{ x.share }}%</span></div>
+      <div class="market-related">{% for s in hub.sectors if s.id in x.related %}<a href="#{{ s.id }}">{{ s.name }}の仕事 →</a>{% endfor %}</div>{% endfor %}</div>
+    <p class="hub-fine">割合の分母は商業衛星産業の3,030億米ドルです。国内の機器売上とは期間・対象・通貨が異なります。</p>
+    <a class="sub-link" href="{{ facts.source.world }}">SIA 年次報告の発表（2026年5月13日）↗</a>
+  </section>
+  <section class="hub-block" aria-labelledby="policy">
+    <span class="kicker">POLICY</span>
+    <h2 id="policy">政府の市場目標と内閣府の試算</h2>
+    <p class="hub-lead">政府の目標は、宇宙機器と宇宙ソリューションを合わせた国内市場を、2020年の4兆円から2030年代の早い時期に8兆円へ倍増させることです。根拠は2023年6月13日に閣議決定した「宇宙基本計画」です。</p>
+    <div class="market-facts">
+      <a href="{{ facts.source.target }}"><small>2020年 ｜ 計画の基準</small><strong>4<span>兆円</span></strong>宇宙基本計画（PDF p.11）↗</a>
+      <a href="{{ facts.source.indicator }}"><small>2030年代早期 ｜ 政策目標</small><strong>8<span>兆円</span></strong>目標年度 2033年度（PDF p.8）↗</a>
+      <a href="{{ facts.source.projection }}"><small>2040年 ｜ 条件付きの試算</small><strong>約13.6<span>兆円</span></strong>宇宙経済の試算図（PDF p.26）↗</a>
+    </div>
+    <p class="hub-blurb">内閣府の「宇宙政策基礎資料」（2026年12月）は、工程表どおりに進み、宇宙戦略基金の成果目標を達成する場合を試算しています。2030年に約8兆円、2040年に約13.6兆円という図の値には、宇宙技術を使ってサービスを提供する産業も含まれます。資料では集計方法や仮定による幅があることを明記しています。</p>
+    <p class="hub-fine">2033年度は内閣府の事前分析表での目標年度です。基本計画の表現は「2030年代の早期」です。国内の宇宙機器売上高だけで目標の達成率は計算できません。</p>
+    <h3>工程表から仕事を探す</h3>
+    <p class="hub-blurb">2026年12月25日に決定した工程表から、関連する仕事の調べ方を3つ挙げます。各リンクは編集部が選んだ参照先です。</p>
+    <div class="policy-list">
+      <a href="#ground"><span><b>衛星光通信の端末と地上局</b>雲で通信できないときのために、離れた複数の局をどう使い分けるか。端末とネットワーク運用を一緒に調べます。</span><strong>地上局・通信 →</strong></a>
+      <a href="#data"><span><b>防災やインフラ管理への民間衛星の活用</b>発注する自治体が必要とする頻度と精度を決めてから、衛星・解析会社の実例を見比べます。</span><strong>地球観測・解析 →</strong></a>
+      <a href="#orbit"><span><b>国際宇宙ステーションの後の低軌道利用</b>実験機器を運ぶ仕事、実験を支援する仕事、試料やデータを持ち帰る仕事を分けて調べます。</span><strong>軌道上サービス →</strong></a>
+    </div>
+    <div class="directory-jumps"><a href="{{ base }}/industry/budget/">府省別の宇宙関係予算を見る →</a><a href="{{ facts.source.decision }}">内閣府・計画本文と決定日 ↗</a><a href="{{ facts.source.roadmap }}">内閣府・宇宙基本計画工程表の概要（PDF）↗</a></div>
+    <p class="hub-fine">資料確認 {{ facts.source.checked|replace('-', '/') }}　／　集計と解説　UCHU編集部</p>
+  </section>
+  {% include "statistics_index.html" %}
+</div>
+{% endblock %}

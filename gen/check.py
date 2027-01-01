@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
@@ -55,6 +56,7 @@ def main() -> int:
     titles = {}
     ids, references, expected = {}, [], set()
     origin = urlparse(base)
+    downloads = set()
     for f in pages:
         rel = f.relative_to(dist).as_posix()
         if rel.endswith("index.html"):
@@ -91,6 +93,16 @@ def main() -> int:
             except ValueError as e:
                 errs.append(f"{rel}: 構造化データが壊れている {e}")
                 continue
+            if isinstance(ld, dict) and ld.get("@type") == "Dataset":
+                references.append((rel,ld["url"]))
+                files = ld.get("distribution", [])
+                if isinstance(files,dict):
+                    files = [files]
+                for file in files:
+                    if file.get("encodingFormat")=="text/csv":
+                        dest = file.get("contentUrl", "")
+                        downloads.add(dest)
+                        references.append((rel,dest))
             if isinstance(ld, dict) and ld.get("@type") == "CollectionPage":
                 listing = ld["mainEntity"]
                 entries = listing["itemListElement"]
@@ -100,11 +112,30 @@ def main() -> int:
                     if entry.get("position") != i or not entry.get("name") or not entry["url"].startswith(base + "/"):
                         errs.append(f"{rel}: リスト項目の番号・名前・URLを確認してください")
                     references.append((rel, entry["url"]))
+    # 統計一覧、構造化データ、各表から明細へ戻るリンクの食い違いを公開前に検出。
+    for file in dist.rglob("*.csv"):
+        rel = file.relative_to(dist).as_posix()
+        url = base + "/" + rel
+        if url not in downloads or ("industry/index.html",url) not in references:
+            errs.append(f"{rel}: 集計表の出典ページか産業マップからのリンクがありません")
+        with file.open(encoding="utf-8-sig",newline="") as stream:
+            reader = csv.reader(stream)
+            header = next(reader, [])
+            if not header:
+                errs.append(f"{rel}: CSVの見出しがありません")
+            for line,row in enumerate(reader,2):
+                if len(row)!=len(header) or not any(x.startswith("https://") for x in row):
+                    errs.append(f"{rel} {line}行: CSVの列数または出典を確認してください")
+                references.extend((rel,x) for x in row if x.startswith(base+"/"))
     search = dist / "static" / "search.json"
+    destinations = set()
     for entry in json.loads(search.read_text(encoding="utf-8")):
         url = entry[2]
         if not url.startswith("/") or url.startswith("//"):
             errs.append(f"検索結果に外部リンク {url}")
+        if url in destinations:
+            errs.append(f"検索結果に重複 {url}")
+        destinations.add(url)
         references.append(("static/search.json", url))
     for rel, href in references:
         u = urlparse(urljoin(base + "/" + rel, href))

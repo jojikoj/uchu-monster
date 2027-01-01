@@ -1,9 +1,9 @@
 /* ブラウザで開いたまま締切をまたいだときも、期限前のままにしない。 */
 (() => {
   "use strict";
-  const {one, all, terms, norm, match, track} = Uchu;
+  const {one, all, terms, searchKey, match, track} = Uchu;
   const root = one("[data-bids]");
-  const rows = all("[data-bid-state]").map(card => ({card, key:norm(card.textContent)}));
+  const rows = all("[data-bid-state]").map(card => ({card, key:searchKey(card.textContent)}));
   const sections = all("[data-bid-group]");
   const groups = Object.fromEntries(sections.map(s => [s.dataset.bidGroup, s]));
   const preview = one("[data-bid-preview]");

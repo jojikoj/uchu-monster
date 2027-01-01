@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("CONTRACT SEARCH", "物品・役務の競争入札から、誰が、いつ、どんな仕事をいくらで受けたかを調べられます。2022〜2025年度は通年、2026年度は4月1日から10月30日までの公表分です。") %}
+  <a href="#find" class="js-only">条件で探す ↓</a><a href="{{ base }}/nyusatsu/vendors/">契約先の一覧 →</a><a href="{{ base }}/industry/regions/">都道府県別に見る →</a><a href="{{ base }}/nyusatsu/statistics/#full-years">通年の月別比較 →</a><a href="{{ base }}/nyusatsu/routes/">企画競争・技術提案方式 →</a><a href="#by-work">仕事別の比較 ↓</a><a href="#method">集計範囲と出典 ↓</a>
+{% endcall %}
+<div class="section hub" data-research="contracts" data-page-size="25" data-checked="{{ hub.checked }}">
+  {% call tool.controls("仕事内容・契約先・原表番号", "熱真空、風洞、種子島、MHI") %}
+    <label>対象期間<select data-facet="span">
+      <option value="">全期間（2026年度は途中）</option>
+      <option value="fiscal">2022〜2025年度の通年</option>
+      <option value="common">5年の各4/1〜10/30</option>
+      <option value="after">4年の各10/31〜翌3月末</option>
+    </select></label>
+    <label>仕事内容<select data-facet="kind"><option value="">全{{ hub.categories|length }}区分</option>
+      {% for t in hub.categories %}<option value="{{ t }}" data-job="{{ hub.work.choices[t] }}">{{ t }}（{{ hub.counts[t] }}）</option>{% endfor %}
+    </select></label>
+    <label>契約年度<select data-facet="year"><option value="">すべての年度</option>
+      {% for t in hub.years %}<option value="{{ t }}">{{ t }}年度{{ "（速報）" if t=="2026" else "" }}</option>{% endfor %}
+    </select></label>
+    <label>契約月<select data-facet="month"><option value="">すべての月</option>
+      {% for t in hub.months %}<option value="{{ t }}">{{ t }}月</option>{% endfor %}
+    </select></label>
+    <label>金額帯<select data-facet="band"><option value="">すべての金額</option>
+      {% for t in hub.labels %}<option value="{{ loop.index0 }}">{{ t }}</option>{% endfor %}
+    </select></label>
+    <label>評価方式<select data-facet="method"><option value="">両方の方式</option><option>価格評価</option><option>総合評価</option></select></label>
+    <label>契約先の住所<select data-facet="area"><option value="">すべての地域</option>
+      {% for name,slug,n in hub.areas %}<option value="{{ name }}">{{ name }}（{{ '{:,}'.format(n) }}行）</option>{% endfor %}
+      <option value="unassigned">地域集計の対象外（{{ hub.unplaced }}行）</option>
+    </select></label>
+    <label>企業DBとの照合<select data-facet="vendor"><option value="">すべての契約先</option>
+      {% for key,name in hub.names %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
+    </select></label>
+    <label>並べ方<select data-order><option value="date">新しい順</option><option value="older">古い順</option><option value="large">金額が高い順</option><option value="small">金額が低い順</option></select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="対象を選ぶ">
+    <button type="button" class="chip" data-filter="size" data-value="small" aria-pressed="false">1,000万円未満</button>
+    <button type="button" class="chip" id="first-day" data-filter="timing" data-value="first" data-jump="timing" data-choice="first" aria-pressed="false">4月1日</button>
+    <button type="button" class="chip" id="april" data-filter="timing" data-value="april" data-jump="timing" data-choice="april" aria-pressed="false">4月</button>
+    <button type="button" class="chip" id="later" data-filter="timing" data-value="late" data-jump="timing" data-choice="late" aria-pressed="false">5月1日〜10月30日</button>
+    <button type="button" class="chip" id="omit-multi" data-filter="period" data-value="rest" data-jump="period" data-choice="rest" aria-pressed="false">複数年度の記載分を除く</button>
+    <button type="button" class="chip" data-filter="period" data-value="multi" aria-pressed="false">複数年度の記載分のみ</button>
+    <button type="button" class="chip" data-filter="maker" data-value="yes" aria-pressed="false">原件名に「製作」（通年4年度）</button>
+    <button type="button" class="chip" data-filter="link" data-value="plan" aria-pressed="false">関連する公告予定あり</button>
+  </div>
+  <div class="period-links">
+    {% for name,slug,n in hub.areas %}<span id="area-{{ slug }}" data-jump="area" data-choice="{{ name }}"></span>{% endfor %}
+    <span id="area-unassigned" data-jump="area" data-choice="unassigned"></span>
+    {% for v in hub.vendors.rows %}<span id="{{ v.id }}" data-jump="party" data-choice="{{ v.key }}"></span>{% endfor %}
+    <span id="by-price" data-jump="method" data-choice="価格評価"></span>
+    <span id="by-score" data-jump="method" data-choice="総合評価"></span>
+    <span id="window" data-jump="span" data-choice="common"></span>
+    <span id="window-single" data-jump="span" data-choice="common" data-jump-period="rest"></span>
+    <span id="after" data-jump="span" data-choice="after"></span>
+    <span id="makers" data-jump="span" data-choice="fiscal" data-jump-maker="yes"></span>
+    <span id="makers-after" data-jump="span" data-choice="after" data-jump-maker="yes"></span>
+    {% for t in hub.work.jumps %}<span id="{{ t.id }}" data-jump="kind" data-choice="{{ t.kind }}" data-jump-span="{{ t.span }}"{% if t.year %} data-jump-year="{{ t.year }}"{% endif %}></span>{% endfor %}
+    {% for kind,feat in hub.featured.items() %}<span id="window-{{ feat.slug }}" data-jump="kind" data-choice="{{ kind }}" data-jump-span="common"></span>{% endfor %}
+    {% for k,v in hub.fiscal.summaries.items() %}
+      {% for x in [v.all]+v.monthly %}<span id="{{ x.jump }}" data-jump="span" data-choice="fiscal"{% if k!='all' %} data-jump-year="{{ k }}"{% endif %}{% if x.month %} data-jump-month="{{ x.month }}"{% endif %}></span>{% endfor %}
+    {% endfor %}
+  </div>
+  {{ tool.filter_summary() }}
+  <div class="vendor-picked" tabindex="-1" hidden><span data-vendor-name></span><a class="sub-link" href="{{ base }}/nyusatsu/vendors/" data-vendor-table>年度別の行数 →</a><button type="button" data-release-vendor class="reset-link">契約先の指定を解除</button></div>
+  <div class="history-summary">
+    <div><small>該当する契約</small><strong data-summary="count">{{ '{:,}'.format(hub.stats.count) }}行</strong></div>
+    <div><small>契約金額の中央値</small><strong data-summary="median">{{ '{:,}'.format(hub.stats.median) }}円</strong></div>
+    <div><small>1,000万円未満</small><strong data-summary="low">{{ '{:,}'.format(hub.stats.low) }}行</strong></div>
+  </div>
+  <details class="contract-detail js-only">
+    <summary>絞り込んだ契約の金額分布を見る</summary>
+    {% for label in hub.labels %}<div class="trade-band">
+      <span>{{ label }}</span><div><i data-band-bar></i></div><b data-band-number>{{ hub.stats.bands[loop.index0] }}行</b>
+    </div>{% endfor %}
+  </details>
+  <p class="hub-fine">変更・単価契約、0円以下を除いた原表の行ごとに集計。契約年度は4月始まりです。原表の件名から複数年度の対象と読める{{ hub.multi }}行を分けました。記載のない行も1年分・1台分の価格とは限りません。</p>
+  {{ tool.count("行") }}
+  <div class="history-label" aria-hidden="true"><span>契約日</span><span>仕事の要約・分類</span><span>原表の契約先</span><span>金額・評価方式</span><span>原表PDF</span></div>
+  <div class="history-list">
+    {% for x in hub.rows %}
+    <article id="{{ x.id }}" class="research-hit deal" tabindex="-1" data-research-item data-area="{{ x.area or 'unassigned' }}" data-kind="{{ x.kind }}" data-year="{{ x.year }}" data-month="{{ x.month }}" data-span="{{ x.span }}"{% if x.maker %} data-maker="yes"{% endif %} data-method="{{ x.method }}" data-band="{{ x.band }}" data-price="{{ x.price }}" data-period="{{ 'multi' if x.multi else 'rest' }}"{% if x.vendor_id %} data-party="{{ x.vendor_id }}"{% endif %}{% if x.same or x.other_title %} data-words="{{ x.same }} {{ x.other_title }}"{% endif %}{% if x.company %} data-vendor="{{ x.company }}"{% endif %}{% if x.plan %} data-link="plan"{% endif %}>
+      {% if x.anchor %}<span class="jump-anchor" id="{{ x.anchor }}" data-jump="vendor" data-choice="{{ x.company }}"></span>{% endif %}
+      <time datetime="{{ x.date }}">{{ x.date|replace('-', '/') }}</time>
+      <h3><a href="#{{ x.id }}">{{ x.title }}</a><small>{{ x.kind }}{% if x.scope %}　<span data-scope>{{ x.scope }}</span>{% endif %}</small></h3>
+      <div class="deal-firm">{% if x.company %}<a class="party" href="{{ base }}/kigyo/#{{ x.company }}">{{ x.party }}</a>{% else %}<span class="party">{{ x.party or '名義の表示を省略' }}</span>{% endif %}{% if x.area %}<small>{{ x.area }}</small>{% endif %}</div>
+      <div class="payment"><b>{{ '{:,}'.format(x.price) }}円</b><small>{{ x.method }}</small></div>
+      <a class="original" href="{{ x.url }}">No.{{ x.no }}<small>p.{{ x.page }} ↗</small></a>
+      {% if x.plan or x.example or x.startup or x.track or x.party=="スカパーJSAT株式会社" and x.year=="2022" %}<div class="deal-links">
+        {% if x.party=="スカパーJSAT株式会社" and x.year=="2022" %}<a href="https://www.skyperfectjsat.space/jp/news/20260401">2026年の合併前の旧法人です ↗</a>{% endif %}
+        {% if x.plan %}<a href="{{ base }}/nyusatsu/forecast/#{{ x.plan }}">近い仕事の公告予定 →</a>{% endif %}
+        {% if x.id == 'contract-2026-807' %}<a href="{{ base }}/industry/startups/#lans">概念設計の契約と比べる →</a>{% endif %}
+        {% if x.track %}<a href="{{ base }}/industry/financing/#{{ x.track }}">この企業の資金調達と契約の年表 →</a>{% endif %}
+        {% if x.startup %}<a href="{{ base }}/industry/startups/#{{ x.startup }}">J-Startupの企業情報 →</a>{% endif %}
+        {% if x.example %}<a href="{{ base }}/nyusatsu/results/#record-{{ x.no }}">2026年の契約事例 →</a>{% endif %}
+      </div>{% endif %}
+    </article>{% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section class="hub-block" id="by-work">
+    <span class="kicker">CONTRACT PROFILES</span>
+    <h2>同じ「試験」の仕事でも金額が違う</h2>
+    <p class="hub-blurb">試験機を製作する仕事、既存の設備を動かす仕事、試験やデータ取得を手伝う仕事には、それぞれ違う費用が含まれます。受けようとしている作業に近い契約から、実施期間や人員を確かめましょう。</p>
+    <div class="market-facts">
+      {% for kind,s in hub.featured.items() %}<a href="#{{ s.slug }}" id="{{ s.slug }}" data-jump="kind" data-choice="{{ kind }}"><small>{{ kind }}　{{ s.count }}行</small><strong>{{ '{:,.1f}'.format(s.median/10000) }}<span>万円</span></strong><span class="sample-median">区分全体の中央値 <span class="js-only">↑</span></span></a>{% endfor %}
+    </div>
+    <div class="directory-jumps"><a href="{{ base }}/nyusatsu/statistics/#work">18区分を金額と契約日で比べる →</a></div>
+    <p class="hub-fine">上の数字は各区分に含まれるすべての仕事の中央値です。試験に関係するものだけに限定していません。条件を変えた集計値はページ上部に表示します。</p>
+    <div class="directory-jumps"><a href="{{ base }}/guide/jaxa-contract-timing/">4月と5月以降の契約を調べた記事を読む →</a><a href="{{ base }}/nyusatsu/statistics/">月別・年別の金額分布を比べる →</a><a href="{{ base }}/nyusatsu/forecast/">今後の公告予定 →</a><a href="{{ base }}/kigyo/test/">試験を依頼する側の料金 →</a></div>
+  </section>
+  <section class="hub-block" id="method">
+    <h2>集計範囲と出典</h2>
+    <p class="hub-blurb">JAXAの契約情報のうち「物品役務等の競争入札」の表（様式3-3）を使用。<a href="{{ base }}/nyusatsu/routes/">随意契約表にある企画競争と技術提案方式</a>は別に集計しています。2026年は確認時点での速報値です。2022〜2025年度は4月1日から翌年3月31日までの8,915行、2026年度は10月30日までの1,039行。合計9,954行から、変更契約5,130行、単価契約1,162行、0円以下17行をこの順で除きました。公表時期や後日の差し替えにより件数や原表のページ番号は変わる場合があります。</p>
+    <p class="hub-blurb"><a href="#by-price">価格評価</a>は入札価格、<a href="#by-score">総合評価</a>は入札価格と技術内容で相手を決めます。<a href="{{ base }}/industry/terms/#compare-trade">企画競争や技術提案方式との違いを見る →</a></p>
+    <p class="hub-blurb">月ごとに1年の動きを調べるときは<a href="#fy-all-0">2022〜2025年度の通年</a>、2026年度とそろえるときは<a href="#window">5年の各4月1日〜10月30日</a>を選んでください。「原件名に『製作』」は通年の4年度で調べた語の有無で、編集部による仕事の区分とは範囲が異なります。</p>
+    <p class="hub-blurb">編集部が件名から主な仕事を1区分に整理し、内容を短く記しました。同じ説明でも仕様や数量は異なります。青字の契約先には当サイトの企業情報を付けています。法人名と確認できない{{ hub.omitted }}行は名義の表示を省き、金額の集計には含めています。契約先数や企業の年間売上を示す集計ではありません。</p>
+    <p class="hub-blurb">原表の件名から対象を読み取れた{{ '{:,}'.format(hub.described) }}行に、年度や月期を添えました。業務の対象年度は契約日や実際の作業期間と異なる場合があります。複数年度が書かれた件名でも、そのうち特定の1年度分と明記されている行は複数年度の集計から外しています。</p>
+    <p class="hub-blurb">中央値は選択中の金額を順に並べた中央の値です。偶数行では中央の2行の平均を使います。CSVには絞り込んだ全行の要約と参照先が入ります。引用や個別の確認には原表の年度・番号・ページをお使いください。</p>
+    <div class="directory-jumps"><a href="{{ base }}/nyusatsu/statistics/#full-years">通年の原表と集計 →</a><a href="{{ base }}/nyusatsu/statistics/#method">4〜10月の原表と集計 →</a><a href="{{ base }}/nyusatsu/results/">2026年の主な契約例 →</a><a href="{{ base }}/nyusatsu/">現在の公告を確認 →</a></div>
+    <p class="hub-blurb">都道府県は原表の契約先住所を集計し、作業場所や納入先は推定していません。複数社名義、住所が書かれていない行、名義の表示を省略した行、海外分は地域の集計対象外です。<a href="{{ base }}/industry/regions/#method">都道府県別の比較と集計条件</a></p>
+    <p class="hub-blurb">契約先の記載がある行を<a href="{{ base }}/nyusatsu/vendors/">{{ "{:,}".format(hub.parties|length) }}の名義</a>に整理しました。原表の法人番号を軸に、同名でも番号が異なる法人は分け、商号変更などを確認できたものはまとめています。番号がない行は名義・所在地も照合しました。<a href="#contract-2025-478">2025年度No.478</a>のパスコは同じ商号・所在地を確認して同じ契約先にまとめ、住所の記載もない<a href="#contract-2022-730">2022年度No.730</a>は別扱いにしています。共同企業体を含みます。契約の総額や企業の売上高の順位を示すものではありません。</p>
+    <p class="hub-fine">集計・要約　UCHU編集部　／　原表確認 {{ hub.checked|replace('-', '/') }}</p>
+  </section>
+</div>
+{% endblock %}

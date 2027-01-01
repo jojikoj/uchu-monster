@@ -1,12 +1,12 @@
 /* 実務ガイド。入力語、金額、編集した文面は送信も保存もしない。 */
 (() => {
   "use strict";
-  const {one, all, norm, terms, match, showSearch, el} = Uchu;
+  const {one, all, searchKey, terms, match, showSearch, el} = Uchu;
   const lib = one("[data-guide-library]");
   if (lib) {
     const query = one("[data-guide-q]"), filters = all("[data-guide-topic]");
     const cards = all("[data-topic]", lib).map(card => ({
-      card, topic:card.dataset.topic, text:norm(card.textContent + " " + card.dataset.key)
+      card, topic:card.dataset.topic, text:searchKey(card.textContent + " " + card.dataset.key)
     }));
     let topic = "";
     const render = () => {

@@ -62,6 +62,27 @@ class Opportunities(unittest.TestCase):
         for x in self.needs["cases"]:
             self.assertEqual(len({j["id"] for j in x["items"]}), 2)
 
+    def test_technical_conditions(self):
+        focus, all_fields = self.needs["cross"]
+        self.assertEqual([focus["total"],all_fields["total"]],[54,85])
+        self.assertEqual(focus["overlap"],[])
+        self.assertEqual(set(all_fields["overlap"]),{f"n1-{k}" for k in "abcdef"})
+        self.assertEqual([c["n"] for c in focus["rows"][0]["cells"]],[54,9,2,1,12,16,7])
+        links=set()
+        for table in [focus,all_fields]:
+            for row in table["rows"]:
+                group=[r for r in self.needs["rows"]
+                       if (table["key"]=="all" or r["field"] not in ("航空","成層圏気球"))
+                       and (row["tag"]=="any" or row["tag"] in r["tags"])]
+                self.assertEqual(row["buyers"],len({x["buyer"] for x in group}))
+                for c in row["cells"]:
+                    self.assertEqual(c["n"],sum(c["code"] in x["flags"] or c["code"]=="total" for x in group))
+                    self.assertEqual(bool(c["anchor"]),bool(c["n"]))
+                    if c["anchor"]:
+                        self.assertNotIn(c["anchor"],links)
+                        links.add(c["anchor"])
+        self.assertEqual(len(links),162)
+
     def test_local_time(self):
         def statuses(when, name):
             e = make(when)[1]["matching"]["by_id"][name]
@@ -105,6 +126,12 @@ class Opportunities(unittest.TestCase):
             self.assertTrue(all(len(r) == 10 for r in rows))
             self.assertEqual(len(set(r[0] for r in rows)), 86)
             self.assertTrue(all(r[6].endswith("#page=2") for r in rows[-25:]))
+            with Path(tmp, opportunities.CONDITION_FILE).open(encoding="utf-8-sig") as f:
+                counts=list(csv.reader(f))
+            self.assertEqual(len(counts),33)
+            self.assertTrue(all(len(row)==len(counts[0]) for row in counts))
+            self.assertEqual(counts[1][2:4],["22", "9"])
+            self.assertTrue(all(row[-1].startswith(config.SITE_BASE_URL+"/nyusatsu/needs/#") for row in counts[1:]))
 
     def test_long_after(self):
         now, data = make("2027-02-23T00:00")

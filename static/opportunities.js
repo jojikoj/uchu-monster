@@ -1,7 +1,7 @@
 /* 期限は時刻のある日程だけ分単位で扱う。入力メモを保存・送信・URLに転記しない。 */
 (() => {
   "use strict";
-  const {one, all, el, norm, terms, match, showSearch, track} = window.Uchu;
+  const {one, all, el, searchKey, terms, match, showSearch, track} = window.Uchu;
   const states = all("[data-time-state]");
   function clock() {
     const now = Date.now();
@@ -28,7 +28,7 @@
   const process = one("[data-need-process]"), buyer = one("[data-need-buyer]"), chips = all("[data-condition]");
   const selects = [region, process, field, buyer], count = one("[data-need-count]"), live = one("[data-need-status]");
   const cards = all(".need", root).map(card => ({
-    card, d: card.dataset, code: card.dataset.code, key: norm(card.dataset.search), label: one(".need-top a", card).textContent,
+    card, d: card.dataset, code: card.dataset.code, key: searchKey(card.dataset.search), label: one(".need-top a", card).textContent,
     title: one("h3", card).textContent, fact: one(".need-fact", card).textContent, tip: one(".need-tip span", card).textContent,
     conditions: all(".need-tags span", card).map(s => s.textContent).join("、"), pick: one("[data-pick-need]", card),
     pdf: one(".need-pdf", card).href, url: one(".need-meet", card).href
@@ -41,19 +41,36 @@
   const panel = one("[data-need-pages]"), clip = one("[data-need-clipboard]"), sheetBody = one(".sheet-body", dlg);
   const inputLabels = ["対応できる工程と設備", "外注範囲・品質記録", "試作数と納期の目安", "事務局に確認すること"];
 
+  const skillStatus = one("[data-skill-status]");
+  const scopes = all("[data-scope-key]",root), tables = all("[data-table-key]",root);
+  const column = one("[data-condition-column]");
+  const bySkill = new Map(all("[data-skill]",root).map(x=>[x.id,x.dataset]));
+  function tableScope(key) {
+    scopes.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scopeKey===key)));
+    tables.forEach(t=>t.hidden=t.dataset.tableKey!==key);
+  }
+  function tableColumn() {
+    all("[data-cond]",root).forEach(x=>x.classList.toggle("active-col", x.dataset.cond===column.value));
+  }
+  scopes.forEach(b=>b.addEventListener("click",()=>tableScope(b.dataset.scopeKey)));
+  column.addEventListener("change",tableColumn);
+  tableScope("space");
+  tableColumn();
+
   const clearBuyer = one("[data-buyer-clear]");
   clearBuyer.addEventListener("click", () => { buyer.value = ""; filter(); buyer.focus(); });
   function render(reveal) {
     clearBuyer.hidden = !buyer.value;
     clearBuyer.textContent = "買い手　" + buyer.value;
-    clearBuyer.setAttribute("aria-label", buyer.value + "の絞り込みを解除");
+    clearBuyer.setAttribute("aria-label", clearBuyer.textContent + "の絞り込みを解除");
     const raw = q.value.normalize("NFKC").replace(/[‐‑‒–—－]/g, "-");
     const ref = raw.match(/(?:^|北海道|長野|\s)([1-9])-([0-9]{1,2}|[A-Fa-f])(?=$|\s)/);
     const words = terms(ref ? raw.replace(ref[1] + "-" + ref[2], " ") : raw);
     const flags = chips.filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.condition);
     hits = cards.filter(({d, key}) => (!ref || d.code.slice(1) === ref[1] + "-" + ref[2].toLowerCase())
       && (!region.value || d.source === region.value)
-      && (!field.value || d.field === field.value) && (!buyer.value || d.buyer === buyer.value)
+      && (field.value === "space" ? !["航空","成層圏気球"].includes(d.field) : !field.value || d.field === field.value)
+      && (!buyer.value || d.buyer === buyer.value)
       && (!process.value || d.process.includes(process.value)) && flags.every(f => d.flags.includes(f))
       && match(key, words));
     if (reveal && !hits.includes(reveal)) { reset(); render(reveal); return; }
@@ -68,10 +85,11 @@
     allRows.hidden = hits.length - visible.size <= step;
   }
   function clearFragment() {
-    if (/^#(buyer-|source-|need-|plan=)/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
+    if (/^#(buyer-|source-|need-|plan=|skill-)/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
   }
-  function filter() { limit = step; clearFragment(); render(); }
+  function filter() { limit = step; skillStatus.hidden=true; clearFragment(); render(); }
   function reset() {
+    skillStatus.hidden=true;
     q.value = "";
     selects.forEach(s => s.value = "");
     chips.forEach(b => b.setAttribute("aria-pressed", "false"));
@@ -220,12 +238,30 @@
   function reveal() {
     const hash = location.hash.slice(1);
     if (hash.startsWith("plan=")) { preset(hash.slice(5).split("+"), one("[data-need-show]")); return; }
+    const skill=bySkill.get(hash);
+    if (skill) {
+      reset();
+      field.value = skill.skill==="space" ? "space" : "";
+      process.value = skill.tag==="any" ? "" : skill.tag;
+      if (skill.flag!=="total") {
+        chips.find(b=>b.dataset.condition===skill.flag).setAttribute("aria-pressed","true");
+        column.value=skill.flag;
+        tableColumn();
+      }
+      tableScope(skill.skill);
+      render();
+      one("[data-skill-description]").textContent=skill.label;
+      skillStatus.hidden=false;
+      skillStatus.scrollIntoView({block:"start",behavior:"instant"});
+      skillStatus.focus({preventScroll:true});
+      return;
+    }
     if (hash.startsWith("buyer-")) {
       const opt = [...buyer.options].find(o => o.dataset.id === hash.slice(6));
       if (opt) {
         reset(); buyer.value = opt.value; render();
-        one("#find-needs").scrollIntoView({block:"start",behavior:"instant"});
-        buyer.focus({preventScroll:true});
+        one("[data-need-count]").scrollIntoView({block:"start",behavior:"instant"});
+        clearBuyer.focus({preventScroll:true});
       }
       return;
     }
@@ -241,7 +277,7 @@
   render(); refresh(); reveal();
   window.addEventListener("hashchange", reveal);
   root.addEventListener("click", e => {
-    const a = e.target.closest('a[href^="#need-"]');
+    const a = e.target.closest('a[href^="#need-"],a[data-skill-link]');
     if (a && a.hash === location.hash) reveal();
   });
 })();

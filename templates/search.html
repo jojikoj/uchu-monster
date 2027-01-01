@@ -1,12 +1,12 @@
-<div class="site-search js-only" role="search" aria-label="サイト内検索" data-search-root data-index="{{ base }}/static/search.json">
+<div class="site-search js-only" role="search" aria-label="サイト内検索" data-search-root data-index="{{ base }}/static/search.json?v={{ asset_v }}">
   <div class="global-field">
     {{ m.search_icon() }}
-    <input id="global-query" type="search" aria-label="企業・製品・公募・記事を検索" autocomplete="off" placeholder="企業・製品・公募・記事を検索" maxlength="120" enterkeyhint="search" aria-controls="search-results">
+    <input id="global-query" type="search" aria-label="企業・製品・公募・記事を検索" autocomplete="off" placeholder="企業・製品・契約・公募を検索" maxlength="120" enterkeyhint="search" aria-controls="search-results">
     <button type="button" data-submit-search>検索</button>
   </div>
   <div class="search-results" id="search-results" hidden>
-    <div class="search-report"><span role="status" aria-live="polite"></span><button type="button" data-dismiss-search>閉じる</button></div>
+    <div class="search-report"><span role="status" aria-live="polite"></span><button type="button" data-saved-searches hidden>保存した検索</button><button type="button" data-dismiss-search>閉じる</button></div>
     <div class="search-body"></div>
-    <nav class="search-fallback" aria-label="一覧を開く"><a href="{{ base }}/kigyo/">企業一覧</a><a href="{{ base }}/products/">製品・加工</a><a href="{{ base }}/nyusatsu/">入札・公募</a><a href="{{ base }}/guide/">参入ガイド</a><a href="{{ base }}/launches/">打ち上げ</a></nav>
+    <nav class="search-fallback" aria-label="一覧を開く"><a href="{{ base }}/industry/">産業マップ</a><a href="{{ base }}/kigyo/">企業一覧</a><a href="{{ base }}/products/">製品・加工</a><a href="{{ base }}/nyusatsu/">入札・公募</a><a href="{{ base }}/guide/">参入ガイド</a><a href="{{ base }}/launches/">打ち上げ</a></nav>
   </div>
 </div>

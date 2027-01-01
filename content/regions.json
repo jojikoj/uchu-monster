@@ -1,0 +1,363 @@
+{
+  "checked": "2027-01-01",
+  "snet": "https://www8.cao.go.jp/space/s-net/s-net.html",
+  "photo": {
+    "folder": "regions",
+    "file": "iss064e037541.jpg",
+    "w": 1041,
+    "h": 694,
+    "caption": "国際宇宙ステーションから見た日本の街の明かり。2021年2月24日撮影。",
+    "credit": "NASA",
+    "source_url": "https://www.nasa.gov/image-article/city-lights-of-japan/"
+  },
+  "regions": [
+    {
+      "name": "北海道",
+      "id": "hokkaido",
+      "x": 13,
+      "y": 1,
+      "selected": 2018,
+      "municipality": "北海道",
+      "cases": [
+        "shimizu-tunnel-starlink",
+        "nexco-snowplow",
+        "iwamizawa-snow-guidance"
+      ]
+    },
+    {
+      "name": "青森県",
+      "id": "aomori",
+      "x": 13,
+      "y": 2,
+      "cases": [
+        "aomori-rice-navi"
+      ]
+    },
+    {
+      "name": "岩手県",
+      "id": "iwate",
+      "x": 13,
+      "y": 3,
+      "cases": [
+        "morioka-water-pilot"
+      ]
+    },
+    {
+      "name": "宮城県",
+      "id": "miyagi",
+      "x": 13,
+      "y": 4
+    },
+    {
+      "name": "秋田県",
+      "id": "akita",
+      "x": 12,
+      "y": 3,
+      "cases": [
+        "odate-forest"
+      ]
+    },
+    {
+      "name": "山形県",
+      "id": "yamagata",
+      "x": 12,
+      "y": 4
+    },
+    {
+      "name": "福島県",
+      "id": "fukushima",
+      "x": 13,
+      "y": 5
+    },
+    {
+      "name": "茨城県",
+      "id": "ibaraki",
+      "x": 13,
+      "y": 6,
+      "selected": 2018,
+      "municipality": "茨城県"
+    },
+    {
+      "name": "栃木県",
+      "id": "tochigi",
+      "x": 12,
+      "y": 6
+    },
+    {
+      "name": "群馬県",
+      "id": "gunma",
+      "x": 11,
+      "y": 6,
+      "selected": 2023,
+      "municipality": "群馬県"
+    },
+    {
+      "name": "埼玉県",
+      "id": "saitama",
+      "x": 11,
+      "y": 7
+    },
+    {
+      "name": "千葉県",
+      "id": "chiba",
+      "x": 13,
+      "y": 7,
+      "cases": [
+        "kamogawa-water-survey"
+      ]
+    },
+    {
+      "name": "東京都",
+      "id": "tokyo",
+      "x": 12,
+      "y": 7
+    },
+    {
+      "name": "神奈川県",
+      "id": "kanagawa",
+      "x": 11,
+      "y": 8
+    },
+    {
+      "name": "新潟県",
+      "id": "niigata",
+      "x": 11,
+      "y": 5
+    },
+    {
+      "name": "富山県",
+      "id": "toyama",
+      "x": 10,
+      "y": 5
+    },
+    {
+      "name": "石川県",
+      "id": "ishikawa",
+      "x": 9,
+      "y": 5,
+      "cases": [
+        "gsi-noto-uplift",
+        "kddi-noto-starlink"
+      ]
+    },
+    {
+      "name": "福井県",
+      "id": "fukui",
+      "x": 8,
+      "y": 6,
+      "selected": 2018,
+      "municipality": "福井県"
+    },
+    {
+      "name": "山梨県",
+      "id": "yamanashi",
+      "x": 10,
+      "y": 7
+    },
+    {
+      "name": "長野県",
+      "id": "nagano",
+      "x": 10,
+      "y": 6,
+      "selected": 2023,
+      "municipality": "長野市"
+    },
+    {
+      "name": "岐阜県",
+      "id": "gifu",
+      "x": 9,
+      "y": 7,
+      "selected": 2023,
+      "municipality": "岐阜県"
+    },
+    {
+      "name": "静岡県",
+      "id": "shizuoka",
+      "cases": [
+        "tokio-satellite-claims"
+      ],
+      "x": 10,
+      "y": 8
+    },
+    {
+      "name": "愛知県",
+      "id": "aichi",
+      "x": 9,
+      "y": 8,
+      "selected": 2023,
+      "municipality": "豊橋市",
+      "cases": [
+        "toyota-water-leak",
+        "nagoya-embankment"
+      ]
+    },
+    {
+      "name": "三重県",
+      "id": "mie",
+      "x": 8,
+      "y": 8,
+      "cases": [
+        "kameyama-water-risk"
+      ]
+    },
+    {
+      "name": "滋賀県",
+      "id": "shiga",
+      "x": 8,
+      "y": 7
+    },
+    {
+      "name": "京都府",
+      "id": "kyoto",
+      "x": 7,
+      "y": 6
+    },
+    {
+      "name": "大阪府",
+      "id": "osaka",
+      "x": 7,
+      "y": 7
+    },
+    {
+      "name": "兵庫県",
+      "id": "hyogo",
+      "x": 6,
+      "y": 7
+    },
+    {
+      "name": "奈良県",
+      "id": "nara",
+      "x": 7,
+      "y": 8
+    },
+    {
+      "name": "和歌山県",
+      "id": "wakayama",
+      "x": 7,
+      "y": 9,
+      "cases": [
+        "wakayama-water-leak"
+      ]
+    },
+    {
+      "name": "鳥取県",
+      "id": "tottori",
+      "x": 5,
+      "y": 6,
+      "selected": 2023,
+      "municipality": "鳥取県"
+    },
+    {
+      "name": "島根県",
+      "id": "shimane",
+      "x": 4,
+      "y": 6
+    },
+    {
+      "name": "岡山県",
+      "id": "okayama",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "name": "広島県",
+      "id": "hiroshima",
+      "x": 4,
+      "y": 7,
+      "cases": [
+        "onomichi-farmland"
+      ]
+    },
+    {
+      "name": "山口県",
+      "id": "yamaguchi",
+      "x": 3,
+      "y": 7,
+      "selected": 2018,
+      "municipality": "山口県"
+    },
+    {
+      "name": "徳島県",
+      "id": "tokushima",
+      "x": 5,
+      "y": 9
+    },
+    {
+      "name": "香川県",
+      "id": "kagawa",
+      "x": 5,
+      "y": 8
+    },
+    {
+      "name": "愛媛県",
+      "id": "ehime",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "name": "高知県",
+      "id": "kochi",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "name": "福岡県",
+      "id": "fukuoka",
+      "x": 2,
+      "y": 7,
+      "selected": 2020,
+      "municipality": "福岡県"
+    },
+    {
+      "name": "佐賀県",
+      "id": "saga",
+      "x": 1,
+      "y": 7,
+      "selected": 2023,
+      "municipality": "佐賀県",
+      "fund": [
+        "fund-63"
+      ]
+    },
+    {
+      "name": "長崎県",
+      "id": "nagasaki",
+      "x": 1,
+      "y": 8
+    },
+    {
+      "name": "熊本県",
+      "id": "kumamoto",
+      "x": 2,
+      "y": 8
+    },
+    {
+      "name": "大分県",
+      "id": "oita",
+      "x": 3,
+      "y": 8,
+      "selected": 2020,
+      "municipality": "大分県"
+    },
+    {
+      "name": "宮崎県",
+      "id": "miyazaki",
+      "x": 3,
+      "y": 9
+    },
+    {
+      "name": "鹿児島県",
+      "id": "kagoshima",
+      "x": 2,
+      "y": 9,
+      "selected": 2023,
+      "municipality": "鹿児島県"
+    },
+    {
+      "name": "沖縄県",
+      "id": "okinawa",
+      "x": 1,
+      "y": 10
+    }
+  ]
+}

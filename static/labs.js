@@ -1,7 +1,7 @@
 /* 公式資料の寸法・圧力・温度・周波数・質量と端末内で照合する。 */
 (() => {
   "use strict";
-  const {one, all, norm} = Uchu;
+  const {one, all, searchKey} = Uchu;
   const root = one("[data-labs]"), heat = root.dataset.labs === "thermal-vacuum";
   const route = one("[data-cf-route]");
   const limits = all("[data-limit]"), pUnit = one("[data-p-unit]"), tUnit = one("[data-t-unit]");
@@ -28,7 +28,7 @@
       return [dt.textContent, pieces.join(" / ")];
     });
     const memo = value(card, "[data-ask]"), refs = all("[data-ref]", card);
-    const key = norm([brand, name, mode, office, memo, ...specs.flat(), card.dataset.alias, heat ? "熱真空試験" : "振動試験"].join(" "));
+    const key = searchKey([brand, name, mode, office, memo, ...specs.flat(), card.dataset.alias, heat ? "熱真空試験" : "振動試験"].join(" "));
     const costSelect = one("[data-cost-choice]", card);
     const result = {card, name, pick, key, brand, mode, office, specs, memo, refs, spec, costSelect};
     if (costSelect) costSelect.addEventListener("change", () => {

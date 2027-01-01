@@ -1,0 +1,20 @@
+<section class="hub-block" id="downloads" aria-labelledby="sheet-heading">
+  <span class="kicker">DATA</span>
+  <h2 id="sheet-heading">宇宙産業の統計とCSV</h2>
+  <p class="hub-blurb">社内資料や調査に使う表を選べます。ファイルには元の資料を確認できるURLが入っています。数字を引用するときは、集計の範囲と原資料の利用条件を確認してください。</p>
+  {% for group,sheets in hub.downloads %}
+    <h3>{{ group }}</h3>
+    {% if group == "JAXAの物品・役務の競争入札" %}<p class="hub-fine">通年と5年比較の表には重複する契約があります。件数は合算できません。2026年分は速報値です。</p>{% endif %}
+    <dl class="data-files">
+    {% for title,note,file,link,n in sheets %}
+      <div>
+        <dt><a href="{{ base }}/{{ link }}">{{ title }} →</a></dt>
+        <dd>{{ note }}</dd>
+        <dd><a href="{{ base }}/{{ file }}" download aria-label="CSV {{ n }}行 ↓ {{ title }}を保存">CSV {{ n }}行 ↓</a></dd>
+      </div>
+    {% endfor %}
+    </dl>
+  {% endfor %}
+  <p class="hub-blurb"><a href="{{ base }}/nyusatsu/contracts/">契約検索</a>では仕事や金額を、<a href="{{ base }}/industry/fund/">基金の採択課題</a>では企業や技術を選び、絞り込んだ明細をCSVに保存できます。</p>
+  <p class="hub-fine">行数には見出しを含みません。文字コードはUTF-8（BOM付き）。名義や技術分野の整理、割合の計算はUCHU編集部によります。</p>
+</section>

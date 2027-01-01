@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("BUSINESS DATA", "衛星の画像を売る、実験を請け負う、月へ装置を運ぶ。6社の通期決算を読み、顧客に売った分と補助金などの収入を分けました。") %}
+  <a href="#compare">売上を見比べる ↓</a><a href="#backlog">営業損益と受注残 ↓</a><a href="#reading">売上と補助金の違い ↓</a>
+  <a href="{{ base }}/industry/financing/">資金調達と上場の発表 →</a>
+  <a href="{{ base }}/industry/startups/">スタートアップの事業と契約 →</a>
+  <a href="{{ base }}/industry/#market">産業全体の市場規模 →</a>
+{% endcall %}
+<div class="section hub">
+  <section id="compare" aria-labelledby="sales-heading">
+    <div class="hub-line">
+      <h2 id="sales-heading">決算書に載った売上</h2>
+      <a class="sub-link" href="{{ base }}/{{ hub.path }}sales.csv" download>元の単位でCSVを保存 ↓</a>
+    </div>
+    <p class="hub-blurb">2025年12月期〜2026年5月期の通期実績です。社名を選ぶと、どの事業から売上が生まれたかを確認できます。</p>
+    <table class="sales-compare">
+      <caption>5社の連結決算　単位は億円</caption>
+      <thead><tr><th scope="col">企業・決算期</th><th scope="col">当期</th><th scope="col">前期</th><th scope="col">当期の<br>補助金等</th></tr></thead>
+      <tbody>
+        {% for x in hub.rows if not x.segment %}
+        <tr><th scope="row"><a href="#{{ x.id }}">{{ x.name }} ↓</a><small>{{ x.term }}</small></th>
+          <td><b>{{ x.value_oku }}</b></td><td>{{ x.prior_oku or "—" }}</td><td>{{ x.subsidy_oku }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="hub-fine">当期・前期は売上高または売上収益。右端は当期の補助金収入で、アストロスケールHDはプロジェクト分を示します。QPS HDの前期は同じ範囲での開示がありません。各社の会計期間は異なります。億円表示は小数第3位を四捨五入しています。</p>
+    {% for x in hub.rows if x.segment %}
+    <a class="segment-ref" href="#{{ x.id }}"><span>参考　{{ x.name }} 宇宙事業<small>{{ x.term }}、外部顧客への営業収益</small></span><b>{{ x.value_oku }}億円 ↓</b></a>
+    {% endfor %}
+  </section>
+  <section class="hub-block" id="backlog">
+    <div class="hub-line">
+      <h2>営業損益と受注残</h2>
+      <a class="sub-link" href="{{ base }}/{{ hub.path }}sales.csv" download>決算と受注残のCSV ↓</a>
+    </div>
+    <p class="hub-blurb">仕事を受けてから売上に計上するまで、何年もかかることがあります。通期の営業損益と期末の受注残を並べると、営業赤字でも受注が残っている会社が分かります。</p>
+    <table class="sales-compare backlog-table">
+      <caption>5社の連結決算　単位は億円。マイナスは営業損失</caption>
+      <thead><tr><th scope="col">企業・決算期</th><th scope="col">営業損益</th><th scope="col">期末受注残</th></tr></thead>
+      <tbody>
+        {% for x in hub.rows if not x.segment %}
+        <tr><th scope="row"><a href="#{{ x.id }}">{{ x.name }} ↓</a><small>{{ x.term }}</small></th>
+          <td>{{ x.op_oku|replace('-', '−') }}</td><td><b>{{ x.backlog_oku }}</b></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="hub-fine">受注残に補助金を含める会社もあります。社名を選ぶと、集計範囲や通期後の公表額、決算資料を確認できます。スカパーJSATは受注実績の記載がないため、<a href="#sales-skyperfect-jsat">宇宙事業の利益を別掲</a>しました。</p>
+    <div class="directory-jumps"><a href="{{ base }}/industry/business/#backlog">受注残に含めた補助金や内定額を調べる →</a><a href="{{ base }}/industry/business/#satellite-network">防衛省の衛星網をめぐる契約 →</a></div>
+  </section>
+  <section class="hub-block" id="reading">
+    <h2>同じ決算書に、二つの数字がある理由</h2>
+    <p class="hub-blurb">Synspectiveの2025年12月期は、画像販売や解析などの売上高が23.77億円。これに補助金収入を足すと、会社が発表する「総収入」は61.41億円です。顧客にいくら売ったかを調べるときは、損益計算書の売上高を見ます。</p>
+    <div class="sector-story">
+      <div><h3>研究を委託されたら</h3><p>研究や試作を請け負うと、その対価を売上に計上する例があります。<a href="#sales-axelspace">アクセルスペースの例</a>では、国の機関からの委託と補助を別の項目で読み取れます。</p></div>
+      <div><h3>基金に採択されたら</h3><p>支援上限額は事業期間を通じた上限です。<a href="{{ base }}/industry/fund/">採択課題</a>と会社の決算を照合するときも、上限額をその年の売上に足さないようにします。</p></div>
+    </div>
+  </section>
+  <section class="hub-block" aria-labelledby="sales-lines">
+    <h2 id="sales-lines">仕事と売上の内訳</h2>
+    {% for x in hub.rows %}
+    <article id="{{ x.id }}" class="sales-story research-hit" tabindex="-1" data-research-item>
+      <div class="work-labels"><b>{{ x.term }}</b><span>{{ x.scope }}</span><span>{{ x.standard }}</span></div>
+      <h3><a href="#{{ x.id }}">{{ x.title }}</a></h3>
+      <p class="sales-span">{{ x.start|replace('-', '/') }} 〜 {{ x.end|replace('-', '/') }}</p>
+      <div class="sales-fold">
+        <dl class="case-who">
+          <dt>{{ x.label }}</dt><dd><strong>{{ x.value_oku }}億円</strong><small>{{ '{:,}'.format(x.value) }}{{ x.unit }}</small></dd>
+          {% if x.prior %}<dt>前期</dt><dd>{{ x.prior_oku }}億円</dd>{% endif %}
+          {% if x.subsidy %}<dt>{{ x.sub_label }}</dt><dd>{{ x.subsidy_oku }}億円<small>売上外</small></dd>{% endif %}
+          {% if x.metric %}<dt>{{ x.metric.label }}</dt><dd>{{ x.metric.oku }}億円<small>会社の指標</small></dd>{% endif %}
+          <dt>営業損益</dt><dd>{{ x.op_oku|replace('-', '−') }}億円</dd>
+          {% if x.backlog is not none %}<dt>期末受注残</dt><dd>{{ x.backlog_oku }}億円</dd>{% endif %}
+        </dl>
+        <div>
+          <h4>{{ x.topic }}</h4><p>{{ x.detail }}</p>
+          <p>{{ x.note }}</p>
+          <h4>受注残の範囲</h4>
+          <p>{{ x.basis }}</p>
+          {% if x.followup %}{% set u=x.followup %}
+          <p class="sales-after"><strong>{{ u.published|replace('-', '/') }}の公表分</strong>
+            {% if u.day %}{{ u.day|replace('-', '/') }}時点の受注残は<b>{{ u.oku }}億円</b>。{% endif %}{{ u.note }}</p>
+          <div class="work-links">{% for label,url in u.refs %}<a href="{{ url }}">{{ label }} ↗</a>{% endfor %}</div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="work-links">
+        <a href="{{ x.url }}">決算短信 p.{{ x.url.split('#page=')[-1] }}（PDF）↗</a>
+        {% if x.op_url!=x.url %}<a href="{{ x.op_url }}">営業損益の資料 ↗</a>{% endif %}
+        <a href="{{ x.backlog_url }}">{{ '受注生産の説明' if x.segment else '期末受注残' }} p.{{ x.backlog_url.split('#page=')[-1] }}（PDF）↗</a>
+        {% if x.metric %}<a href="{{ x.metric.url }}">{{ x.metric.label }}の定義（PDF）↗</a>{% endif %}
+        {% for label,url in x.refs %}<a href="{{ url }}">{{ label }}{% if '#page=' in url %} p.{{ url.split('#page=')[-1] }}{% endif %} ↗</a>{% endfor %}
+      </div>
+      <div class="directory-jumps">
+        {% if x.listing %}<a href="{{ base }}/industry/financing/#{{ x.listing }}">上場時の資料 →</a>{% endif %}
+        <a href="{{ base }}/kigyo/#{{ x.firm }}">{{ "グループ企業の" if x.group else "" }}{{ x.firm_name }} →</a>
+        {% if x.projects %}<a href="{{ base }}/industry/fund/#by-{{ x.firm }}">{{ "事業会社の" if x.group else "" }}採択課題 →</a>{% endif %}
+        <a href="{{ base }}/industry/#{{ x.sector }}">この分野の取引例 →</a>
+      </div>
+      <a class="sub-link" href="#compare">比較表に戻る ↑</a>
+    </article>
+    {% endfor %}
+  </section>
+  <section class="hub-block">
+    <h2>数字を引用するときに</h2>
+    <p class="hub-blurb">主な事業が宇宙に関わる国内上場企業から5社を選び、連結決算の売上高または売上収益を採用しました。スカパーJSATは宇宙事業だけを参考として掲載。会社間の取引もあるため、各社の金額を合計して市場規模を求めることはできません。</p>
+    <p class="hub-blurb">補助金は当期に収益に計上した金額で、交付決定額や現金の受取額と異なる場合があります。各社の独自指標は定義も単位も違います。端数処理により、内訳を足した金額と公表値が一致しない場合があります。</p>
+    <p class="hub-fine">PDFのページ番号はファイルの先頭を1として数えています。表の日付は決算期です。前期欄の「—」やCSVの空欄はゼロを意味しません。資料確認 {{ hub.checked|replace('-', '/') }}　／　UCHU編集部</p>
+  </section>
+</div>
+{% endblock %}

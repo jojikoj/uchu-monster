@@ -1,7 +1,7 @@
 /* 公表分全体の集計と、編集部が抜粋した事例は母数を混ぜない。 */
 (() => {
   "use strict";
-  const {one, all, norm, terms, match} = Uchu;
+  const {one, all, searchKey, terms, match} = Uchu;
   const period = one("[data-period]");
   const bars = all("[data-bar]"), amounts = all("[data-bar-count]");
   function updateGraph() {
@@ -21,7 +21,7 @@
   const q = one("[data-award-q]"), band = one("[data-award-band]"), sort = one("[data-award-sort]");
   const month = one("[data-award-month]");
   const list = one(".record-list"), rows = all(".record", list).map((card, index) => ({
-    card, index, key:norm(card.textContent + " " + card.dataset.price + " " + card.id.split("-")[1]),
+    card, index, key:searchKey(card.textContent + " " + card.dataset.price + " " + card.id.split("-")[1]),
     price:Number(card.dataset.price)
   }));
   const chips = all("[data-award-cat]"), more = one("[data-award-more]"), every = one("[data-award-all]");

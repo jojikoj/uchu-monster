@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("PROCUREMENT OUTLOOK", "2027年1〜3月分（2026年度第4四半期）の公告予定を、仕事の内容と場所で整理しました。うち" ~ hub.near ~ "件から、近い仕事の過去の契約額を調べられます。") %}
+  <a href="#find" class="js-only">予定を絞る ↓</a><a href="#sources">出典と読み方 ↓</a><a href="{{ base }}/nyusatsu/">現在の公募を調べる →</a>
+{% endcall %}
+<div class="section hub" data-research="forecast" data-page-size="16" data-checked="{{ hub.checked }}">
+  <div class="research-notice">
+    <b>{{ '過去の予定資料です。' if hub.previous else '応募前に正式な公告を確認してください。' }}</b>
+    <span>納期は契約後に納める期限です。応募の締切とは異なります。予定表の発表後に、案件が公告・変更・中止された可能性があります。参加資格や申込期限は正式な公告に従ってください。</span>
+    {% if hub.maintenance %}<span>1月1日の確認時、一般入札の情報公開システムはサービス停止の表示でした。</span>{% endif %}
+  </div>
+  {% call tool.controls("仕事・技術・場所", "風洞、測位、筑波") %}
+    <label>公告予定月<select data-facet="month"><option value="">1〜3月</option>
+      {% for k,t in hub.months.items() %}<option value="{{ k }}">{{ t }}</option>{% endfor %}
+    </select></label>
+    <label>仕事内容<select data-facet="job"><option value="">全{{ hub.fields|length }}区分</option>
+      {% for t,n in hub.fields.items() %}<option value="{{ t }}">{{ t }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>予定の契約方式<select data-facet="method"><option value="">全方式</option>
+      {% for t,n in hub.methods.items() %}<option value="{{ t }}">{{ t }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>主な場所<select data-facet="place"><option value="">すべての場所</option>
+      {% for t,n in hub.places %}<option value="{{ t }}">{{ t }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="資料の内容を選択">
+    <button type="button" class="chip" data-filter="link" data-value="history" aria-pressed="false">契約例あり {{ hub.near }}件</button>
+    <button type="button" class="chip" data-filter="dispatch" data-value="yes" aria-pressed="false">派遣の記載あり {{ hub.dispatch }}件</button>
+  </div>
+  <p class="hub-fine">1月のみ{{ hub.count['2027-01'] }}件、1〜2月にまたがるもの{{ hub.count['2027-01|2027-02'] }}件、2月のみ{{ hub.count['2027-02'] }}件、3月{{ hub.count['2027-03'] }}件。1〜2月分はどちらの月で絞っても出ます。航空・施設管理の業務を含みます。</p>
+  {{ tool.count() }}
+  <div class="fund-list">
+    {% for x in hub.rows %}
+    <article id="{{ x.id }}" tabindex="-1" class="research-hit fund-item plan-item" data-research-item
+      data-month="{{ x.month|join('|') }}" data-job="{{ x.field }}" data-method="{{ x.method }}" data-place="{{ x.facilities|join('|') }}"
+      data-dispatch="{{ 'yes' if x.dispatch }}" data-link="{{ 'history' if x.history }}" data-words="{{ x.search }}">
+      <div class="work-labels"><b data-col="公告予定">{{ x.when }}</b><span data-col="区分">{{ x.field }}</span>
+        {% if x.earlier %}<span>予定月経過</span>{% endif %}{% if x.dispatch %}<span data-col="派遣の記載">派遣あり</span>{% endif %}</div>
+      <h3><a data-col="予定の仕事（要約）" href="#{{ x.id }}">{{ x.title }}</a></h3>
+      <p class="fund-name"><span data-col="予定方式">{{ x.method }}</span>　／　<span data-col="主な納入・作業場所">{{ x.places|join('、') }}</span></p>
+      <dl class="plan-facts">
+        <dt>予定数量</dt><dd data-col="予定数量">{{ x.quantity }}</dd>
+        {% if x.starts %}<dt>開始予定</dt><dd data-col="開始予定">{{ x.starts }}</dd>{% endif %}
+        <dt>予定納期</dt><dd data-col="予定納期">{{ x.due }}</dd>
+        {% if x.terms %}<dt>照合する語</dt><dd data-col="公告を探す語">{{ x.terms|join('、') }}</dd>{% endif %}
+      </dl>
+      <div class="work-links"><a href="{{ x.url }}" data-col="計画表" data-href>予定表PDF（<span data-col="原表番号">No.{{ x.no }}</span>、p.{{ x.page }}）↗</a>
+        <a href="{{ x.official.url }}" data-col="正式公告の確認先" data-href>公告を探す ↗</a></div>
+      {% if x.history %}
+      <div class="fund-cite deal-refs">
+        <b>近い仕事の契約実績</b>
+        {% for past in x.history %}
+        <a href="{{ base }}/nyusatsu/contracts/#{{ past.id }}" data-col="参考契約{{ loop.index }}" data-href>
+          <span class="plan-date"><span data-col="参考契約{{ loop.index }}・日付">{{ past.date|replace('-', '/') }}</span>
+            <strong data-col="参考契約{{ loop.index }}・円" data-raw="{{ past.price }}">{{ '{:,}'.format(past.price) }}円 →</strong></span>
+          <span data-col="参考契約{{ loop.index }}・仕事">{{ past.title }}</span>
+          <small data-col="参考契約{{ loop.index }}・相手方">{{ past.party or '名義の表示を省略' }}</small>
+          {% if past.scope %}<small data-col="参考契約{{ loop.index }}・対象">{{ past.scope }}</small>{% endif %}
+        </a>
+        {% endfor %}
+        {% if x.comparison %}<p class="fund-note" data-col="過去の例との違い">{{ x.comparison }}</p>{% endif %}
+        <small>対象期間は過去の件名で分かる範囲です。掲載額は契約時の金額で、今回の予算や予定価格は分かりません。</small>
+      </div>
+      {% endif %}
+      {% if x.note %}<p class="fund-note" data-col="原表の注記">{{ x.note }}。</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section class="hub-block" id="sources">
+    <span class="kicker">SOURCE GUIDE</span>
+    <h2>予定表で準備できること</h2>
+    <p class="hub-blurb">まず、同じ試験設備に関わる仕事でも、運転支援・装置の納入・保守に分けて実績を整理します。たとえば、<a href="#jaxa-2026q4-002">高速気流の実験設備の運転</a>で説明する人員や経験と、<a href="#jaxa-2026q4-043">3Dスキャナーの納入</a>で確認する機器の仕様や保証は違います。</p>
+    <p class="hub-blurb">過去の契約へのリンクは、予定の仕事内容と対象設備などが近いものを編集部が選びました。{{ hub.near }}件の予定に延べ{{ hub.cross }}行の契約例が対応します。前の契約から期間や範囲、契約方式が変わる可能性があり、次の契約額や受注先は推定できません。</p>
+    <p class="hub-blurb">原表の仮称と概要を基に仕事を7区分に整理しました。主な場所は納入場所または作業場所です。人数だけでは派遣と判断していません。JAXAは正式な公告の後に問い合わせるよう案内しています。</p>
+    <div class="directory-jumps">
+      <a href="{{ hub.src.source }}">JAXAの公告予定表（PDF）↗</a>
+      <a href="{{ hub.src.lookup['入札'].url }}">一般競争入札の公告 ↗</a>
+      <a href="{{ hub.src.lookup['企画競争'].url }}">企画競争・参加者確認公募など ↗</a>
+      <a href="{{ hub.src.lookup['プロポーザル方式'].url }}">調達情報の総合窓口 ↗</a>
+    </div>
+    <p class="hub-fine">対象はファイル更新 {{ hub.src.modified|replace('-', '/') }}、資料確認 {{ hub.checked|replace('-', '/') }}の2026年度第4四半期の予定表です。1月1日の確認時、案内ページには第3四半期と書かれていましたが、リンク先のPDFは第4四半期でした。検索用の語には件名や業務概要にある地名・機器名などを選びました。正式な公告では表記が変わることがあります。同じURLで別の四半期の資料に差し替わることがあります。</p>
+  </section>
+</div>
+{% endblock %}

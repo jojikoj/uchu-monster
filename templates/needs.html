@@ -29,6 +29,7 @@
       </label>
       <label>分野
         <select data-need-field><option value="">すべて</option>
+          <option value="space">宇宙関連4分野（{{ op.cross[0].total }}）</option>
           {% for field, count in op.fields.items() %}<option value="{{ field }}">{{ field }}（{{ count }}）</option>{% endfor %}
         </select>
       </label>
@@ -47,7 +48,9 @@
   <div class="op-note">
     <strong>発注の確約や一般入札ではありません。</strong> 北海道は気球関連を含む交流会です。長野は参加対象に制限があり、航空のみの9件を含みます。長野の相談は事務局を通し、買い手へ直接連絡しないでください。<a href="{{ base }}/nyusatsu/matching/">参加条件を見る →</a>
   </div>
+  <div class="result-skill" data-skill-status hidden tabindex="-1"><b data-skill-description></b><a href="#processes">条件表に戻る ↓</a></div>
   <div id="needs" class="result-line">
+    {% for scope in op.cross %}{% for line in scope.rows %}{% for cell in line.cells if cell.anchor %}<span hidden id="{{ cell.anchor }}" data-skill="{{ scope.key }}" data-tag="{{ line.tag }}" data-flag="{{ cell.code }}" data-label="{{ cell.label }}"></span>{% endfor %}{% endfor %}{% endfor %}
     <h2 class="result-title" data-need-count>全{{ op.count }}件</h2>
     <span class="visually-hidden" role="status" aria-live="polite" data-need-status></span>
     <button type="button" class="reset-link js-only" data-need-reset>条件をクリア</button>
@@ -71,6 +74,11 @@
       <div class="need-tags">{% for c in x.conditions %}<span>{{ c }}</span>{% endfor %}</div>
       <p class="need-fact">{{ x.fact }}</p>
       <p class="need-tip"><strong>提案の準備</strong>　<span>{{ x.tip }}</span></p>
+      <div class="need-date">
+        <a href="{{ base }}/nyusatsu/matching/#{{ x.source }}">{{ state(x.entry) }} <time datetime="{{ x.entry.start.isoformat() }}">{{ x.entry.when }}</time> →</a>
+        {% if x.source == 'nagano' %}<small>提案も同日締切。相談は事務局を通してください。</small>{% endif %}
+        {% if x.buyer in op.directory %}<a class="sub-link" href="{{ base }}/kigyo/#{{ op.directory[x.buyer] }}">{{ x.buyer }}の企業情報 →</a>{% endif %}
+      </div>
       <div class="need-actions">
         <a href="{{ x.pdf }}" class="need-pdf" rel="noopener" target="_blank" aria-label="原文 p.{{ x.page }}（{{ x.label }}の公開資料 PDF）">原文 p.{{ x.page }} ↗</a>
         <a class="need-meet" href="{{ base }}/nyusatsu/matching/#{{ x.source }}">手続き →</a>
@@ -84,6 +92,7 @@
     <button class="reset-link" type="button" data-need-all>すべて表示</button>
     <a href="#find-needs" class="sub-link">条件を変更 ↑</a>
   </div>
+  {% include "need_conditions.html" %}
   <section class="read-needs" id="cases">
     <div class="match-head"><h2>公開条件を読み比べる</h2><a href="#find-needs" class="sub-link js-only">工程から探す ↑</a></div>
     <div class="case-grid">

@@ -1,0 +1,596 @@
+{
+  "key": "mission",
+  "label": "衛星を計画・運用する",
+  "title": "衛星をつくる費用と手続き",
+  "meta": "超小型衛星の費用・補助金・相乗り打ち上げと宇宙活動法の管理許可",
+  "tag": "SATELLITE PROJECTS",
+  "lead": "打ち上げる月と軌道を決めたら、製作費に何を加えるか、誰にいつ相談するかを整理します。2027年4月の法改正をまたぐ計画や、運用が終わった後の衛星の扱いも確認できます。",
+  "image": "satellite-interface-standard",
+  "pick": "衛星は打ち上げの何か月前に申し込む？",
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "satellite-cost",
+      "topic": "費用の内訳",
+      "title": "超小型衛星をつくり、打ち上げ、運用する費用はいくら？",
+      "lead": "2003年に打ち上げた1kgの大学衛星には製作費約300万円という例があります。計画全体には試験、輸送・打ち上げ、地上局と人員、運用終了までの費用を見込みます。製作だけを頼むか、初期運用まで頼むかで見積もりは変わります。",
+      "keywords": "超小型衛星 費用 総額 いくら 予算 相場 見積もり 開発コスト 人工衛星を作る 制作費 購入 発注 価格 金額 キューブサット CubeSat 1U 3U 50kg",
+      "evidence": [
+        {
+          "item": "製作費の例　10cm角、1kg",
+          "text": "中須賀真一教授が紹介する東京大学のCubeSat-XIは、約300万円で製作した例です。2003年当時の機体で、現在の開発一式の価格には使えません。見積書では、搭載する観測機器と、それを支える電源・通信・構造などを分けます。",
+          "refs": [
+            [
+              "立命館大学の研究紹介",
+              "https://www.ritsumei.ac.jp/esec/member/nakasuka-shinichi/theme/"
+            ]
+          ]
+        },
+        {
+          "item": "試験費　やり直しの分も考える",
+          "text": "たとえば九州工業大学の一般向け料金で、大型の熱真空試験と振動試験を各1日、操作を依頼する条件では小計24万円。機体を固定する治具、消耗品や再試験は別に見込みます。",
+          "refs": [
+            [
+              "一般企業向け料金表（PDF）",
+              "https://kyutech-cent.net/pdf/ryokin01_2025.pdf"
+            ],
+            [
+              "九工大の試験設備と利用案内",
+              "https://kyutech-cent.net/guidance_j.html"
+            ]
+          ]
+        },
+        {
+          "item": "打ち上げ費　枠を買うか、1機を預けるか",
+          "text": "SpaceXが掲げる太陽同期軌道への相乗りの最低価格は、50kgまでの枠で35万米ドル、超過1kgあたり7,000米ドルです。枠の一部を使う1kgの衛星の料金を、50で割って求めることはできません。放出装置、輸送と現地作業の負担者も確認します。",
+          "refs": [
+            [
+              "SpaceXの公表価格（英語）",
+              "https://www.spacex.com/rideshare/"
+            ],
+            [
+              "相乗りの搭載条件（英語・PDF p.12）",
+              "https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf#page=12"
+            ],
+            [
+              "Space BDの打ち上げ支援",
+              "https://space-bd.com/ja/business/infrastructure/launch.html"
+            ]
+          ]
+        },
+        {
+          "item": "見積もりの前に　契約名を読む",
+          "text": "2026年9月のJAXAの調達には、J-CUBE採択衛星の組み込みを調整する作業が2,728万円と2,420万円の2件あります。JAXAが発注した作業の契約額です。応募者が支払う衛星1機の放出料とは金額の意味が違います。",
+          "refs": [
+            [
+              "宇宙技術開発との契約 No.841（PDF p.53）",
+              "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2026nendo.pdf#page=53"
+            ],
+            [
+              "有人宇宙システムとの契約 No.853（PDF p.54）",
+              "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2026nendo.pdf#page=54"
+            ],
+            [
+              "料金の支払い（p.6）",
+              "https://unisec.jp/site/wp-content/uploads/legacy-unisec-production-root/j-cube/matchmaking_registration2026.pdf#page=6"
+            ]
+          ]
+        },
+        {
+          "item": "運用費　何年、何回交信するか",
+          "text": "地上局を借りる案と自前で設ける案を比べます。借りる場合は周波数、使いたい地域、1回の時間と月あたりの回数を伝え、初期接続費と継続費を分けて依頼。運用当番、データの保存・解析、異常時の対応と最後の軌道変更にも予算を残します。",
+          "refs": [
+            [
+              "地上局ネットワーク",
+              "https://www.infostellar.net/jp/service/GS"
+            ],
+            [
+              "低軌道向けサービス",
+              "https://jsat.skyperfectjsat.space/service/ground-business/"
+            ],
+            [
+              "応募側とJAXAの担当範囲（p.5）",
+              "https://unisec.jp/site/wp-content/uploads/legacy-unisec-production-root/j-cube/matchmaking_registration2026.pdf#page=5"
+            ]
+          ]
+        }
+      ],
+      "check": "目的、衛星の外形・質量、希望軌道、時期、運用期間を1枚にまとめ、同じ前提で複数社に照会します。上の金額は年も契約範囲も異なるため、合計しません。",
+      "links": [
+        [
+          "試験を日数別に試算する",
+          "industry/entry/#test-cost"
+        ],
+        [
+          "地上局を借りる3つの候補",
+          "industry/sourcing/#gsaas"
+        ],
+        [
+          "打ち上げ・放出の相談先",
+          "industry/sourcing/#rideshare"
+        ]
+      ]
+    },
+    {
+      "id": "launch-window",
+      "topic": "相乗りの申込時期",
+      "title": "衛星打ち上げの相乗りは何か月前に申し込む？",
+      "lead": "SpaceXの標準工程では、打ち上げ8か月前に最初の解析用データを提出します。これは申込期限ではありません。便を探し始めるのはそれより前です。まず2年前を目安に周波数の国際調整を進め、並行して打ち上げ会社に軌道と時期を相談します。",
+      "keywords": "相乗り 打ち上げ 申込 時期 いつまで 期間 募集 何ヶ月前 何年前 衛星打上げ 申込み 申し込み 小型衛星 手順 日程 締め切り 予約 ライドシェア Falcon 9 H3 いつから 納期 逆算 スケジュール",
+      "evidence": [
+        {
+          "item": "便を探す　希望時期と軌道をセットに",
+          "text": "太陽同期軌道か別の軌道か、希望高度、外形、質量、突起、分離装置、電池や推進系の有無を整理します。Space BDはH3の相乗りなどを仲介。海外便ではSpaceXにも直接照会できます。枠の空きと衛星の引渡日を確かめます。",
+          "refs": [
+            [
+              "Space BDの支援内容",
+              "https://space-bd.com/ja/business/infrastructure/launch.html"
+            ],
+            [
+              "6号機の実績と役割",
+              "https://www.space-bd.com/ja/news/news20260612-001.html"
+            ],
+            [
+              "SpaceXの空き便と申込窓口（英語）",
+              "https://rideshare.spacex.com/"
+            ]
+          ]
+        },
+        {
+          "item": "1年前の契約を目指した国内の例",
+          "text": "2023年のJAXA-SMASHの情報提供要請には、打ち上げのおよそ1年前かそれより後に輸送契約を結ぶ目標があります。衛星が決まる前から共通条件を詰める想定です。個別の衛星を1年前まで受け付けるという約束ではありません。",
+          "refs": [
+            [
+              "JAXAの輸送契約の考え方（PDF p.5）",
+              "https://aerospacebiz.jaxa.jp/jaxa-smash/launch-service/pdf/JAXA-SMASH%E6%89%93%E4%B8%8A%E3%81%92%E8%AA%BF%E9%81%94RFI%EF%BC%83%EF%BC%91%E8%A6%81%E9%A0%98c.pdf#page=5"
+            ]
+          ]
+        },
+        {
+          "item": "8か月前から　解析・安全・搭載条件",
+          "text": "2026年8月版のSpaceXの手引きでは、8か月前に解析に必要な情報を提出し、約6か月前から射場での安全や打ち上げ作業の計画を進めます。接合部の寸法、搭載質量、振動環境、電気条件などは手引きと個別の取り決めを両方確認します。",
+          "refs": [
+            [
+              "SpaceXの標準工程 図1-2（英語・PDF p.12）",
+              "https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf#page=12"
+            ],
+            [
+              "手引き第11版 目次（英語・PDF p.2）",
+              "https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "ISSを経由するときは日程が違う",
+          "text": "2025年のローマ・サピエンツァ大学の例は、Space BDとの契約から輸送機HTV-X1の打ち上げまで1.1年。同社は従来の目安を1年半〜3年と説明しています。そこからさらにISSが衛星を受け取り、「きぼう」から放出します。",
+          "refs": [
+            [
+              "契約から打ち上げまでの実例",
+              "https://space-bd.com/ja/news/news20251104-001.html"
+            ],
+            [
+              "放出の条件と相談先",
+              "https://humans-in-space.jaxa.jp/kibouser/provide/j-ssod/"
+            ]
+          ]
+        },
+        {
+          "item": "衛星側の手続きも逆算する",
+          "text": "総務省が示す2年前は、国際電気通信連合（ITU）に周波数の資料を提出する目安です。衛星局・地球局の国内免許、内閣府の管理許可、海外への輸送がある場合の輸出管理は別々に準備します。",
+          "refs": [
+            [
+              "総務省の提出時期の目安（p.10）",
+              "https://unisec.jp/site/wp-content/uploads/2025/12/251213_frequency.pdf#page=10"
+            ],
+            [
+              "国際周波数調整と国内免許（p.4）",
+              "https://www8.cao.go.jp/space/comittee/dai116/siryou4.pdf#page=4"
+            ],
+            [
+              "内閣府の管理許可の窓口",
+              "https://www8.cao.go.jp/space/application/space_activity/application.html"
+            ]
+          ]
+        }
+      ],
+      "check": "見積書には、打ち上げ日の幅、申込と引渡しの期限、主衛星の延期で便が変わるときの扱いをそろえてもらいます。運用を始める日時は分離または放出から考えます。",
+      "links": [
+        [
+          "周波数の申請の流れ",
+          "industry/research/#frequency"
+        ],
+        [
+          "H3の相乗りで飛んだ衛星",
+          "industry/sourcing/#rideshare"
+        ],
+        [
+          "「きぼう」から放出する条件",
+          "industry/research/#cube-release"
+        ]
+      ],
+      "calculator": "launch"
+    },
+    {
+      "id": "management-permit",
+      "topic": "衛星を管理する許可",
+      "title": "宇宙活動法の衛星管理許可は誰が取り、どんな要件を満たす？",
+      "lead": "日本国内の設備で人工衛星に指令を出して運用する事業者は、原則として衛星ごとに管理許可を受けます。2027年1月時点の標準処理期間は15日〜3か月。書類が整った場合の目安です。4月1日以降に軌道へ投入する計画は、改正後の扱いを先に内閣府へ確認します。",
+      "keywords": "衛星運用 許可申請 管理許可 宇宙活動法 衛星管理 許可 要件 申請先 いつまで 基準 条件 必要書類 審査期間 法改正 国内 手続き 標準処理期間 内閣府 どこに",
+      "evidence": [
+        {
+          "item": "打ち上げた国だけでは決まらない",
+          "text": "海外で打ち上げ、日本で指令を生成して海外のアンテナから送る場合も、許可が必要とされる例です。初期運用だけ国内の場合も注意します。受信して監視するだけで指令を出さない場合は、内閣府が不要な例を示しています。",
+          "refs": [
+            [
+              "指令を作る場所ごとの判断例（PDF p.49）",
+              "https://www8.cao.go.jp/space/application/space_activity/documents/manual.pdf#page=49"
+            ],
+            [
+              "内閣府の管理ガイドライン（PDF p.8）",
+              "https://www8.cao.go.jp/space/application/space_activity/documents/guideline4_2502.pdf#page=8"
+            ],
+            [
+              "宇宙活動法 第2・20条",
+              "https://laws.e-gov.go.jp/law/428AC0000000076"
+            ]
+          ]
+        },
+        {
+          "item": "審査の柱は4つ",
+          "text": "①目的と運用方法、②衛星の構造、③管理計画とやり遂げる能力、④管理を終える際の措置です。部品の飛散・破砕の防止、他の衛星との干渉や衝突を避ける方法、再突入の安全性などを機体と計画の両面で説明します。欠格事由も確認します。",
+          "refs": [
+            [
+              "宇宙活動法 第21・22条",
+              "https://laws.e-gov.go.jp/law/428AC0000000076"
+            ],
+            [
+              "管理許可の審査基準（PDF p.10）",
+              "https://www8.cao.go.jp/space/application/space_activity/documents/review_standards.pdf#page=10"
+            ]
+          ]
+        },
+        {
+          "item": "いつ、どこへ出すか",
+          "text": "通常はロケットなどから分離して管理を始める時点に間に合うよう、内閣府の宇宙開発戦略推進事務局・宇宙活動法担当へ早めに相談します。標準処理期間のほかに、事前相談や書き直しの期間を確保します。",
+          "refs": [
+            [
+              "内閣府の受付窓口・連絡先",
+              "https://www8.cao.go.jp/space/application/space_activity/application.html"
+            ],
+            [
+              "管理開始の考え方（PDF p.9）",
+              "https://www8.cao.go.jp/space/application/space_activity/documents/guideline4_2502.pdf#page=9"
+            ],
+            [
+              "標準処理期間（PDF p.10）",
+              "https://www8.cao.go.jp/space/application/space_activity/documents/review_standards.pdf#page=10"
+            ]
+          ]
+        },
+        {
+          "item": "2027年1月時点の申請書",
+          "text": "改正前は様式第17。管理設備の場所、軌道、目的、構造、終了措置、管理計画などを記し、構造基準を満たすことを示す資料などを添えます。打ち上げ事業者が受ける許可や、電波法の無線局免許は別の手続きです。",
+          "refs": [
+            [
+              "申請書の様式第17（PDF）",
+              "https://www8.cao.go.jp/space/application/space_activity/application/pdf/no17.pdf"
+            ],
+            [
+              "施行規則 第20条",
+              "https://laws.e-gov.go.jp/law/429M60000002050"
+            ],
+            [
+              "電波法 第6〜12条",
+              "https://laws.e-gov.go.jp/law/325AC0000000131"
+            ]
+          ]
+        }
+      ],
+      "check": "海外企業に運用を任せる場合は、指令を作る場所、承認する人、送信に使う設備を図にします。国が行う管理などには例外もあるため、個別の要否は事務局に確認してください。",
+      "links": [
+        [
+          "4月の改正をまたぐ計画",
+          "industry/mission/#amendment"
+        ],
+        [
+          "無線局の申請と周波数調整",
+          "industry/research/#frequency"
+        ],
+        [
+          "運用を終えるときの手続き",
+          "industry/mission/#end-of-life"
+        ]
+      ]
+    },
+    {
+      "id": "amendment",
+      "topic": "2027年4月の法改正",
+      "title": "許可を取った衛星の打ち上げが4月以降に延期されたら？",
+      "lead": "改正宇宙活動法の施行日は2027年4月1日です。改正前の許可を得た衛星では、施行前に実際に軌道へ投入したかが分かれ目です。打ち上げ予定を変更したら、許可への影響もその日に確認します。",
+      "keywords": "宇宙活動法 改正 施行 令和9年 経過措置 いつから 再申請 変更 延期 新制度 特定人工衛星 搭載前人工衛星等 認定",
+      "evidence": [
+        {
+          "item": "3月31日までに軌道へ投入済み",
+          "text": "改正前の許可を受け、施行前に地球を回る軌道やその外へ投入した衛星は、引き続き改正前の規定に従います。地球以外の天体上に配置済みの場合も同様です。",
+          "refs": [
+            [
+              "内閣府の経過措置の説明",
+              "https://www8.cao.go.jp/space/application/space_activity/application.html"
+            ],
+            [
+              "改正法 附則",
+              "https://laws.e-gov.go.jp/law/508AC0000000039"
+            ]
+          ]
+        },
+        {
+          "item": "4月1日時点でまだ投入していない",
+          "text": "内閣府は、上の例外を除いて、改正前に許可を受けていても改めて許可を取る必要があると案内しています。3月に許可を取った後、投入が5月にずれた場合は、改正後の審査を念頭に事務局へ相談します。",
+          "refs": [
+            [
+              "施行日を定める政令の説明",
+              "https://www8.cao.go.jp/space/application/space_activity/kakugi/kakugi.html"
+            ],
+            [
+              "再申請の案内と連絡先",
+              "https://www8.cao.go.jp/space/application/space_activity/application.html"
+            ]
+          ]
+        },
+        {
+          "item": "申請の区分も確かめる",
+          "text": "改正後の名称は「宇宙ロケットの打上げ及び特定人工衛星の管理に関する法律」です。位置・姿勢・状態を制御できる特定人工衛星は管理許可を確認します。それ以外の人工衛星などには、ロケットに載せる前に構造の適合認定を申請できる制度があります。",
+          "refs": [
+            [
+              "令和8年法律第39号",
+              "https://laws.e-gov.go.jp/law/508AC0000000039"
+            ],
+            [
+              "内閣府の改正概要（PDF p.1）",
+              "https://www.cao.go.jp/houan/pdf/221/221_2gaiyou.pdf#page=1"
+            ]
+          ]
+        }
+      ],
+      "check": "打ち上げから分離・放出までに日数が空く計画は、予定表を示して適用関係を確認します。施行後の手続きには、その時点の様式と審査基準を使います。",
+      "links": [
+        [
+          "管理許可の審査項目",
+          "industry/mission/#management-permit"
+        ],
+        [
+          "ISSへの輸送と放出",
+          "industry/research/#cube-release"
+        ]
+      ]
+    },
+    {
+      "id": "satellite-grants",
+      "topic": "衛星開発の補助金",
+      "title": "衛星開発に使える補助金や公募はどこで探す？",
+      "lead": "2027年1月に締切がある例は、宇宙分野を明記した鳥取県・福島県と、技術を生かして事業化を目指す企業向けのNEDOです。本体か部品か、事業所を置く場所、試作から支払いまでの期間で絞ります。",
+      "keywords": "人工衛星開発 衛星開発に使える補助金 公募 支援制度 募集中 補助事業 締め切り 申請 助成金 資金 設備 宇宙開発 研究 試作品 令和8年度 令和9年度 NEDO 鳥取 福島 宇宙戦略基金",
+      "evidence": [
+        {
+          "item": "鳥取県　これから県内に拠点を設ける場合も",
+          "text": "産業未来共創研究開発補助金の「未来産業創出枠」第3回。県内で主体的に研究開発する中小企業者等が対象です。宇宙などの分野では、申請時に県内拠点がなくても事業終了までに設ける条件があります。補助率3分の2、上限500万円、任意グループは1,000万円。最長24か月です。",
+          "refs": [
+            [
+              "鳥取県の募集案内・申請書",
+              "https://www.pref.tottori.lg.jp/99774.htm"
+            ],
+            [
+              "宇宙の特例と金額（PDF p.3）",
+              "https://www.pref.tottori.lg.jp/secure/1443167/miraisangyousousyutsuwaku202611.pdf#page=3"
+            ]
+          ]
+        },
+        {
+          "item": "NEDO　技術を持つ創業期の企業",
+          "text": "NEP躍進コースは宇宙専用ではありません。経済産業省が所管する鉱工業技術を基に、研究開発や実証を伴う事業を国内で目指す法人向けです。躍進500は500万円未満、躍進3000は3,000万円以内。設立状況や既に受けた出資・融資に条件があり、後者は投資家の出資関心確認書なども必要です。",
+          "refs": [
+            [
+              "NEDOの説明会・応募先",
+              "https://www.nedo.go.jp/koubo/CA2_100549.html"
+            ],
+            [
+              "企業と投資の条件（PDF p.11）",
+              "https://www.nedo.go.jp/content/800079046.pdf#page=11"
+            ],
+            [
+              "対象となる技術（PDF p.12）",
+              "https://www.nedo.go.jp/content/800079046.pdf#page=12"
+            ]
+          ]
+        },
+        {
+          "item": "NEDO　添削と申請の締切は別",
+          "text": "希望者への提案書の添削は先着約50件で、早く締め切る場合があります。正式な提案はJグランツに期限内にアップロードします。GビズIDプライムまたはメンバーのアカウントも必要です。",
+          "refs": [
+            [
+              "添削と本公募の日程",
+              "https://www.nedo.go.jp/koubo/CA2_100549.html"
+            ],
+            [
+              "躍進500・3000の応募要領（PDF）",
+              "https://www.nedo.go.jp/content/800079046.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "福島県　短期の試作・実証",
+          "text": "航空宇宙関連産業基盤強化事業のA枠は、県内に本社や研究開発拠点などを置く企業が県内で行う人工衛星や部素材の開発も対象です。中小企業は補助率4分の3、上限750万円。県に事前相談し、交付決定後に発注、2027年2月末までに支払いを終えます。受理順の審査で、予算次第で早期終了します。県の交付決定の標準期間は申請書到達から30日。1月29日に着くと、標準どおりでも2月28日となり、作業の余裕はありません。",
+          "refs": [
+            [
+              "福島県の様式・窓口",
+              "https://www.pref.fukushima.lg.jp/sec/32021f/r8aerospacekiban.html"
+            ],
+            [
+              "対象企業と研究開発事業（PDF p.2）",
+              "https://www.pref.fukushima.lg.jp/uploaded/attachment/745499.pdf#page=2"
+            ],
+            [
+              "発注・支払いの条件（PDF p.4）",
+              "https://www.pref.fukushima.lg.jp/uploaded/attachment/745499.pdf#page=4"
+            ],
+            [
+              "必着の日時と申請方法（PDF p.6）",
+              "https://www.pref.fukushima.lg.jp/uploaded/attachment/745499.pdf#page=6"
+            ],
+            [
+              "交付決定の標準期間（PDF p.2）",
+              "https://www.pref.fukushima.lg.jp/uploaded/attachment/745510.pdf#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "受付終了　宇宙戦略基金の追加公募",
+          "text": "JAXAの衛星データ利用システムの開発・実証の追加公募は、2026年11月26日正午で締め切っています。2027年3月頃は審査結果の発表予定です。基金全体の新しい募集は公式サイトの「公募中の技術開発テーマ」で確認します。",
+          "refs": [
+            [
+              "基金の受付中一覧",
+              "https://fund.jaxa.jp/kobo/"
+            ],
+            [
+              "追加公募の要領と審査予定",
+              "https://fund.jaxa.jp/techlist/theme2_22-2/"
+            ],
+            [
+              "府省共通システムでの締切",
+              "https://www.e-rad.go.jp/eRad/E1031S03/?koboCd=K048588"
+            ]
+          ]
+        }
+      ],
+      "check": "着手済みの作業が含まれるときは、契約日・発注日・支払日を分けて相談します。複数制度に申請する場合は、同じ経費を計上できるかを各事務局に確認してください。",
+      "links": [
+        [
+          "ほかの地域の助成と相談先",
+          "industry/local/#grants"
+        ],
+        [
+          "宇宙戦略基金の審査結果を待つテーマ",
+          "industry/fund/#pending"
+        ],
+        [
+          "採択された開発に部品を納めるには",
+          "industry/entry/#fund-partner"
+        ]
+      ],
+      "dates": [
+        [
+          "NEDOの添削受付（希望者）",
+          "2027-01-08T12:00:00+09:00"
+        ],
+        [
+          "鳥取県の未来産業創出枠",
+          "2027-01-15"
+        ],
+        [
+          "NEDOの提案提出",
+          "2027-01-26T12:00:00+09:00"
+        ],
+        [
+          "福島県の交付申請（必着）",
+          "2027-01-29T17:00:00+09:00"
+        ]
+      ],
+      "calendars": [
+        "nedo-nep-draft-2027",
+        "tottori-future-2027",
+        "nedo-nep-2027",
+        "fukushima-aerospace-base-r8"
+      ]
+    },
+    {
+      "id": "end-of-life",
+      "topic": "運用後の処分",
+      "title": "運用を終えた衛星はどう処分する？",
+      "lead": "運用を終えた後に放置できるわけではありません。衛星を設計するときに、軌道からどう離すか、残った燃料や電力をどう安全に処理するかを決めます。日本では、この「終了措置」も管理許可の審査項目です。",
+      "keywords": "廃棄 処分方法 廃棄軌道 墓場軌道 デブリ 対策 宇宙ごみ 除去 終了措置 運用終了 運用を終えた衛星 宇宙活動法 人工衛星 期限 何年 低軌道 再突入 5年ルール 25年ルール スペースデブリ",
+      "evidence": [
+        {
+          "item": "設計時　どの方法を選ぶか",
+          "text": "2027年1月時点の宇宙活動法第22条には、制御して高度を下げ大気圏で燃やす方法、他の衛星を妨げない高い軌道へ移す方法、地球以外の天体に関する方法があります。これらを実行できない場合は、誤作動や爆発を防ぐ措置を講じて制御を止める方法があります。",
+          "refs": [
+            [
+              "宇宙活動法 第22条第4号",
+              "https://laws.e-gov.go.jp/law/428AC0000000076"
+            ],
+            [
+              "内閣府の審査基準（PDF p.12）",
+              "https://www8.cao.go.jp/space/application/space_activity/documents/review_standards.pdf#page=12"
+            ]
+          ]
+        },
+        {
+          "item": "日本の審査　25年の意味",
+          "text": "第22条第4号ニの方法では、低軌道域から管理終了後25年以内に除去するよう努め、静止軌道域からは速やかに離脱することが基準です。移動能力や軌道の寿命を考慮し、残留エネルギーによる破砕も防ぎます。あらゆる衛星を25年まで残せるという意味ではありません。",
+          "refs": [
+            [
+              "低軌道域と静止軌道域の違い（PDF p.12）",
+              "https://www8.cao.go.jp/space/application/space_activity/documents/review_standards.pdf#page=12"
+            ],
+            [
+              "軌道寿命を短くする場合の条件（PDF p.25）",
+              "https://www8.cao.go.jp/space/application/space_activity/documents/guideline4_2502.pdf#page=25"
+            ]
+          ]
+        },
+        {
+          "item": "運用終了時　計画どおりか事故か",
+          "text": "計画どおり終了するときは事前に届け出て、許可を受けた終了措置を実施します。衝突などで終了措置を取れず、管理不能で回復の見込みもない場合には、事故の状況などを速やかに届け出る別の手続きがあります。",
+          "refs": [
+            [
+              "宇宙活動法 第25・28条",
+              "https://laws.e-gov.go.jp/law/428AC0000000076"
+            ],
+            [
+              "内閣府の届出様式と窓口",
+              "https://www8.cao.go.jp/space/application/space_activity/application.html"
+            ]
+          ]
+        },
+        {
+          "item": "国際指針と欧州の事業要求を区別する",
+          "text": "宇宙機関間スペースデブリ調整委員会（IADC）は低軌道域を通る物体の直接再突入を優先し、軌道に残す場合も寿命をできるだけ短く、最長25年とします。欧州宇宙機関（ESA）の事業向け要求には、低軌道保護域からの離脱で5年未満という条件があり、繰り返し軌道を変えられるかで起算点が違います。衝突確率にも条件があります。",
+          "refs": [
+            [
+              "IADCの指針 第4版・英語（PDF p.16）",
+              "https://www.unoosa.org/res/oosadoc/data/documents/2025/aac_105c_12025crp/aac_105c_12025crp_9_0_html/AC105_C1_2025_CRP09E.pdf#page=16"
+            ],
+            [
+              "ESAの要求 第5.4.2.3節・英語（PDF p.47）",
+              "https://sdup.esoc.esa.int/documents/download/ESSB-ST-U-007_Issue_1_Revision_1_23_October_2025.pdf#page=47"
+            ]
+          ]
+        },
+        {
+          "item": "打ち上げ会社の条件も確認する",
+          "text": "SpaceXの相乗り手引きでは、ミッション終了後、可能な限り早く、遅くとも5年以内の処分を求める米国の規則を挙げています。使う便の条件を設計前に確認し、どの規則・仕様が適用されるかを運用者と輸送会社で擦り合わせます。",
+          "refs": [
+            [
+              "SpaceXの相乗り手引き（英語・PDF p.12）",
+              "https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf#page=12"
+            ]
+          ]
+        }
+      ],
+      "check": "軌道、衛星の質量・形状、制御能力、通信が途絶えた場合の挙動を整理し、管理許可を申請する前に終了までの計画を相談します。2027年4月以降に投入する衛星は、改正後の基準を確認してください。",
+      "links": [
+        [
+          "管理許可と審査期間",
+          "industry/mission/#management-permit"
+        ],
+        [
+          "デブリ除去実証で分かったこと",
+          "industry/research/#adr"
+        ],
+        [
+          "法改正の経過措置",
+          "industry/mission/#amendment"
+        ]
+      ]
+    }
+  ]
+}

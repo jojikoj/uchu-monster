@@ -1,0 +1,495 @@
+{
+  "checked": "2027-01-01",
+  "year": 2026,
+  "organizations": {
+    "インターステラテクノロジズ": {
+      "name": "インターステラテクノロジズ株式会社"
+    },
+    "ワープスペース": {
+      "name": "株式会社ワープスペース",
+      "number": "5050001041447"
+    },
+    "Space BD": {
+      "name": "Space BD株式会社",
+      "number": "4010401114096"
+    },
+    "アークエッジ・スペース": {
+      "name": "株式会社アークエッジ・スペース",
+      "number": "1010001193527"
+    },
+    "AstroX": {
+      "name": "AstroX株式会社"
+    },
+    "将来宇宙輸送システム": {
+      "name": "将来宇宙輸送システム株式会社"
+    },
+    "Orbital Lasers": {
+      "name": "株式会社Orbital Lasers"
+    },
+    "New Space Intelligence": {
+      "name": "株式会社New Space Intelligence"
+    },
+    "MJOLNIR SPACEWORKS": {
+      "name": "株式会社MJOLNIR SPACEWORKS"
+    },
+    "オーレオンスペースシステムズ": {
+      "name": "株式会社オーレオンスペースシステムズ"
+    },
+    "ElevationSpace": {
+      "name": "株式会社ElevationSpace"
+    },
+    "Star Signal Solutions": {
+      "name": "Star Signal Solutions株式会社"
+    },
+    "cosmobloom": {
+      "name": "株式会社cosmobloom"
+    },
+    "Letara": {
+      "name": "Letara株式会社"
+    },
+    "Tellus Global": {
+      "name": "株式会社Tellus Global"
+    },
+    "Space Quarters": {
+      "name": "株式会社Space Quarters"
+    },
+    "Chart": {
+      "name": "Chart株式会社"
+    },
+    "Amateras Space": {
+      "name": "Amateras Space株式会社"
+    },
+    "SUiCTE": {
+      "name": "SUiCTE株式会社"
+    },
+    "Kick Space Technologies": {
+      "name": "キックスペーステクノロジーズ株式会社"
+    },
+    "Solafune": {
+      "name": "株式会社Solafune",
+      "number": "5360001027200"
+    },
+    "Space Tech Accelerator": {
+      "name": "Space Tech Accelerator株式会社"
+    },
+    "JAOPS": {
+      "name": "株式会社JAOPS"
+    }
+  },
+  "rows": [
+    {
+      "id": "interstellar-20260116",
+      "date": "2026-01-16",
+      "title": "インターステラテクノロジズ",
+      "sector": "launch",
+      "stage": "シリーズF完了",
+      "method": "出資・融資",
+      "amount": "201億円",
+      "parties": "ウーブン・バイ・トヨタ、三井住友銀行、野村不動産など",
+      "purpose": "小型ロケットZEROの開発、製造体制の強化、衛星の研究開発。",
+      "note": "優先株148億円と融資53億円の合計。2025年に発表した調達分を含みます。",
+      "url": "https://www.istellartech.com/news/releases/11034",
+      "aggregate": "prior",
+      "firm": "interstellar"
+    },
+    {
+      "id": "warpspace-20260120",
+      "date": "2026-01-20",
+      "title": "ワープスペース",
+      "sector": "ground",
+      "stage": "シリーズC",
+      "method": "第三者割当増資",
+      "amount": "非公表",
+      "parties": "宇宙フロンティア2号、湖北工業、全日空商事、トヨタ・インベンション・パートナーズ、MIC6号",
+      "purpose": "衛星などで使う光通信の製品の開発と商用化。",
+      "note": "引受先5者を公表。金額の記載はありません。",
+      "url": "https://warpspace.jp/posts/Kj8J9SRX",
+      "firm": "warpspace"
+    },
+    {
+      "id": "space-bd-20260123",
+      "date": "2026-01-23",
+      "title": "Space BD",
+      "sector": "orbit",
+      "stage": "シリーズCの初回",
+      "method": "第三者割当増資",
+      "amount": "24億円",
+      "parties": "三菱HCキャピタル、みずほキャピタル、紀陽キャピタルマネジメントなど",
+      "purpose": "海外を含む事業開発や組織の強化。",
+      "note": "6月に公表された同じシリーズの合計に含まれる金額です。",
+      "url": "https://space-bd.com/ja/news/news20260123-001.html",
+      "aggregate": "part",
+      "firm": "space-bd"
+    },
+    {
+      "id": "amateras-20260127",
+      "date": "2026-01-27",
+      "title": "Amateras Space",
+      "sector": "orbit",
+      "stage": "次世代宇宙服の開発",
+      "method": "第三者割当増資",
+      "amount": "非公表",
+      "parties": "堀江貴文氏、藤野英人氏、浅田一憲氏、谷家衛氏など",
+      "purpose": "船内用の与圧服などを開発する人員を増やし、事業化を進める。",
+      "note": "発表に引受先の記載があります。増資額と出資者ごとの内訳は示していません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000007.000166430.html",
+      "syndicated": true
+    },
+    {
+      "id": "arkedge-20260203",
+      "date": "2026-02-03",
+      "title": "アークエッジ・スペース",
+      "sector": "satellite",
+      "stage": "みずほ銀行との融資契約",
+      "method": "融資",
+      "amount": "30億円",
+      "parties": "みずほ銀行",
+      "purpose": "小型衛星事業などに必要な運転資金。",
+      "note": "累計155億円は第三者割当増資107億円と、当座借越を含む融資契約48億円です。",
+      "url": "https://arkedgespace.com/news/2026-02-03_financing",
+      "firm": "arkedge"
+    },
+    {
+      "id": "astrox-20260204",
+      "date": "2026-02-04",
+      "title": "AstroX",
+      "sector": "launch",
+      "stage": "シリーズAの第2回",
+      "method": "増資等",
+      "amount": "23.2億円",
+      "parties": "今回の引受先はOne Capital、インクルージョン・ジャパン、個人投資家",
+      "purpose": "気球から発射するロケットの開発と採用。",
+      "note": "2025年11月に発表した18億円を含むシリーズ総額。第2回だけの調達額は明記していません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000025.000101722.html",
+      "aggregate": "prior",
+      "firm": "astrox",
+      "syndicated": true
+    },
+    {
+      "id": "suicte-20260218",
+      "date": "2026-02-18",
+      "title": "SUiCTE",
+      "sector": "component",
+      "stage": "シード",
+      "method": "出資・公的支援",
+      "amount": "1.4億円",
+      "parties": "クオンタムリープベンチャーズ、インキュベイトファンド",
+      "purpose": "衛星用の半導体イメージセンサーとカメラの開発。",
+      "note": "浜松市ファンドサポート事業の採択と合わせて公表した総額です。出資だけの金額は分けて示していません。",
+      "url": "https://www.suicte.co.jp/?p=756",
+      "aggregate": "support"
+    },
+    {
+      "id": "kick-space-20260224",
+      "date": "2026-02-24",
+      "title": "Kick Space Technologies",
+      "sector": "satellite",
+      "stage": "超小型衛星の製造",
+      "method": "新株予約権",
+      "amount": "約6,000万円",
+      "parties": "HERO Impact Capital、East Ventures、NYC、中村貴裕氏など",
+      "purpose": "九州の製造企業と協力し、超小型衛星の開発から製造・試験・運用までを担う。",
+      "note": "同社サイトは2月24日付。翌日の発表でJ-KISS型新株予約権と引受先を確認しました。同じ調達として1件にまとめています。",
+      "url": "https://kickspacetech.com/finace_1",
+      "more": "https://prtimes.jp/main/html/rd/p/000000006.000170697.html",
+      "more_label": "2月25日の調達方法と引受先"
+    },
+    {
+      "id": "solafune-20260310",
+      "date": "2026-03-10",
+      "title": "Solafune",
+      "sector": "data",
+      "stage": "シリーズA",
+      "method": "出資・融資枠",
+      "amount": "50億円超",
+      "parties": "Globis Capital Partners、Boost Capital、みずほ銀行、三菱UFJ銀行、三井住友銀行など",
+      "purpose": "衛星画像などを解析し、地理空間情報を利用するための基盤を開発する。",
+      "note": "第三者割当増資と銀行の借入枠などを含む総額です。実際に借りた金額や出資額の合計には使えません。",
+      "url": "https://prtimes.com/main/html/rd/p/000000057.000065306.html",
+      "syndicated": true,
+      "firm": "solafune",
+      "aggregate": "ceiling",
+      "more": "https://solafune.com/news/solafune-raises-over-30-million-in-series-a-funding",
+      "more_label": "英語版の会社発表"
+    },
+    {
+      "id": "innovative-space-carrier-20260311",
+      "date": "2026-03-11",
+      "title": "将来宇宙輸送システム",
+      "sector": "launch",
+      "stage": "ロケット開発の増資",
+      "method": "第三者割当増資",
+      "amount": "約32億円",
+      "parties": "インキュベイトファンド、B Dash Venturesなど",
+      "purpose": "再使用を目指す宇宙輸送機の開発。",
+      "note": "同社が記載した政府の支援額はこの増資と別です。",
+      "url": "https://innovative-space-carrier.co.jp/news/20260311",
+      "firm": "innovative-space-carrier"
+    },
+    {
+      "id": "orbital-lasers-20260319",
+      "date": "2026-03-19",
+      "title": "Orbital Lasers",
+      "sector": "orbit",
+      "stage": "シリーズA",
+      "method": "増資・新株予約権",
+      "amount": "30.2億円",
+      "parties": "スパークス、JICベンチャー・グロース・インベストメンツ、慶應イノベーション・イニシアティブなど",
+      "purpose": "衛星に載せるレーザーや宇宙機の開発。",
+      "note": "第三者割当増資とJ-KISS型新株予約権を組み合わせています。",
+      "url": "https://prtimes.jp/a/?f=d151266-7-8fcb8dbec84ad8d7ba9b9bba399e22a0.pdf#page=1",
+      "startup": "startup-orbitallasers",
+      "syndicated": true
+    },
+    {
+      "id": "new-space-intelligence-20260407",
+      "date": "2026-04-07",
+      "title": "New Space Intelligence",
+      "sector": "data",
+      "stage": "シリーズA",
+      "method": "第三者割当増資",
+      "amount": "4.3億円",
+      "parties": "パートナーズファンド、YMFGキャピタルなど",
+      "purpose": "複数の衛星データを統合するサービスの拡大とアプリ開発。",
+      "note": "国の基金による支援はこの増資には含めていません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000025.000110181.html",
+      "firm": "new-space-intelligence"
+    },
+    {
+      "id": "mjolnir-20260529",
+      "date": "2026-05-29",
+      "title": "MJOLNIR SPACEWORKS",
+      "sector": "launch",
+      "stage": "シリーズB",
+      "method": "出資・融資枠",
+      "amount": "最大17億円",
+      "parties": "増資はインキュベイトファンド、宇宙フロンティア2号など。融資枠は商工組合中央金庫",
+      "purpose": "ハイブリッドロケットエンジンの開発や試験設備、人材採用。",
+      "note": "第三者割当増資12億円と融資枠5億円。枠のうち実際に借り入れた額は発表していません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000008.000154690.html",
+      "aggregate": "ceiling",
+      "firm": "mjolnir",
+      "syndicated": true
+    },
+    {
+      "id": "aureon-20260601",
+      "date": "2026-06-01",
+      "title": "オーレオンスペースシステムズ",
+      "sector": "moon",
+      "stage": "エンジェル",
+      "method": "新株予約権",
+      "amount": "非公表",
+      "parties": "引受先の記載なし",
+      "purpose": "宇宙資源の輸送を目指す質量推進システムの原理実証。",
+      "note": "J-KISS型新株予約権を使用。初めて発表した6月1日を採用しました。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000004.000171474.html",
+      "syndicated": true
+    },
+    {
+      "id": "space-bd-20260617",
+      "date": "2026-06-17",
+      "title": "Space BD",
+      "sector": "orbit",
+      "stage": "シリーズC完了",
+      "method": "第三者割当増資",
+      "amount": "35億円超",
+      "parties": "追加分はあおぞら企業投資、かんぽNEXTパートナーズ、新日本空調など",
+      "purpose": "国内外の取引や宇宙実験を支える体制の強化。",
+      "note": "1月に公表した24億円を含む総額。追加分だけの金額は公表していません。",
+      "url": "https://space-bd.com/ja/news/news20260617-001.html",
+      "aggregate": "prior",
+      "firm": "space-bd"
+    },
+    {
+      "id": "elevationspace-20260619",
+      "date": "2026-06-19",
+      "title": "ElevationSpace",
+      "sector": "orbit",
+      "stage": "シリーズB",
+      "method": "第三者割当増資",
+      "amount": "64億円",
+      "parties": "宇宙フロンティア2号、Beyond Next Ventures3号、EEI5号など",
+      "purpose": "宇宙での実験や地球への帰還輸送サービスの開発・運用、海外展開。",
+      "note": "同社によると累計は101億円。今回の調達を含みます。",
+      "url": "https://elevation-space.com/posts/news_20260619",
+      "firm": "elevationspace"
+    },
+    {
+      "id": "star-signal-20260715",
+      "date": "2026-07-15",
+      "title": "Star Signal Solutions",
+      "sector": "orbit",
+      "stage": "シード",
+      "method": "第三者割当増資",
+      "amount": "4.5億円",
+      "parties": "ジャフコ グループ",
+      "purpose": "宇宙物体の観測網、宇宙空間の状況を把握するシステムの開発。",
+      "note": "同時に言及した宇宙戦略基金の金額は別です。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000010.000161405.html",
+      "syndicated": true
+    },
+    {
+      "id": "space-tech-accelerator-20260715",
+      "date": "2026-07-15",
+      "title": "Space Tech Accelerator",
+      "sector": "data",
+      "stage": "シード",
+      "method": "第三者割当増資",
+      "amount": "2億円",
+      "parties": "Frontier Innovations 1号投資事業有限責任組合",
+      "purpose": "衛星で産地の変化を捉え、現地での調査と組み合わせてパーム油の調達を支援する。",
+      "note": "7月13日にファンドの運営会社が出資を公表。15日に調達した会社が発表した同じ資金と照合し、1件にまとめました。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000162991.html",
+      "syndicated": true,
+      "more": "https://prtimes.jp/main/html/rd/p/000000015.000159386.html",
+      "more_label": "出資した側の発表"
+    },
+    {
+      "id": "cosmobloom-20260807",
+      "date": "2026-08-07",
+      "title": "cosmobloom",
+      "sector": "satellite",
+      "stage": "シード",
+      "method": "手法の記載なし",
+      "amount": "3.3億円",
+      "parties": "トヨタ・インベンション・パートナーズ、太陽工業、セガサミーホールディングスなど",
+      "purpose": "膜面アンテナや薄膜太陽電池パドルの開発、軌道上実証。",
+      "note": "引受先7者を掲載。株式と新株予約権のどちらを使ったかは記載がありません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000013.000148294.html",
+      "syndicated": true
+    },
+    {
+      "id": "letara-20260820",
+      "date": "2026-08-20",
+      "title": "Letara",
+      "sector": "satellite",
+      "stage": "プレシリーズA",
+      "method": "増資等",
+      "amount": "約26億円",
+      "parties": "共同で主導したのはHeadline Asia、JICベンチャー・グロース・インベストメンツ、Incubate Fund",
+      "purpose": "低コストの次世代ロケットエンジンの開発。",
+      "note": "発表は第三者割当増資「等」。増資だけの金額は公表していません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000021.000109623.html",
+      "firm": "letara"
+    },
+    {
+      "id": "tellus-global-20260901",
+      "date": "2026-09-01",
+      "title": "Tellus Global",
+      "sector": "data",
+      "stage": "独立に合わせた調達",
+      "method": "増資等",
+      "amount": "9億円超",
+      "parties": "アント・イノベーションズ1号、三菱UFJキャピタル10号、DEEPCORE3号など",
+      "purpose": "衛星データの解析基盤の開発と人材採用。",
+      "note": "第三者割当増資などによる調達。経営陣による株式取得の金額とは区別します。",
+      "url": "https://global.tellusxdp.com/news/press-release-ja/859/",
+      "firm": "tellus-global"
+    },
+    {
+      "id": "jaops-20261001",
+      "date": "2026-10-01",
+      "title": "JAOPS",
+      "sector": "ground",
+      "stage": "シード",
+      "method": "手法の記載なし",
+      "amount": "2.6億円",
+      "parties": "UntroD Capital、Midtown Frontier Fund",
+      "purpose": "衛星などの運用を請け負う管制センターや、運用の訓練・検証に使うシミュレーターの開発。",
+      "note": "シードの引受先2社を公表。配分と金融商品の種類は発表に記載がありません。従来の公的支援とは分けています。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000158023.html",
+      "syndicated": true,
+      "more": "https://www.jaops.com/events/jaops-closes-260-million-seed-round-to-build-operations-as-a-service-for-space-missions",
+      "more_label": "会社サイトの発表（英語）"
+    },
+    {
+      "id": "space-quarters-20261113",
+      "date": "2026-11-13",
+      "title": "Space Quarters",
+      "sector": "orbit",
+      "stage": "プレシリーズA",
+      "method": "第三者割当増資",
+      "amount": "約9.1億円",
+      "parties": "グローバル・ブレイン9号、東急建設－GB、KII3号インパクトなど",
+      "purpose": "軌道上で構造物を組み立てるロボットDAIQの開発と実証。",
+      "note": "累計約18.2億円には、以前のエンジェルやシードでの調達が含まれます。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000024.000115275.html",
+      "syndicated": true
+    },
+    {
+      "id": "chart-20261127",
+      "date": "2026-11-27",
+      "title": "Chart",
+      "sector": "launch",
+      "stage": "プレシード",
+      "method": "第三者割当増資",
+      "amount": "非公表",
+      "parties": "埼玉りそな創業応援ファンド、AntAI、Beyondge、NYC Financial Group、個人投資家",
+      "purpose": "ハイブリッドロケットの開発と実証機の打ち上げ。",
+      "note": "個人投資家の氏名と調達額は記載がありません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000011.000163684.html",
+      "syndicated": true
+    },
+    {
+      "id": "interstellar-20261210",
+      "date": "2026-12-10",
+      "title": "インターステラテクノロジズ",
+      "sector": "launch",
+      "stage": "商工中金との融資契約",
+      "method": "融資",
+      "amount": "30億円",
+      "parties": "商工組合中央金庫",
+      "purpose": "ロケットの開発・商用化に向けた長期運転資金。",
+      "note": "期間は5年。1月発表のシリーズFとは別の契約です。",
+      "url": "https://www.istellartech.com/news/releases/11543",
+      "firm": "interstellar"
+    }
+  ],
+  "listings": [
+    {
+      "firm": "ispace",
+      "code": "9348",
+      "date": "2023-04-12",
+      "title": "ispace",
+      "url": "https://www.ispace-inc.com/ja/2023/04/12/%E6%9D%B1%E4%BA%AC%E8%A8%BC%E5%88%B8%E5%8F%96%E5%BC%95%E6%89%80%E3%82%B0%E3%83%AD%E3%83%BC%E3%82%B9%E5%B8%82%E5%A0%B4%E3%81%B8%E3%81%AE%E4%B8%8A%E5%A0%B4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "outline": "https://www.jpx.co.jp/listing/stocks/new/cg27su0000002db9-att/04ispace-Outlinet2.pdf#page=1",
+      "context": "月への輸送サービス"
+    },
+    {
+      "firm": "astroscale",
+      "code": "186A",
+      "date": "2024-06-05",
+      "title": "アストロスケールホールディングス",
+      "url": "https://www.astroscale.com/ja/news/astroscale-listed-on-the-tokyo-stock-exchange-growth-market",
+      "outline": "https://www.jpx.co.jp/listing/stocks/new/mklp7700000063wj-att/06AstroscaleHoldings-Outlinet2.pdf#page=1",
+      "context": "衛星の寿命延長やデブリ除去"
+    },
+    {
+      "firm": "synspective",
+      "code": "290A",
+      "date": "2024-12-19",
+      "title": "Synspective",
+      "url": "https://www2.jpx.co.jp/disc/290A0/140120241218540575.pdf#page=1",
+      "outline": "https://www.jpx.co.jp/listing/stocks/new/mklp77000000lfsq-att/12Synspective-Outline.pdf#page=1",
+      "context": "小型レーダー衛星の開発・運用と画像提供"
+    },
+    {
+      "firm": "axelspace",
+      "code": "402A",
+      "date": "2025-08-13",
+      "title": "アクセルスペースホールディングス",
+      "url": "https://www2.jpx.co.jp/disc/402A0/140120250808538565.pdf#page=1",
+      "outline": "https://www.jpx.co.jp/listing/stocks/new/um3qrc000001qhs3-att/08AxelspaceHoldings-Outlinet.pdf#page=1",
+      "context": "超小型衛星の開発と地球観測"
+    },
+    {
+      "firm": "qps",
+      "code": "464A",
+      "date": "2025-12-01",
+      "title": "QPSホールディングス",
+      "url": "https://www2.jpx.co.jp/disc/464A0/140120251201512383.pdf#page=1",
+      "outline": "https://www2.jpx.co.jp/disc/55950/140120251104586504.pdf#page=1",
+      "context": "QPS研究所が単独株式移転で設立した親会社の上場です。子会社の上場と別の新規調達として数えていません。"
+    }
+  ]
+}

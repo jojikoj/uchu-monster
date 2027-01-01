@@ -1,0 +1,347 @@
+{
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "sales-ispace",
+      "firm": "ispace",
+      "name": "ispace",
+      "title": "株式会社ispace",
+      "topic": "月まで機器を運ぶ",
+      "sector": "moon",
+      "group": false,
+      "segment": false,
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "standard": "日本基準",
+      "label": "売上高",
+      "value": 3307092,
+      "unit": "千円",
+      "url": "https://www.ispace-inc.com/wp-content/uploads/2026/06/2026%E5%B9%B4%EF%BC%93%E6%9C%88%E6%9C%9F-%E6%B1%BA%E7%AE%97%E7%9F%AD%E4%BF%A1%E3%80%94%E6%97%A5%E6%9C%AC%E5%9F%BA%E6%BA%96%E3%80%95%EF%BC%88%E9%80%A3%E7%B5%90%EF%BC%89.pdf#page=11",
+      "published": "2026-05-15",
+      "detail": "顧客の機器を月の周回軌道や月面に運ぶ輸送サービスで23.33億円。売上高の約7割を占めます。開発中に売上を計上する部分があり、計上の時期と実際の着陸の時期は異なることがあります。",
+      "note": "会社が示す「プロジェクト収益」には補助金収入が入ります。荷物を運ぶ契約でいくら稼いだかを調べるなら、有価証券報告書の「ペイロードサービス」を読みます。",
+      "refs": [
+        [
+          "輸送などの内訳",
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YL5W.pdf#page=134"
+        ],
+        [
+          "売上を計上する時期",
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YL5W.pdf#page=42"
+        ],
+        [
+          "決算短信の訂正",
+          "https://www2.jpx.co.jp/disc/93480/140120260528553399.pdf#page=1"
+        ]
+      ],
+      "prior": 4743238,
+      "subsidy": 2583796,
+      "sub_label": "補助金収入",
+      "metric": {
+        "label": "プロジェクト収益",
+        "value": 5890,
+        "unit": "百万円",
+        "url": "https://www.ispace-inc.com/wp-content/uploads/2026/06/2026%E5%B9%B4%EF%BC%93%E6%9C%88%E6%9C%9F-%E6%B1%BA%E7%AE%97%E7%9F%AD%E4%BF%A1%E3%80%94%E6%97%A5%E6%9C%AC%E5%9F%BA%E6%BA%96%E3%80%95%EF%BC%88%E9%80%A3%E7%B5%90%EF%BC%89.pdf#page=1"
+      },
+      "operating": -11580063,
+      "op_url": "https://www.ispace-inc.com/wp-content/uploads/2026/06/2026%E5%B9%B4%EF%BC%93%E6%9C%88%E6%9C%9F-%E6%B1%BA%E7%AE%97%E7%9F%AD%E4%BF%A1%E3%80%94%E6%97%A5%E6%9C%AC%E5%9F%BA%E6%BA%96%E3%80%95%EF%BC%88%E9%80%A3%E7%B5%90%EF%BC%89.pdf#page=11",
+      "backlog": 15025098,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YL5W.pdf#page=50",
+      "basis": "パートナーシップサービスは含めていません。",
+      "followup": {
+        "published": "2026-11-13",
+        "note": "11月13日発表の約507億円は補助金なども含めた5年間の計上見込みです。3月末と同じ条件での残高はこの資料にありません。",
+        "refs": [
+          [
+            "11月の見込み（p.23）",
+            "https://www2.jpx.co.jp/disc/93480/140120261111574197.pdf#page=23"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sales-astroscale",
+      "firm": "astroscale",
+      "name": "アストロスケールHD",
+      "title": "株式会社アストロスケールホールディングス",
+      "topic": "軌道上で衛星に接近・点検する",
+      "sector": "orbit",
+      "group": false,
+      "segment": false,
+      "start": "2025-05-01",
+      "end": "2026-04-30",
+      "standard": "IFRS",
+      "label": "売上収益",
+      "value": 5940615,
+      "unit": "千円",
+      "url": "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=12",
+      "published": "2026-07-06",
+      "detail": "軌道上サービスの開発や実証を請け負う仕事が中心です。売上収益59.41億円のうち、受託収益が59.11億円。販売先には防衛省、JAXAや海外の衛星通信事業者が並びます。",
+      "note": "プロジェクトに対する政府補助金は「その他の収益」に分類。会社の「プロジェクト収益」は売上収益にこの補助金を足した数字です。研究開発費に対する税制上の控除は、ここに足していません。",
+      "refs": [
+        [
+          "受託収益と販売先",
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YSZC.pdf#page=59"
+        ],
+        [
+          "補助金の内訳",
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YSZC.pdf#page=174"
+        ]
+      ],
+      "prior": 2456956,
+      "subsidy": 5566095,
+      "sub_label": "プロジェクトに係る政府補助金",
+      "metric": {
+        "label": "プロジェクト収益",
+        "value": 11506710,
+        "unit": "千円",
+        "url": "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=6"
+      },
+      "operating": -9975386,
+      "op_url": "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=12",
+      "backlog": 27435451,
+      "backlog_url": "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=23",
+      "basis": "契約を結んだ案件の未計上額です。交付決定済みの補助金案件も入ります。内定済みの想定額は除いています。",
+      "followup": {
+        "published": "2026-12-11",
+        "note": "内定分を含む414.76億円とは別に、締結済みの受注残総額を採用しました。",
+        "refs": [
+          [
+            "10月末の総額（p.19）",
+            "https://www2.jpx.co.jp/disc/186A0/140120261211595486.pdf#page=19"
+          ],
+          [
+            "内定込みの金額（p.22）",
+            "https://www2.jpx.co.jp/disc/186A0/140120261211595467.pdf#page=22"
+          ]
+        ],
+        "day": "2026-10-31",
+        "amount": 28643765,
+        "unit": "千円"
+      }
+    },
+    {
+      "id": "sales-qps",
+      "firm": "qps",
+      "name": "QPS HD",
+      "title": "株式会社QPSホールディングス",
+      "topic": "レーダー画像を売り、衛星を試作する",
+      "sector": "data",
+      "group": true,
+      "segment": false,
+      "start": "2025-06-01",
+      "end": "2026-05-31",
+      "standard": "日本基準",
+      "label": "売上高",
+      "value": 3803,
+      "unit": "百万円",
+      "url": "https://www2.jpx.co.jp/disc/464A0/140120260713591990.pdf#page=8",
+      "published": "2026-07-14",
+      "detail": "売上高のうち、衛星の画像データを提供する仕事が22.21億円、衛星の試作など開発・調査研究が15.82億円です。同じ衛星事業でも、撮影した画像の販売と開発の受託に分かれます。",
+      "note": "会社が示す「事業収益」には、補助金のほか共同研究収入や受取利息などの営業外収益が入ります。持株会社として初めての連結決算で、前期のQPS研究所単体との増減率は出していません。",
+      "refs": [
+        [
+          "事業別の内訳",
+          "https://ssl4.eir-parts.net/doc/464A/tdnet/2851803/00.pdf#page=7"
+        ],
+        [
+          "販売先",
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYOW.pdf#page=22"
+        ],
+        [
+          "持株会社への移行",
+          "https://www2.jpx.co.jp/disc/464A0/140120260713591990.pdf#page=1"
+        ]
+      ],
+      "subsidy": 1728,
+      "sub_label": "補助金収入",
+      "metric": {
+        "label": "事業収益",
+        "value": 6312,
+        "unit": "百万円",
+        "url": "https://ssl4.eir-parts.net/doc/464A/tdnet/2851803/00.pdf#page=7"
+      },
+      "operating": -833,
+      "op_url": "https://www2.jpx.co.jp/disc/464A0/140120260713591990.pdf#page=8",
+      "backlog": 75155,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYOW.pdf#page=21",
+      "basis": "有価証券報告書の受注残高を採用しました。表に補助金の扱いを示す注記はありません。",
+      "followup": {
+        "published": "2026-10-14",
+        "note": "10月14日の資料にある987.6億円は、補助金を含む主な官公庁案件の予定額です。8月末の残高としては扱っていません。",
+        "refs": [
+          [
+            "官公庁案件の範囲（p.7）",
+            "https://www2.jpx.co.jp/disc/464A0/140120261014550627.pdf#page=7"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sales-synspective",
+      "firm": "synspective",
+      "name": "Synspective",
+      "title": "株式会社Synspective",
+      "topic": "レーダー画像と解析結果を売る",
+      "sector": "data",
+      "group": false,
+      "segment": false,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "standard": "日本基準",
+      "label": "売上高",
+      "value": 2376506,
+      "unit": "千円",
+      "url": "https://www2.jpx.co.jp/disc/290A0/140120260212558699.pdf#page=10",
+      "published": "2026-02-13",
+      "detail": "自社のレーダー衛星を使った画像データ販売が14.74億円、解析などのサービスが5.09億円、その他が3.94億円です。画像そのものを買う顧客と、分析を含めて依頼する顧客がいます。",
+      "note": "売上高は前期比2.6％増。補助金収入は前期の1.92億円から37.64億円に増えました。両方を足した「総収入」の伸びを、そのまま画像や解析の販売の伸びとは読めません。",
+      "refs": [
+        [
+          "データ販売と解析の内訳",
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUO9.pdf#page=111"
+        ],
+        [
+          "総収入と売上高",
+          "https://www2.jpx.co.jp/disc/290A0/140120260212558699.pdf#page=1"
+        ]
+      ],
+      "prior": 2316649,
+      "subsidy": 3764376,
+      "sub_label": "補助金収入",
+      "metric": {
+        "label": "総収入",
+        "value": 6140883,
+        "unit": "千円",
+        "url": "https://www2.jpx.co.jp/disc/290A0/140120260212558699.pdf#page=4"
+      },
+      "operating": -4137638,
+      "op_url": "https://www2.jpx.co.jp/disc/290A0/140120260212558699.pdf#page=10",
+      "backlog": 24960649,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUO9.pdf#page=36",
+      "basis": "将来の補助金収入を含みます。防衛省の衛星網の契約を結ぶ前の数字です。",
+      "followup": {
+        "published": "2026-11-13",
+        "note": "主な内訳のうち、防衛省の事業が約939.7億円です。",
+        "refs": [
+          [
+            "9月末の残高（p.4）",
+            "https://www2.jpx.co.jp/disc/290A0/140120261113578890.pdf#page=4"
+          ],
+          [
+            "案件内訳（p.8）",
+            "https://www2.jpx.co.jp/disc/290A0/140120261113579609.pdf#page=8"
+          ]
+        ],
+        "day": "2026-09-30",
+        "amount": 120565449,
+        "unit": "千円"
+      }
+    },
+    {
+      "id": "sales-axelspace",
+      "firm": "axelspace",
+      "name": "アクセルスペースHD",
+      "title": "株式会社アクセルスペースホールディングス",
+      "topic": "小型衛星を開発し、地球観測の画像も売る",
+      "sector": "satellite",
+      "group": true,
+      "segment": false,
+      "start": "2025-06-01",
+      "end": "2026-05-31",
+      "standard": "日本基準",
+      "label": "売上高",
+      "value": 2508363,
+      "unit": "千円",
+      "url": "https://www2.jpx.co.jp/disc/402A0/140120260714593101.pdf#page=11",
+      "published": "2026-07-14",
+      "detail": "開発や委託研究などを手がけるAxelLinerの売上が15.22億円。自社の衛星画像を提供するAxelGlobeが9.86億円です。",
+      "note": "同じNEDOが関わる資金でも、試験研究の委託は顧客との契約に基づく売上です。超小型衛星の共通部分の開発・実証に出た補助金は営業外収益に入っています。",
+      "refs": [
+        [
+          "事業ごとの売上高",
+          "https://www2.jpx.co.jp/disc/402A0/140120260714593101.pdf#page=18"
+        ],
+        [
+          "委託研究と補助金",
+          "https://www2.jpx.co.jp/disc/402A0/140120260714593101.pdf#page=4"
+        ]
+      ],
+      "prior": 1586835,
+      "subsidy": 487149,
+      "sub_label": "補助金収入",
+      "metric": {
+        "label": "総収入",
+        "value": 2995,
+        "unit": "百万円",
+        "url": "https://www2.jpx.co.jp/disc/402A0/140120260714593101.pdf#page=1"
+      },
+      "operating": -3822923,
+      "op_url": "https://www2.jpx.co.jp/disc/402A0/140120260714593101.pdf#page=11",
+      "backlog": 53375213,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYV1.pdf#page=50",
+      "basis": "売上に計上していない受注分のほか、補助金の未計上分約12.97億円を含みます。",
+      "followup": {
+        "published": "2026-10-15",
+        "note": "Pale Blueとの契約分を除いた金額です。同社とは12月18日に合意解約を発表しました。",
+        "refs": [
+          [
+            "8月末の合計（p.8）",
+            "https://ssl4.eir-parts.net/doc/402A/tdnet/2895820/00.pdf#page=8"
+          ],
+          [
+            "除外の注記（p.20）",
+            "https://ssl4.eir-parts.net/doc/402A/tdnet/2895820/00.pdf#page=20"
+          ],
+          [
+            "12月18日の発表",
+            "https://www2.jpx.co.jp/disc/402A0/140120261218599598.pdf#page=1"
+          ]
+        ],
+        "day": "2026-08-31",
+        "amount": 51759,
+        "unit": "百万円"
+      }
+    },
+    {
+      "id": "sales-skyperfect-jsat",
+      "firm": "skyperfect-jsat",
+      "name": "スカパーJSAT",
+      "title": "スカパーJSAT株式会社",
+      "topic": "通信や放送のために衛星の回線を提供する",
+      "sector": "ground",
+      "group": false,
+      "segment": true,
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "standard": "日本基準",
+      "label": "営業収益（宇宙事業・外部顧客向け）",
+      "value": 66039,
+      "unit": "百万円",
+      "url": "https://www2.jpx.co.jp/disc/94120/140120260427512455.pdf#page=5",
+      "published": "2026-04-28",
+      "detail": "宇宙事業の外部顧客向けの内訳は、通信が591.56億円、放送が68.83億円です。放送事業者や企業に回線を提供する事業の規模が分かります。",
+      "note": "グループ内取引などを含む宇宙事業の営業収益は698.39億円。ここではグループの外に売った分だけを表示しました。決算期末の社名はスカパーJSATホールディングスです。",
+      "refs": [
+        [
+          "通信と放送の内訳",
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBNS.pdf#page=115"
+        ],
+        [
+          "セグメント間の取引",
+          "https://www2.jpx.co.jp/disc/94120/140120260427512455.pdf#page=19"
+        ],
+        [
+          "吸収合併と社名変更",
+          "https://www.skyperfectjsat.space/jp/news/20260401"
+        ]
+      ],
+      "prior": 60601,
+      "operating": 24144,
+      "op_url": "https://www2.jpx.co.jp/disc/94120/140120260427512455.pdf#page=19",
+      "backlog": null,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBNS.pdf#page=38",
+      "basis": "会社は受注生産を行っていないため、受注実績を記載していません。"
+    }
+  ]
+}

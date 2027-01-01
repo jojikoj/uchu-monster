@@ -1,0 +1,53 @@
+.job-notice {border-left:3px solid var(--accent);padding:4px 0 4px 14px;line-height:1.8}
+.job-notice b {color:var(--text)}
+.job-gates {display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.92rem;margin:18px 0}
+.job-gates a,.job-diff a {color:var(--accent-ink);font-weight:700}
+.job-gates a {padding:7px 0}
+.job-gates b {margin-left:3px}
+.job-gates a:hover,.job-diff a:hover {text-decoration:underline}
+.job-compare {margin:16px 0 24px;border:1px solid var(--line-strong);border-radius:8px;overflow-wrap:anywhere;background:var(--surface-2);padding:0 22px}
+.job-compare summary {padding:17px 0;cursor:pointer;color:var(--accent-ink);font-weight:700}
+.job-compare .hub-fine {margin:0 0 15px}
+.job-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0 0 16px}
+.job-choices label {font-size:.88rem;font-weight:700}
+.job-choices select,.job-compare input {width:100%;border-radius:6px;min-height:44px;background:var(--surface);border:1px solid var(--line-strong);font:inherit;font-size:1rem;display:block;overflow:hidden;text-overflow:ellipsis;color:inherit;padding:7px;margin:5px 0 0}
+.job-compare input[hidden] {display:none}
+.job-compare input {margin:0 0 15px}
+.job-diff {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));line-height:1.7;font-size:.94rem}
+.job-diff h3 {grid-column:1/-1;font-size:.88rem;margin:0;padding:6px 10px;background:var(--accent-soft);color:var(--accent-ink)}
+.job-diff>div {padding:11px 14px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+.job-diff>div+div {border-left:1px solid var(--line)}
+.job-mark {color:var(--accent-ink);font-size:.84rem}
+.job-swap,.job-take {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:16px}
+.job-swap {justify-content:space-between}
+.job-take button {font:inherit;font-size:.86rem;color:var(--accent-ink);padding:6px 13px;cursor:pointer;font-weight:700;border:1px solid var(--line-strong);border-radius:6px;min-height:40px;background:var(--surface)}
+.job-take button:hover {border-color:var(--accent)}
+.job-take button[aria-pressed=true] {background:var(--accent-soft);border-color:var(--accent)}
+.job-card {padding:25px 5px;border-bottom:1px solid var(--line)}
+.job-card h3 {margin:7px 0 14px;font-size:1.23rem;line-height:1.65}
+.job-card h3 small {display:block;font-size:.91rem;font-weight:700;color:var(--accent-ink)}
+.job-card dl {display:grid;gap:7px 16px;grid-template-columns:9em minmax(0,1fr);font-size:.94rem;line-height:1.7;margin:0 0 13px}
+.job-card dt {color:var(--muted);font-weight:700}
+.job-card dd {margin:0}
+.job-card dd small,.job-diff small {display:block;color:var(--muted);font-size:.88rem}
+.job-end {display:block;font-variant-numeric:tabular-nums}
+.job-end strong {color:var(--muted);font-size:.9rem}
+.job-card .work-links {gap:7px 16px}
+@media(max-width:760px) {
+ .job-card {padding:24px 2px}
+ .job-card h3 {font-size:1.09rem}
+ .job-choices,.job-diff,.job-card dl {grid-template-columns:1fr}
+ .job-diff>div+div {border-left:0}
+ .job-card dl {gap:2px}
+ .job-card dt {margin-top:7px;font-size:.88rem}
+ .job-gates,.job-take {gap:6px 10px}
+ .job-compare {padding:0 14px}
+ .job-compare summary {font-size:.95rem}
+ .job-diff>div {padding:10px;gap:8px}
+ .job-swap button,.job-swap a,.job-take button {min-height:44px}
+ .job-choices label,.job-choices select {min-width:0}
+}
+@media print {
+ .job-take,.job-swap,.job-choices,.job-gates {display:none!important}
+ .job-card,.job-diff {break-inside:avoid}
+}

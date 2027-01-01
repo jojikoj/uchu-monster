@@ -5,7 +5,7 @@
   <span class="kicker">CONTRACT DATA　/　2022 – 2026</span>
   <h1>{{ h1 }}</h1>
   <p class="page-sub">JAXAが公表した物品・役務の競争入札では、2026年4月の契約金額の中央値は<strong>1,725万9,000円</strong>。5月1日〜10月30日は<strong>783万2,500円</strong>でした。2022年からの5年すべてで、4月の中央値がその後の期間を上回りました。</p>
-  <div class="directory-jumps"><a href="#distribution">金額帯で比較 ↓</a><a href="#download">集計CSVを入手 ↓</a><a href="#method">原表と集計手順 ↓</a><a href="{{ base }}/nyusatsu/results/#examples">契約先を調べる →</a></div>
+  <div class="directory-jumps"><a href="{{ base }}/nyusatsu/contracts/">契約を検索 →</a><a href="{{ base }}/nyusatsu/vendors/">契約先別の年度集計 →</a><a href="#work">仕事別の金額と契約日 ↓</a><a href="#full-years">年度末までの月別集計 ↓</a><a href="{{ base }}/nyusatsu/forecast/">公告予定との照合 →</a><a href="#distribution">金額帯で比較 ↓</a><a href="#download">集計CSVを入手 ↓</a><a href="#method">原表と集計手順 ↓</a><a href="{{ base }}/nyusatsu/results/#examples">契約先を調べる →</a></div>
 </header>
 <div class="section stats-data">
   <section class="stats-panel" aria-labelledby="annual">
@@ -15,7 +15,7 @@
       </div>
       <div class="js-only">
         <label>契約日<select data-stats-period>{% for key,label in stats.periods.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
-        <button type="button" class="soft-btn" data-stats-print>表を印刷</button>
+        <button type="button" class="soft-btn" data-stats-print>5年比較を印刷</button>
       </div>
     </div>
     {% for k,label in stats.periods.items() %}
@@ -43,6 +43,8 @@
     <p class="stats-source">出典　<a href="#method">JAXAの契約情報（様式3-3）</a>をUCHU編集部が集計。資料確認日 {{ stats.checked|replace('-', '/') }}<span>10月は各年とも30日まで。</span></p>
     <noscript><p>月別の集計は<a href="#download">CSV</a>でも確認できます。</p></noscript>
   </section>
+  {% include "fiscal.html" %}
+  {% include "work_stats.html" %}
   <section class="stats-findings">
     <h2>1,000万円未満の仕事を探すなら、4月の後も見る</h2>
     <p>2026年に集計した306行のうち、156行が4月に集中しています。ただし、1,000万円未満の割合は4月が156行中49行（31.4%）、5月1日〜10月30日が150行中92行（61.3%）です。契約行数の多い月だけを見ると、小さな金額帯の仕事を見落とします。</p>
@@ -90,7 +92,7 @@
   </section>
   <div class="stats-print-only">出典　JAXA「契約情報」各年度版 様式3-3をUCHU編集部が集計。{{ stats.checked|replace('-', '/') }}時点。2025年11月に金額基準の変更あり。2026年分は速報値。<br>{{ canonical }}</div>
   <section class="stats-download" id="download">
-    <h2>契約金額と行数の集計表をダウンロード</h2>
+    <h2>4〜10月の契約金額と行数をダウンロード</h2>
     <p>年と期間ごとに、集計前の行数、除外した行数、中央値、金額帯・評価方式ごとの行数と原表URLを収録。表計算ソフトで開けるCSV（UTF-8、BOM付き）です。</p>
     <div>{% for f in stats.files %}
       <a href="{{ base }}/{{ f.url }}" download><b>{{ f.title }} CSVを保存 ↓</b><span>{{ f.rows }}行　{% if loop.first %}各年の4月〜10月の7か月分{% else %}各年の4〜10月、4〜9月、5〜10月{% endif %}</span></a>
@@ -98,8 +100,8 @@
     <p>期間別の3区分には同じ契約が含まれます。区分をまたいで行数を足すと重複します。月別の中央値を平均しても、全期間の中央値は求められません。</p>
   </section>
   <section id="method" class="stats-findings">
-    <h2>元の5,803行をどう集計したか</h2>
-    <p><a href="{{ contracts.index }}">JAXAが公表した契約情報</a>のうち、物品・役務等の競争入札を掲載する様式3-3を使いました。各年4月1日から10月30日までに締結された、確認時点の公表分です。年度の最初から最後までを含む統計ではありません。</p>
+    <h2>4月1日〜10月30日の5,803行をどう集計したか</h2>
+    <p><a href="{{ contracts.index }}">JAXAが公表した契約情報</a>のうち、物品・役務等の競争入札を掲載する様式3-3を使いました。各年4月1日から10月30日までに締結された、確認時点の公表分です。年度の最初から最後までを含む統計ではありません。<a href="{{ base }}/nyusatsu/routes/#years">随意契約表に載る企画競争・技術提案方式の5年比較</a>は別に集計しています。</p>
     <p>変更・単価契約の両方に当たる行は、先に変更契約として除きます。残った単価契約を除き、備考が「－」で契約金額が正の行を残すと{{ "{:,}".format(stats.stats.count) }}行です。同じ調達の機器と保守が別行に載った場合も1行ずつ数えています。</p>
     <table class="stats-bands method-table" aria-label="確認した原表と集計対象外にした行数">
       <thead><tr><th scope="col">年度別PDF</th><th scope="col">原表</th><th scope="col">変更</th><th scope="col">単価</th><th scope="col">0円以下</th><th scope="col">対象</th></tr></thead>

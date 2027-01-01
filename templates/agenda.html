@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("INDUSTRY CALENDAR", "申込や書類の交付、採用、展示会、研究発表の予定を日付順に。先に必要な手続きと、誰が参加できるかを確認できます。") %}
+  <a href="#list">日程を見る ↓</a><a href="#standing">通年の相談先 ↓</a><a href="{{ base }}/nyusatsu/forecast/">JAXAの公告予定 →</a>
+{% endcall %}
+<div class="section hub" data-research="agenda" data-page-size="45" data-checked="{{ hub.checked }}">
+  {% call tool.controls("催し・技術・地域・主催者", "展示会、オンライン、測位") %}
+    <label>目的<select data-facet="group"><option value="">すべての目的</option>
+      {% for key,n in hub.fields.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>表示する日程<select data-facet="expiry" data-initial="future"><option value="future">今後の日程</option><option value="">全日程</option><option value="past">経過分のみ</option></select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="日付の種類で絞り込む">
+    <button type="button" class="chip" data-filter="type" data-value="due" aria-pressed="false">申込期限・手続き</button>
+    <button type="button" class="chip" data-filter="type" data-value="day" aria-pressed="false">開催日が目印の催し</button>
+    <button type="button" class="chip" data-filter="source" data-value="other" aria-pressed="false">入札・公募を除く</button>
+  </div>
+  <p class="hub-fine">日本時間で表示します。締切時刻の明記がないものは終日予定で保存します。深夜まで申し込めるとは限りません。定員や変更、原文にある日付の不整合は必ず主催者にご確認ください。</p>
+  {{ tool.count("件",false) }}
+  <div class="agenda-list">
+  {% for x in hub.rows %}
+    <article id="{{ x.id }}" class="research-hit calendar-row" tabindex="-1" data-research-item data-group="{{ x.field }}"
+      data-expiry="{{ 'past' if x.past else 'future' }}" data-expires="{{ x.expires }}"
+      {% if x.more_path %}data-canonical-item="/{{ x.more_path }}"{% endif %}
+      data-type="{{ 'due' if x.deadline_kind else 'day' }}" data-source="{{ 'bid' if x.category in ('bid','call') and x.field != '採用' else 'other' }}" data-words="{{ x.search }}">
+      <div class="agenda-at">
+        <time datetime="{{ x.at }}"><small>{{ x.year }}年</small><b>{{ x.month }}/{{ x.day }}</b>（{{ x.weekday }}）</time>
+        {% if x.clock %}<b>{{ x.clock }}</b>{% elif x.deadline_kind %}<small>時刻の明記なし</small>{% endif %}
+        <span class="agenda-type">{{ '手続き' if x.category=='bid' else '申込・提出期限' if x.deadline_kind else '開催日' }}</span>
+        <span class="agenda-expired"{% if not x.past %} hidden{% endif %}>記載日経過</span>
+      </div>
+      <div>
+        <div class="work-labels"><b>{{ x.field }}</b><span>{{ x.area }}</span><span>{{ x.label }}</span></div>
+        <h3><a href="#{{ x.id }}">{{ x.title }}</a></h3>
+        <p class="agenda-source">{{ x.where }}{% if x.caution %}　<strong>原文の日付などに不整合があります</strong>{% endif %}</p>
+        {% if x.category!='bid' %}
+        <dl class="case-who">
+          {% if x.event_label %}<dt>{{ x.period_label or ('利用期間' if x.field=='設備利用' else '開催') }}</dt><dd>{{ x.event_label }}</dd>{% endif %}
+          <dt>対象</dt><dd>{{ x.audience }}</dd>
+          {% if x.place %}<dt>場所</dt><dd>{{ x.place }}</dd>{% endif %}
+          {% if x.fee %}<dt>費用</dt><dd>{{ x.fee }}</dd>{% endif %}
+        </dl>
+        {% endif %}
+        {% if x.action %}<p>{{ x.action }}</p>{% endif %}
+        {% if x.caveat %}<p class="agenda-caution">{{ x.caveat }}</p>{% endif %}
+        {% if x.special %}
+        <p class="agenda-caution"><a href="{{ x.special.url }}">{{ x.special.label }}　{{ x.special.label_date }} ↗</a>
+          {% if x.special.calendar %}<a data-save-before="{{ x.special.date }}" href="{{ base }}/{{ x.special.calendar }}" download>この期限を保存 ↓</a>{% endif %}</p>
+        {% endif %}
+        <div class="work-links">
+          {% if x.more_path %}<a href="{{ base }}/{{ x.more_path }}">{{ '対象資格・提出手順' if x.category=='bid' else '申込から当日まで' }} →</a>{% endif %}
+          <a href="{{ x.url }}">{{ '調達の原文' if x.category=='bid' else '主催者の案内' }}{{ '（PDF）' if '.pdf' in x.url else '' }} ↗</a>
+          {% if x.more %}<a href="{{ x.more }}">{{ x.more_label }} ↗</a>{% endif %}
+          {% if x.rule %}<a href="{{ x.rule }}">{{ x.rule_label }} ↗</a>{% endif %}
+          {% if x.related %}<a href="{{ base }}/{{ x.related }}">応募条件を比べる →</a>{% endif %}
+          {% if x.calendar %}<a data-save-before="{{ x.expires }}" href="{{ base }}/{{ x.calendar }}" download>{{ '関連期限' if x.category=='bid' else '締切' if x.deadline_kind else '開催日' }}を保存（ICS）↓</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section class="hub-block" id="standing">
+    <span class="kicker">DIRECT CONTACT</span>
+    <h2>公式の募集・イベント一覧と相談先</h2>
+    <div class="policy-list">
+      {% for key,name,detail,url,words in hub.standing %}<a id="{{ key }}" href="{{ url }}"><span><b>{{ name }}</b>{{ detail }}</span><strong>公式案内 ↗</strong></a>{% endfor %}
+    </div>
+    <p class="hub-fine">公募・催し・窓口の資料確認 {{ hub.checked|replace('-', '/') }}。入札は当サイトの<a href="{{ base }}/nyusatsu/">公告一覧</a>から期限前の案件を掲載しています。申込期限を過ぎたイベントでも、すでに手続きした人が参加できる場合があります。予定の保存は申込を兼ねず、主催者の変更情報は保存後に自動反映されません。</p>
+  </section>
+</div>
+{% endblock %}

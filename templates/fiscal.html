@@ -1,0 +1,56 @@
+{% set report = stats.fiscal %}
+<section id="full-years" class="stats-panel">
+  <div class="stats-actions">
+    <div>
+      <h2>4月から翌3月まで、1年を通して見る</h2>
+      <p>2022〜2025年度の通年を集計。10月は31日まで、1〜3月は翌年です。2026年度の途中経過は含めません。</p>
+    </div>
+    <div class="js-only">
+    <label>契約年度
+      <select data-fiscal-select>
+        {% for key,row in report.summaries.items() %}<option value="{{ key }}">{{ row.title }}{{ "の合計" if key=="all" else "" }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="button" class="soft-btn" data-fiscal-print>通年の表を印刷</button>
+    </div>
+  </div>
+  <p class="fiscal-explain">4月1日付は計{{ "{:,}".format(report.count) }}行のうち{{ report.first }}行（26.1％）。10月31日から翌3月末にも<a href="{{ base }}/nyusatsu/contracts/#after">{{ "{:,}".format(report.later.n) }}行</a>あります。月を押すと、その月の仕事と契約先に絞って開けます。</p>
+  {% for key,row in report.summaries.items() %}
+  <table class="fy-grid" data-fiscal-view="{{ key }}">
+    <caption>{{ row.title }}の契約 <span>棒の長さは月別の行数</span></caption>
+    <thead><tr><th scope="col">契約月</th><th scope="col">行数</th><th scope="col">金額の中央値</th><th scope="col">うち<br>「製作」</th></tr></thead>
+    <tbody>
+      {% for x in row.monthly %}
+      <tr>
+        <th scope="row"><a href="{{ base }}/nyusatsu/contracts/#{{ x.jump }}">{{ x.label }} →</a></th>
+        <td><div class="stats-bar"><div aria-hidden="true"><i style="width:{{ (x.n/row.most*100)|round(1) }}%"></i></div><b>{{ x.n }}</b></div></td>
+        <td>{{ "{:,}".format(x.mid) }}円</td><td>{{ x.maker }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot><tr><th scope="row"><a href="{{ base }}/nyusatsu/contracts/#{{ row.all.jump }}">期間計 →</a></th>
+      <td>{{ "{:,}".format(row.all.n) }}</td><td>{{ "{:,}".format(row.all.mid) }}円</td><td>{{ row.all.maker }}</td></tr></tfoot>
+  </table>
+  {% endfor %}
+  <p class="stats-source">右端は原件名に「製作」の文字がある行数です。社名に「製作所」を含む保守契約なども該当し、「製造」「試作」だけの行は含みません。<a href="{{ base }}/nyusatsu/contracts/#makers">該当200行</a>のうち<a href="{{ base }}/nyusatsu/contracts/#makers-after">89行</a>が10月31日から翌3月末の契約です。</p>
+  <div class="directory-jumps">
+    <a href="{{ base }}/{{ report.file }}" download>通年の月別CSVを保存（48か月）↓</a>
+    <a href="{{ base }}/nyusatsu/contracts/#fy-all-0">4年度の契約を絞り込む →</a>
+  </div>
+  <div class="stats-print-only">出典　JAXA「契約情報」各年度版 様式3-3をUCHU編集部が集計。変更、単価、0円以下を除外。2025年11月から公表の金額基準に変更あり。資料確認 {{ report.checked|replace('-', '/') }}。<br>{{ canonical }}#full-years</div>
+  <details class="stats-procedure">
+    <summary>通年の原表と除外した行を見る</summary>
+    <table class="stats-bands method-table" aria-label="通年の原表と集計対象外の内訳">
+      <thead><tr><th scope="col">年度別PDF</th><th scope="col">原表</th><th scope="col">変更</th><th scope="col">単価</th><th scope="col">0円以下</th><th scope="col">対象</th></tr></thead>
+      <tbody>{% for key, row in report.summaries.items() if row.source %}
+        {% set v = row.source %}
+        <tr><th scope="row"><a href="{{ row.url }}#page={{ v.pages[0] }}">{{ key }} ↗<span>p.{{ v.pages|join("〜") }}</span></a></th>
+          {% for field in ("rows","change","unit","nonpos","ok") %}<td>{{ "{:,}".format(v[field]) }}</td>{% endfor %}
+        </tr>
+      {% endfor %}</tbody>
+      <tfoot><tr><th scope="row">合計</th><td>8,915</td><td>4,613</td><td>951</td><td>12</td><td>3,339</td></tr></tfoot>
+    </table>
+    <p>JAXAの様式3-3で、変更・単価・0円以下の順に除きました。2023年度は<a href="{{ years['2023'].url }}#page=73">p.73</a>に同じ番号が複数あります。No.1288と1290は11月30日の変更契約を除き、12月1日の行だけを集計。2022年度の<a href="{{ base }}/nyusatsu/contracts/#contract-2022-1427">No.1427</a>は原表の1円をそのまま使いました。</p>
+    <p>資料確認 {{ report.checked|replace('-', '/') }}。この集計と4〜10月の5年比較に含まれる契約の一部は重複します。両方の数字を足さないでください。</p>
+  </details>
+</section>

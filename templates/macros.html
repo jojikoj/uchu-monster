@@ -130,12 +130,13 @@
       {% if r.contract_no %}<span>{{ '案件番号' if r.source=='kkj' else '管理番号' }} <b>{{ r.contract_no }}</b></span>{% endif %}
       {% if r.eligibility or r.qualification %}<span>資格　{{ r.eligibility or r.qualification }}</span>{% endif %}
     </div>
+    {% if r.official %}<details class="company-sources"><summary>発注元で探す件名</summary><p>{{ r.official }}</p></details>{% endif %}
     {% if r.note %}<p class="bid-note{% if r.caution or r.source_warning %} caution{% endif %}">{% if r.caution or r.source_warning %}<strong>公告に不整合あり　</strong>{% endif %}{{ r.note }}</p>{% endif %}
     <div class="bid-links">
       {% if r.cancellation %}<a href="{{ r.cancellation }}">取消公告（PDF）↗</a>{% elif r.correction %}<a href="{{ r.correction }}">訂正文（PDF）↗</a>{% endif %}
       {% if r.url %}<a href="{{ r.url }}" rel="noopener" data-bid-link>{% if r.portal %}調達ポータルで検索{% elif '.pdf' in r.url | lower %}公告原文（PDF）{% else %}発注元の資料{% endif %} ↗</a>
-      {% elif r.expired_link %}<span>元の掲載先は公開終了</span><a href="https://www.kkj.go.jp/">官公需情報ポータルで探す ↗</a>
-      {% else %}<a href="https://www.kkj.go.jp/">官公需情報ポータルで探す ↗</a>{% endif %}
+      {% elif r.expired_link %}<span>元の掲載先は公開終了</span><a href="https://www.kkj.go.jp/s/">官公需情報ポータルで探す ↗</a>
+      {% else %}<a href="https://www.kkj.go.jp/s/">官公需情報ポータルで探す ↗</a>{% endif %}
       {% if r.kkj and proc.feeds.xml_ok %}<a href="{{ r.kkj }}">官公需の公告データ（XML）↗</a>{% endif %}
       {% if r.calendar %}<a href="{{ base }}/{{ r.calendar }}" data-bid-cal download>カレンダーに保存（.ics）</a>{% endif %}
       {% if r.state in ['open','check','follow'] %}<a href="{{ base }}/guide/jaxa-nyusatsu/#worksheet">応募の準備シート →</a>{% endif %}
@@ -186,7 +187,7 @@
 {%- endmacro %}
 
 {% macro company_card(x, cat_name, hx='h3') -%}
-<article class="company-card" id="{{ x.id }}" tabindex="-1" data-cat="{{ x.categories|join(' ') }}" data-area="{{ x.prefectures|join(' ') }}" data-route="{{ x.contact.kinds | join(' ') if x.contact else '' }}{% if x.needs %} buyer{% endif %}" data-type="{{ x.contact.type if x.contact else '' }}" data-checked="{{ x.checked }}" data-alias="{{ x.aliases or '' }}">
+<article class="company-card" id="{{ x.id }}" tabindex="-1" data-proof="{{ x.proof|join(' ') }}" data-background="{{ x.background }}" data-cat="{{ x.categories|join(' ') }}" data-area="{{ x.prefectures|join(' ') }}" data-route="{{ x.contact.kinds | join(' ') if x.contact else '' }}{% if x.needs %} buyer{% endif %}" data-type="{{ x.contact.type if x.contact else '' }}" data-checked="{{ x.checked }}" data-alias="{{ x.aliases or '' }}">
   <div class="company-head">
     <div class="company-main">
       <{{ hx }} class="company-name"><a href="#{{ x.id }}">{{ x.name }}</a></{{ hx }}>
@@ -197,6 +198,7 @@
   {% if x.office %}<a class="office" href="{{ x.office.source }}"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-6 6-10A6 6 0 0 0 4 8c0 4 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg><span>{{ x.office.area }}</span><small>{{ x.office.label }} ↗</small></a>{% endif %}
   <div class="card-meta">{% for c in x.categories %}<a class="pill{% if not loop.first %} ghost{% endif %}" href="{{ base }}/kigyo/{{ c }}/">{{ cat_name[c] }}</a>{% endfor %}</div>
   <p class="company-what">{{ x.what }}</p>
+  {% if x.locations %}<div class="region-backlinks">{% for name,slug in x.locations %}<a href="{{ base }}/industry/regions/#{{ slug }}">{{ name }}の試験・契約 →</a>{% endfor %}</div>{% endif %}
   {% if x.products %}<ul class="company-products">{% for p in x.products %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
   {% if x.catalog %}
   <div class="related-products">{% if x.catalog|length > 5 %}
@@ -210,6 +212,34 @@
     {% if x.catalog|length > 5 %}</details>{% endif %}
   </div>
   {% endif %}
+  {% if x.updates %}<div class="related-products" data-proof-section="updates"><b>関連する発表</b>
+    {% for u in x.updates %}<a href="{{ base }}/industry/updates/#{{ u.id }}">{{ u.date|replace('-', '/') }}　{{ u.title }} →</a>{% endfor %}
+  </div>{% endif %}
+  {% if x.startup %}<div class="related-products" data-proof-section="startup"><b>国のJ-Startup</b>
+    <a href="{{ base }}/industry/startups/#{{ x.startup }}">掲載事業と公表資料を調べる →</a>
+  </div>{% endif %}
+  {% if x.roles %}<div class="related-products" data-proof-section="roles"><b>採用情報から見る仕事の例</b>
+    {% for title,key in x.roles %}<a href="{{ base }}/industry/jobs/#{{ key }}">{{ title }} →</a>{% endfor %}
+  </div>{% endif %}
+  {% if x.financing %}<div class="related-products" data-proof-section="financing"><b>資金調達の発表</b>
+    {% for day,stage,key in x.financing %}<a href="{{ base }}/industry/financing/#{{ key }}">{{ day|replace('-', '/') }}　{{ stage }} →</a>{% endfor %}
+  </div>{% endif %}
+  {% if x.sales %}<div class="related-products" data-proof-section="sales"><b>通期決算</b>
+    <a href="{{ base }}/industry/sales/#{{ x.sales }}">{{ x.sales_label }} →</a>
+  </div>{% endif %}
+  {% if x.projects %}<div class="related-products" data-proof-section="projects"><b>宇宙戦略基金の代表機関</b>
+    <a href="{{ base }}/industry/fund/#by-{{ x.id }}">採択 {{ x.projects|length }}件の開発目標と資料 →</a>
+  </div>{% endif %}
+  {% if x.cases %}<div class="related-products" data-proof-section="cases"><b>関係する活用事例</b>
+    {% for r in x.cases %}<a href="{{ base }}/industry/cases/#{{ r.id }}">{{ r.title }} →</a>{% endfor %}
+  </div>{% endif %}
+  {% if x.trade_count %}<div class="related-products" data-proof-section="trade_count"><b>JAXAの競争入札</b>
+    <a href="{{ base }}/nyusatsu/contracts/#by-{{ x.id }}">同社との契約 {{ x.trade_count }}行を見る →</a>
+    {% if x.party_ref %}<a href="{{ base }}/nyusatsu/vendors/#{{ x.party_ref }}">年度別の行数と全期間の中央値 →</a>{% endif %}
+  </div>{% endif %}
+  {% if x.route_count %}<div class="related-products" data-proof-section="route_count"><b>JAXAの企画競争・技術提案方式</b>
+    <a href="{{ base }}/nyusatsu/routes/#by-{{ x.id }}">2026年4〜10月の契約 {{ x.route_count }}件を見る →</a>
+  </div>{% endif %}
   {% if x.contracts %}<div class="related-products"><b>JAXAとの契約例</b>
     {% for r in x.contracts %}<a href="{{ base }}/nyusatsu/results/#record-{{ r.id }}">{{ r.work }} →</a>{% endfor %}
   </div>{% endif %}
@@ -225,12 +255,18 @@
     <span>{{ x.contact.note }}</span>
   </div>
   {% endif %}
+  {% if x.registry %}
+  <div class="related-products" data-proof-section="registry">
+    <b>公的な法人情報</b>
+    <a href="{{ x.registry.url }}" data-registry>Gビズインフォの法人情報を確認 ↗</a>
+  </div>
+  {% endif %}
   <div class="company-links">
     <a class="card-link" href="{{ x.url }}" rel="noopener">{{ x.website_label or '公式サイト' }} ↗</a>
     <details class="company-sources">
       <summary>根拠・確認日</summary>
       <ul>{% for source in x.sources %}<li><a href="{{ source.url }}">{{ source.title }}</a></li>{% endfor %}</ul>
-      <p>事業内容は{{ x.checked | replace('-', '/') }}確認{% if x.office and x.office.checked != x.checked %}<br>所在地は{{ x.office.checked | replace('-', '/') }}確認{% endif %}{% if x.contact and x.contact.checked != x.checked %}<br>窓口は{{ x.contact.checked | replace('-', '/') }}確認{% endif %}</p>
+      <p>事業内容は{{ x.checked | replace('-', '/') }}確認{% if x.office and x.office.checked != x.checked %}<br>所在地は{{ x.office.checked | replace('-', '/') }}確認{% endif %}{% if x.contact and x.contact.checked != x.checked %}<br>窓口は{{ x.contact.checked | replace('-', '/') }}確認{% endif %}{% if x.registry %}<br>法人番号 {{ x.registry.number }} は{{ x.registry.checked|replace('-', '/') }}照合{% endif %}</p>
     </details>
   </div>
 </article>
@@ -325,7 +361,7 @@
 {% if feeds.stale %}
 <div class="feed-note" role="note">
   <strong>一部の新着公告を取得できていません</strong>
-  {% for row in feeds.stale %}<span>{{ row.title }}は{% if row.timestamp %}<time datetime="{{ row.timestamp }}">{{ row.label }}</time>（日本時間）までに取得した情報を掲載しています。{% else %}前回までの情報を掲載しています。{% endif %}</span>{% endfor %}
+  {% for row in feeds.stale %}<span>{{ row.title }}は{% if row.timestamp %}<time datetime="{{ row.timestamp }}">{{ row.label }}</time>（日本時間）までに取得した情報を掲載しています。{% else %}前回までの情報を掲載しています。{% endif %}{% if row.maintenance %}<a href="https://www.kkj.go.jp/s/">{{ row.maintenance }}</a>{% endif %}</span>{% endfor %}
   {% if short %}<a href="{{ base }}/nyusatsu/#sources">取得状況と出典 →</a>{% else %}<span>応募前に発注機関の案内で追加・訂正や取り消しをご確認ください。</span>{% endif %}
 </div>
 {% endif %}

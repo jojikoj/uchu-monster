@@ -1,0 +1,537 @@
+{
+  "key": "parts",
+  "label": "宇宙部品の認定と調達",
+  "title": "衛星部品の参入と認定",
+  "meta": "宇宙部品の参入手順とJAXA認定部品｜申請・メーカー・最終受注期限",
+  "tag": "SPACE COMPONENTS",
+  "lead": "衛星メーカーに加工を提案する工場と、部品の認定を申請するメーカーでは準備が違います。実際の募集条件や試験先を確認し、JAXAの認定一覧から品種別にメーカーを探せます。",
+  "image": "uchu-buhin-hinshitsu",
+  "pick": "部品を売るのに必要な認定は？",
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "first-order",
+      "topic": "参入の手順",
+      "title": "宇宙部品の仕事に参入するには、何から始める？",
+      "lead": "最初の一歩は、衛星のどの部品に、どの工程で関わるかを決めることです。例として、金属を削る工場が衛星の骨組みの試作を提案するまでを追います。",
+      "keywords": "宇宙部品 参入 新規参入 部品メーカー 町工場 中小企業 製造業 仕入先 宇宙機器 宇宙産業 供給 仕事を始める 手順 工程 提案先 品質管理 取引 営業 はじめて",
+      "evidence": [
+        {
+          "item": "1　買い手の要求に印を付ける",
+          "text": "アークエッジ・スペースが挙げた仕事には、金属の切削、表面処理、全数検査が含まれます。募集資料の各工程に「社内で対応」「協力工場に依頼」「条件を聞く」と書き込み、見積もる範囲を決めます。",
+          "refs": [
+            [
+              "アークエッジ・スペースの条件（資料 p.5）",
+              "https://www.hkd.meti.go.jp/hokca/20261216/list.pdf#page=5"
+            ]
+          ]
+        },
+        {
+          "item": "2　品質を示す記録をつなぐ",
+          "text": "材料の証明書、加工指示、表面処理の証明書、寸法の検査票を同じ試作品でたどれるようにします。JIS Q 9100の認証が必要かは、取引先と契約条件によって違います。",
+          "refs": [
+            [
+              "アークエッジ・スペースの条件（資料 p.5）",
+              "https://www.hkd.meti.go.jp/hokca/20261216/list.pdf#page=5"
+            ],
+            [
+              "JAXAの品質保証プログラム標準（p.6）",
+              "https://sma.jaxa.jp/TechDoc/Docs/JAXA-JMR-013A.pdf#page=6"
+            ]
+          ]
+        },
+        {
+          "item": "3　試験の分担を決める",
+          "text": "寸法を測る人、衛星に組み込んだ後に振動試験をする人、報告書を提出する人を買い手と決めます。自社で外部試験を手配する場合は、治具や計測、報告書の費用も見積もりに入れます。",
+          "refs": [
+            [
+              "九州工業大学の試験依頼手順",
+              "https://kyutech-cent.net/guidance_j.html"
+            ],
+            [
+              "一般企業向け料金表（PDF）",
+              "https://kyutech-cent.net/pdf/ryokin01_2025.pdf"
+            ]
+          ]
+        },
+        {
+          "item": "4　買い手ごとに提案を出す",
+          "text": "長野の商談会では、同社が試作の納期を2〜4週間程度としています。自社が対応できる材質と大きさ、検査記録の見本、試作日数をそろえ、指定の手順で事務局に申し込みます。",
+          "refs": [
+            [
+              "長野の募集期間延長と手順",
+              "https://www.nice-o.or.jp/info/info-78368/"
+            ],
+            [
+              "申込方法と⑧-A（p.2）",
+              "https://www.nice-o.or.jp/wp-content/uploads/2026/12/%E9%95%B7%E9%87%8E%E7%9C%8C%E8%88%AA%E7%A9%BA%E5%AE%87%E5%AE%99%E6%A9%9F%E5%99%A8%E7%94%A3%E6%A5%AD%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%9E%E3%83%83%E3%83%81%E3%83%B3%E3%82%B0%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E9%96%8B%E5%82%AC%E6%A6%82%E8%A6%81_20261222.pdf#page=2"
+            ]
+          ]
+        }
+      ],
+      "check": "最初の打ち合わせで「今回の試作は地上の確認用か、飛行する機体用か」を聞き、必要な記録と費用を見直します。",
+      "links": [
+        [
+          "衛星メーカーの募集と窓口",
+          "industry/parts/#makers"
+        ],
+        [
+          "品質管理とJIS Q 9100",
+          "industry/entry/#jis-q-9100"
+        ],
+        [
+          "外部試験の費用を計算",
+          "industry/entry/#test-cost"
+        ],
+        [
+          "工場の品質記録を準備",
+          "guide/uchu-buhin-hinshitsu/"
+        ]
+      ]
+    },
+    {
+      "id": "qualification",
+      "topic": "認定の取り方",
+      "title": "人工衛星の部品はどうやってJAXAの認定を取る？",
+      "lead": "JAXAが事前に品質や信頼性を確認する部品・材料には認定制度があります。自社の部品をJAXA認定品として初めて供給する場合は、試験の申請と、試験を終えた後の認定申請が必要です。",
+      "keywords": "人工衛星 部品 認定の取り方 登録 方法 条件 認定制度 JAXA認定部品 認定申請 審査 仕様書 QML QPL 部品メーカー 工場 参入 資格 申請先 飛行実績 対象品目",
+      "evidence": [
+        {
+          "item": "対象を確かめる",
+          "text": "対象は、JAXAがあらかじめ確認を必要とする共通部品などです。例はコネクタ、抵抗器、プリント配線板、熱制御材料。衛星に使う全ての加工品に、同じ認定を求める制度ではありません。",
+          "refs": [
+            [
+              "JAXA-QTS-2000F 1.2項（p.16）",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/info/Spec/QA_2000F.pdf#page=16"
+            ],
+            [
+              "JAXAの認定部品一覧",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/parts_db/html/jp/parts_list.html"
+            ]
+          ]
+        },
+        {
+          "item": "仕様書をそろえて相談する",
+          "text": "初期認定の工程表は、メーカーがJAXAに相談するところから始まります。個別仕様書と品質保証プログラムを用意します。新しい製品群を認定の範囲に加える場合も、初期認定の対象です。",
+          "refs": [
+            [
+              "JAXAの初期認定工程表",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qual/FLOW/step/schedule.pdf"
+            ],
+            [
+              "初期認定 3.4.1項（p.25）",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/info/Spec/QA_2000F.pdf#page=25"
+            ],
+            [
+              "部品データベースに関する問い合わせ先",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/FAQ/index.html#faqJpEntry_9"
+            ]
+          ]
+        },
+        {
+          "item": "申請先を品種で選ぶ",
+          "text": "審査代行機関は2026年10月7日付の一覧で3社。例えばHIRECの審査範囲にはプリント配線板が含まれます。該当する代行機関がない場合はJAXAが審査します。申請前に品種、仕様書番号、費用と期間を照会します。",
+          "refs": [
+            [
+              "JAXAの審査代行機関と担当範囲",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qual/daikou/index.html"
+            ],
+            [
+              "HIRECの対象品種・審査内容",
+              "https://www.hirec.co.jp/service/jaxa"
+            ],
+            [
+              "HIRECの問い合わせ先",
+              "https://www.hirec.co.jp/contact"
+            ],
+            [
+              "代行機関がない場合（p.25）",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/info/Spec/QA_2000F.pdf#page=25"
+            ]
+          ]
+        },
+        {
+          "item": "工場審査を経て試験を行う",
+          "text": "認定試験申請書を提出し、書類と品質保証体制の審査を受けます。試験は申請が承認された後に実施します。終了後、原則30日以内に認定申請書を提出。期限に間に合わないときは事前協議が必要です。",
+          "refs": [
+            [
+              "申請書の様式",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/info/YouShiki.htm"
+            ],
+            [
+              "工場審査と承認の順序",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qual/FLOW/step/schedule.pdf"
+            ],
+            [
+              "試験の実施と認定申請 3.4.1.5〜8項（p.26）",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/info/Spec/QA_2000F.pdf#page=26"
+            ]
+          ]
+        },
+        {
+          "item": "認定の範囲と期限を確認する",
+          "text": "初期認定の有効期限は3年です。承認された範囲と登録した個別仕様書に沿って供給します。認定、会社の品質管理の認証、実際に機体に搭載した実績は、提案書でも別々に記載します。",
+          "refs": [
+            [
+              "認定の承認（p.26）",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/info/Spec/QA_2000F.pdf#page=26"
+            ],
+            [
+              "JAXAの認定手続きと継続認定",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/qual/FLOW/step/step.htm"
+            ],
+            [
+              "JAXAの品質保証プログラム標準（p.6）",
+              "https://sma.jaxa.jp/TechDoc/Docs/JAXA-JMR-013A.pdf#page=6"
+            ]
+          ]
+        }
+      ],
+      "check": "この手順はJAXA-QTS-2000Fに基づくQML初期認定の概要です。メーカーの仕入先登録や、個別の衛星向けに採用を決める審査は、買い手に確認してください。",
+      "links": [
+        [
+          "メーカーと認定期限を品種から調べる",
+          "industry/parts/#qualified"
+        ],
+        [
+          "仕入先登録と問い合わせの違い",
+          "industry/sourcing/#supplier-registration"
+        ],
+        [
+          "放射線試験の依頼先",
+          "industry/research/#radiation"
+        ]
+      ]
+    },
+    {
+      "id": "makers",
+      "topic": "衛星メーカーの募集",
+      "title": "衛星メーカーがサプライヤーを募集している窓口は？",
+      "lead": "アークエッジ・スペースは長野の商談会に、構造部品やハーネスなどの調達ニーズを出しています。地域や申込時期が合わないときは、QPS研究所やアストロスケールが公開する常設の問い合わせ先も確認できます。",
+      "keywords": "衛星メーカー 調達 サプライヤー 募集 供給先 仕入先 提案 取引先募集 部品調達 衛星製造 開発企業 パートナー 協力企業 相談 受注 開拓 応募 窓口",
+      "evidence": [
+        {
+          "item": "長野　事務局に提案する",
+          "text": "2026年12月18日付で募集期間を延長。長野県内の製造事業者やクラスターネット会員が対象で、商談は選考制です。申込と提案書の提出は別手続き。商談会の案件は買い手に直接連絡せず、事務局を通します。",
+          "refs": [
+            [
+              "長野の募集延長と対象",
+              "https://acn-nagano.jp/news/1765/"
+            ],
+            [
+              "長野の募集期間延長と手順",
+              "https://www.nice-o.or.jp/info/info-78368/"
+            ],
+            [
+              "申込方法と⑧-A（p.2）",
+              "https://www.nice-o.or.jp/wp-content/uploads/2026/12/%E9%95%B7%E9%87%8E%E7%9C%8C%E8%88%AA%E7%A9%BA%E5%AE%87%E5%AE%99%E6%A9%9F%E5%99%A8%E7%94%A3%E6%A5%AD%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%9E%E3%83%83%E3%83%81%E3%83%B3%E3%82%B0%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E9%96%8B%E5%82%AC%E6%A6%82%E8%A6%81_20261222.pdf#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "長野　依頼に合う資料を選ぶ",
+          "text": "例えば衛星の構体なら材料証明と表面処理の証明、ハーネスなら圧着と検査の記録を求めています。2月1日17時はセミナーの申込期限です。商談への提案はその前に締め切られます。",
+          "refs": [
+            [
+              "案件⑧と応募方法",
+              "https://www.nice-o.or.jp/wp-content/uploads/2026/12/%E9%95%B7%E9%87%8E%E7%9C%8C%E8%88%AA%E7%A9%BA%E5%AE%87%E5%AE%99%E6%A9%9F%E5%99%A8%E7%94%A3%E6%A5%AD%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%9E%E3%83%83%E3%83%81%E3%83%B3%E3%82%B0%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E9%96%8B%E5%82%AC%E6%A6%82%E8%A6%81_20261222.pdf#page=2"
+            ],
+            [
+              "セミナーと商談の区別",
+              "https://acn-nagano.jp/news/1765/"
+            ]
+          ]
+        },
+        {
+          "item": "札幌とオンライン　必要な工程を知る",
+          "text": "2026年12月16日付の交流会案内と資料で、同社が挙げる検査や塗装、配線の条件が読めます。申込は2027年1月18日17時まで。交流会の申込で商談枠が確保されるわけではありません。",
+          "refs": [
+            [
+              "交流会の主催者案内",
+              "https://www.hkd.meti.go.jp/hokca/20261216/index.htm"
+            ],
+            [
+              "アークエッジ・スペースの条件（資料 p.5）",
+              "https://www.hkd.meti.go.jp/hokca/20261216/list.pdf#page=5"
+            ]
+          ]
+        },
+        {
+          "item": "技術の紹介や取引の問い合わせ",
+          "text": "2027年1月1日に確認した常設窓口です。QPS研究所は技術の問い合わせ区分で他社の技術紹介を受け付け、アストロスケールはサプライヤー関連の区分を設けています。いずれも個別の発注や登録を約束する募集ではありません。",
+          "refs": [
+            [
+              "QPS研究所の問い合わせ区分",
+              "https://i-qps.net/contact/"
+            ],
+            [
+              "サプライヤーの問い合わせ",
+              "https://www.astroscale.com/ja/contact"
+            ]
+          ]
+        }
+      ],
+      "check": "提案書では「対応できます」の一言で済ませず、対象の番号、担当できる工程、提出できる記録、試作できる時期をセットにします。",
+      "links": [
+        [
+          "長野の商談へ申し込む手順",
+          "nyusatsu/matching/#nagano"
+        ],
+        [
+          "衛星の配線で求められる記録",
+          "nyusatsu/needs/#need-n8-d"
+        ],
+        [
+          "北海道の交流会の手順",
+          "nyusatsu/matching/#hokkaido"
+        ],
+        [
+          "2社の問い合わせ先を比べる",
+          "industry/sourcing/#supplier-registration"
+        ]
+      ],
+      "dates": [
+        [
+          "北海道の交流会に参加",
+          "2027-01-18T17:00:00+09:00"
+        ],
+        [
+          "長野の商談に申込",
+          "2027-01-22T17:00:00+09:00"
+        ],
+        [
+          "長野の提案書を提出",
+          "2027-01-22"
+        ]
+      ],
+      "calendars": [
+        "match-hokkaido-apply",
+        "match-nagano-apply",
+        "match-nagano-sheet"
+      ]
+    },
+    {
+      "id": "consult",
+      "topic": "加工技術の相談",
+      "title": "自社の加工技術を宇宙で使えるか、どこに相談できる？",
+      "lead": "宇宙での用途を相談する、試験で性能を確かめる、買い手を見つける。困っている点ごとに窓口を選びます。相談が無料でも、試験や継続支援の費用は別に確認してください。",
+      "keywords": "自社 加工技術 宇宙 使える 相談したい 相談窓口 技術相談 無料 中小企業 マッチング 企業 ものづくり 加工業 新規参入 問い合わせ 初回無料 相談先",
+      "evidence": [
+        {
+          "item": "衛星での用途を考える　Steering Lab",
+          "text": "宇宙産業への参入を検討する企業向けです。自社の技術がどこに使えるか分からない段階から、フォームまたはメールで初回無料の相談ができます。継続する支援は内容・期間に応じた見積もりです。",
+          "refs": [
+            [
+              "宇宙産業参入支援の内容と相談先",
+              "https://steeringlab.jp/business/space-entry/"
+            ],
+            [
+              "運営会社",
+              "https://steeringlab.jp/company/"
+            ]
+          ]
+        },
+        {
+          "item": "測り方や試験で迷う　東京都立産業技術研究センター",
+          "text": "製品や製造上の技術課題がある企業は、総合支援窓口で測定や評価の方法を相談できます。技術相談は無料。受付フォーム、電話、来所などが選べます。依頼試験や機器利用は有料です。",
+          "refs": [
+            [
+              "都産技研の技術相談と料金の区分",
+              "https://www.iri-tokyo.jp/guide/consultation/"
+            ],
+            [
+              "事業所の連絡先",
+              "https://www.iri-tokyo.jp/guide/office-contact/"
+            ]
+          ]
+        },
+        {
+          "item": "売り方や生産体制を相談する　中小機構",
+          "text": "中小企業は、全国9カ所の地域本部で専門家との面談やオンライン相談を何度でも無料で利用できます。メール相談もあります。宇宙分野の専用窓口ではないので、想定する買い手と課題を添えます。",
+          "refs": [
+            [
+              "中小機構の対象・費用と申込方法",
+              "https://www.smrj.go.jp/sme/consulting/tel/index.html"
+            ]
+          ]
+        },
+        {
+          "item": "相談に持っていくもの",
+          "text": "例として、切削加工なら、扱える材料、大きさと精度、表面処理を任せる範囲、検査や証明書の見本をまとめます。商談資料の条件と比べて、足りない点を一つに絞ると相談が具体的になります。",
+          "refs": [
+            [
+              "アークエッジ・スペースの条件（資料 p.5）",
+              "https://www.hkd.meti.go.jp/hokca/20261216/list.pdf#page=5"
+            ]
+          ]
+        }
+      ],
+      "check": "相談文の例「アルミ部品の全数検査ができます。表面処理は外注しています。衛星の試作に提案するには、どの工程の証明が足りないでしょうか」。初回は顧客名や非公開図面を伏せます。",
+      "links": [
+        [
+          "切削加工の具体的な条件",
+          "industry/entry/#machining"
+        ],
+        [
+          "外部の振動試験先",
+          "industry/parts/#vibration"
+        ],
+        [
+          "商談会で提案できる仕事",
+          "nyusatsu/needs/"
+        ]
+      ]
+    },
+    {
+      "id": "vibration",
+      "topic": "振動試験の場所",
+      "title": "衛星部品の振動試験を外部で受けられる場所は？",
+      "lead": "福岡県北九州市と茨城県つくば市に衛星向けの振動試験設備があります。受託する企業もあります。試験する物の寸法と質量に、固定に使う治具の分を足して相談します。",
+      "keywords": "振動試験 外部 受けられる 場所 依頼先 できるところ 受託 相談 申し込み 場所を知りたい どこ 外注 設備 施設 試験場 国内 衛星搭載品 外部試験 会社 条件",
+      "evidence": [
+        {
+          "item": "福岡県北九州市　九州工業大学",
+          "text": "超小型衛星試験センターの35 kN振動試験機は、最大搭載質量が垂直400 kg、水平500 kg。5〜2,000 Hzに対応します。試験依頼書をセンター事務に送り、日程と依頼する作業を調整します。",
+          "refs": [
+            [
+              "振動試験機の仕様（p.2）",
+              "https://kyutech-cent.net/pdf/notes_on_vibration_test_JPN.pdf#page=2"
+            ],
+            [
+              "試験依頼書と送付先",
+              "https://kyutech-cent.net/guidance_j.html"
+            ]
+          ]
+        },
+        {
+          "item": "茨城県つくば市　筑波宇宙センター",
+          "text": "小型衛星用設備は衛星の搭載機器にも使えます。水平の最大搭載質量はJAXAの案内で200 kg、利用マニュアルの台の仕様表で1,500 kg。条件を伝えて実際の上限を確認します。",
+          "refs": [
+            [
+              "JAXAの小型衛星用設備",
+              "https://shiken.jaxa.jp/facility/vibrationTestFaciliryforSmallSatellite.html"
+            ],
+            [
+              "利用マニュアル（p.4）",
+              "https://www.aes.co.jp/aesnhp2025/wp-content/uploads/2026/02/9.GCA-2020013A_SSV_.pdf#page=4"
+            ]
+          ]
+        },
+        {
+          "item": "筑波の外部利用を申し込む",
+          "text": "エイ・イー・エスは取引実績のある法人、または紹介のある法人が対象です。オリックス・レンテックにも同社と連携した筑波の試験サービスがあり、電話やウェブから見積もりの相談ができます。",
+          "refs": [
+            [
+              "エイ・イー・エスの利用条件と連絡先",
+              "https://www.aes.co.jp/tksc_utilization/"
+            ],
+            [
+              "試験サービスの問い合わせ",
+              "https://www.orixrentec.jp/service/jaxa_test/index.html"
+            ]
+          ]
+        },
+        {
+          "item": "企業に試験を委託する　NECスペーステクノロジー",
+          "text": "中型の目安は治具を含めて30 kg。試験品の大きさは水平で幅550 × 奥行550 × 高さ500 mm、垂直で350 × 350 × 500 mmです。姿勢と加振の条件を添えてフォームで相談します。試験場所は個別に確認してください。",
+          "refs": [
+            [
+              "受託試験の3区分",
+              "https://group.nec/space-technologies/ja/services/vibration-test"
+            ],
+            [
+              "問い合わせ窓口",
+              "https://contact.nec.com/http-www.necspace.co.jp_tb_root_contact/"
+            ]
+          ]
+        }
+      ],
+      "check": "最大搭載質量の範囲内でも、加振レベルや取り付け方によって条件は変わります。申込前に固定面の図面、試験の向き、周波数、計測点数、必要な報告書をそろえます。",
+      "links": [
+        [
+          "全国の振動試験先を条件で絞る",
+          "kigyo/test/vibration/"
+        ],
+        [
+          "九工大の費用を計算",
+          "industry/entry/#test-cost"
+        ],
+        [
+          "筑波の条件を詳しく見る",
+          "kigyo/test/vibration/#lab-ssv"
+        ],
+        [
+          "受託試験の中型と大型",
+          "kigyo/test/vibration/#lab-nec-m"
+        ]
+      ]
+    },
+    {
+      "id": "qualified",
+      "topic": "認定メーカー一覧",
+      "title": "JAXAの認定部品はどの会社が作り、いつまで注文できる？",
+      "lead": "2027年1月1日に見たJAXAの公開一覧は13品種、23社、103行です。認定の有効期限が残っていても、メーカーの最終受注期限を過ぎることがあります。まず品種とメーカー、次に型式ごとの受注条件を確認します。",
+      "keywords": "認定部品一覧 JAXA認定部品メーカー 調達 製造業者 受注期限 購入 供給停止 廃止 最終受注 EOL QML QPL 製造会社 製造元 仕入れ先 有効期限",
+      "evidence": [
+        {
+          "item": "一覧に載っていても受注期限が過ぎた例",
+          "text": "タムラ製作所の変成器A114形とA116形は、認定一覧の有効期限が2027年5月28日。JAXAの2026年8月17日付の案内では、最終受注期限が2026年11月26日です。案内にはメーカー推奨の代替品と問い合わせ先もあります。",
+          "refs": [
+            [
+              "認定一覧の変成器（p.6）",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/parts/JAXA_Parts_List.pdf#page=6"
+            ],
+            [
+              "最終受注の案内 2026SRA-012",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/info/giren/2026SRA-012.pdf"
+            ]
+          ]
+        },
+        {
+          "item": "一部の品番だけが対象の例",
+          "text": "福井村田製作所のコンデンサでは、2026年8月31日付の案内で一部品番の受注期限が2028年3月31日と示されました。シリーズ名で判断せず、案内の別紙で品番の末尾まで照らし合わせます。",
+          "refs": [
+            [
+              "認定一覧のコンデンサ（p.3）",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/parts/JAXA_Parts_List.pdf#page=3"
+            ],
+            [
+              "対象品番と受注期限 2026SRA-016",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/info/giren/2026SRA-016.pdf"
+            ]
+          ]
+        },
+        {
+          "item": "発注前に確認すること",
+          "text": "JAXAの認定一覧で部品番号、個別仕様書、有効期限を確認します。次に更新情報で認定辞退や最終受注の案内を探します。最後にメーカーに、必要数量、納期、改訂、発注可能な品番を確認します。",
+          "refs": [
+            [
+              "JAXAの認定部品一覧",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/parts_db/html/jp/parts_list.html"
+            ],
+            [
+              "JAXAの更新情報",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/"
+            ],
+            [
+              "認定メーカー一覧",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/parts_db/html/jp/maker_list.html"
+            ]
+          ]
+        }
+      ],
+      "check": "公開一覧は1行に複数の型式を含む場合があります。搭載実績を確認するときは、使われた衛星名、型式、担当した範囲を別の資料で確かめます。",
+      "links": [
+        [
+          "初期認定を申請する手順",
+          "industry/parts/#qualification"
+        ],
+        [
+          "部品・機器の国内代理店",
+          "industry/sourcing/#distributors"
+        ]
+      ],
+      "supplier_table": true
+    }
+  ]
+}

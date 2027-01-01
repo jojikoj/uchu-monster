@@ -1,0 +1,34 @@
+{
+  "checked": "2027-01-01",
+  "survey": "https://www.sjac.or.jp/wp-content/uploads/2026/10/5_R7_uchu.pdf#page=3",
+  "target": "https://www8.cao.go.jp/space/plan/plan2/kaitei_fy05/honbun_fy05.pdf#page=11",
+  "decision": "https://www8.cao.go.jp/space/plan/keikaku.html",
+  "indicator": "https://www8.cao.go.jp/hyouka/r8bunseki/r8bunseki-29.pdf#page=8",
+  "projection": "https://www8.cao.go.jp/space/comittee/dai125/kiso.pdf#page=26",
+  "world": "https://sia.org/affordability-productivity-drive-historic-satellite-industry-growth-satellite-industry-association-releases-29th-annual-state-of-the-satellite-industry-report/",
+  "roadmap": "https://www8.cao.go.jp/space/plan/plan2/kaitei_fy07/081225_gaiyou.pdf",
+  "japan_columns": ["年度", "合計", "飛翔体", "地上施設", "ソフトウェア"],
+  "japan_unit": "百万円",
+  "japan": [
+    [2015,337793,279708,30601,27484],
+    [2016,326972,262705,32154,32113],
+    [2017,357180,287149,37081,32950],
+    [2018,354126,291286,33245,29595],
+    [2019,328488,267573,34774,26141],
+    [2020,352123,298120,28458,25545],
+    [2021,344040,264436,34206,45398],
+    [2022,398048,305078,38081,54889],
+    [2023,null,null,null,null],
+    [2024,383950,260523,27995,95432]
+  ],
+  "global_year": 2025,
+  "global_total": 3030,
+  "space_total": 4290,
+  "global_unit": "億米ドル",
+  "global": [
+    ["地上機器",["ground","navigation"],1652],
+    ["衛星サービス",["ground","data"],1050],
+    ["衛星製造",["satellite"],204],
+    ["商業打ち上げ",["launch"],124]
+  ]
+}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("EARTH OBSERVATION", "雲の流れ、畑の緑、地面の動き。調べたいものを選ぶと、提供元の地図を実際に開いて試せます。地球観測の11例に、比較用の空中写真と観光統計を加えました。") %}
+  <a href="#find" class="js-only">目的から絞る ↓</a><a href="#list">データ一覧 ↓</a><a href="#size">何画素分か計算する ↓</a>
+  <a href="{{ base }}/industry/cases/">導入した現場の事例 →</a>
+  <a href="{{ base }}/industry/field/">現場で使う方法と条件 →</a>
+{% endcall %}
+<div class="section hub" data-research="earth" data-page-size="13" data-checked="{{ hub.checked }}">
+  {% call tool.controls("観測したいもの・衛星名", "雲、地盤沈下、Landsat") %}
+    <label>調べたい分野<select data-facet="field"><option value="">すべての分野</option>
+      {% for key,n in hub.fields.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>画像や数値の取得<select data-facet="access"><option value="">すべての条件</option>
+      {% for key,n in hub.access.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  <p class="hub-fine">{{ hub.checked|replace('-', '/') }}に登録なしで表示を確認した例です。閲覧できても、元の数値の取得には登録や申請が必要な場合があります。利用・転載の条件は各提供元でご確認ください。</p>
+  {{ tool.count() }}
+  <div class="earth-list">
+  {% for x in hub.rows %}
+    <article id="{{ x.id }}" data-research-item data-field="{{ x.field }}" data-access="{{ x.access }}" data-words="{{ x.search }}" tabindex="-1" class="research-hit earth-item">
+      <div class="work-labels"><b data-col="分野">{{ x.field }}</b><span data-col="情報の種類">{{ x.category }}</span><span data-col="取得区分">{{ x.access }}</span></div>
+      <h3><a href="#{{ x.id }}" data-col="目的">{{ x.purpose }}</a></h3>
+      <div class="earth-split">
+        <div>
+          <p class="earth-provider" data-col="閲覧先">{{ x.title }}</p>
+          <dl class="case-who">
+            <dt>分かること</dt><dd data-col="観測量">{{ x.observes }}</dd>
+            <dt>細かさ</dt><dd data-col="空間の細かさ">{{ x.resolution }}</dd>
+            <dt>観測・集計</dt><dd data-col="観測・集計">{{ x.time.observation }}</dd>
+          </dl>
+          <p class="case-limit" data-col="限界">{{ x.cannot }}</p>
+        </div>
+        <div class="earth-try">
+          <a class="soft-btn" href="{{ x.url }}" data-col="閲覧先URL" data-href>{{ x.short }}を{{ '調べる' if x.id=='tourism-flow' else '開く' }} ↗</a>
+          <ol data-col="操作の例" data-raw="{{ x.steps|join(' → ') }}">{% for step in x.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+        </div>
+      </div>
+      <details class="earth-info">
+        <summary>提供時期・取得方法・利用条件</summary>
+        <dl class="case-who">
+          <dt>提供元</dt><dd data-col="提供元">{{ x.operator }}</dd>
+          <dt>衛星など</dt><dd data-col="衛星など">{{ x.satellite }}</dd>
+          <dt>データ名</dt><dd data-col="データ名">{{ x.product }}</dd>
+          <dt>提供時期</dt><dd data-col="更新と遅れ">{{ x.time.delivery }}</dd>
+          <dt>表示例</dt><dd data-col="表示例">{{ x.time.shown }}</dd>
+          <dt>閲覧時</dt><dd data-col="閲覧時の登録">{{ '登録不要' if x.login.view=='不要' else x.login.view }}</dd>
+          <dt>取得時</dt><dd data-col="取得時の手続き">{{ x.login.download }}</dd>
+          <dt>無償の範囲</dt><dd data-col="無償の範囲">{{ x.cost.free }}</dd>
+          {% if x.cost.paid %}<dt>その他</dt><dd data-col="提供・料金の補足">{{ x.cost.paid }}</dd>{% endif %}
+        </dl>
+        <div class="work-links">
+          <a href="{{ x.get.url }}" data-col="取得の案内" data-href>{{ x.get.label }} ↗</a>
+          {% for ref in x.terms %}<a href="{{ ref.url }}" data-col="利用条件{{ loop.index }}" data-href>{{ ref.label }} ↗</a>{% endfor %}
+        </div>
+        <div class="case-refs">
+          <b>仕様・出典</b>
+          {% for ref in x.sources %}<a href="{{ ref.url }}" data-col="仕様・出典{{ loop.index }}" data-href>{{ ref.label }} ↗</a>{% endfor %}
+        </div>
+      </details>
+      {% if x.related %}<div class="earth-use"><b>現場での使い方と、この図との違い</b>
+        {% for c in x.related %}<p><a href="{{ base }}/industry/cases/#{{ c.id }}">{{ c.title }} →</a>　{{ c.note }}</p>{% endfor %}
+      </div>{% endif %}
+      <div class="work-links" data-pin-target>
+        {% if x.id=="nasa-night" %}<a href="#tourism-flow">観光客の数なら来訪者統計へ ↓</a>{% endif %}
+        {% if x.id=="tourism-flow" %}<a href="#nasa-night">夜間の明るさを調べる ↑</a>{% endif %}
+        {% if x.id in ('sentinel-2','landsat-hls','jma-sst','jaxa-lst') %}<a href="#size">見たい範囲を画素数で比べる ↓</a>{% endif %}
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  {{ tool.more() }}
+  {% include "footprint.html" %}
+  <section id="notes" class="hub-block">
+    <h2>試す前に確かめること</h2>
+    <p class="hub-blurb">写真に写るのは撮影時の様子です。観測した日、平均した期間、地図に公開された日は分けて記録してください。画面の拡大倍率を上げても、観測時の細かさは変わりません。雲の日に色が抜けていても、地上に何もなかったとは判断できません。</p>
+    <p class="hub-blurb">地球観測衛星の元データは、製品名と処理の段階を指定して探します。JAXAのG-Portalは{{ hub.checked|replace('-', '/') }}の確認時に利用できなかったため、上の一覧に含めていません。掲載後の稼働状況と提供条件は下記でご確認ください。</p>
+    <div class="directory-jumps"><a href="https://earth.jaxa.jp/service-status/ja.html">JAXAの稼働状況 ↗</a><a href="https://earth.jaxa.jp/ja/data/2503/index.html">G-Portalの案内 ↗</a>
+      <a href="{{ base }}/industry/#data">地球観測に関わる企業と仕事 →</a></div>
+  </section>
+</div>
+{% endblock %}

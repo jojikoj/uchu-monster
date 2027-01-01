@@ -9,6 +9,7 @@
     <p class="lead-field">北海道・長野で公表されたニーズを、切削や検査など{{ op.tag_options|length }}の工程・技術から検索。最大5件を選んで提案準備シートを作れます。</p>
     <div class="field-meta">
       <a href="#find-needs" class="js-only">絞り込む ↓</a>
+      <a href="#requirements">工程別に実績・認証の条件を見る ↓</a>
       <a href="#cases">条件の読み比べ ↓</a>
       <a href="#method">出典・CSV ↓</a>
     {% else %}
@@ -17,6 +18,7 @@
       <a href="#meetings">参加条件から選ぶ ↓</a>
       <a href="{{ base }}/nyusatsu/needs/">公開ニーズ{{ business.needs.count }}件を見る →</a>
     {% endif %}
+      <a href="{{ base }}/nyusatsu/calendar/">展示会や発表の締切 →</a>
       <time datetime="{{ op.checked }}">{{ op.checked|replace('-', '/') }} 資料確認</time>
     </div>
   </div>

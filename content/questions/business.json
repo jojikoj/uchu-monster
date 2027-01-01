@@ -1,0 +1,613 @@
+{
+  "key": "business",
+  "label": "企業の動きを調べる",
+  "title": "宇宙企業のお金と事業の進み具合",
+  "meta": "宇宙企業の資金調達・受注残・営業損益とプロジェクトの進捗",
+  "tag": "BUSINESS REPORTS",
+  "lead": "資金調達、受注、売上はそれぞれ別の数字です。企業がまとめて発表した金額の内訳や、大型事業の進み具合を、公表した日付と資料から確かめます。",
+  "image": "how-rockets-reach-orbit",
+  "pick": "受注残が増えても、営業赤字が続くのはなぜ？",
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "funding",
+      "topic": "資金調達",
+      "title": "宇宙スタートアップは2026年にいくら資金調達した？",
+      "lead": "公表額の読み方を2社の例で比べます。インターステラテクノロジズは201億円、ElevationSpaceは64億円の調達を発表しました。前者は前年に発表した分や融資を含む総額、後者は第三者割当増資です。前年の発表額を足すと重複します。",
+      "keywords": "宇宙スタートアップ 資金調達 2026年 宇宙ベンチャー シリーズ エクイティ デット 銀行 借入 増資 出資 融資 事業会社 投資家 引受先 ラウンド 調達額 国内",
+      "evidence": [
+        {
+          "item": "インターステラテクノロジズ　出資と融資を分ける",
+          "text": "1月16日に公表したシリーズFの総額は201億円。優先株による148億円と融資53億円で、2025年の公表分を含みます。ウーブン・バイ・トヨタなどが参加。12月10日には商工中金との30億円の融資契約を別に発表しました。",
+          "refs": [
+            [
+              "1月16日の調達完了",
+              "https://www.istellartech.com/news/releases/11034"
+            ],
+            [
+              "12月10日の融資契約",
+              "https://www.istellartech.com/news/releases/11543"
+            ]
+          ]
+        },
+        {
+          "item": "Space BD　同じ資金を二度数えない",
+          "text": "1月23日に三菱HCキャピタルなどを引受先に24億円の調達を公表。6月17日に発表したシリーズC総額35億円超には、1月の24億円を含みます。追加分だけの金額は明示されていません。",
+          "refs": [
+            [
+              "1月の発表",
+              "https://space-bd.com/ja/news/news20260123-001.html"
+            ],
+            [
+              "6月の最終発表",
+              "https://space-bd.com/ja/news/news20260617-001.html"
+            ]
+          ]
+        },
+        {
+          "item": "MJOLNIR SPACEWORKS　融資枠を借入額と区別する",
+          "text": "5月29日に発表した最大17億円は、第三者割当増資12億円と商工中金の融資枠5億円の合計です。借りられる上限まで借りたとは限りません。",
+          "refs": [
+            [
+              "出資と融資枠の内訳",
+              "https://prtimes.jp/main/html/rd/p/000000008.000154690.html"
+            ]
+          ]
+        },
+        {
+          "item": "ElevationSpace　今回の金額と創業以来の累計",
+          "text": "6月19日公表のシリーズBは64億円です。宇宙フロンティア2号やBeyond Next Venturesのファンドなどが参加。これまでの調達を合わせた累計は101億円です。",
+          "refs": [
+            [
+              "シリーズBの引受先一覧",
+              "https://elevation-space.com/posts/news_20260619"
+            ]
+          ]
+        }
+      ],
+      "check": "同じ会社の発表が複数あれば、資金調達の段階を表す「シリーズ」が同じか、前回分を含むかを調べます。金額を公表していない場合でも、出資者は分かることがあります。",
+      "links": [
+        [
+          "資金調達の発表を引受先と調達方法で探す",
+          "industry/financing/"
+        ],
+        [
+          "スタートアップと国の事業の関係",
+          "industry/startups/"
+        ],
+        [
+          "ロケット開発のSBIR",
+          "industry/business/#sbir"
+        ],
+        [
+          "上場企業の受注残と損益",
+          "industry/business/#backlog"
+        ]
+      ]
+    },
+    {
+      "id": "backlog",
+      "topic": "受注残と損益",
+      "title": "上場宇宙企業の受注残が大きくても、営業赤字が出るのはなぜ？",
+      "lead": "受注残は決算日時点でまだ収益に計上していない契約などの金額です。営業損益はその期間の売上と営業にかかった費用などから決まります。例えばSynspectiveは2025年12月期に受注残249.61億円、営業損失41.38億円でした。",
+      "keywords": "上場宇宙企業 宇宙関連銘柄 上場企業 受注残高 受注残 営業赤字 営業利益 営業損失 営業損益 黒字 売上 受注 会社 業績 決算 速報 業界 動向 補助金 最新 バックログ Backlog",
+      "evidence": [
+        {
+          "item": "Synspective　どの決算に防衛省の契約が入るか",
+          "text": "2025年12月の決算後、2026年2月に防衛省の衛星網の契約が決まりました。9月末の受注残は1,205.65億円。このうち防衛省の事業が約939.7億円です。全体には、まだ収益として計上していない補助金も含まれます。",
+          "refs": [
+            [
+              "通期の営業損益",
+              "https://www2.jpx.co.jp/disc/290A0/140120260212558699.pdf#page=10"
+            ],
+            [
+              "2025年末の受注残",
+              "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUO9.pdf#page=36"
+            ],
+            [
+              "9月末の残高（p.4）",
+              "https://www2.jpx.co.jp/disc/290A0/140120261113578890.pdf#page=4"
+            ],
+            [
+              "案件内訳（p.8）",
+              "https://www2.jpx.co.jp/disc/290A0/140120261113579609.pdf#page=8"
+            ]
+          ]
+        },
+        {
+          "item": "アストロスケールHD　内定分を含めるか",
+          "text": "2026年4月期の営業損失は99.75億円。受注残総額は4月末の274.35億円から10月末に286.44億円へ増えました。10月末の資料にある414.76億円は、内定済みの想定額も加えた別の指標です。",
+          "refs": [
+            [
+              "通期の営業損益",
+              "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=12"
+            ],
+            [
+              "4月末の総額",
+              "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=23"
+            ],
+            [
+              "10月末の総額（p.19）",
+              "https://www2.jpx.co.jp/disc/186A0/140120261211595486.pdf#page=19"
+            ],
+            [
+              "内定込みの金額（p.22）",
+              "https://www2.jpx.co.jp/disc/186A0/140120261211595467.pdf#page=22"
+            ]
+          ]
+        },
+        {
+          "item": "QPSホールディングス　対象期間はいつか",
+          "text": "2026年5月期は受注残751.55億円、営業損失8.33億円。10月14日の資料にある987.6億円は2027年5月期以降の主な官公庁案件で、補助金を含む予定額です。これを8月末の受注残として増減を計算することはできません。",
+          "refs": [
+            [
+              "通期の営業損益",
+              "https://www2.jpx.co.jp/disc/464A0/140120260713591990.pdf#page=8"
+            ],
+            [
+              "5月末の受注残",
+              "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYOW.pdf#page=21"
+            ],
+            [
+              "官公庁案件の範囲（p.7）",
+              "https://www2.jpx.co.jp/disc/464A0/140120261014550627.pdf#page=7"
+            ]
+          ]
+        },
+        {
+          "item": "アクセルスペースHD　除外された契約があるか",
+          "text": "2026年5月期は受注残533.75億円、営業損失38.23億円。8月末の517.59億円には、当時協議中だったPale Blueとの契約を含めていません。12月18日に合意解約を発表しています。",
+          "refs": [
+            [
+              "通期の営業損益",
+              "https://www2.jpx.co.jp/disc/402A0/140120260714593101.pdf#page=11"
+            ],
+            [
+              "5月末の受注残",
+              "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYV1.pdf#page=50"
+            ],
+            [
+              "8月末の合計（p.8）",
+              "https://ssl4.eir-parts.net/doc/402A/tdnet/2895820/00.pdf#page=8"
+            ],
+            [
+              "除外の注記（p.20）",
+              "https://ssl4.eir-parts.net/doc/402A/tdnet/2895820/00.pdf#page=20"
+            ],
+            [
+              "12月18日の発表",
+              "https://www2.jpx.co.jp/disc/402A0/140120261218599598.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "ispace　補助金の見込みを含めるか",
+          "text": "2026年3月期は受注残150.25億円、営業損失115.80億円。11月13日の約507億円は、5年間で計上を見込む売上と補助金の未計上分です。基金の上限額なども含むため、3月末の受注残とは範囲が違います。",
+          "refs": [
+            [
+              "通期の営業損益",
+              "https://www.ispace-inc.com/wp-content/uploads/2026/06/2026%E5%B9%B4%EF%BC%93%E6%9C%88%E6%9C%9F-%E6%B1%BA%E7%AE%97%E7%9F%AD%E4%BF%A1%E3%80%94%E6%97%A5%E6%9C%AC%E5%9F%BA%E6%BA%96%E3%80%95%EF%BC%88%E9%80%A3%E7%B5%90%EF%BC%89.pdf#page=11"
+            ],
+            [
+              "3月末の受注残",
+              "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YL5W.pdf#page=50"
+            ],
+            [
+              "11月の見込み（p.23）",
+              "https://www2.jpx.co.jp/disc/93480/140120261111574197.pdf#page=23"
+            ]
+          ]
+        }
+      ],
+      "check": "会社同士を比べる前に、金額を集計した日、契約の範囲、補助金や内定分を含むかをそろえます。億円表示は原数値から小数第2位に丸めています。",
+      "links": [
+        [
+          "5社の通期の営業損益と受注残を比べる",
+          "industry/sales/#backlog"
+        ],
+        [
+          "通期の売上と補助金を比べる",
+          "industry/sales/#compare"
+        ],
+        [
+          "防衛省の衛星網を受注した会社",
+          "industry/business/#satellite-network"
+        ],
+        [
+          "ispaceの月面着陸計画の経緯",
+          "industry/business/#lunar-landing"
+        ]
+      ]
+    },
+    {
+      "id": "sbir",
+      "topic": "ロケットの支援",
+      "title": "SBIRの民間ロケット開発で、どの企業にいくら配分された？",
+      "lead": "文部科学省のSBIRフェーズ3事業では、ロケット開発の4社のうち最終段階に進んだのは2社です。2026年10月7日までの公表資料をもとに、段階ごとの交付上限と追加配分を整理しました。各社が実際に受け取った額とは異なります。",
+      "keywords": "SBIRフェーズ3 SBIR フェーズ３ 交付額 交付上限 補助金 民間ロケット 追加配分 段階審査 文部科学省 支援 受給額 採択 ステージゲート 中小企業イノベーション創出推進",
+      "evidence": [
+        {
+          "item": "最初の4社から2社へ",
+          "text": "制度の名前は「SBIRフェーズ3」ですが、事業の中にも開発の段階が3つあります。2023年9月の採択は4社、2024年9月の審査で次へ進んだのは3社。2026年3月の審査でインターステラテクノロジズとスペースワンが第3段階に進みました。",
+          "refs": [
+            [
+              "当初の4社と交付上限",
+              "https://www.mext.go.jp/content/20230929-mxt_uchukai02-000032131_01.pdf#page=1"
+            ],
+            [
+              "第1回の審査結果",
+              "https://www.mext.go.jp/content/20240919-mxt_uchukai02-000038080-1.pdf#page=1"
+            ],
+            [
+              "第2回の審査結果",
+              "https://www.mext.go.jp/content/20260331-mxt_uchukai01-000048564_01.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "インターステラテクノロジズ",
+          "text": "第1段階は20億円、第2段階は46.3億円に14.4億円を追加。第3段階の73.7億円に対し、2026年10月に39.3億円の追加配分が決定しました。同社が公表した全段階の累計は193.7億円です。",
+          "refs": [
+            [
+              "2026年10月時点の配分表",
+              "https://www.mext.go.jp/content/20261007-mxt_uchukai02-000052049_1.pdf#page=1"
+            ],
+            [
+              "同社の累計額の発表",
+              "https://www.istellartech.com/news/releases/11460"
+            ]
+          ]
+        },
+        {
+          "item": "スペースワン",
+          "text": "第1段階は3.2億円、第2段階は12.3億円に4.1億円を追加。第3段階は44.6億円です。各段階の上限と追加分を足すと64.2億円になります。",
+          "refs": [
+            [
+              "2025年2月の追加配分",
+              "https://www.mext.go.jp/content/20250221-mxt_uchukai01-000040507_1.pdf#page=1"
+            ],
+            [
+              "2026年3月の上限額",
+              "https://www.mext.go.jp/content/20260331-mxt_uchukai01-000048564_01.pdf#page=1"
+            ],
+            [
+              "スペースワンの発表",
+              "https://www.space-one.co.jp/news/news_20260331.html"
+            ]
+          ]
+        },
+        {
+          "item": "将来宇宙輸送システム",
+          "text": "第1段階は20億円、第2段階は50億円と追加の0.85億円。2026年6月に第2段階への10億円の追加と2027年5月末までの延長が決まりました。計80.85億円です。延長後も第2段階の扱いです。",
+          "refs": [
+            [
+              "2026年6月の審査結果",
+              "https://www.mext.go.jp/content/20260605-mxt_uchukai02-000050270_1.pdf#page=1"
+            ],
+            [
+              "同社が発表した延長の内容",
+              "https://innovative-space-carrier.co.jp/news/20260605"
+            ]
+          ]
+        },
+        {
+          "item": "SPACE WALKER",
+          "text": "第1段階の上限は20億円でした。2024年9月の第1回審査で次の段階に進んだ3社に含まれません。",
+          "refs": [
+            [
+              "採択時の表",
+              "https://www.mext.go.jp/content/20230929-mxt_uchukai02-000032131_01.pdf#page=1"
+            ],
+            [
+              "次の段階に進んだ企業",
+              "https://www.mext.go.jp/content/20240919-mxt_uchukai02-000038080-1.pdf#page=1"
+            ]
+          ]
+        }
+      ],
+      "check": "各段階で前回分が再掲されます。同じ額の二重計上を避け、対象期間と追加配分の行を確かめます。実際の支出を調べるには、別に確定額の公表資料が必要です。",
+      "links": [
+        [
+          "インターステラテクノロジズ",
+          "kigyo/#interstellar"
+        ],
+        [
+          "スペースワン",
+          "kigyo/#space-one"
+        ],
+        [
+          "宇宙戦略基金の採択は別に調べる",
+          "industry/fund/"
+        ]
+      ]
+    },
+    {
+      "id": "kairos",
+      "topic": "カイロスの経過",
+      "title": "カイロスの打ち上げが3回中断された原因と、各号機の対策は？",
+      "lead": "初号機は推力の見積もり、2号機はノズルの角度を測るセンサー、3号機は飛行安全システム内の通信に問題がありました。いずれも衛星を軌道に投入する前に飛行を中断しています。",
+      "keywords": "カイロス カイロスロケット KAIROS 失敗原因 打上げ 飛行中断 原因究明 対策 1号機 2号機 3号機 スペースワン 紀伊",
+      "evidence": [
+        {
+          "item": "初号機　2024年3月13日",
+          "text": "打ち上げから約5秒で中断。想定した推力が実際より大きく、飛行を続けられる範囲の設定にも影響しました。会社発表を伝えた報道によると、燃焼速度の予測方法と正常とみなす飛行範囲を見直しました。",
+          "refs": [
+            [
+              "スペースワンの発表",
+              "https://www.space-one.co.jp/news/news_20240313_02_01.pdf#page=1"
+            ],
+            [
+              "JSTの報道",
+              "https://scienceportal.jst.go.jp/newsflash/20240827_n01/"
+            ],
+            [
+              "見直しの内容（sorae）",
+              "https://sorae.info/space/20240826-kairos.html"
+            ]
+          ]
+        },
+        {
+          "item": "2号機　2024年12月18日",
+          "text": "打ち上げの3分7秒後に中断。当日は第1段のノズル制御に異常との説明でした。翌年8月の会見報道によると、角度の誤った信号が原因で、センサーの設計と信号経路の固定方法を見直し、第2段・第3段にも対策を広げました。異常値が出た詳しい仕組みは非公表です。",
+          "refs": [
+            [
+              "スペースワンの発表",
+              "https://www.space-one.co.jp/news/news_20241218_02.pdf#page=1"
+            ],
+            [
+              "原因究明の会見（sorae）",
+              "https://sorae.info/space/20250901-kairos.html"
+            ],
+            [
+              "対策と公表範囲（TECH+）",
+              "https://news.mynavi.jp/techplus/article/20250908-3441733/"
+            ]
+          ]
+        },
+        {
+          "item": "3号機　2026年3月5日",
+          "text": "第1段の燃焼中、68.8秒で中断。8月の説明会報道では、静電気によるノイズで通信ソフトがリセットされた可能性が高いとしています。対策は静電気の除去、ノイズに対する耐性の強化、リセット機能の改修。原因の推定と対策の効果の実証は別です。",
+          "refs": [
+            [
+              "スペースワンの発表",
+              "https://www.space-one.co.jp/news/news_20260305_02_1.pdf#page=1"
+            ],
+            [
+              "和歌山県の飛行記録",
+              "https://www.pref.wakayama.lg.jp/prefg/063100/d00218513.html"
+            ],
+            [
+              "原因の推定（sorae）",
+              "https://sorae.info/space/20260831-kairos-3.html"
+            ],
+            [
+              "対策の解説（TECH+）",
+              "https://news.mynavi.jp/techplus/article/20260902-4903958/"
+            ]
+          ]
+        },
+        {
+          "item": "4号機　2026年11月24日の発表",
+          "text": "公表した打ち上げ予定は2027年1月22日15時〜15時20分。予備期間は翌日から3月31日までです。この日程発表には、3号機後の対策を検証した結果までは載っていません。",
+          "refs": [
+            [
+              "4号機の予定（スペースワン）",
+              "https://www.space-one.co.jp/news/news_20261124.pdf#page=1"
+            ]
+          ]
+        }
+      ],
+      "check": "打ち上げ当日の発表と後日の原因究明報告を号機別に読みます。とくに2・3号機の原因や対策は会見を取材した記事が根拠です。",
+      "links": [
+        [
+          "4号機の予定と変更",
+          "launches/kairos-f4/"
+        ],
+        [
+          "串本周辺の産業と受け入れ",
+          "industry/local/#kushimoto"
+        ],
+        [
+          "スペースワンの会社情報",
+          "kigyo/#space-one"
+        ]
+      ]
+    },
+    {
+      "id": "satellite-network",
+      "topic": "衛星網の契約",
+      "title": "防衛省の衛星コンステレーション事業は、どの会社が受注した？",
+      "lead": "防衛省が2026年2月19日に契約した相手は、特別目的会社のトライサット・コンステレーションです。事業に参加する7社には、代表企業、構成員、協力企業の区別があります。",
+      "keywords": "防衛省 PFI 衛星コンステ 衛星コンステレーション 受注企業 落札 金額 契約金額 契約相手 参画 受注額 協力企業 トライサット 国 防衛関連 衛星網 整備 運営",
+      "evidence": [
+        {
+          "item": "2025年12月24日　落札者の公表",
+          "text": "代表企業は三菱電機、構成員はスカパーJSATと三井物産。協力企業はSynspective、QPS研究所、アクセルスペース、三井物産エアロスペースです。この時点の落札者の公表と翌年の事業契約を区別します。",
+          "refs": [
+            [
+              "防衛省の公表資料（p.1）",
+              "https://www.mod.go.jp/j/press/news/2025/12/24a.pdf#page=1"
+            ],
+            [
+              "企業ごとの区分（p.5）",
+              "https://www.mod.go.jp/j/budget/release/pfi/satellite_constellation/pdf/20260311b_01.pdf#page=5"
+            ]
+          ]
+        },
+        {
+          "item": "2026年2月19日　事業契約の締結",
+          "text": "防衛省とトライサットの契約金額は税込2,831億1,713万7,600円。事業期間は2031年3月31日までです。防衛省の評価資料では、再度の入札でも予定価格の範囲内の札がなく、協議を経て随意契約となった経緯が分かります。",
+          "refs": [
+            [
+              "契約相手・期間・金額（p.2）",
+              "https://www.mod.go.jp/j/budget/release/pfi/satellite_constellation/pdf/20260220_02.pdf#page=2"
+            ],
+            [
+              "選定の経緯（p.9）",
+              "https://www.mod.go.jp/j/budget/release/pfi/satellite_constellation/pdf/20260311b_01.pdf#page=9"
+            ],
+            [
+              "三菱電機などの共同発表",
+              "https://www.mitsubishielectric.co.jp/ja/pr/2026/pdf/0220.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "参加企業の開示額を重ねて足さない",
+          "text": "例えば、Synspectiveは税込と税抜の契約額、QPSホールディングスは子会社のQPS研究所の税抜売上見込み、アクセルスペースは税込金額を公表しています。同じ事業の中で結ぶ契約があり、国の契約額に追加して市場規模を求めることはできません。",
+          "refs": [
+            [
+              "Synspectiveの契約（p.3）",
+              "https://www2.jpx.co.jp/disc/290A0/140120260220566315.pdf#page=3"
+            ],
+            [
+              "QPSホールディングスの開示（p.1）",
+              "https://ssl4.eir-parts.net/doc/464A/tdnet/2766384/00.pdf#page=1"
+            ],
+            [
+              "アクセルスペースの発表",
+              "https://www.axelspace.com/ja/news/satellite_constellation_project/"
+            ]
+          ]
+        }
+      ],
+      "check": "受注した会社と決算を開示した会社が同じか、金額は税込か税抜か、何年にわたる契約かを先に確認します。複数年の契約額が契約年度にすべて売上となるわけではありません。",
+      "links": [
+        [
+          "上場企業の売上と補助金",
+          "industry/sales/#compare"
+        ],
+        [
+          "三菱電機の会社情報",
+          "kigyo/#mitsubishi-electric"
+        ],
+        [
+          "QPS研究所の会社情報",
+          "kigyo/#qps"
+        ]
+      ]
+    },
+    {
+      "id": "lunar-landing",
+      "topic": "月着陸の予定",
+      "title": "月面着陸を延期した日本企業、ispaceの次の打ち上げと着陸はいつ？",
+      "lead": "月周回衛星を運ぶミッション2.5は最速2027年。日本主導の着陸船を運ぶミッション3は2028年打ち上げが目標で、着陸日は未定です。米国主導の旧ミッション3は番号も契約も変わりました。",
+      "keywords": "月着陸 月面着陸 月面探査 日本企業 延期 予定 変更 どうなった 今後 打上げ アイ スペース アイスペース ULTRA ランダー 月面輸送 米国 旧ミッション3 ミッション5 H3 CP-12 月を周回 ミッション2.5 月周回衛星 アルパイン",
+      "evidence": [
+        {
+          "item": "月周回衛星　早ければ2027年",
+          "text": "2026年11月の決算説明資料で、Argo Spaceと輸送契約を結んだことを報告しました。中継衛星「アルパイン」で、月の裏側との通信などを試す計画です。月面に降りる機体とは行き先も役割も異なります。",
+          "refs": [
+            [
+              "ispaceの打ち上げ計画（p.15）",
+              "https://www2.jpx.co.jp/disc/93480/140120261111574197.pdf#page=15"
+            ],
+            [
+              "月周回衛星の進捗（p.16）",
+              "https://www2.jpx.co.jp/disc/93480/140120261111574197.pdf#page=16"
+            ]
+          ]
+        },
+        {
+          "item": "日本の計画　2027年をめどに開発を開始",
+          "text": "2023年12月21日の発表では2027年を目標にしていました。2025年10月2日に、社内の開発計画により2028年内を見込むと説明。当時のミッション4が、2026年3月27日にミッション3に変わりました。",
+          "refs": [
+            [
+              "2023年の補助金交付",
+              "https://www.ispace-inc.com/ja/2023/12/21/%e7%b5%8c%e6%b8%88%e7%94%a3%e6%a5%ad%e7%9c%81%e3%80%8c%e4%b8%ad%e5%b0%8f%e4%bc%81%e6%a5%ad%e3%82%a4%e3%83%8e%e3%83%99%e3%83%bc%e3%82%b7%e3%83%a7%e3%83%b3%e5%89%b5%e5%87%ba%e6%8e%a8%e9%80%b2%e4%ba%8b/"
+            ],
+            [
+              "2025年10月の計画",
+              "https://www.ispace-inc.com/ja/2025/10/02/ispace%e3%80%81%e3%83%9f%e3%83%83%e3%82%b7%e3%83%a7%e3%83%b34%e3%82%92%e5%88%9d%e5%8f%b7%e6%a9%9f%e3%81%a8%e3%81%99%e3%82%8b%e3%82%b7%e3%83%aa%e3%83%bc%e3%82%ba-3%e3%83%a9%e3%83%b3%e3%83%80%e3%83%bc/"
+            ],
+            [
+              "ミッション番号の変更（p.4）",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/03/press-release_ULTRA_FINAL_JP2.pdf#page=4"
+            ]
+          ]
+        },
+        {
+          "item": "日本の計画　H3での打ち上げへ",
+          "text": "2026年7月29日に打ち上げ契約、11月13日に着陸船の基本設計審査の完了、12月15日に探査車用タイヤの地上実証の開始を公表。2027年の年頭所感では、実際に飛ばす機体を組み立てる予定を示しました。2028年は打ち上げの目標年で、着陸日は未定です。",
+          "refs": [
+            [
+              "H3の契約",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/07/20260729_MHI-LSA_JP_final.pdf#page=1"
+            ],
+            [
+              "基本設計審査",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/11/20261113_M3-PDR-Completion_JP.pdf#page=1"
+            ],
+            [
+              "地上実証と補助事業の計画変更（p.4）",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/12/20261215_ispace-Bridgestone-M3-Rover-Ground-Test_JP-1.pdf#page=4"
+            ],
+            [
+              "2027年1月1日の年頭所感",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2027/01/20270101_ispace-New-Years-Message_JP.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "米国の計画　2025年から延期を重ねた経緯",
+          "text": "2022年7月発表時は2025年の予定。機体の設計変更と調達の遅れで2026年へ、エンジン変更に伴う再設計で2027年以降へ。2026年3月にエンジン開発の遅れや日米の機体統合を受け、米国主導の旧ミッション3を新5とし、2030年の計画を発表しました。",
+          "refs": [
+            [
+              "2022年7月の発表",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2024/10/JP_Release_CLPS_20220725.pdf#page=1"
+            ],
+            [
+              "2023年9月の変更（p.5）",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2024/10/JP-Press-Release_M3.pdf#page=5"
+            ],
+            [
+              "2025年5月の変更",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/01/JP_ispace_press-release_M3-schedule-update.pdf#page=1"
+            ],
+            [
+              "2026年3月の統合",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/03/press-release_ULTRA_FINAL_JP2.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "米国の計画　2026年7月に前提が変わった",
+          "text": "7月15日、NASAとドレイパーの月面輸送契約「CP-12」の終了を公表。NASAは再設計に伴う遅れを挙げています。8月にispaceが示した2029年は案件獲得を目指す計画上の年で、この契約の延期先として確定した日程ではありません。",
+          "refs": [
+            [
+              "CP-12の終了",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/07/20260715_CP-12_JP_2.pdf#page=1"
+            ],
+            [
+              "NASAの説明（英語）",
+              "https://www.nasa.gov/stmd-flight-opportunities/transitions-of-flight-tested-technologies/the-dmen-chronicles-flight-testing-vision-aided-navigation/"
+            ],
+            [
+              "8月の事業報告",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/08/20260807_2027Q1-Financial-Announement_JP-1.pdf#page=1"
+            ],
+            [
+              "ミッションの工程表",
+              "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/07/ispace_Mission-Timeline_JP-3.pdf#page=1"
+            ]
+          ]
+        }
+      ],
+      "check": "2026年12月の発表には、補助事業の計画変更について経済産業省と調整中との注記があります。次に確かめるのは正式な計画変更と機体の組み立ての進捗です。",
+      "links": [
+        [
+          "ispaceの売上と補助金",
+          "industry/sales/#sales-ispace"
+        ],
+        [
+          "ispaceの会社情報",
+          "kigyo/#ispace"
+        ],
+        [
+          "月の測位衛星をめぐる企業の仕事",
+          "industry/startups/#lans"
+        ]
+      ]
+    }
+  ]
+}

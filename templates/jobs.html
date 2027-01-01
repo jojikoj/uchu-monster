@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("SPACE CAREERS",hub.description) %}
+  <a href="#find" class="js-only">職種と社名で探す ↓</a><a href="#compare" class="js-only">2件を比較 ↓</a>
+  <a href="#method">対象とCSV ↓</a><a href="{{ base }}/industry/careers/">仕事の選び方と学生向けの入口 →</a>
+{% endcall %}
+<div class="section hub" data-research="jobs" data-page-size="10" data-checked="{{ hub.checked }}">
+  <p class="hub-fine job-notice"><b>{{ hub.checked|replace('-', '/') }}に募集要項の掲載を確認。</b>受付中の件数ではありません。ここでは仕事内容と要件の一部を紹介します。応募の可否や最新の勤務条件は各社・機関の公式採用ページでお確かめください。</p>
+  <nav class="job-gates js-only" aria-label="仕事の例を選ぶ">
+    <a href="#transfer" id="transfer" data-jump="entry" data-choice="異業種経験">異業種の経験を生かす <b>{{ hub.transfer }}件 ↓</b></a>
+    <a href="#software" id="software" data-jump="field" data-choice="搭載ソフト・検証">搭載ソフトと検証 <b>{{ hub.fields["搭載ソフト・検証"] }}件 ↓</b></a>
+    <a href="#graduate" id="graduate" data-jump="entry" data-choice="新卒を含む">新卒を含む採用 <b>{{ hub.fields["新卒の技術職など"] }}件 ↓</b></a>
+  </nav>
+  <details id="compare" class="job-compare js-only">
+    <summary>職種を2件選んで比較する</summary>
+    <p class="hub-fine">選んだ2件を表示します。下の一覧の絞り込みとは別に変更できます。</p>
+    <div class="job-choices">
+    {% for side,default in [("A","qps-software"),("B","arkedge-software")] %}
+      <label>職種 {{ side }}
+        <select data-choice-role="{{ side }}">
+        {% for item,roles in hub.rows|groupby('field') %}
+          <optgroup label="{{ item }}">
+          {% for r in roles %}<option value="{{ r.id }}"{% if r.id==default %} selected{% endif %}>{{ r.company }} ・ {{ r.title }}</option>{% endfor %}
+          </optgroup>
+        {% endfor %}
+        </select>
+      </label>
+    {% endfor %}
+    </div>
+    <div data-difference></div>
+    <div class="job-swap"><a class="sub-link" href="#list">一覧に戻る ↓</a><button class="reset-link" type="button" data-job-copy>比較のリンクをコピー</button></div>
+    <p class="hub-fine" role="status" data-job-reply></p>
+    <input type="text" readonly aria-label="比較のリンク" hidden data-job-url>
+  </details>
+  {% call tool.controls("仕事内容・経験・勤務地","3D CAD、C++、福岡、官公庁") %}
+    <label>職種の分野<select data-facet="field">
+      <option value="">すべての分野</option>{% for key,n in hub.fields.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>会社・機関<select data-facet="org">
+      <option value="">すべて</option>{% for key,n in hub.employers.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>採用の入口<select data-facet="entry">
+      <option value="">すべて</option><option>新卒を含む</option><option>職種別</option><option value="異業種経験">異業種の経験を生かす例</option>
+    </select></label>
+  {% endcall %}
+  {{ tool.filter_summary() }}
+  {{ tool.count() }}
+  <p class="visually-hidden" role="status" data-pair-status></p>
+  <div class="role-list">
+    {% for r in hub.rows %}
+    <article class="research-hit job-card" id="{{ r.id }}" data-research-item tabindex="-1"
+       data-words="{{ r.search }}" data-field="{{ r.field }}" data-org="{{ r.company }}" data-entry="{{ r.entry }}">
+      <div class="work-labels"><b data-col="分野">{{ r.field }}</b>{% if r.other %}<span>異業種の経験を生かす例</span>{% endif %}</div>
+      <h3><a href="#{{ r.id }}"><span data-col="職種の例">{{ r.title }}</span> <small data-col="会社・機関">{{ r.company }}</small></a></h3>
+      <dl>
+        <dt>勤務地の例</dt><dd data-col="勤務地の例">{{ r.location }}</dd>
+        <dt>どんな仕事？</dt><dd data-col="仕事">{{ r.work }}</dd>
+        <dt>応募条件の抜粋</dt><dd data-col="応募条件の抜粋">{{ r.must }}</dd>
+        <dt>歓迎する経験の例</dt><dd data-col="歓迎する経験の例">{{ r.welcome }}</dd>
+        <dt>学歴に関する記載</dt><dd data-col="学歴に関する記載">{{ r.study }}</dd>
+        {% if r.other %}<dt>異業種から</dt><dd>{{ r.other }}</dd>{% endif %}
+        <dt>確認時の状況</dt><dd data-col="確認時の状況" data-raw="{{ r.source }}">{{ r.status }}{% if r.date %} <small>{{ r.date_kind }}　{{ r.date|replace('-', '/') }}</small>{% endif %}</dd>
+        <dt>応募の締切</dt><dd data-col="締切の記載" data-raw="{{ r.date_text }}">
+          {% for d in r.deadlines %}<span class="job-end">{{ d.label }} <time data-job-end="{{ d.expires }}" datetime="{{ d.date }}">{{ d.day }}</time> <strong{% if not d.past %} hidden{% endif %}>記載期限を経過</strong></span>{% else %}{{ r.date_text }}{% endfor %}
+        </dd>
+        <dt>募集上の名称</dt><dd data-col="募集上の名称">{{ r.name }}</dd>
+      </dl>
+      <div class="work-links">
+        <a href="{{ r.url }}" data-col="公式の募集要項" data-href>募集要項 ↗</a>
+        <a href="{{ r.more }}" data-col="公式の採用一覧" data-href>{{ '新卒採用・日程' if r.more==r.url else '最新の採用一覧' }} ↗</a>
+        {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}">製品と実績 →</a>{% endif %}
+      </div>
+      <div class="job-take js-only" role="group" aria-label="{{ r.title }}を比較">
+        <button type="button" data-put="A" aria-pressed="false">比較 A に入れる</button>
+        <button type="button" data-put="B" aria-pressed="false">比較 B に入れる</button>
+        <a class="sub-link" href="#compare">2件を比べる ↑</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section class="hub-block" id="method">
+    <span class="kicker">SOURCES</span>
+    <h2>職種の比較に使った資料</h2>
+    <p class="hub-blurb">{{ hub.checked|replace('-', '/') }}時点で各社とJAXAの公式採用サイト・募集要項に載っていた職種から、働く場面の異なる例を選びました。新卒の一括採用は募集要項1件として扱い、複数の職種を含む場合があります。採用人数や企業の順位を表すものではありません。</p>
+    <p class="hub-blurb">「異業種の経験を生かす例」は、他産業の経験を挙げるか、宇宙の経験・知識を問わないと募集元が書いた例です。実務経験が必要な職種もあります。学歴の記載がない場合に、学歴不問とは判定していません。</p>
+    <p class="hub-blurb">日付は募集元の告知または採用ページの掲載データにある日付で、更新日を含むことがあります。掲載終了や条件変更もあるため、個別ページが開けないときは各社の採用一覧をご覧ください。応募書類は受け付けていません。</p>
+    <div class="directory-jumps">
+      <a class="action-link" href="{{ base }}/{{ hub.file }}" download>全{{ hub.rows|length }}件と出典のCSV ↓</a>
+      <a href="{{ hub.study }}">内閣府の宇宙スキル標準とキャリア事例 ↗</a>
+      <a href="{{ base }}/industry/careers/">転職・進学前の疑問を調べる →</a>
+      <a href="{{ base }}/industry/startups/">国内のスタートアップを比べる →</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

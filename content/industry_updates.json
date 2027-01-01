@@ -1,0 +1,373 @@
+{
+  "checked": "2027-01-01",
+  "updates": [
+    {
+      "id": "artemis3-tanking",
+      "date": "2026-12-30",
+      "sector": "launch",
+      "org": "NASA",
+      "company": "",
+      "stage": "試験・準備",
+      "tag": "試験の予定",
+      "url": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
+      "title": "アルテミスIIIの燃料充填試験、米国時間1月6日以降に",
+      "fact": "NASAが大型ロケットSLSに極低温の推進剤を入れる試験の手順を公表した。試験用の機体はコアステージと固体ロケットブースター2本で、宇宙船オリオンは載せない。",
+      "next": "推進剤の補充から加圧まで、機体と地上設備を組み合わせた状態で、どこまで手順を進められるかを見ます。打ち上げ日とは別の予定です。",
+      "related": [
+        "guide/artemis-iii-tanking-test-countdown/",
+        "試験中に見るべき時刻と、その理由"
+      ],
+      "overseas": true
+    },
+    {
+      "id": "iride-nimbus-sar",
+      "date": "2026-12-28",
+      "sector": "data",
+      "org": "欧州宇宙機関（ESA）",
+      "company": "",
+      "stage": "打ち上げ・運用",
+      "tag": "打ち上げ",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
+      "title": "イタリアの地球観測網にレーダー衛星6機が加わる",
+      "fact": "ベガCが観測衛星6機を軌道に投入した。イタリア宇宙機関が保有する観測網IRIDEの一部で、タレス・アレニア・スペースのイタリア法人が製造を取りまとめた。",
+      "next": "6機の合成開口レーダー（SAR）で得る画像は、地盤の変動やインフラを見守る用途が想定されています。利用開始時期と、必要な画像をどの頻度で受け取れるかに注目します。",
+      "related": [
+        "industry/cases/#nilim-dam-sar",
+        "日本での別の事例（ダムの変位の監視）"
+      ],
+      "overseas": true
+    },
+    {
+      "id": "electron-2026",
+      "date": "2026-12-28",
+      "sector": "launch",
+      "org": "Rocket Lab",
+      "company": "",
+      "overseas": true,
+      "stage": "打ち上げ・運用",
+      "tag": "年間実績",
+      "url": "https://rocketlabcorp.com/updates/mission-success-rocket-lab-closes-out-record-breaking-2026-with-105th-electron-launch-and-nbsp/",
+      "more": "https://i-qps.net/news/3883/",
+      "extra": "QPS研究所の追加契約",
+      "supplement": "https://rocketlabcorp.com/launch/haste/",
+      "supplement_label": "試験機HASTEの用途",
+      "title": "Rocket Labが年内の打ち上げを完了、試験機を含め26回",
+      "fact": "ニュージーランドで地球観測衛星1機を打ち上げた。会社がまとめた2026年の26回には、衛星を軌道に運ぶElectronと、軌道を周回しない飛行試験用のHASTEが含まれる。日本ではQPS研究所が7月、小型レーダー衛星3機分の追加契約を公表している。",
+      "next": "今回の打ち上げは顧客名が非公表です。契約済みの衛星が実際にいつ打ち上がるかは顧客の発表でも確かめます。国内の打ち上げ回数と比べるときは、軌道投入を目指す便に範囲をそろえます。",
+      "related": [
+        "launches/japan/results/#method",
+        "日本のロケット年表で数えた範囲"
+      ]
+    },
+    {
+      "id": "space-plan-2026",
+      "date": "2026-12-25",
+      "sector": "",
+      "tag": "政策決定",
+      "stage": "政策・採択",
+      "org": "内閣府",
+      "company": "",
+      "url": "https://www8.cao.go.jp/space/plan/plan2/kaitei_fy07/081225_gaiyou.pdf",
+      "title": "宇宙基本計画の工程表を改訂、光通信や地球観測の予定を更新",
+      "fact": "政府が工程表の改訂を決定。衛星の光通信、民間衛星データの防災利用、国際宇宙ステーション退役後の低軌道利用などの計画を示した。",
+      "next": "調達の時期を見極めるには、工程表にある実証の時期と、担当する機関が出す個別の公告を照合します。",
+      "related": [
+        "industry/#policy",
+        "工程表から調べる3つの仕事"
+      ],
+      "more": "https://www8.cao.go.jp/space/plan/plan2/kaitei_fy07/081225_honbun.pdf",
+      "extra": "工程表の本文（PDF）"
+    },
+    {
+      "id": "satellite-process",
+      "date": "2026-12-25",
+      "sector": "satellite",
+      "tag": "採択",
+      "stage": "政策・採択",
+      "org": "JAXA 宇宙戦略基金",
+      "company": "",
+      "url": "https://fund.jaxa.jp/content/uploads/kekka3_18.pdf",
+      "title": "衛星の開発と製造の進め方を変える4課題を採択",
+      "fact": "宇宙戦略基金の第三期で、企業間の標準化を担うINDUSTRIAL-Xと、開発・製造技術の高度化に取り組むアークエッジ・スペース、日本電気、三菱電機の計4機関がそれぞれ代表機関に選ばれた。",
+      "next": "契約締結や交付決定を経て公表される課題の概要で、何を標準化するのか、部品の供給側にどんな影響があるのかを確かめます。",
+      "related": [
+        "industry/fund/#fund-196",
+        "アークエッジの課題と公開ニーズ"
+      ],
+      "more": "https://fund.jaxa.jp/techlist/theme3_18/",
+      "extra": "公募テーマのページ"
+    },
+    {
+      "id": "nisar-sar-2026",
+      "date": "2026-12-25",
+      "sector": "data",
+      "org": "インド宇宙研究機関（ISRO）",
+      "company": "",
+      "overseas": true,
+      "stage": "打ち上げ・運用",
+      "tag": "データ公開",
+      "url": "https://www.isro.gov.in/Achievements_of_Department_of_Space_2026.html",
+      "more": "https://www.isro.gov.in/NISARS_Band_SAR_Data_Products_Release.html",
+      "extra": "公開範囲と入手方法",
+      "title": "米印の地球観測衛星NISAR、Sバンドの公開データが23万ダウンロードを突破",
+      "fact": "ISROは2026年の活動報告で、米国と共同運用する衛星NISARの利用状況を公表した。23万を超えたのは、地表に向けて電波を放ち反射を捉えるSバンドのレーダーのデータ。利用者数や衛星が撮影した回数を示す数字ではない。",
+      "next": "7月8日に始まった第25周期以降のSバンドは、インド側の配布サイトで地域や期間を指定して探せます。それ以前のデータは順次処理されるため、過去と比較するときは両方の画像がそろうかを確認します。",
+      "related": [
+        "industry/research/#sar-data",
+        "周波数帯ごとの配布元と登録方法"
+      ]
+    },
+    {
+      "id": "nttdata-xam-izumo-factory",
+      "date": "2026-12-24",
+      "org": "NTTデータ ザムテクノロジーズ",
+      "company": "nttdata-xam",
+      "sector": "component",
+      "tag": "覚書",
+      "title": "出雲市に金属3Dプリント工場、島根県が立地計画を認定",
+      "fact": "島根県出雲市の新工場について、12月23日に立地計画の認定書を受け、県と市との三者で覚書を結んだ。延床約6,000㎡で、2028年度中の開設を予定する。",
+      "next": "開設までの予定と、航空宇宙向け製品の品質認証がどの設備・工程を対象とするかを確かめます。",
+      "url": "https://www.nttdata-xam.com/news/info/article_9747/",
+      "stage": "提携・計画",
+      "related": [
+        "nyusatsu/contracts/#contract-2026-896",
+        "同社による燃焼試験用部品の製作実績"
+      ]
+    },
+    {
+      "id": "takara-standard-jaxa-regolith",
+      "date": "2026-12-24",
+      "org": "タカラスタンダード",
+      "company": "",
+      "sector": "moon",
+      "tag": "共同研究契約",
+      "title": "月の砂をホーローの釉薬に使えるか、JAXAと共同研究",
+      "fact": "月の砂に由来する釉薬を使ったホーローの実用化を目指し、JAXAと共同研究契約を結んだ。月面環境に適用できるかを基礎的な段階から検証する。",
+      "next": "同社は実現できるかどうかを確かめる段階としています。砂から釉薬の原料を作る試験と、金属表面に焼き付ける試験の結果に注目します。",
+      "url": "https://www.takara-standard.co.jp/files/news/press_release/RELEASE_20261224.pdf",
+      "stage": "提携・計画"
+    },
+    {
+      "id": "china-missions-2027",
+      "date": "2026-12-24",
+      "sector": "moon",
+      "org": "中国有人宇宙プロジェクト弁公室",
+      "company": "",
+      "overseas": true,
+      "stage": "提携・計画",
+      "tag": "飛行計画",
+      "url": "https://www.cmse.gov.cn/xwzx/202612/t20261224_58017.html",
+      "more": "https://english.www.gov.cn/news/202612/25/content_WS6b2dbf5ac6d00ca5f9a0f187.html",
+      "extra": "中国政府の英語版記事",
+      "title": "中国、2027年に月探査機「嫦娥7号」や月着陸船の飛行試験を計画",
+      "fact": "中国の有人宇宙計画を担う機関が2027年の飛行計画を公表した。宇宙ステーションへの有人飛行2回、物資輸送1回、月探査機の飛行1回に加え、宇宙船「夢舟1号」や月着陸船「攬月1号」など4件の試験飛行を予定している。",
+      "next": "月面の観測と、人を月へ運ぶための機体の試験は別の計画です。試験の発表を読むときは、飛行させた機体と、実際に月面まで運ぶ搭載物を分けて確認します。",
+      "related": [
+        "industry/#moon",
+        "月探査の仕事と国内企業"
+      ]
+    },
+    {
+      "id": "mitsubishi-electric-starlab",
+      "date": "2026-12-23",
+      "org": "三菱電機",
+      "company": "mitsubishi-electric",
+      "sector": "orbit",
+      "tag": "出資",
+      "title": "三菱電機が米Starlab Spaceに出資、補給事業を狙う",
+      "fact": "米国の合弁会社Starlab Spaceに出資した。国際宇宙ステーション退役後の民間ステーションに向け、物資補給事業への参画と軌道上サービス事業の創出を目指す。",
+      "next": "補給事業への参画を目指した出資です。次の発表では、実際の補給契約の範囲と初回輸送の時期を確かめます。",
+      "url": "https://www.mitsubishielectric.co.jp/ja/pr/2026/1223_ds/",
+      "stage": "取引・運用",
+      "related": [
+        "industry/fund/#fund-143",
+        "同社が開発する軌道間輸送機の採択資料"
+      ]
+    },
+    {
+      "id": "jsat-penguin-1-inspection",
+      "date": "2026-12-21",
+      "org": "スカパーJSAT",
+      "company": "skyperfect-jsat",
+      "sector": "data",
+      "tag": "出荷前検査完了",
+      "title": "スカパーJSATグループの観測衛星、1号機が検査完了",
+      "fact": "グループ会社が保有する地球観測衛星の名称を「JSAT Penguin」と発表。米Planetから調達した1号機は出荷前検査を終え、SpaceXの相乗り便で打ち上げる計画とした。",
+      "next": "検査完了の発表時点では打ち上げ前です。打ち上げ後の初期運用と、観測データの検証結果が公表されるかを追います。",
+      "url": "https://www.skyperfectjsat.space/jp/news/20261221",
+      "stage": "試験・準備"
+    },
+    {
+      "id": "pale-blue-axelspace-termination",
+      "date": "2026-12-18",
+      "org": "Pale Blue",
+      "company": "pale-blue",
+      "sector": "satellite",
+      "tag": "契約解約",
+      "title": "Pale Blue、推進機の軌道上実証契約を合意解約",
+      "fact": "アクセルスペースとの軌道上実証サービス契約を合意解約。Pale Blueは、衛星固有の技術課題で当初の事業実施期間中に実証を終えるのが難しくなり、推進機に問題の原因はないと説明した。",
+      "next": "解約の対象は実証サービスの契約です。PBH-100を搭載する次の衛星や実証時期が公表されるかを追います。",
+      "url": "https://pale-blue.co.jp/jpn_news/1536/",
+      "stage": "取引・運用",
+      "more": "https://pale-blue.co.jp/news/1246/",
+      "extra": "契約を結んだ時の発表（英語）",
+      "related": [
+        "industry/updates/#pale-blue-pbh-100-ready",
+        "12月16日の納入準備の発表"
+      ]
+    },
+    {
+      "id": "interstellar-docomo-direct-to-device",
+      "date": "2026-12-17",
+      "org": "インターステラテクノロジズ",
+      "company": "interstellar",
+      "sector": "ground",
+      "tag": "基本合意",
+      "title": "スマホと衛星の直接通信、ドコモと実証内容を検討へ",
+      "fact": "NTTドコモと12月16日に、衛星と携帯端末が直接通信するサービスの事業化検討に関する基本合意書を結んだ。スマートフォンを主眼に宇宙実証の内容を検討する。",
+      "next": "サービス開始時期は示されていません。実証で使う周波数、衛星の打ち上げ時期、参加企業の発表を待ちます。",
+      "url": "https://prtimes.com/main/html/rd/p/000000091.000043667.html",
+      "stage": "提携・計画",
+      "related": [
+        "industry/fund/#fund-30",
+        "同社が進める別の開発課題（衛星の編隊飛行）"
+      ]
+    },
+    {
+      "id": "isc-engine-full-power",
+      "date": "2026-12-17",
+      "org": "将来宇宙輸送システム",
+      "company": "innovative-space-carrier",
+      "sector": "launch",
+      "tag": "地上燃焼試験",
+      "title": "再使用型エンジン、地上試験で定格出力に到達",
+      "fact": "自社開発した再使用型ロケットエンジンの燃焼試験で、同社として初めて定格出力100%に達した。推力3トン級で、出力60〜100%の安定動作を確認した。",
+      "next": "定格出力に達したのは地上試験です。今後の試験で燃焼中に推力を変えられるかが次の確認点です。",
+      "url": "https://innovative-space-carrier.co.jp/news/20261217",
+      "stage": "試験・準備"
+    },
+    {
+      "id": "imv-kanagawa-test-site",
+      "date": "2026-12-17",
+      "org": "IMV",
+      "company": "imv",
+      "sector": "test",
+      "tag": "連携協定",
+      "title": "宇宙機の試験所計画、IMVが神奈川県と協定",
+      "fact": "人工衛星産業の基盤づくりに向け、12月16日に神奈川県と連携協力協定を結んだ。県内で振動や熱真空などの試験を一拠点で提供する施設を計画している。",
+      "next": "川崎市で主に100〜300kg級の衛星を対象に、建物は2028年3月完成、試験所は同年4月以降に開業する予定です。予約の開始時期や料金は別途確認しましょう。",
+      "url": "https://we-are-imv.com/news/press/item/72845/",
+      "stage": "提携・計画",
+      "related": [
+        "industry/fund/#fund-64",
+        "同社の試験拠点の採択課題"
+      ],
+      "more": "https://we-are-imv.com/news/press/item/72152/",
+      "schedule": "https://we-are-imv.com/assets/downloads/about/ir/event/session/IMV_2026_09.pdf#page=27",
+      "extra": "試験拠点の計画"
+    },
+    {
+      "id": "tenchijin-osaka-water",
+      "date": "2026-12-16",
+      "org": "天地人",
+      "company": "tenchijin",
+      "sector": "data",
+      "tag": "導入",
+      "title": "大阪市の漏水調査に衛星データ、優先箇所を絞る",
+      "fact": "衛星データとAIで水道管の漏水リスクを診断する「宇宙水道局」が、大阪市水道局に導入された。市内全域で進める漏水調査の優先箇所を絞るために使う。",
+      "next": "導入の発表にはまだ効果の数値がありません。現地で漏水を発見した割合や調査日数の変化を追います。",
+      "url": "https://tenchijin.co.jp/ja/pressrelease/630417d6-40d8-4e94-9667-97c7eb818683/",
+      "stage": "取引・運用",
+      "related": [
+        "industry/cases/#compare",
+        "他の5市で分かったことと現地調査の日数"
+      ]
+    },
+    {
+      "id": "pale-blue-pbh-100-ready",
+      "date": "2026-12-16",
+      "org": "Pale Blue",
+      "company": "pale-blue",
+      "sector": "satellite",
+      "tag": "納入準備完了",
+      "title": "小型衛星向け推進機の実証機、納入の準備が整う",
+      "fact": "50〜200kg級の衛星向け推進機「PBH-100」を軌道上で実証するため、機器の納入準備を終えたと発表。つくばの製造拠点で推進剤を充填して出荷するとした。",
+      "next": "実証サービスの契約は10月6日に解除の協議が始まり、12月18日に合意解約が公表されました。推進機を載せる衛星と実証時期は、次の発表で確かめます。",
+      "url": "https://pale-blue.co.jp/jpn_news/1527/",
+      "stage": "試験・準備",
+      "related": [
+        "industry/updates/#pale-blue-axelspace-termination",
+        "続報　12月18日の契約解約"
+      ],
+      "more": "https://pale-blue.co.jp/jpn_news/1463/",
+      "extra": "10月の協議開始の発表"
+    },
+    {
+      "id": "ispace-bridgestone-rover-tire",
+      "date": "2026-12-15",
+      "org": "ispace・ブリヂストン",
+      "company": "ispace",
+      "sector": "moon",
+      "tag": "地上実証",
+      "title": "月面探査車のタイヤ、採用判断に向け地上で走行試験",
+      "fact": "ispaceの探査車にブリヂストンのタイヤを使うため、性能評価に関する合意書を結び、走行などの地上実証を始めた。採用するかは2027年中に判断する。",
+      "next": "採用はまだ決まっていません。砂地での沈み込み、障害物の乗り越え、耐久性についての評価を確かめます。",
+      "url": "https://digitalpr.jp/r/150771",
+      "stage": "試験・準備",
+      "more": "https://www.ispace-inc.com/2026/12/15/ispace-and-bridgestone-begin-ground-testing-of-mission-3-rover-equipped-with-lunar-rover-tires-targeting-a-2028-moon-landing/",
+      "extra": "ispaceの英語版発表"
+    },
+    {
+      "id": "core-gnss-software-license",
+      "date": "2026-12-15",
+      "org": "コア",
+      "company": "",
+      "sector": "navigation",
+      "tag": "提供開始",
+      "title": "みちびきの認証と高精度測位、ソフトで組み込み可能に",
+      "fact": "測位衛星「みちびき」の信号認証と高精度測位の機能を、既存製品に組み込めるソフトウェアとしてライセンス販売し始めた。対応するチップや受信機が要る。",
+      "next": "自社製品に組み込むには、対応するチップの型番、測位精度と収束時間、ライセンス料を確かめます。",
+      "url": "https://prtimes.com/main/html/rd/p/000000050.000070745.html",
+      "stage": "取引・運用",
+      "related": [
+        "industry/cases/#nexco-snowplow",
+        "別の測位活用例（除雪車の位置把握）"
+      ]
+    },
+    {
+      "id": "astroscale-adras-j-reentry",
+      "date": "2026-12-11",
+      "org": "アストロスケール",
+      "company": "astroscale",
+      "sector": "orbit",
+      "tag": "運用完了",
+      "title": "宇宙ごみを調べた衛星ADRAS-J、再突入で運用終了",
+      "fact": "宇宙ごみへの接近と撮影を実証した衛星「ADRAS-J」が12月8日に大気圏へ再突入し、全運用を終えた。2024年に約15mまで近づいて撮った画像も新たに公開した。",
+      "next": "後継機は2027年度の打ち上げを目指しています。接近と観測に続き、捕獲と軌道離脱に進めるかを追います。",
+      "url": "https://www.astroscale.com/ja/news/astroscales-adras-j-reenters-earths-atmosphere-completing-historic-debris-inspection-mission",
+      "stage": "取引・運用",
+      "group": true,
+      "related": [
+        "guide/orbital-services-debris/",
+        "宇宙ごみ対策を担う企業"
+      ]
+    },
+    {
+      "id": "space-compass-ant61-loi",
+      "date": "2026-12-09",
+      "org": "Space Compass",
+      "company": "space-compass",
+      "sector": "ground",
+      "tag": "基本合意",
+      "title": "衛星への撮影指示を速く、豪ANT61と協業を検討",
+      "fact": "豪ANT61と、観測衛星への撮影指示とデータ配信を速める協業の検討に向け、基本合意書を結んだ。構築中の静止衛星による光データ中継と組み合わせる可能性を検証する。",
+      "next": "両社がどの方法を選ぶか、通信機器の開発や実証の時期が具体的に決まるかを確かめます。",
+      "url": "https://space-compass.com/news/000091.html",
+      "stage": "提携・計画",
+      "related": [
+        "industry/fund/#fund-115",
+        "同社の光データ中継の採択課題"
+      ]
+    }
+  ]
+}

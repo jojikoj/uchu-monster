@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% import "macros.html" as m with context %}
+{% block main %}
+{% set four=hub.distribution.all %}
+{% call tool.header("CONTRACTORS", "JAXAが公表した物品・役務の競争入札から、契約の相手方を" ~ "{:,}".format(hub.count) ~ "名義に整理しました。宇宙機の製作のほか、施設管理や事務用品の購入なども含みます。") %}
+  <a href="#find" class="js-only">契約先を絞る ↓</a><a href="#repeat">仕事別の比較 ↓</a><a href="#method">原資料とCSV ↓</a><a href="{{ base }}/nyusatsu/contracts/">契約の明細から調べる →</a>
+{% endcall %}
+<div class="section hub vendors" data-vendors>
+  <p class="hub-blurb">年度は4月から翌3月まで。<strong>2026年度は10月30日までの速報</strong>です。<span class="js-only">年度の途中経過を比べるときは、対象期間を「各年4月1日〜10月30日」にしてください。</span></p>
+  <div class="finder js-only" role="search" aria-label="契約先を絞り込む" id="find">
+    <div class="finder-fields">
+      <label class="finder-text">契約先の名前・別表記
+        <span class="search-box">{{ m.search_icon() }}<input type="search" data-party-input maxlength="120" autocomplete="off" placeholder="例　三菱電機、エアロトヨタ"></span>
+      </label>
+      <label>仕事内容<select data-party-job><option value="">全{{ hub.jobs|length }}区分</option>
+        {% for name in hub.jobs %}<option value="{{ hub.slugs[name] }}">{{ name }}</option>{% endfor %}
+      </select></label>
+      <label>対象期間<select data-party-scope>
+        <option value="">全期間（速報含む）</option><option value="fiscal">通年の4年度</option><option value="common">各年4月1日〜10月30日</option>
+      </select></label>
+      <label>契約がある年数<select data-party-frequency>
+        <option value="">すべて</option><option value="once">1年度のみ</option><option value="repeat">2年度以上</option><option value="every">毎年度</option>
+      </select></label>
+    </div>
+  </div>
+  <div class="vendor-nav js-only">
+    <div>
+      <h2 id="parties" tabindex="-1" data-party-count aria-live="polite"></h2>
+      <button class="reset-link" type="button" data-party-reset>条件をクリア</button>
+    </div>
+    <label>並べ方<select data-party-order>
+      <option value="recent">契約日が新しい順</option><option value="alpha">表記順</option>
+      <option value="years">契約のある年数順</option><option value="count">行数順</option>
+    </select></label>
+  </div>
+  <p class="hub-fine" data-party-detail>各年度の数字は契約の行数です。0はこの集計に該当する記録がないことを示します。金額は対象期間全体の中央値です。</p>
+  <div class="vendor-table">
+    <div aria-hidden="true" class="vendor-head">
+      <span>原表の名義・主な仕事</span>
+      <span class="vendor-years">{% for y in hub.years %}<span>{{ y }}{{ '※' if loop.last }}</span>{% endfor %}</span>
+      <span>金額の中央値</span><span>契約明細</span>
+    </div>
+    <div data-party-list>
+    {% for r in hub.rows %}
+      <article class="vendor-row" id="{{ r.id }}" tabindex="-1" data-purchases="{{ r.detail|tojson }}" data-alias="{{ r.tags }}">
+        <div class="vendor-title">
+          <h3><a href="#{{ r.id }}">{{ r.title }}</a></h3>
+          {% if r.alternate %}<p>別表記　{{ r.alternate|join(' ／ ') }}</p>{% endif %}
+          {% if r.same %}<p class="name-caveat">同名の別集計あり</p>{% endif %}
+          <span data-main-job>{{ r.job }}</span>
+          {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}">企業情報 →</a>{% endif %}
+        </div>
+        <div class="vendor-years" aria-label="年度別の行数">
+          {% for n in r.years %}<span{% if not n %} class="blank"{% endif %}><small>{{ hub.years[loop.index0] }}{{ '※' if loop.last }}</small><b>{{ n }}</b></span>{% endfor %}
+        </div>
+        <div class="vendor-price"><span>中央値</span><b>{{ "{:,}".format(r.median) }}円</b></div>
+        <div class="vendor-target"><a href="{{ base }}/{{ hub.article }}#{{ r.id }}" aria-label="{{ r.title }}の契約明細 {{ r.count }}行へ">{{ r.count }}行 →</a></div>
+      </article>
+    {% endfor %}
+    </div>
+  </div>
+  <div class="empty-panel" data-party-empty hidden><strong>この条件に該当する名義はありません。</strong><p>仕事の区分か、契約のある年数を変えてお試しください。</p><button type="button" class="soft-btn" data-party-reset>条件をクリア</button></div>
+  <div class="work-more js-only">
+    <button type="button" class="soft-btn" data-party-more>さらに表示 ↓</button>
+    <button type="button" class="reset-link" data-party-all>すべて表示</button>
+  </div>
+  <p class="hub-fine">※2026年度は10月30日まで。仕事の表示は、対象の契約で最も行数が多い区分（同数の場合は新しい行を優先）です。名義は全期間の直近の表記です。<a href="{{ base }}/{{ hub.file }}" download>全名義の年度別CSVを保存 ↓</a></p>
+  <section class="hub-block" id="repeat">
+    <span class="kicker">2022 – 2025</span>
+    <h2>何年度にわたって契約があったか</h2>
+    <p class="hub-blurb">通年で比べられる4年度に出てくる{{ four.n }}名義のうち、4年度すべてに記録があるのは{{ four.years[3] }}名義です。以下の3区分では、機器の開発・製作の{{ hub.distribution["機器の開発・製作"].n }}名義中{{ hub.distribution["機器の開発・製作"].years[0] }}名義が、1年度だけの登場でした。</p>
+    <table class="work-table overlap">
+      <caption>2022〜2025年度の通年。単位は契約先の名義数</caption>
+      <thead><tr><th scope="col">仕事</th><th scope="col">1年度</th><th scope="col">2年度</th><th scope="col">3年度</th><th scope="col">4年度</th><th scope="col">計</th></tr></thead>
+      <tbody>
+        {% for name in ['機器の開発・製作','試験・実験の支援','衛星・ISSの運用と観測','all'] %}
+          {% set s = hub.distribution[name] %}
+          <tr><th scope="row"><a href="#find" class="js-only" data-show-job="{{ s.slug }}">{{ name if s.slug else "全区分" }} ↑</a><noscript>{{ name if s.slug else "全区分" }}</noscript></th>
+          {% for n in s.years %}<td>{{ n }}</td>{% endfor %}<td>{{ s.n }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="hub-fine">1年度とは、該当する年度が1つだけという意味です。同じ年に何行あっても1年度と数えます。1つの契約が複数年に及んでも、契約を締結した年度にだけ計上。同一の名義が複数の仕事に現れるため、区分間で単純に足せません。新規参入や取引の継続はこの表だけでは判断できません。</p>
+    <div class="directory-jumps"><a href="{{ base }}/nyusatsu/statistics/#work">18区分の契約金額を比較 →</a><a href="{{ base }}/nyusatsu/forecast/">次に予定されている仕事 →</a></div>
+  </section>
+  <section class="hub-block" id="method">
+    <span class="kicker">SOURCES</span>
+    <h2>契約先の数え方と原表</h2>
+    <p class="hub-blurb">対象はJAXAの物品・役務の競争入札（様式3-3）。変更契約、単価契約、0円以下の行を除いた{{ "{:,}".format(hub.all_rows) }}行のうち、法人名と判別できない{{ hub.omitted }}行を除いて{{ "{:,}".format(hub.total) }}行を集計しました。工事の表や随意契約、下請先は対象外です。2025年11月に調達の金額基準に変更があります。</p>
+    <p class="hub-blurb">原表の法人番号を基に、商号が変わっても同じ番号ならまとめ、同じ表記でも番号の異なる法人は分けています。番号がない場合は所在地と名義を照合しました。共同企業体も1名義とします。別々に扱っている同一表記が{{ hub.overlaps }}通りあります。<a href="{{ base }}/nyusatsu/contracts/#method">個別の扱いと資料を確認</a></p>
+    <p class="hub-blurb">下のCSVは全期間・全区分の集計です。金額は数量や実施期間を換算していません。単価、企業の売上やJAXA全体の発注額を示すものではありません。</p>
+    <div class="directory-jumps">
+      <a href="{{ base }}/{{ hub.file }}" download>年度別CSV（全{{ "{:,}".format(hub.count) }}名義）↓</a>
+      <a href="{{ base }}/nyusatsu/statistics/#full-years">通年4年度の原表 →</a>
+      <a href="{{ base }}/nyusatsu/statistics/#method">4〜10月の原表 →</a>
+      <a href="{{ base }}/industry/#downloads">ほかの統計と資料 →</a>
+    </div>
+    <p class="hub-fine">原資料確認 {{ hub.checked|replace('-', '/') }}　／　集計・分類　UCHU編集部</p>
+  </section>
+</div>
+{% endblock %}

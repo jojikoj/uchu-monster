@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% set s=hub.source %}
+{% block main %}
+{% call tool.header("J-STARTUP", "国のJ-Startupに掲載された企業を手がかりに、宇宙で使う技術と実際の仕事を探せます。「航空／宇宙」の" ~ hub.core ~ "社に加え、AIや素材など別分野の" ~ hub.outside ~ "社を収録しました。") %}
+  <a href="{{ base }}/industry/financing/">資金調達の内訳 →</a>
+  <a href="#find" class="js-only">企業を探す ↓</a><a href="#lans">月の受信機の契約2件 ↓</a><a href="#voice">音声認識が宇宙で動くまで ↓</a><a href="{{ base }}/kigyo/#j-startup">企業情報がある{{ hub.in_directory }}社を比較 →</a><a href="#method">掲載基準とCSV ↓</a>
+{% endcall %}
+<div class="section hub" data-research="startups" data-page-size="15" data-checked="{{ hub.checked }}">
+  <div class="startup-numbers" aria-label="J-Startupの掲載名とJAXAの資料を照合した結果">
+    <a href="#list"><b>{{ hub.rows|length }}社</b>収録企業 ↓</a>
+    <a href="#fund-only" id="fund-only" data-jump="grant" data-choice="yes"><b>{{ hub.grants }}社</b>基金の代表機関 ↓</a>
+    <a href="#trade-only" id="trade-only" data-jump="contract" data-choice="yes"><b>{{ hub.contracts }}社</b>競争入札の契約先 ↓</a>
+  </div>
+  <p class="hub-fine">基金と競争入札の両方に同じ名義があったのは{{ hub.overlap }}社です。表記を照合できた範囲の数字です。採択の発表は契約や発注の決定を意味しません。</p>
+  {% call tool.controls("企業・技術・本店・法人番号","水推進、音声認識、江東区") %}
+    <label>J-Startupの分類<select data-facet="origin">
+      <option value="">すべて</option><option value="space">航空／宇宙（{{ hub.core }}社）</option><option value="adjacent">他分野から（{{ hub.outside }}社）</option>
+    </select></label>
+    <label>関連する仕事<select data-facet="sector">
+      <option value="">すべての分野</option>{% for key,n in hub.by_field.items() %}<option value="{{ key }}">{{ key }}（{{ n }}社）</option>{% endfor %}
+    </select></label>
+    <label>登記上の本店<select data-facet="pref">
+      <option value="">すべての都道府県</option>{% for key,n in hub.by_pref.items() %}<option value="{{ key }}">{{ key }}（{{ n }}社）</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="照合できた公表資料で絞り込む">
+    <button type="button" class="chip" data-filter="grant" data-value="yes" aria-pressed="false">基金の代表機関</button>
+    <button type="button" class="chip" data-filter="contract" data-value="yes" aria-pressed="false">JAXAの競争入札</button>
+    <button type="button" class="chip" data-filter="buyer" data-value="yes" aria-pressed="false">公開ニーズあり</button>
+  </div>
+  {{ tool.filter_summary() }}
+  {{ tool.count("社") }}
+  <div class="fund-list">
+  {% for r in hub.rows %}
+    <article class="research-hit startup-row" id="{{ r.id }}" data-research-item tabindex="-1"
+      data-origin="{{ 'space' if r.space else 'adjacent' }}" data-sector="{{ r.section }}" data-pref="{{ r.pref }}" data-words="{{ r.search }}"
+      data-grant="{{ 'yes' if r.grants }}" data-contract="{{ 'yes' if r.contracts }}" data-buyer="{{ 'yes' if r.buyer }}">
+      <div>
+        <div class="work-labels"><b data-col="J-Startupの分類">{{ r.field }}</b><span data-col="関連する仕事">{{ r.section }}</span><span>本店　<span data-col="登記上の本店">{{ r.area }}</span></span></div>
+        <h3><a href="#{{ r.id }}" data-col="掲載名">{{ r.name }}</a></h3>
+        <p data-col="仕事の概要">{{ r.role }}</p>
+        <div class="work-links">
+          <a href="{{ r.url }}" data-col="J-Startup" data-href>J-Startupの紹介 ↗</a>
+          <a href="{{ r.site }}" data-col="会社の資料" data-href><span data-col="会社資料の区分">{{ r.site_label }}</span> ↗</a>
+          {% for day,item in r.financing %}<a href="{{ base }}/industry/financing/#{{ item }}">資金調達　{{ day|replace('-', '/') }} →</a>{% endfor %}
+          {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}" data-col="企業情報" data-href>企業情報 →</a>{% endif %}
+          {% if r.firm == 'arkedge' %}<a href="#lans">月の測位に使う受信機の契約を比較 ↓</a>{% endif %}
+          {% if r.id == 'startup-abeja' %}<a href="#voice">音声認識の軌道上実証 ↓</a>{% endif %}
+          {% if r.buyer %}<a href="{{ base }}/nyusatsu/needs/#buyer-{{ r.firm }}" data-col="商談資料" data-href>公開ニーズ →</a>{% endif %}
+          <a href="{{ r.registry.url }}" data-col="企業の法人情報" data-href>Gビズインフォ　<span data-col="法人番号">{{ r.registry.number }}</span> ↗</a>
+        </div>
+      </div>
+      <div class="startup-proof">
+        {% for v in r.grants %}
+          <a href="{{ base }}/industry/fund/#{{ v.id }}" data-col="採択課題{{ loop.index }}" data-href>
+            <small>基金の採択　{{ v.date|replace('-', '/') }}</small><span data-col="開発目標{{ loop.index }}">{{ v.title }}</span> →
+          </a>
+        {% endfor %}
+        {% for v in r.contracts %}
+          <a href="{{ base }}/nyusatsu/contracts/#{{ v.id }}" data-col="契約の明細{{ loop.index }}" data-href>
+            <small>JAXA契約　{{ v.date|replace('-', '/') }}　<b data-col="金額（円）" data-raw="{{ v.price }}">{{ '{:,}'.format(v.price) }}円</b></small><span data-col="契約内容">{{ v.title }}</span> →
+          </a>
+        {% endfor %}
+        <div class="startup-question"><b>商談で聞くこと</b><span data-col="商談で聞くこと">{{ r.question }}</span></div>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section class="hub-block" id="voice">
+    <span class="kicker">CASE STUDY</span>
+    <h2>音声認識が「きぼう」で動くまで</h2>
+    <p class="hub-blurb">宇宙飛行士は両手を使って作業します。船内を飛ぶカメラに、声で移動を指示できればどうでしょう。AI・制御分野の<a href="#startup-abeja">ABEJA</a>の例を、地上での確認から軌道上での実証まで追います。</p>
+    <ol class="startup-story">
+      <li><time datetime="2025-05-20">2025年5月20日</time><div><h3>地上での動作確認を発表</h3>
+        <p>狭い船内で機器の音が重なっても、飛行士の指示を聞き取れるか。船内を模した環境で、音声認識の基礎となる技術を確かめました。</p>
+        <a href="{{ s.first }}">ABEJAの発表 ↗</a></div></li>
+      <li><time datetime="{{ hub.story.date }}">2025年9月10日</time><div><h3>軌道上実証向けのソフト製作を契約</h3>
+        <p>JAXAの物品・役務の表に、船内移動ロボットの音声操作に使うソフトの製作が載っています。<strong>440万円</strong>はこの契約1行の金額です。ロボット本体や実証事業の総費用は分かりません。</p>
+        <a href="{{ hub.story.source }}">JAXA原表 No.1050（PDF p.58）↗</a>　<a href="{{ base }}/nyusatsu/contracts/#{{ hub.story.id }}">契約明細 →</a></div></li>
+      <li><time datetime="2026-07-16">2026年7月16日</time><div><h3>軌道上で飛行士が操作した結果を発表</h3>
+        <p>日本実験棟「きぼう」で、カメラロボット「Int-Ball2」が飛行士の声に応じて移動・回転しました。音声を船内の装置で処理するため、地上との通信が遅れる影響を受けずに操作できます。</p>
+        <a href="{{ s.result }}">軌道上実証の発表を読む ↗</a></div></li>
+    </ol>
+    <p class="hub-fine">日付は順に企業の発表日、契約日、企業の発表日です。公表資料には実証全体の契約の内訳はありません。</p>
+    <div class="directory-jumps"><a href="{{ base }}/guide/space-startup-approach/">初商談の提案シートを作る →</a><a href="{{ base }}/industry/cases/">ほかの利用者の事例を見る →</a></div>
+  </section>
+  {% set l=hub.lunar %}
+  <section class="hub-block" id="lans">
+    <span class="kicker">CASE STUDY</span>
+    <h2>月の測位に使う受信機。2件の契約は何が違う？</h2>
+    <p class="hub-blurb"><a href="#startup-arkedge">アークエッジ・スペース</a>は2026年10月16日、月で自分の位置を知るためのサービス「LANS」に関わる2つの仕事を発表しました。JAXAの原表で契約日を確かめると、片方は発表の前、もう片方は後です。</p>
+    <ol class="startup-story">
+      <li><time datetime="{{ l.grant.date }}">2024年11月22日</time><div><h3>信号を送る衛星が基金に採択</h3>
+        <p>日本の月測位システム「LNSS」で使う実証衛星を開発します。衛星が自分の軌道と時刻を高精度に求める技術が柱です。</p>
+        <a href="{{ l.grant.url }}">基金の開発概要 ↗</a>　<a href="{{ base }}/industry/fund/#{{ l.grant.id }}">採択課題 →</a></div></li>
+      <li><time datetime="{{ l.receiver.date }}">2026年9月4日</time><div><h3>日米欧の信号を受ける実証機の開発</h3>
+        <p>一般競争入札の契約額は<strong>{{ '{:,}'.format(l.receiver.price) }}円</strong>。各国の衛星が出す信号を組み合わせ、月で現在地を計算できるか確かめる受信機です。同社は2029年6月までの開発を予定しています。</p>
+        <a href="{{ l.receiver.url }}">JAXA原表 No.{{ l.receiver.no }}（PDF p.{{ l.receiver.page }}）↗</a>　<a href="{{ s.receiver }}">落札の発表 ↗</a>　<a href="{{ base }}/nyusatsu/contracts/#{{ l.receiver.id }}">契約明細 →</a></div></li>
+      <li><time datetime="{{ l.rover.date }}">2026年10月26日</time><div><h3>有人の月面探査車に載せる受信機の概念設計</h3>
+        <p>企画競争による概念設計のうち、件名の末尾に「そのア」とある契約は<strong>{{ '{:,}'.format(l.rover.price) }}円</strong>。車両に載せる際の重さ、使える電力、熱の逃がし方を検討し、試験や開発の計画をまとめる仕事です。</p>
+        <a href="{{ l.rover.url }}">JAXA原表 No.{{ l.rover.no }}（PDF p.{{ l.rover.page }}）↗</a>　<a href="{{ s.rover }}">選定の発表 ↗</a>　<a href="{{ base }}/nyusatsu/routes/#{{ l.rover.id }}">契約明細 →</a></div></li>
+    </ol>
+    <p class="hub-blurb"><strong>見積もりの前に確認したいこと</strong>　試験計画を作るところまでか、実機を作って試験する費用まで含むか。2件は用途も作業範囲も異なるため、受信機1台の単価としては比べられません。</p>
+    <p class="hub-fine">基金の日付は採択結果の公表日です。2件の契約額はそれぞれ原表の1行分です。上の企業一覧とCSVの契約件数には、企画競争は含めていません。</p>
+    <div class="directory-jumps"><a href="{{ base }}/nyusatsu/needs/#buyer-arkedge">同社の商談資料で公開ニーズを確認 →</a><a href="{{ base }}/industry/#moon">月の探査に関わるほかの仕事 →</a></div>
+  </section>
+  <section class="hub-block" id="method">
+    <span class="kicker">SOURCES</span>
+    <h2>この一覧の範囲と照合方法</h2>
+    <p class="hub-blurb">国のスタートアップ支援プログラムJ-Startup（<a href="{{ s.source }}">2025年3月の第5次選定</a>）の<a href="{{ s.index }}">全国版の企業一覧</a>に掲載された{{ s.total }}社を基にしました。地域版は含みません。国内の宇宙ベンチャー全社の一覧ではありません。</p>
+    <p class="hub-blurb">全国版の「航空／宇宙」分類{{ hub.core }}社に、そのほかの分類から、下記の資料で同じ名義を確認した{{ hub.outside }}社を加えました。企業紹介には選定時の構想や地上での用途もあり、全社が宇宙向けに納入したことを表すものではありません。仕事内容の分類と商談の問いは編集部が整理しました。</p>
+    <ul class="startup-method">
+      <li>法人番号と本店の市区町村は経済産業省のGビズインフォで確認しました。登記上の本店は、開発や営業の拠点と異なる場合があります。</li>
+      <li>{{ hub.sites }}社に会社またはグループの公式サイトを掲載。残り{{ hub.rows|length - hub.sites }}社は、自社発表を日付付きで掲載しています。発表当時と現在で事業内容が異なる場合があります。</li>
+      <li>このうち<a href="{{ base }}/kigyo/#j-startup">企業データベースにも載っている{{ hub.in_directory }}社</a>は、所在地や取扱製品、相談窓口を調べ、候補を選んで比較できます。</li>
+      <li><a href="{{ base }}/industry/fund/">宇宙戦略基金</a>は、第一期から第三期の公表分に載る代表機関が対象です。共同研究先は数えていません。</li>
+      <li><a href="{{ base }}/nyusatsu/contracts/#method">JAXAの競争入札</a>は物品・役務の2022〜2025年度と2026年4月1日〜10月30日の集計分です。変更契約などを除いています。地上で使う機材や研究のための契約もあります。</li>
+    </ul>
+    <p class="hub-blurb">全半角、英字の大小と空白をそろえて照合し、同一グループでも別の法人はまとめません。たとえば株式会社アストロスケールと、持株会社の<a href="{{ base }}/kigyo/#astroscale">アストロスケールホールディングス</a>は分けています。契約先は公表された法人番号も照合しました。資料へのリンクがない会社やCSVの0は、対象範囲内で同名の記録が見つからなかったという意味です。</p>
+    <div class="directory-jumps">
+      <a href="{{ base }}/{{ hub.file }}" download>全{{ hub.rows|length }}社の照合表をCSVで保存 ↓</a>
+      <a href="{{ base }}/industry/#downloads">市場・企業・予算の統計 →</a>
+    </div>
+    <p class="hub-fine">資料確認 {{ hub.checked|replace('-', '/') }}　／　集計・解説　UCHU編集部</p>
+  </section>
+</div>
+{% endblock %}

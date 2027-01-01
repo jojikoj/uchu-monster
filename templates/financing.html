@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("FUNDING & LISTINGS",hub.description) %}
+  <a href="#compare">企業別の年表 ↓</a>
+  <a href="#find" class="js-only">調達方法や分野で絞る ↓</a><a href="#listings">上場の記録 ↓</a>
+  <a href="#method">対象とCSV ↓</a><a href="{{ base }}/industry/sales/#backlog">上場後の決算と受注残 →</a>
+{% endcall %}
+<div class="section hub" data-research="financing" data-page-size="12" data-checked="{{ hub.checked }}">
+  <section class="finance-lead">
+    <div class="hub-line"><h2>{{ hub.year }}年の調達発表</h2><a class="sub-link" href="{{ base }}/{{ hub.file }}" download>発表一覧のCSV ↓</a></div>
+    <p class="hub-blurb">同じ会社の発表が続いたときは、前の資金を含むかに注目してください。Space BDが6月に発表した35億円超には1月の24億円が入っています。</p>
+    <div class="startup-numbers" aria-label="公表額の範囲">
+      <a href="#list"><b>{{ hub.firms }}社</b>発表 {{ hub.rows|length }}件 ↓</a>
+      <a href="#previous" id="previous" data-jump="prior" data-choice="yes"><b>{{ hub.previous }}件</b>過去の発表を含む ↓</a>
+      <a href="#undisclosed" id="undisclosed" data-jump="private" data-choice="yes"><b>{{ hub.undisclosed }}件</b>金額が非公表 ↓</a>
+    </div>
+    <p class="hub-fine">発表日順に掲載。確認日は{{ hub.checked|replace('-', '/') }}。国内全社を網羅した集計ではありません。金額の重複や融資枠があるため、合計額は示していません。</p>
+  </section>
+  {% call tool.controls("企業・出資者・事業","衛星、みずほ、シリーズA") %}
+    <label>調達方法<select data-facet="method">
+      <option value="">すべて</option>{% for value,n in hub.methods %}<option value="{{ value }}">{{ value }}（{{ n }}件）</option>{% endfor %}
+    </select></label>
+    <label>事業分野<select data-facet="sector">
+      <option value="">すべて</option>{% for value,n in hub.fields %}<option value="{{ value }}">{{ value }}（{{ n }}件）</option>{% endfor %}
+    </select></label>
+    <label>発表時期<select data-facet="quarter">
+      <option value="">通年</option>{% for q in range(4) %}<option value="{{ q+1 }}">{{ q*3+1 }}〜{{ q*3+3 }}月</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="金額の範囲・企業情報で絞る">
+    <button type="button" class="chip" data-filter="prior" data-value="yes" aria-pressed="false">過去の発表を含む</button>
+    <button type="button" class="chip" data-filter="private" data-value="yes" aria-pressed="false">金額非公表</button>
+    <button type="button" class="chip" data-filter="profile" data-value="yes" aria-pressed="false">企業情報あり</button>
+  </div>
+  {{ tool.filter_summary() }}
+  {{ tool.count() }}
+  <div class="fund-list">
+    {% for r in hub.rows %}
+    <article class="research-hit financing-row" id="{{ r.id }}" data-research-item tabindex="-1"
+      data-words="{{ r.search }}" data-method="{{ r.method }}" data-sector="{{ r.section }}" data-quarter="{{ r.quarter }}"
+      data-prior="{{ 'yes' if r.aggregate=='prior' }}" data-private="{{ 'yes' if r.unknown }}" data-profile="{{ 'yes' if r.firm }}">
+      <div class="work-labels">
+        <time datetime="{{ r.date }}" data-col="公表日" data-raw="{{ r.date }}">{{ r.date|replace('-', '/') }} 公表</time>
+        <b data-col="分野">{{ r.section }}</b><span data-col="調達の方法">{{ r.method }}</span>
+      </div>
+      <div class="funding-amount">
+        <h3><a href="#{{ r.id }}"><span data-col="会社名">{{ r.title }}</span><small data-col="段階">{{ r.stage }}</small></a></h3>
+        <div><strong data-col="公表額（合計不可）">{{ r.amount }}</strong>{% if r.flag %}<small data-col="金額の範囲">{{ r.flag }}</small>{% endif %}</div>
+      </div>
+      <p data-col="内訳・補足">{{ r.note }}</p>
+      <dl>
+        <dt>引受先・貸し手の例</dt><dd data-col="引受先・貸し手の例">{{ r.parties }}</dd>
+        <dt>事業・使途</dt><dd data-col="事業・使途">{{ r.purpose }}</dd>
+      </dl>
+      <div class="work-links">
+        <a href="{{ r.url }}" data-col="発表" data-href>{{ "会社発表（PR TIMES）" if r.syndicated else "会社の発表" }} ↗</a>
+        {% if r.more %}<a href="{{ r.more }}" data-col="補足資料" data-href>{{ r.more_label }} ↗</a>{% endif %}
+        {% if r.track %}<a href="#{{ r.track }}">採択と契約の年表 ↓</a>{% endif %}
+        {% for key,day,name in r.related %}<a href="#{{ key }}" data-col="同社の別の発表{{ loop.index }}" data-href>{{ day[5:]|replace('-','/') }}の{{ name }} →</a>{% endfor %}
+        {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}" data-col="企業情報" data-href>企業情報 →</a>{% endif %}
+        {% if r.startup %}<a href="{{ base }}/industry/startups/#{{ r.startup }}">J-Startupと事業 →</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {{ tool.more() }}
+  {% set x=hub.compare %}
+  <section id="compare" class="hub-block funding-compare" aria-labelledby="compare-title">
+    <div class="hub-line"><h2 id="compare-title">企業別に見る資金調達・採択・受注</h2>
+      <a class="sub-link" href="{{ base }}/{{ x.file }}" download>全{{ hub.firms }}社の年表をCSVで保存 ↓</a>
+    </div>
+    <p class="hub-blurb">調達を発表した{{ hub.firms }}社のうち、{{ x.funded }}社が宇宙戦略基金の代表機関として採択されました。{% if x.both == x.vendors %}このうち{{ x.both }}社はJAXAの競争入札でも受注しています。{% else %}JAXAの競争入札で受注を確認できたのは{{ x.vendors }}社。両方に名前が載るのは{{ x.both }}社です。{% endif %}</p>
+    <p class="hub-fine">社名を選ぶと、発表や契約を古い順に読めます。調達額と契約額は合算できません。採択と契約が別の仕事の場合もあります。</p>
+    {% for o in x.rows %}
+    <details id="{{ o.id }}" class="finance-chain" data-track{% if o.firm=="solafune" %} open{% endif %}>
+      <summary><strong>{{ o.title }}</strong>
+        <span>調達発表 {{ o.issues }}件</span>
+        <span{% if not o.projects %} class="none"{% endif %}>基金 {% if o.projects %}{{ o.projects }}課題{% else %}未確認{% endif %}</span>
+        <span{% if not o.contracts %} class="none"{% endif %}>競争入札 {% if o.contracts %}{{ o.contracts }}件{% else %}未確認{% endif %}</span>
+      </summary>
+      <div class="chain-links"><a href="#{{ o.id }}">{{ o.name }}の年表</a>{% if o.firm %}<a href="{{ base }}/kigyo/#{{ o.firm }}">企業情報 →</a>{% endif %}</div>
+      <ol>
+      {% for e in o.timeline %}
+        <li><time datetime="{{ e.date }}">{{ e.date|replace('-', '/') }}</time><b>{{ e.label }}</b>
+          <a href="{{ base }}/{{ e.path }}">{{ e.item }} →</a>
+          <strong>{{ e.amount or '―' }}</strong>
+          <a href="{{ e.source }}" aria-label="原資料 {{ e.date }} {{ e.item }}">原資料 ↗</a>
+        </li>
+      {% endfor %}
+      </ol>
+    </details>
+    {% endfor %}
+    <p class="hub-fine">「未確認」は調べた範囲で該当が見つからなかったものです。基金の「―」は交付額を集計していないことを表します。調達発表のみの{{ x.others|length }}社を含む全{{ x.events|length }}件はCSVに収録しました。</p>
+    <div class="directory-jumps">
+      <a href="{{ base }}/industry/fund/">基金の{{ x.projects }}課題を含む採択一覧 →</a>
+      <a href="{{ base }}/nyusatsu/contracts/">競争入札の{{ x.contracts }}件を含む契約一覧 →</a>
+      <a href="#method">照合の範囲と注意点 ↓</a>
+    </div>
+  </section>
+  <section class="hub-block" id="listings">
+    <div class="hub-line"><h2>上場した宇宙企業の発表</h2><a class="sub-link" href="{{ base }}/{{ hub.list_file }}" download>上場日のCSV ↓</a></div>
+    <p class="hub-blurb">通期の連結決算を紹介した{{ hub.listings|length }}社を、東証グロース市場に上場した日付で並べました。いずれも上場当日の公表資料と、事前の上場予定を確認できます。上の資金調達一覧とは別の期間です。</p>
+    {% for r in hub.listings %}
+    <article class="research-hit listing-row" id="{{ r.id }}" tabindex="-1" data-report-item>
+      <div class="work-labels"><b>{{ r.date|replace('-', '/') }} 上場・公表</b><span>東証グロース　{{ r.code }}</span></div>
+      <h3><a href="#{{ r.id }}">{{ r.title }}</a></h3><p>{{ r.context }}</p>
+      <div class="work-links"><a href="{{ r.url }}">上場日の発表 ↗</a><a href="{{ r.outline }}">{{ '子会社による上場承認の発表' if r.code=='464A' else '東証の会社概要' }} ↗</a>
+        <a href="{{ base }}/industry/sales/#{{ r.sales }}">通期決算と受注残 →</a></div>
+    </article>
+    {% endfor %}
+  </section>
+  <section class="hub-block" id="method">
+    <h2>掲載対象と数字の読み方</h2>
+    <p class="hub-blurb">対象は宇宙関連事業を手がける国内の未上場企業が{{ hub.year }}年に公表した調達のうち、金額の扱いや手段を会社の発表で確認した事例です。投資家側の発表があっても同じ調達は1件にまとめ、調達を受けた会社の発表日を使いました。</p>
+    <p class="hub-blurb">第三者割当増資では特定の引受先に株式を発行します。新株予約権は将来株式を取得する権利です。融資は借り入れで、融資枠は借りられる限度です。金額が非公表のものを0円として扱っていません。</p>
+    <p class="hub-blurb">年表では発表企業の法人名を照合し、全角・半角、大文字・小文字、空白の違いをまとめました。宇宙戦略基金は第一期から第三期の公表課題のうち、代表機関だけを掲載。連携機関や子会社の採択は含みません。契約はJAXAの物品・役務の競争入札のうち、2022〜2025年度と2026年4月1日〜10月30日の分です。該当行の法人番号も照合しました。随意契約やほかの発注者からの受注は含みません。</p>
+    <p class="hub-fine">引受先や貸し手は一部を抜粋。事業と資金の使い道は発表を要約しました。事業分野は編集部による分類です。</p>
+    <div class="directory-jumps"><a href="{{ base }}/industry/business/#funding">4社の発表で金額の違いを読む →</a><a href="{{ base }}/industry/startups/">国の採択・契約と比べる →</a><a href="{{ base }}/industry/#downloads">ほかの統計とCSV →</a></div>
+  </section>
+</div>
+{% endblock %}

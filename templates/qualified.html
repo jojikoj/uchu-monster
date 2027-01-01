@@ -1,0 +1,40 @@
+<section class="cert-list" id="by-maker" aria-labelledby="cert-heading" tabindex="-1">
+  <h3 id="cert-heading">品種から認定メーカーを探す</h3>
+  <p>品種を開くと、メーカーと認定の有効期限が分かります。濃い青の棒は、JAXAのウェブ版に載る行数です。</p>
+  <div class="cert-controls js-only">
+    <label>品種<select data-cert-kind><option value="">全{{ data.groups|length }}品種</option>
+      {% for g in data.groups %}<option value="{{ g.id }}">{{ g.group }}</option>{% endfor %}
+    </select></label>
+    <label>認定メーカー<select data-cert-maker><option value="">全{{ data.makers|length }}社</option>
+      {% for name in data.makers %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
+    </select></label>
+    <button type="button" class="chip" data-cert-reset>条件をクリア</button>
+  </div>
+  <p class="cert-state js-only" role="status" data-cert-state></p>
+  {% for g in data.groups %}
+  <details class="cert-group" id="cert-{{ g.id }}" data-cert="{{ g.id }}">
+    <summary>
+      <span>{{ g.group }}</span>
+      <span data-cert-amount>{{ g.n }}社・{{ g.total }}行</span>
+      <meter min="0" max="{{ data.peak }}" value="{{ g.total }}" aria-hidden="true"></meter>
+    </summary>
+    <div class="cert-names">
+      <div aria-hidden="true"><span>メーカー</span><span>認定の有効期限</span><span>行数</span></div>
+      {% for v in g.rows %}
+      <div data-maker="{{ v.name }}" data-rows="{{ v.count }}">
+        <b>{{ v.name }}</b><span><span class="visually-hidden">認定の有効期限　</span>{{ v.expiry|replace('-','/') if v.expiry else '原表に記載なし' }}</span><span>{{ v.count }}行</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="work-links">
+      <a href="{{ data.source }}">最新の認定部品一覧 ↗</a>
+      <a href="{{ g.url }}">{{ g.group }}の参考資料（PDF p.{{ g.page }}）↗</a>
+    </div>
+  </details>
+  {% endfor %}
+  <p class="hub-fine">{{ data.checked|replace('-','/') }}確認。ウェブ版を品種・メーカー・有効期限で集計しました。三菱重工業は品種別の名義を1社にまとめています。有効期限が空欄の{{ data.missing }}行も含め、当時の表示を残しています。参考のPDFは{{ data.edition|replace('-','/') }}更新の別資料です。</p>
+  <div class="directory-jumps">
+    <a href="{{ base }}/{{ data.file }}" download>全{{ data.groups|length }}品種の集計をCSVで保存 ↓</a>
+    <a href="{{ data.source }}">JAXAで型式を確認 ↗</a>
+  </div>
+</section>

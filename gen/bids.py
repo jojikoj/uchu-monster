@@ -47,6 +47,32 @@ def portal_fields(summary):
     return number[1] if number else "", end
 
 
+def with_direct(items):
+    """発注元の資料から補足する。取得時刻や配信元の状態は収集データだけで判定する。"""
+    extra = industry.read("direct_procurement")
+    merged = dict(items)
+
+    def normalize(name):
+        return re.sub(r"\s+", "", unicodedata.normalize("NFKC", name)).casefold()
+
+    for key, row in extra["records"].items():
+        if (key in merged or not re.fullmatch("[a-z0-9-]+", key)
+                or date.fromisoformat(row["issued"]) > date.fromisoformat(extra["checked"])
+                or not row["url"].startswith("https://")
+                or not row["deadline_time"] or not row["eligibility"] or not row["note"]):
+            raise ValueError("発注元で照合した公告の形式 " + key)
+        name = normalize(row["official"])
+        # 同じ公示の自動取得に訂正や取り消しがあれば、手元の期日は採用しない。
+        matches = [k for k, v in items.items() if v.get("url") == row["url"] or
+                   (v.get("issued") == row["issued"] and name in normalize(v["name"]))]
+        if any(merged[k].get(flag) for k in matches for flag in ("cancellation", "correction")):
+            continue
+        for k in matches:
+            del merged[k]
+        merged[key] = dict(row, reviewed=extra["checked"], source="direct")
+    return merged
+
+
 def prepare(items, now, categorize):
     now = now.astimezone(config.JST)
     today = now.date().isoformat()
