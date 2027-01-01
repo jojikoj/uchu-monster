@@ -39,6 +39,7 @@
     "orbital-services-debris": ["flight", "宇宙ごみは近づけばつかめる？", "how-rockets-reach-orbit", "space-2026-overview", "japan-manufacturing-strengths"],
     "how-rockets-reach-orbit": ["flight", "ロケットが軌道に乗るしくみ", "space-2026-overview", "orbital-services-debris", "mmx-camera-test"],
     "space-2026-overview": ["flight", "H3・MMX・ADRAS-Jは何に成功した？", "mmx-camera-test", "how-rockets-reach-orbit", "orbital-services-debris"],
-    "apex-ocean-glint": ["flight", "系外惑星の海を地球で探す実験", "terra-image-handover", "mmx-camera-test", "landsat-9-bear-river-ndvi"]
+    "apex-ocean-glint": ["flight", "系外惑星の海を地球で探す実験", "terra-image-handover", "mmx-camera-test", "landsat-9-bear-river-ndvi"],
+    "quadrantids-2027-japan-time": ["flight", "しぶんぎ座流星群 4日未明の1時間", "apex-ocean-glint", "landsat-9-bear-river-ndvi", "artemis-iii-tanking-test-countdown"]
   }
 }

@@ -340,6 +340,18 @@
    "credit_short": "NASA",
    "license": "NASA 画像利用指針",
    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "quadrantids-2027-japan-time": {
+   "kind": "photo",
+   "file": "quadrantids-2027-japan-time-photo.webp",
+   "w": 1440,
+   "h": 810,
+   "caption": "参考写真　ペルセウス座流星群の流星（しぶんぎ座流星群ではありません）。2021年8月11日、米ウェストバージニア州スプルースノブにて30秒露出で撮影。",
+   "source_url": "https://images.nasa.gov/details/NHQ202108110001",
+   "credit": "NASA / Bill Ingalls",
+   "credit_short": "NASA",
+   "license": "NASA 画像利用指針",
+   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   }
  }
 }
