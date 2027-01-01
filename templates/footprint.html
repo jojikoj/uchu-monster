@@ -1,0 +1,35 @@
+<section class="hub-block" id="size">
+  <span class="kicker">PIXEL SIZE</span>
+  <h2>見たい区画は、何画素分の大きさか</h2>
+  <p class="hub-blurb">横60m、縦40mの区画を10m四方の格子に重ねると、辺の長さは横6画素分、縦4画素分です。30m格子では縦が約1.33画素分に縮み、区画の周りの地面も一緒に写りやすくなります。</p>
+  <div class="pixel-box js-only" data-pixel>
+    <div>
+      <div class="pixel-fields">
+        <label>横の長さ（m）<input data-side type="number" min="1" max="100000" step="1" inputmode="numeric" value="60" required></label>
+        <label>縦の長さ（m）<input data-side type="number" min="1" max="100000" step="1" inputmode="numeric" value="40" required></label>
+        <label>格子の一辺<select data-step>
+          {% for step in hub.steps %}<option value="{{ step.m }}">{{ '{:,}'.format(step.m) }}m</option>{% endfor %}
+        </select></label>
+      </div>
+      <p class="pixel-output" data-pixel-output role="status" aria-live="polite"></p>
+      <button class="reset-link" type="button" data-pixel-reset>60m × 40m の例に戻す</button>
+    </div>
+    <figure class="pixel-figure">
+      <svg viewBox="0 0 200 142" aria-hidden="true">
+        <defs><pattern id="pixel-grid" width="28" height="28" x="14" y="12" patternUnits="userSpaceOnUse">
+          <path data-grid-line d="M0 28 V0 H28" stroke="#405b89" stroke-width="1.35" fill="none"/>
+        </pattern></defs>
+        <rect data-pixel-target x="14" y="12" width="168" height="112" fill="#adcaff" stroke="#164ebb" stroke-width="1.5"/>
+        <rect data-pixel-lines x="0" y="0" width="200" height="142" fill="url(#pixel-grid)"/>
+      </svg>
+      <figcaption data-pixel-key>青い範囲が区画。格子の起点を左上に揃えた模式図です。</figcaption>
+    </figure>
+  </div>
+  <p class="hub-fine">各辺を格子の一辺で割った概算です。実際に重なる画素数は、区画の位置と角度で変わります。格子が細かくても、雲や影、撮影条件によって目的物を識別できない場合があります。</p>
+  <div class="pixel-links">
+    {% for step in hub.steps %}
+    <a class="sector-row" href="#{{ step.id }}"><small>{{ '{:,}'.format(step.m) }}m の例</small>{{ step.text }} →</a>
+    {% endfor %}
+  </div>
+  <div class="directory-jumps"><a href="{{ base }}/guide/satellite-image-archive/">能登の衛星画像を2時点で比べる →</a><a href="{{ base }}/guide/landsat-9-bear-river-ndvi/">農地の植生指数を計算する前に →</a></div>
+</section>

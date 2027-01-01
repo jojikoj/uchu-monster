@@ -1,0 +1,423 @@
+"""産業、予告、実績を区別し、記事の根拠とページ間の参照を再現する。"""
+from collections import Counter
+from copy import deepcopy
+from datetime import date, datetime
+from pathlib import Path
+from statistics import median
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from gen import agenda, awards, bids, budget, build, config, earth, fiscal, industry, market, opportunities, research, sales, startups, statistics_index, terms, trade, vendors, work_stats
+
+
+def fixtures():
+    directory = industry.directory()
+    companies = directory["companies"]
+    now = datetime(2027, 1, 1, 9, tzinfo=config.JST)
+    op = opportunities.prepare(now)
+    opportunities.attach_companies(op, companies)
+    sectors = market.sections(directory, industry.catalog(companies), op["needs"])
+    articles = {k: {"img": v} for k, v in industry.read("guide_images")["guides"].items()}
+    return {c["id"]: c for c in companies}, {x["id"]: x for x in sectors}, articles
+
+
+class ContractTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.firms, _, cls.guides = fixtures()
+        cls.work = trade.history(cls.firms, awards.load(list(cls.firms.values())), cls.guides)
+        cls.full = cls.work["rows"]
+        cls.rows = [r for r in cls.full if r["window"]]
+        cls.plan = trade.forecast(cls.work, cls.guides, date(2027, 1, 1))
+
+    def test_work_comparison(self):
+        compare = work_stats.prepare(self.work)
+        self.assertEqual([v["length"] for v in compare["spans"].values()], [72,90])
+        self.assertEqual(len({x["id"] for x in compare["jumps"]}), len(compare["jumps"]))
+        for key, span in compare["spans"].items():
+            data = self.rows if key=="common" else [r for r in self.full if r["date"]<"2026-04-01"]
+            for row in span["rows"]:
+                actual = [r for r in data if r["kind"]==row["kind"]]
+                self.assertEqual(row["n"],len(actual))
+                self.assertEqual(row["mid"],median(x["price"] for x in actual))
+                self.assertEqual(row["under"],sum(x["price"]<10000000 for x in actual))
+                self.assertEqual(row["first"],sum(x["date"].endswith("-04-01") for x in actual))
+                for y in row["annual"]:
+                    group = [r for r in actual if r["year"]==y["year"]]
+                    self.assertEqual(y["mid"],median(x["price"] for x in group) if group else None)
+                    self.assertEqual(y["rate"] is None,not group)
+        full = {r["kind"]:r for r in compare["spans"]["fiscal"]["rows"]}
+        self.assertEqual((full["機器の開発・製作"]["n"],full["機器の開発・製作"]["first"]),(247,12))
+        self.assertEqual((full["設備の保守・運転"]["n"],full["設備の保守・運転"]["first"]),(324,135))
+
+    def test_contract_window(self):
+        self.assertEqual(len(self.rows), 2395)
+        self.assertEqual(len(self.work["by_id"]), len(self.full))
+        self.assertEqual(sum(bool(r.get("example")) for r in self.rows), 65)
+        self.assertEqual(sum(not r["party"] for r in self.rows), 21)
+        self.assertEqual(median(r["price"] for r in self.rows), 8459000)
+        self.assertEqual(sum(r["price"]<10**7 for r in self.rows), 1323)
+        self.assertEqual(len(self.work["parties"]), 1008)
+        self.assertEqual(len(self.full), 3645)
+        self.assertEqual(self.work["stats"]["median"],7150000)
+        self.assertEqual(self.work["stats"]["low"],2181)
+        self.assertEqual(sum(not r["party"] for r in self.full),27)
+        self.assertEqual([r["date"] for r in self.full],sorted((r["date"] for r in self.full),reverse=True))
+        self.assertTrue(all("04-01" <= r["date"][5:] <= "10-30" for r in self.rows))
+        self.assertTrue(all(not r.get("vendor_id") for r in self.rows if not r["party"]))
+
+    def test_fiscal_calendar(self):
+        report=self.work["fiscal"]
+        self.assertEqual((report["count"],report["first"],report["later"]["n"]),(3339,873,1250))
+        self.assertEqual(report["summaries"]["all"]["all"]["maker"],200)
+        self.assertEqual(report["later"]["maker"],89)
+        self.assertEqual([r["n"] for r in report["summaries"]["all"]["monthly"]],
+                         [941,76,175,200,175,259,280,321,332,276,195,109])
+        self.assertEqual(self.work["by_id"]["2022-1427"]["price"],1)
+        self.assertEqual(self.work["by_id"]["2023-1290"]["date"],"2023-12-01")
+        self.assertEqual(fiscal.year_of(date(2024,3,31)),"2023")
+        self.assertEqual(fiscal.year_of(date(2024,4,1)),"2024")
+        self.assertEqual(sum(r["date"].endswith("-10-31") for r in self.full),17)
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            import csv
+            fiscal.write(report)
+            with (Path(tmp)/report["file"]).open(encoding="utf-8-sig") as f:
+                rows=list(csv.reader(f))
+            self.assertEqual(len(rows),49)
+            self.assertEqual(rows[10][:3],["2022","2023","1"])
+            self.assertEqual(sum(int(r[3]) for r in rows[1:]),3339)
+
+    def test_article_calculations(self):
+        def figures(rows):
+            return (len(rows), median(x["price"] for x in rows), sum(x["price"] < 10**7 for x in rows))
+        april = [x for x in self.rows if x["month"] == 4]
+        later = [x for x in self.rows if x["month"] > 4]
+        self.assertEqual(sum(x["date"].endswith("04-01") for x in april), 1018)
+        self.assertEqual(figures(april), (1097, 13772000, 439))
+        self.assertEqual(figures(later), (1298, 5940000, 884))
+        for y in self.work["years"]:
+            self.assertGreater(figures([x for x in april if x["year"]==y])[1],
+                               figures([x for x in later if x["year"]==y])[1])
+        for kind, a, b in (("機器の開発・製作", (18,8794500), (138,9930902)),
+                           ("試験・実験の支援", (35,27280000), (67,4730000)),
+                           ("設備の保守・運転", (161,17358000), (81,5890500))):
+            self.assertEqual(figures([x for x in april if x["kind"]==kind])[:2], a)
+            self.assertEqual(figures([x for x in later if x["kind"]==kind])[:2], b)
+
+    def test_periods_in_titles(self):
+        self.assertEqual(sum(x["multi"] for x in self.rows), 267)
+        self.assertTrue(all(x["scope"] for x in self.rows if x["multi"]))
+        self.assertFalse(self.work["by_id"]["2026-541"]["multi"])
+        remaining=[x for x in self.rows if not x["multi"]]
+        for month, count, mid in ((4,885,11671000),(5,1243,5747500)):
+            seq=[r["price"] for r in remaining if (r["month"]==4)==(month==4)]
+            self.assertEqual((len(seq),median(seq)), (count,mid))
+
+    def test_zero_price_cannot_enter(self):
+        work = deepcopy(self.rows)
+        work[0]["price"] = 1
+        work[0]["band"] = 0 if work[0]["band"] else 1
+        with self.assertRaises(ValueError):
+            trade.compare(work, industry.read("contract_periods"), len(self.work["labels"]))
+
+    def test_vendors(self):
+        data = vendors.prepare(self.work,self.firms)
+        self.assertEqual([len(data["rows"]),data["total"],data["omitted"]],[1008,3618,27])
+        self.assertEqual(data["distribution"]["all"]["years"],[570,204,90,101])
+        self.assertEqual(data["distribution"]["機器の開発・製作"]["n"],151)
+        self.assertEqual(data["distribution"]["機器の開発・製作"]["years"][0],114)
+        self.assertEqual(sum(r["same"] for r in data["rows"]),12)
+        self.assertEqual(sum(bool(r["alternate"]) for r in data["rows"]),19)
+        self.assertEqual(sum(bool(r["firm"]) for r in data["rows"]),54)
+        self.assertEqual(len({v["id"] for v in data["rows"]}),1008)
+        for v in data["rows"]:
+            self.assertEqual(sum(v["years"]),v["count"])
+            original = [r for r in self.full if r.get("vendor_id")==v["key"]]
+            self.assertEqual(median(x["price"] for x in original),v["median"])
+            self.assertEqual([v["earliest"],v["latest"]],[original[-1]["date"],original[0]["date"]])
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            vendors.write(data)
+            lines=(Path(tmp)/vendors.FILE).read_text(encoding="utf-8-sig").splitlines()
+            self.assertEqual(len(lines),1009)
+            self.assertTrue(all("/nyusatsu/contracts/#party-" in x for x in lines[1:]))
+
+    def test_vendor_disambiguation(self):
+        by_name = {}
+        for r in self.rows:
+            if r["party"]:
+                by_name.setdefault(r["party"],set()).add(r["vendor_id"])
+        self.assertEqual(len(by_name["有限会社木村商店"]), 2)
+        self.assertEqual(by_name["三菱スペース・ソフトウエア株式会社"], by_name["三菱電機ソフトウエア株式会社"])
+        self.assertEqual(sum(1 for r in self.rows if r["company"]),603)
+        self.assertEqual(sum(bool(c.get("trade_count")) for c in self.firms.values()),54)
+        self.assertEqual(sum(1 for r in self.full if r["company"]),732)
+        self.assertFalse(self.work["by_id"]["2022-605"]["company"])
+
+    def test_plans(self):
+        rows = self.plan["rows"]
+        self.assertEqual(self.plan["near"], 37)
+        self.assertEqual(self.plan["cross"], 84)
+        self.assertEqual(len(rows), 121)
+        self.assertEqual(self.plan["count"], {"2027-01":82,"2027-01|2027-02":1,"2027-02":33,"2027-03":5})
+        self.assertTrue(all(r.get("terms") and r["quantity"] and r["due"] for r in rows))
+        self.assertEqual(sum(bool(r.get("starts")) for r in rows), 70)
+        self.assertIn("不整合",rows[71]["due"])
+        self.assertEqual(rows[82]["due"],"未定")
+        self.assertEqual(rows[46]["history"][0]["scope"],"2022〜2026年度")
+        self.assertEqual(rows[46]["due"],"2029年3月末")
+        self.assertIn("5年度", rows[46]["comparison"])
+        self.assertFalse(rows[42]["history"])
+        self.assertEqual([x["price"] for x in rows[6]["history"]],
+                         [19184000, 16764000, 14641000, 13904000, 13981000])
+        for r in rows:
+            self.assertTrue(r["url"].endswith("#page="+str(r["page"])))
+            for example in r["history"]:
+                self.assertEqual(example["plan"],r["id"])
+
+    def test_plans_after_quarter(self):
+        firms, _, guides = fixtures()
+        work = trade.history(firms,awards.load(list(firms.values())),guides)
+        later = trade.forecast(work,guides,date(2027,4,1))
+        self.assertTrue(later["previous"])
+        self.assertTrue(all(x["earlier"] for x in later["rows"]))
+
+
+class ResearchTest(unittest.TestCase):
+    def setUp(self):
+        self.firms,self.sectors,self.guides = fixtures()
+
+    def test_glossary(self):
+        page=terms.prepare(self.guides)
+        self.assertEqual([g["n"] for g in page["groups"].values()],[6]*6)
+        rows={r["id"]:r for r in page["rows"]}
+        self.assertEqual(list(rows)[0],"gps")
+        self.assertEqual(rows["gps"]["english"],"Global Positioning System")
+        self.assertEqual(rows["sar"]["topic"],"earth")
+        self.assertEqual(rows["imu"]["topic"],"attitude")
+        self.assertEqual(rows["em"]["topic"],"test")
+        self.assertEqual(rows["rfp"]["topic"],"trade")
+        self.assertEqual(len(page["datasets"][0]["hasDefinedTerm"]),36)
+        self.assertTrue(all(r["url"].startswith("https://") and len(r["related"])==2 for r in rows.values()))
+        self.assertTrue(all(r["question"].endswith("。") for r in rows.values()))
+        self.assertNotIn("今回の採択",page["image"]["caption"])
+
+    def test_startups_scope_and_identity(self):
+        history=trade.history(self.firms,awards.load(list(self.firms.values())),self.guides)
+        fund=research.fund(self.firms,self.sectors,self.guides)
+        page=startups.prepare({"fund":fund,"history":history},self.firms,self.sectors,self.guides)
+        rows={r["id"]:r for r in page["rows"]}
+        self.assertEqual((len(rows),page["core"],page["outside"],page["in_directory"]),(27,21,6,14))
+        self.assertEqual((page["grants"],page["contracts"],page["overlap"]),(14,7,2))
+        self.assertEqual([r["firm"] for r in rows.values() if r["contracts"] and r["grants"]],["arkedge","pale-blue"])
+        self.assertEqual(sum(len(r["grants"]) for r in rows.values()),19)
+        self.assertEqual(sum(len(r["contracts"]) for r in rows.values()),7)
+        self.assertEqual(rows["startup-abeja"]["contracts"][0]["price"],4400000)
+        self.assertFalse(rows["startup-astroscale"].get("firm"))
+        self.assertFalse(self.firms["astroscale"].get("startup"))
+        for field,source in [("grants",fund),("contracts",history)]:
+            for r in rows.values():
+                self.assertEqual([x["id"] for x in r[field]],
+                                 [x["id"] for x in source["rows"] if x.get("startup")==r["id"]])
+        self.assertEqual(startups.normalize("株式会社 ＡＢＥＪＡ"),startups.normalize("株式会社abeja"))
+        self.assertNotEqual(startups.normalize("株式会社ＡＢＥＪＡ"),startups.normalize("ABEJA株式会社"))
+
+    def test_fund_unique(self):
+        data = research.fund(self.firms,self.sectors,self.guides)
+        self.assertEqual(len(data["rows"]),188)
+        self.assertEqual((data["calls"],data["adopted"],len(data["none"]),len(data["pending"])),(70,56,2,12))
+        self.assertEqual([m["total"] for m in data["table"]],[55,112,21])
+        self.assertEqual(data["seen_companies"],41)
+        self.assertEqual(sum(bool(x.get("company")) for x in data["rows"]),64)
+        who = Counter(x["who"] for x in data["rows"])
+        self.assertEqual(who["国立大学法人東京大学"],5)
+        for k in ("国立大学法人京都大学","国立大学法人横浜国立大学"):
+            self.assertEqual(who[k],2)
+        self.assertEqual(len({x["pdf"] for x in data["rows"]}),len(data["rows"]))
+
+    def test_fund_aggregation(self):
+        data = research.fund(self.firms,self.sectors,self.guides)
+        statistics_index.aggregate(data,data["source_calls"])
+        self.assertEqual(len(data["holders"]),134)
+        self.assertEqual(len(data["repeated"]),32)
+        self.assertEqual(len({v["target"] for v in data["holders"]}),134)
+        self.assertEqual(sum(x["count"] for x in data["holders"]),188)
+        self.assertEqual(sum(x["count"] is None for x in data["topics"]),12)
+        self.assertEqual(sum(x["count"]==0 for x in data["topics"]),2)
+        self.assertEqual(sum(x["holders"] is None for x in data["topics"]),12)
+        self.assertEqual(sum(bool(x["target"]) for x in data["topics"]),56)
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            statistics_index.write_fund(data)
+            for n,path in zip((70,134),data["sheets"]):
+                lines=(Path(tmp)/path).read_text(encoding="utf-8-sig").splitlines()
+                self.assertEqual(len(lines),n+1)
+                self.assertTrue(all("https://fund.jaxa.jp/" in x for x in lines[1:]))
+
+    def test_joins_are_evidenced(self):
+        cases = research.cases(self.firms,self.sectors,self.guides)
+        news = research.updates(self.firms,self.sectors,self.guides)
+        research.fund(self.firms,self.sectors,self.guides)
+        research.connect(self.firms)
+        self.assertEqual(len(cases["fields"]),10)
+        self.assertTrue(all(r["limit"] and r["question"] for r in cases["rows"]))
+        self.assertTrue(any("期待" in r["title"] for r in cases["rows"]))
+        self.assertTrue(set(("projects","needs")).issubset(self.firms["arkedge"]["proof"]))
+        for r in news["rows"]:
+            if r["company"]:
+                self.assertIn("updates",self.firms[r["company"]]["proof"])
+            if r.get("related") and r["related"][0].startswith("industry/fund/#") and r["company"]:
+                self.assertIn(r["related"][0].split("#")[1],
+                              {x["id"] for x in self.firms[r["company"]]["projects"]})
+
+    def test_business_sales(self):
+        data=sales.prepare(self.firms,self.sectors,self.guides)
+        self.assertEqual(len(data["rows"]),6)
+        self.assertEqual(sum(r["segment"] for r in data["rows"]),1)
+        syn=next(r for r in data["rows"] if r["firm"]=="synspective")
+        self.assertEqual((syn["value_oku"],syn["subsidy_oku"],syn["metric"]["oku"]),("23.77","37.64","61.41"))
+        self.assertTrue(next(r for r in data["rows"] if r["firm"]=="qps")["group"])
+        self.assertEqual(sales.display(549500,"千円"),"5.50")
+
+
+    def test_budgets_keep_different_scopes_apart(self):
+        data = budget.prepare(self.guides,self.sectors)
+        baseline = data["views"]["base"]
+        request = data["views"]["request"]
+        self.assertEqual((len(baseline["rows"]),len(request["rows"])),(12,13))
+        self.assertEqual((baseline["footer"]["amount"],baseline["footer"]["parts"]),(10446,[4967,5043,436]))
+        self.assertEqual((request["footer"]["amount"],request["footer"]["parts"]),(10791,[5032,5357,401]))
+        self.assertEqual({x["name"] for x in request["rows"] if x["pending"]},{"農林水産省","国土交通省","防衛省"})
+        self.assertEqual([x["total"] for x in data["summary"]["history"]],[5219,6119,8945,9365,10446])
+        self.assertIsNone(data["summary"]["history"][2]["fund"])
+        self.assertEqual(sum(x["parts"][2] or 0 for x in request["rows"]),402)
+        self.assertEqual(next(x for x in request["rows"] if x["name"]=="デジタル庁")["amount"],0)
+
+    def test_budget_individual_programs(self):
+        data = budget.prepare(self.guides,self.sectors)
+        programs = {x["id"]:x for x in data["rows"]}
+        self.assertEqual(len(programs),9)
+        self.assertEqual(len({x["id"] for s in self.sectors.values() for x in s.get("budget",[])}),9)
+        self.assertEqual([(x["million"],x["estimate"]) for x in data["rows"] if x.get("estimate")],
+                         [(13000,650),(500,20)])
+        self.assertEqual((programs["plan-weather"]["value"],programs["plan-radar-services"]["value"]),("69.94","2.6"))
+        self.assertEqual(sum("goal_url" in x for x in data["rows"]),5)
+        for x in data["rows"]:
+            self.assertTrue(x["url"].endswith(f'#page={x["page"]}'))
+
+    def test_budget_csv_keeps_zero_and_blank(self):
+        import csv
+        data = budget.prepare(self.guides,self.sectors)
+        with TemporaryDirectory() as dst, patch.object(config, "DIST_DIR",Path(dst)):
+            budget.write(data)
+            def rows(filename):
+                with (Path(dst)/filename).open(encoding="utf-8-sig") as stream:
+                    return list(csv.reader(stream))[1:]
+            offices = rows(budget.COMPARISON)
+            dates = rows(budget.HISTORY)
+            self.assertEqual((len(offices),len(dates)),(13,5))
+            self.assertEqual(next(x for x in offices if x[0]=="デジタル庁")[1:5],["0","0","0",""])
+            self.assertEqual(next(x for x in offices if x[0]=="防災庁")[6:10],["","","",""])
+            self.assertEqual(dates[2][1:5],["4336","4609","","8945"])
+            self.assertEqual(dates[3][1:5],["4160","4761","445","9365"])
+
+    def test_earth_access_and_examples(self):
+        examples = research.cases(self.firms, self.sectors, self.guides)
+        data = earth.prepare(examples,self.guides)
+        by = {x["id"]:x for x in data["rows"]}
+        self.assertEqual(len(by),13)
+        self.assertEqual(set(by)-{x["id"] for x in by.values() if '地球観測' in x["search"]},{"gsi-photo","tourism-flow"})
+        self.assertNotIn("jaxa-gportal",by)
+        self.assertEqual(data["access"]["登録なしで取得"],6)
+        self.assertEqual([x["m"] for x in data["steps"]],[10,30,250,5000])
+        self.assertEqual(sum("sample" in x for x in examples["rows"]),9)
+        for x in examples["rows"]:
+            if "sample" in x:
+                examples_for_dataset=by[x["sample"]["id"]]["related"]
+                self.assertIn(x["id"],[c["id"] for c in examples_for_dataset])
+        self.assertIn("登録", by["sentinel-2"]["login"]["download"])
+        self.assertIn("衛星画像を使わず",by["tourism-flow"]["satellite"])
+
+    def test_earth_requires_caveats_and_originals(self):
+        examples = research.cases(self.firms, self.sectors, self.guides)
+        for field in ("cannot","steps","terms","sources"):
+            data=industry.read("earth_data")
+            data["paths"][0][field]=None
+            with patch.object(industry,"read",return_value=data):
+                with self.assertRaises(ValueError):
+                    earth.prepare(examples,self.guides)
+
+
+    def test_checked_registry(self):
+        registry = industry.read("company_registry")
+        research.attach_registry(self.firms, registry)
+        self.assertTrue(self.firms["arkedge"]["registry"]["url"].endswith("=1010001193527"))
+        self.assertGreaterEqual(len(registry["numbers"]), 75)
+        for number in ("1010001193526", "0010001193527", registry["numbers"]["nec"]):
+            registry["numbers"]["arkedge"] = number
+            with self.assertRaises(ValueError):
+                research.attach_registry(self.firms, registry)
+
+    def test_reject_bad_refs(self):
+        row = {"title":"資料","id":"record-a","url":"https://www.jaxa.jp/","date":"2026-12-28"}
+        for items in [[row,row],[dict(row,url="/bad")],[dict(row,date="2027-01-04")]]:
+            with self.assertRaises(ValueError):
+                research.validate(items,"2027-01-01")
+
+
+class AgendaTest(unittest.TestCase):
+    def test_direct(self):
+        raw = bids.with_direct({})
+        self.assertGreaterEqual(len(raw), 6)
+        key = "gsi-gnss-maintenance-fy2027"
+        copy = dict(raw[key])
+        seen = {"dup":dict(name="【国土地理院】" + copy["official"], issued=copy["issued"], url="https://example.org/")}
+        self.assertNotIn("dup", bids.with_direct(seen))
+        seen["dup"]["correction"] = "https://example.org/changed"
+        self.assertNotIn(key, bids.with_direct(seen))
+        def status(month, day):
+            now = datetime(2027,month,day,16,tzinfo=config.JST)
+            return next(x for x in build.prepare_procurement(raw, now)["rows"] if x["id"] == key)
+        self.assertEqual(status(1,20)["next_date"], "2027-01-21")
+        self.assertEqual(status(1,21)["state"], "follow")
+        self.assertEqual(status(1,21)["next_date"], "2027-02-24")
+        self.assertEqual(status(2,24)["state"], "closed")
+
+    def test_clock(self):
+        self.assertEqual(agenda.cutoff("2027-01-02").isoformat(),"2027-01-03T00:00:00+09:00")
+        with self.assertRaises(ValueError):
+            agenda.parse("2027-01-02T03:00:00")
+        with self.assertRaises(ValueError):
+            agenda.parse("2027-01-02T03:00:00+08:00")
+
+    def test_icalendar(self):
+        with TemporaryDirectory() as tmp,patch.object(config,"DIST_DIR",Path(tmp)):
+            now=datetime(2027,1,1,9,tzinfo=config.JST)
+            groups=agenda.special_dates(industry.read("space_dates")["events"],now,build.Site._ics_esc)
+            calls=agenda.call_dates(industry.read("space_dates")["calls"],now,build.Site._ics_esc)
+            self.assertTrue(all(x["deadline_kind"] and x["at"] == x["deadline"] for x in calls))
+            groups.extend(calls)
+            self.assertGreaterEqual(len(groups),20)
+            for r in groups:
+                if r["past"]:
+                    self.assertFalse(r["calendar"])
+                    continue
+                raw=(Path(tmp)/r["calendar"]).read_bytes()
+                self.assertTrue(raw.endswith(b"END:VCALENDAR\r\n"))
+                self.assertTrue(all(len(line)<=75 for line in raw.split(b"\r\n")))
+                text=raw.decode().replace("\r\n ","")
+                self.assertIn("URL:"+r["url"]+"\r\n",text)
+                if r["clock"]:
+                    self.assertIn("DTSTART:",text)
+                    self.assertNotIn("VALUE=DATE",text)
+                else:
+                    self.assertIn("DTSTART;VALUE=DATE:"+r["at"].replace("-",""),text)
+                if r["deadline_kind"]:
+                    self.assertNotIn("DTEND",text)
+            self.assertTrue(any(not r["deadline_kind"] and r.get("use_start") for r in groups))
+            first=next(r for r in groups if r["id"]=="crossu-meetup-202701")
+            self.assertIn("DTSTART:20270107T030000Z",(Path(tmp)/first["calendar"]).read_text())
+            self.assertFalse(agenda.write_date(first,first["at"],"申込",agenda.cutoff(first["at"]),build.Site._ics_esc))
+
+
+if __name__ == "__main__":
+    unittest.main()

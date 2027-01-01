@@ -111,3 +111,89 @@
   .stats-bar div, .stats-bar i { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   .stats-print-only { display:block; font-size:9pt; color:black; }
 }
+
+.fy-grid th:first-child {width:21%}
+.fy-grid th:nth-child(2) {width:37%}
+.fy-grid th:last-child {width:14%}
+.fy-grid a {display:inline-block;min-height:31px;line-height:1.55;padding:4px 0;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.stats-data .fy-grid td,.stats-data .fy-grid th {padding-block:7px}
+.fy-grid .stats-bar b {min-width:3em}
+.fy-grid tfoot {font-weight:bold;background:var(--surface-2)}
+@media(max-width:780px) {
+  .fy-grid th:first-child {width:26%}
+  .fy-grid th:nth-child(2){width:19%}
+  .fy-grid th:last-child {width:19%}
+  .fy-grid :is(td,th):nth-child(3) {overflow-wrap:anywhere}
+  .fy-grid .stats-bar b {text-align:right;min-width:auto}
+}
+@media print {
+  .js:not(.print-fiscal) .stats-data #full-years,
+  .print-fiscal .stats-data > :not(#full-years),
+  .print-fiscal .stats-intro, .print-fiscal .fiscal-explain,
+  #full-years .directory-jumps {display:none !important}
+  .stats-data #full-years {break-inside:auto;margin:0}
+  .stats-data .fy-grid {break-inside:avoid}
+  .stats-data .fy-grid :is(td,th) {padding-block:5px}
+  #full-years .stats-source {line-height:1.5}
+  .fy-grid a {min-height:0;padding:0}
+}
+
+.work-actions {margin:16px 0 8px}
+.stats-actions.work-actions>div.js-only {justify-content:flex-start;column-gap:24px}
+.stats-data #work .stats-actions p {max-width:56em}
+@media(min-width:701px) { .work-grid thead br {display:none} }
+.stats-data p.work-help {font-size:.86rem}
+.work-grid thead th:first-child {width:31%}
+.work-grid thead th:nth-child(2) {width:25%}
+.stats-data .work-grid :is(th,td) {padding-block:9px}
+.work-grid tbody tr:hover {background:var(--surface-2)}
+.work-grid td:nth-child(2),.work-grid tfoot {font-weight:760}
+.work-grid tfoot {background:var(--surface-2)}
+.work-title,.work-count {color:var(--accent-ink);background:none;padding:5px 0;display:inline-block;font:inherit;text-align:left;min-height:32px}
+.work-title {border:0;cursor:pointer}
+.work-count {font-size:.86rem;margin-left:12px;white-space:nowrap}
+.work-title:hover,.work-count {text-decoration:underline;text-underline-offset:3px}
+.work-percent {position:relative;padding:2px 0 6px;box-shadow:inset 0 -3px #edf2ff}
+.work-percent i {position:absolute;left:0;bottom:0;height:3px;border-radius:2px;background:#3865d3}
+.work-percent small {font-size:.85rem;display:inline-block;width:5em;padding-right:6px}
+.work-zero {text-align:center}
+.stats-data .work-note {margin-top:12px}
+@media(max-width:1000px) {
+  .work-actions>div.js-only {width:100%}
+  .work-grid .work-count {display:block;margin:0}
+  .work-percent small {display:block;width:auto;padding:0}
+  .work-actions label {flex:1 1 250px}
+  .work-actions select {flex:1;min-width:0;max-width:100%}
+}
+@media(max-width:700px) {
+  .stats-data .work-grid :is(td,th) {padding:7px 4px;font-size:.8rem}
+  .work-grid thead th:first-child {width:30%}
+  .work-grid thead th:nth-child(2) {width:29%}
+  .work-title {font-size:inherit}
+  .work-count {font-size:.8rem}
+  .work-percent small {font-size:.76rem}
+  .work-grid td:nth-child(2) {overflow-wrap:anywhere}
+  .stats-data .work-grid thead th {font-size:.75rem}
+  .work-grid thead th:nth-child(3) {width:22%}
+  .work-grid thead th:nth-child(4) {text-wrap:balance}
+  .work-actions select {font-size:16px;width:12rem}
+}
+@media print {
+  .js:not(.print-work) #work,.print-work .stats-data > :not(#work),
+  .print-work .stats-intro,#work .directory-jumps,#work .work-actions,
+  #work .work-help,#work .work-note,#work [data-work-back],#work .stats-actions p,
+  #work .work-title span {display:none !important}
+  .stats-data #work {padding:8px;margin:0;break-inside:auto}
+  .work-grid {break-inside:avoid}
+  .stats-data .work-grid :is(td,th) {padding:5px 5px;font-size:9pt;line-height:1.25}
+  .work-grid thead th:first-child {width:38%}
+  .work-grid thead th:nth-child(2) {width:22%}
+  .work-grid thead th:nth-child(3), .work-grid thead th:nth-child(4) {width:20%}
+  .work-grid th br {display:none}
+  #work .work-title,#work .work-count {color:inherit;display:inline !important;padding:0;font-size:inherit;min-height:auto;text-decoration:none;line-height:inherit}
+  #work .work-count {margin-left:4px}
+  .work-percent {padding:0;white-space:nowrap;box-shadow:none}
+  .work-percent small {display:inline-block;margin-left:4px;padding:0;font-size:8.5pt}
+  .work-percent i {display:none}
+  #work .stats-source {font-size:9pt;line-height:1.45}
+}

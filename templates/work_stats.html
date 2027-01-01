@@ -1,0 +1,67 @@
+{% set work = stats.work %}
+{% macro work_item(s, label, year=false, total=false) %}
+<tr>
+  <th scope="row">
+    {% if not year and not total %}<button type="button" class="work-title js-only" data-work-show="{{ s.slug }}" aria-label="{{ label }}を年別に比較">{{ label }}<span aria-hidden="true"> ›</span></button><noscript>{{ label }}</noscript>{% else %}{{ label }}{% endif %}
+    {% if s.n %}<a class="work-count" href="{{ base }}/nyusatsu/contracts/#{{ s.jump }}" aria-label="{{ '{:,}'.format(s.n) }}行 → {{ label }}の契約を見る">{{ "{:,}".format(s.n) }}行 →</a>{% else %}<span class="work-count">0行</span>{% endif %}
+  </th>
+  {% if s.n %}
+  <td>{{ "{:,}".format(s.mid) }}円</td>
+  {% for rate,count in [(s.rate,s.under), (s.first_rate,s.first)] %}
+  <td><div class="work-percent"><i aria-hidden="true" style="width:{{ rate }}%"></i><b>{{ rate }}%</b><small>{{ "{:,}".format(count) }}行</small></div></td>
+  {% endfor %}
+  {% else %}
+  <td colspan="3" class="work-zero">該当なし</td>
+  {% endif %}
+</tr>
+{% endmacro %}
+<section id="work" class="stats-panel">
+  <div class="stats-actions">
+    <div>
+      <h2>仕事によって契約日はどう違う？</h2>
+      <p>2022〜2025年度の通年で、4月1日付は「設備の保守・運転」の324行中135行、「機器の開発・製作」の247行中12行でした。ここで見るのは契約日です。参加の手続きや公告はその前にあります。</p>
+    </div>
+  </div>
+  <div class="stats-actions work-actions js-only">
+    <div class="js-only">
+      <label>仕事<select data-work-choice>
+        <option value="all">全18区分を比較</option>
+        {% for kind,slug in work.choices.items() %}<option value="{{ slug }}">{{ kind }}</option>{% endfor %}
+      </select></label>
+      <label>期間<select data-work-span>
+        {% for k,s in work.spans.items() %}<option value="{{ k }}">{{ s.label }}</option>{% endfor %}
+      </select></label>
+    </div>
+    <button type="button" class="soft-btn" data-work-print>仕事別の表を印刷</button>
+  </div>
+  <p class="work-help js-only">仕事を選ぶと年別の比較に切り替わります。行数のリンクから、集計に使った契約を確認できます。</p>
+  <div role="status" class="stats-announce" data-work-read></div>
+  {% for key,part in work.spans.items() %}
+    {% for current in [none]+part.rows %}
+    <table class="work-grid" data-work-view="{{ key }}-{{ current.slug if current else 'all' }}"{% if current or key!='fiscal' %} hidden{% endif %}>
+      <caption>{{ current.kind if current else '仕事別の契約' }}　{{ part.label }}<span>{{ part.scope }}</span></caption>
+      <thead><tr>
+        <th scope="col">{{ ('契約年度' if key=='fiscal' else '契約年') if current else '仕事内容' }}</th>
+        <th scope="col">契約金額<br>の中央値</th>
+        <th scope="col">1,000万円<br>未満</th>
+        <th scope="col">4月1日付</th>
+      </tr></thead>
+      <tbody>
+        {% if current %}
+          {% for r in current.annual %}{{ work_item(r,r.year+('年度' if key=='fiscal' else '年'),true) }}{% endfor %}
+        {% else %}
+          {% for r in part.rows %}{{ work_item(r,r.kind) }}{% endfor %}
+        {% endif %}
+      </tbody>
+      <tfoot>{{ work_item(current or part.overall,'期間計',total=true) }}</tfoot>
+    </table>
+    {% endfor %}
+  {% endfor %}
+  <button type="button" class="reset-link" data-work-back hidden>← 18区分の比較に戻る</button>
+  <p class="stats-source">UCHU編集部が1行につき主な仕事を1つ選びました。「その他」は原表の件名から判別できない1行です。契約条件、数量、複数年度分の有無が異なり、中央値を個別の見積単価には使えません。割合の分母は左端に示した行数です。期間計の中央値は対象全体から算出しています。</p>
+  <div class="directory-jumps">
+    {% for k,s in work.spans.items() %}<a href="{{ base }}/{{ s.file }}" download>仕事別CSV（{{ '通年4年度' if k=='fiscal' else '各年4/1〜10/30の5年' }}）↓</a>{% endfor %}
+  </div>
+  <p class="stats-source work-note">2種類のCSVには重複する契約が含まれます。数値は足し合わせず、対象期間を選んでください。2026年分は速報値です。<a href="#method">原表と集計範囲を確認</a></p>
+  <div class="stats-print-only">出典　JAXA「契約情報」各年度版 様式3-3。変更、単価、0円以下を除外。2025年11月に調達の金額基準を変更。2026年は速報。資料確認 {{ work.checked|replace('-', '/') }}。<br>{{ canonical }}#work</div>
+</section>

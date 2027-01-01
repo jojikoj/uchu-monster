@@ -1,7 +1,7 @@
 /* 絞り込みは検索条件を残さず端末内で行う。元のカードは全社分HTMLにある。 */
 (() => {
   "use strict";
-  const {one, all, el, terms, norm, match, showSearch, track} = Uchu;
+  const {one, all, el, terms, searchKey, match, showSearch, track} = Uchu;
   const root = one("[data-company-filter]");
   if (!root) return;
   const productMode = root.hasAttribute("data-products"), maximum = productMode ? 4 : 3;
@@ -22,7 +22,7 @@
     if (lab) return lab.item(card, name, pick);
     if (productMode) {
       const specs = new Map(all(".product-specs dt", card).map(dt => [dt.textContent, dt.nextElementSibling.textContent]));
-      const key = norm([name, card.dataset.en, card.dataset.alias, text(card, ".product-brand"), text(card, ".product-group"),
+      const key = searchKey([name, card.dataset.en, card.dataset.alias, text(card, ".product-brand"), text(card, ".product-group"),
         card.dataset.route, text(card, "[data-usage]"), ...Array.from(specs).flat(), text(card, ".product-note"), "宇宙 部品"].join(" "));
       return {card, key, name, specs, pick};
     }
@@ -30,9 +30,10 @@
     const note = text(card, ".company-what"), contact = text(card, ".contact-line a");
     const fields = all(".card-meta .pill", card).map(i => i.textContent);
     const models = all(".related-products a", card).map(a => a.textContent);
-    const key = norm([name, english, card.dataset.alias, area, text(card, ".buyer-needs a"), ...fields, ...products, ...models, note, contact, card.dataset.type, text(card, ".contact-line span")].join(" "));
+    const key = searchKey([name, english, card.dataset.alias, card.dataset.background, area, text(card, ".buyer-needs a"), ...fields, ...products, ...models, note, contact, card.dataset.type, text(card, ".contact-line span")].join(" "));
     return {card, key, name, area, products, fields, note, contact, pick};
   });
+  const proofs=all("[data-has]",root);
   let cat = "", limit = 12, lastCount = 0;
   const list = one(".company-grid", root);
   const brief = el("button", "一覧表示", "brief-toggle js-only");
@@ -98,9 +99,10 @@
   }
   function render() {
     const words = terms(query.value);
+    const needs=proofs.filter(e=>e.checked).map(e=>e.dataset.has);
     let hits = cards.filter(({card, key}) => {
       const data = card.dataset;
-      return (!cat || data.cat.split(" ").includes(cat)) &&
+      return needs.every(v=>(data.proof||"").split(" ").includes(v)) && (!cat || data.cat.split(" ").includes(cat)) &&
         (!region.value || data.area.split(" ").includes(region.value)) &&
         (!route.value || data.route.split(" ").includes(route.value)) && match(key, words);
     });
@@ -124,17 +126,23 @@
     lastCount = hits.length;
     return hits;
   }
-  function refilter() { limit = 12; render(); }
-  function reset() { query.value = region.value = route.value = cat = ""; limit = 12; lab?.clear(cards); }
+  function refilter() {
+    if (!productMode && location.hash === "#j-startup" && !one('[data-has="startup"]')?.checked) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+    limit = 12;
+    render();
+  }
+  function reset() { proofs.forEach(e=>e.checked=false); query.value = region.value = route.value = cat = ""; limit = 12; lab?.clear(cards); }
   lab?.listen(refilter);
   query.addEventListener("input", refilter);
-  [region, route].forEach(s => s.addEventListener("change", refilter));
+  [region, route, ...proofs].forEach(s => s.addEventListener("change", refilter));
   category?.addEventListener("change", () => { cat = category.value; refilter(); });
   chips.forEach(chip => chip.addEventListener("click", () => {
     cat = chip.dataset.cfCat;
     refilter();
   }));
-  all("[data-cf-reset]").forEach(b => b.addEventListener("click", () => { reset(); render(); query.focus(); }));
+  all("[data-cf-reset]").forEach(b => b.addEventListener("click", () => { reset(); refilter(); query.focus(); }));
   one("[data-cf-search]").addEventListener("click", () => showSearch(query.value || region.value));
   for (const b of [more, showAll]) b.addEventListener("click", () => {
     const start = limit;
@@ -156,6 +164,15 @@
     if (id.startsWith("compare=")) {
       render();
       openExample(id.slice(8).split("+"), query);
+    } else if (!productMode && id === "j-startup" && one('[data-has="startup"]')) {
+      reset();
+      const option = one('[data-has="startup"]');
+      option.checked = true;
+      render();
+      requestAnimationFrame(() => {
+        option.closest("fieldset").scrollIntoView({block:"start",behavior:"instant"});
+        option.focus({preventScroll:true});
+      });
     } else if (!productMode && id === "proposals") {
       reset(); route.value = "offer"; render();
     } else if (item) {
@@ -193,7 +210,7 @@
     if (!chosen.delete(c.card.id) && chosen.size < maximum) chosen.set(c.card.id, c);
     setPicked();
   });
-  function details(item, showNeeds) {
+  function details(item, showNeeds, activeProofs) {
     const {card, name, fields, area, products, note, contact} = item;
     const sources = all(".company-sources a", card);
     return [
@@ -202,7 +219,11 @@
       ["分野", fields.join("、")],
       ["製品・工程", products.join("、")],
       ["主な実績", note],
-      ["掲載事例", all(".related-products a:not(.company-field)", card).map(a => a.textContent.replace(/ →$/, "").replace(/^(宇宙向けステッピングモーター |ステッピングモーター CDA |リアクションホイール )/,"")).join("、") || "—"],
+      ["掲載事例", all(".related-products:not([data-proof-section]) a:not(.company-field)", card).map(a => a.textContent.replace(/ →$/, "").replace(/^(宇宙向けステッピングモーター |ステッピングモーター CDA |リアクションホイール )/,"")).join("、") || "—"],
+      ...activeProofs.map(([code,label])=>{
+        const selector='[data-proof-section="'+code+'"] a';
+        return [label, text(card,selector)?.replace(/ →$/,"") || "当サイトで掲載なし",href(card,selector)];
+      }),
       ...(showNeeds ? [["公開ニーズ", text(card, ".buyer-needs").replace(/\s+/g, " ") || "—", href(card, ".buyer-needs a")]] : []),
       ["窓口", contact || "掲載なし", href(card, ".contact-line a")],
       ["窓口の対象", text(card, ".contact-line span") || "公式サイトで確認"],
@@ -216,7 +237,9 @@
     if (lab) return selected.map(lab.record);
     if (!productMode) {
       const showNeeds = selected.some(x => one(".buyer-needs",x.card));
-      return selected.map(x => details(x, showNeeds));
+      const activeProofs=[["projects","基金の代表機関"],["trade_count","JAXA契約"],["cases","活用事例"],["updates","関連発表"],["sales","通期決算"],["startup","J-Startup"],["registry","Gビズインフォ"]]
+        .filter(([code])=>selected.some(x=>one('[data-proof-section="'+code+'"]',x.card)));
+      return selected.map(x => details(x, showNeeds, activeProofs));
     }
     const specNames = [...new Set(selected.flatMap(c => Array.from(c.specs.keys())))];
     const hasAlt = selected.some(c => href(c.card, "[data-alt]"));

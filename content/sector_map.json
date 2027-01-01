@@ -1,0 +1,83 @@
+[
+  {
+    "id":"launch", "name":"ロケット・輸送", "label":"軌道に届ける", "cat":"launch",
+    "business":"衛星の運用会社が買うのは、指定した軌道に衛星を届けるサービスです。相乗りでは他の衛星の予定も絡みます。輸送会社は打ち上げのほか、機体への取り付けや射場作業を調整します。",
+    "decision":"輸送費の見積もりは重量だけで比べられません。衛星を切り離す機構、射場までの輸送、延期時の再試験をどちらが負担するかで総額が変わります。",
+    "question":"射場に搬入した後で延期になったら、保管と再試験の費用は誰が負担しますか。",
+    "players":["mhi","space-one","interstellar","ihi-aerospace"],
+    "products":["meira-notch","h3-valve-spring","epsilon-spinning"], "needs":["h1-1","h1-2"], "awards":[493,909],
+    "guide":"how-rockets-reach-orbit", "extra":["launches/japan/","号機別の予定・打ち上げ実績"], "keywords":"打ち上げ 打上げ 射場 宇宙輸送 H3 イプシロン カイロス"
+  },
+  {
+    "id":"satellite", "name":"衛星製造・機器", "label":"人工衛星を組む", "cat":"satellite",
+    "business":"画像や通信を提供する事業者が、必要な観測・通信機能を決めて衛星を発注します。衛星メーカーは電力、重量、熱の制約を各機器に割り振り、組み合わせて動くことを確かめます。",
+    "decision":"例えば姿勢を変えるホイールは、向きを変える力と回転を蓄えられる量が別の仕様です。片方だけで選ぶと、撮影方向を変え終わる時間や連続運用の条件を満たせません。",
+    "question":"撮影方向を何度変え、何秒後にどこまで機体の揺れを抑える必要がありますか。",
+    "players":["arkedge","axelspace","mitsubishi-electric","aspina"],
+    "products":["ta6494","ta7584","sharp-film"], "needs":["h5-17","h5-18"], "awards":[926,934],
+    "guide":"satellite-mass-production", "extra":["products/wheel/","ホイールの数値を比較"], "keywords":"衛星バス 衛星コンステレーション 太陽電池 姿勢制御 CubeSat キューブサット"
+  },
+  {
+    "id":"component", "name":"部品・素材・加工", "label":"図面から製品へ", "cat":"component",
+    "business":"機体や搭載機器のメーカーが、部品加工や表面処理を外部に依頼します。完成品を一式で頼む例もあれば、検査工程だけを外部に任せられる例もあります。",
+    "decision":"切削後に表面処理するなら、膜の厚さで寸法が変わります。図面にある公差がどの段階の値かを合意し、処理を外注する場合は検査と記録の費用まで含めます。",
+    "question":"公差を保証するのは加工直後と表面処理後のどちらですか。提出する検査記録は何ですか。",
+    "players":["hilltop","meira","super-resin","nagase-shibori"],
+    "products":["hakuto-parts","copper-electroform","toray-satellite"], "needs":["h5-5","n7-d"], "awards":[896,962],
+    "guide":"space-entry-cost", "extra":["nyusatsu/needs/","公開ニーズを工程別に検索"], "keywords":"町工場 試作 ものづくり 製造業 金属 部材 新規参入 切削 溶接 発注"
+  },
+  {
+    "id":"test", "name":"試験・品質保証", "label":"使える条件を示す", "cat":"test",
+    "business":"部品や衛星を納める会社が、打ち上げ時の振動や軌道上の温度環境を地上で再現して、動作や損傷の有無を調べます。試験の運転と合否の判定を別の会社が受け持つ場合もあります。",
+    "decision":"同じ1時間の利用料でも、取り付け、温度が落ち着くまでの待機、報告書の扱いで支払額が変わります。試験品を載せる台や配線まで含めて見積もります。",
+    "question":"準備・待機・撤去のうちどこから課金され、どの形式で生データを受け取れますか。",
+    "players":["imv","chemitox","hirec","oki-engineering"],
+    "products":["jewell-lci","kanomax-1590"], "needs":["h2-8","h5-10"], "awards":[334,801],
+    "guide":"satellite-test-facilities", "extra":["kigyo/test/","熱真空・振動の設備と料金"], "keywords":"熱真空試験 振動試験 TVAC 環境試験 検査 評価 認証"
+  },
+  {
+    "id":"ground", "name":"地上局・衛星通信", "label":"データを地上へ", "cat":"ground",
+    "business":"衛星の運用者は地上局を自前で整備するか、衛星が上空を通る時間だけ外部のアンテナを借りてデータを受信します。利用者に回線を届ける通信サービスもこの分野です。",
+    "decision":"観測を終えても、受信できる局の上空に来るまではデータを渡せません。撮影から最初の受信までの待ち時間と、地上での処理時間を分けて比べます。",
+    "question":"予定した地上局を使えないとき、次に受信できる局と納品時刻はどう変わりますか。",
+    "players":["infostellar","skyperfect-jsat","kddi","space-compass"],
+    "products":["mtx-540x","x-mid","qsol-mirror"], "needs":["h5-19","h5-4"], "awards":[267,721],
+    "guide":"satellite-interface-standard", "extra":["products/radio/","通信・配線の選定表"], "keywords":"衛星通信 光通信 RF アンテナ 地上設備 通信サービス 地上システム"
+  },
+  {
+    "id":"data", "name":"地球観測・解析", "label":"現場の判断に使う", "cat":"service",
+    "business":"自治体やインフラ会社が、撮影画像を買う場合も、点検の優先順位を付けた地図を買う場合もあります。後者を引き受ける会社には、画像を現場の台帳に重ねる仕事が生まれます。",
+    "decision":"雲で見えない場所を「変化なし」に含めると、点検の抜けが生じます。光学画像で見えない範囲の扱い、レーダー画像と現地調査で補う範囲を決めておきます。",
+    "question":"画像から判断できなかった区域はどんな印で納品され、現地確認の対象に残りますか。",
+    "players":["qps","synspective","axelspace","tenchijin","pasco"],
+    "products":["tirsat-infrared","hodoyoshi-telescope"], "needs":[], "awards":[745,910],
+    "guide":"satellite-image-archive", "extra":["industry/cases/","実際の活用事例から探す"], "keywords":"衛星データ 利活用 防災 農業 漁業 リモートセンシング SAR 光学 画像処理"
+  },
+  {
+    "id":"navigation", "name":"測位・時刻", "label":"位置と時刻を測る", "cat":"service",
+    "business":"測位衛星が放送する信号を利用し、測量や車両管理を担う会社が受信機、補正処理、業務システムを組み合わせます。衛星や地上システムの開発と、現場への導入は異なる取引です。",
+    "decision":"平均誤差が小さくても、必要な場所で測れない時間が長いと運用できません。樹木や建物で空が隠れる区間を含め、要求精度を保てた時間の割合も比べます。",
+    "question":"屋外から建物に入ったとき、どの範囲で測位が途切れ、復帰までに何秒かかりますか。",
+    "players":["mitsubishi-electric","toshiba-tetc","poc-dc","shimizu"],
+    "products":[], "needs":[], "awards":[805,855],
+    "guide":"space-market-structure", "extra":["industry/cases/","導入・実証で見た条件を調べる"], "keywords":"GNSS GPS 衛星測位 みちびき QZSS 準天頂衛星 高精度 測量 時刻同期"
+  },
+  {
+    "id":"orbit", "name":"軌道上サービス・実験", "label":"宇宙で作業する", "cat":"exploration",
+    "business":"衛星運用者は機体の点検や寿命延長を、研究機関は軌道上での実験や試料の回収を検討します。実験機器を運ぶことと、解析できる状態で結果を返すことを分けて発注できます。",
+    "decision":"実験中の映像、計測値、戻ってきた現物では必要な輸送手段が違います。地上で同じ条件を再現した対照試料と比較できるかも、計画の段階で押さえます。",
+    "question":"試料が予定どおり地上に戻らなかった場合、どの記録だけで実験結果を判定できますか。",
+    "players":["jamss","elevationspace","astroscale","space-bd"],
+    "products":["elsa-d","deorbit-dom","meira-jem"], "needs":[], "awards":[62,572],
+    "guide":"orbital-services-debris", "extra":["guide/iss-pump-replacement-time/","宇宙ステーションでの交換作業"], "keywords":"軌道上実証 宇宙ごみ デブリ 宇宙実験 ISS きぼう 回収 宇宙ステーション 微小重力"
+  },
+  {
+    "id":"moon", "name":"月・深宇宙探査", "label":"月や惑星へ運ぶ", "cat":"exploration",
+    "business":"探査機に装置を載せたい研究機関や企業は、輸送に加え、着陸後の電力供給や地球までの通信をどう確保するかを決めます。探査車の走行前後を比較する画像も成果物になります。",
+    "decision":"月へ運んだ機器を回収できない計画では、現地で得たデータが検収の根拠になります。通信が短くなったとき、最初に回収する情報に優先順位を付けます。",
+    "question":"着陸後の通信が想定の半分しか使えなかったら、何を先に地球へ送りますか。",
+    "players":["ispace","dymon","takasago","toyota"],
+    "products":["slim-sheet","yaoki-cfrp","nirs3-inas"], "needs":[], "awards":[807,862],
+    "guide":"mmx-camera-test", "extra":["kigyo/exploration/","探査・軌道上サービスの企業"], "keywords":"月面 月輸送 月探査 探査車 アルテミス 深宇宙 火星 はやぶさ MMX ローバー"
+  }
+]

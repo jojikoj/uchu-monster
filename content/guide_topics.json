@@ -8,6 +8,7 @@
     "flight": {"name": "打ち上げ・探査", "intro": "打ち上げと探査の背景を知る", "link": "/launches/japan/", "label": "日本の打ち上げ予定を見る"}
   },
   "articles": {
+    "jaxa-contract-timing": ["order", "JAXAの入札契約、4月と5〜10月の金額差は？", "jaxa-nyusatsu", "space-order-cycle-cashflow", "japan-manufacturing-strengths"],
     "manufacturing-entry-guide": ["start", "町工場の宇宙参入は何から始める？", "space-startup-approach", "japan-manufacturing-strengths", "uchu-buhin-hinshitsu"],
     "space-startup-approach": ["start", "宇宙企業との初商談に持っていく一枚", "space-supplier-contacts", "manufacturing-entry-guide", "space-entry-cost"],
     "space-supplier-contacts": ["start", "宇宙企業に部品を売り込むには？", "space-startup-approach", "jaxa-nyusatsu", "japan-manufacturing-strengths"],

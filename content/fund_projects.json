@@ -1,0 +1,3563 @@
+{
+ "checked": "2027-01-01",
+ "calls": {
+  "theme1": {
+   "period": 1,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme1/",
+   "adopted_count": 4,
+   "result_expected": null,
+   "name": "宇宙輸送機の革新的な軽量・高性能化及びコスト低減技術"
+  },
+  "theme2": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2/",
+   "adopted_count": 4,
+   "result_expected": null,
+   "name": "商業衛星コンステレーション構築加速化"
+  },
+  "theme3": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "再生型燃料電池システム"
+  },
+  "theme4": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme4/",
+   "adopted_count": 0,
+   "result_expected": null,
+   "name": "月面の水資源探査技術(センシング技術)の開発・実証"
+  },
+  "theme4-2": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "再公募",
+   "url": "https://fund.jaxa.jp/techlist/theme4-2/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "(再公募)月面の水資源探査技術(センシング技術)の開発・実証"
+  },
+  "theme5": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme5/",
+   "adopted_count": 2,
+   "result_expected": null,
+   "name": "月-地球間通信システム開発・実証(FS)"
+  },
+  "theme6": {
+   "period": 1,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme6/",
+   "adopted_count": 2,
+   "result_expected": null,
+   "name": "将来輸送に向けた地上系基盤技術"
+  },
+  "theme7": {
+   "period": 1,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme7/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "宇宙輸送システムの統合航法装置の開発"
+  },
+  "theme8": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme8/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "高分解能・高頻度な光学衛星観測システム"
+  },
+  "theme9": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme9/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "高出力レーザの宇宙適用による革新的衛星ライダー技術"
+  },
+  "theme10": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme10/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "衛星量子暗号通信技術の開発・実証"
+  },
+  "theme11": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme11/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "衛星コンステレーション構築に必要な通信技術(光ルータ)の実装支援"
+  },
+  "theme12": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme12/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "低軌道自律飛行型モジュールシステム技術"
+  },
+  "theme13": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme13/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "低軌道汎用実験システム技術"
+  },
+  "theme14": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme14/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "大気突入・空力減速に係る低コスト要素技術"
+  },
+  "theme15": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme15/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "月測位システム技術"
+  },
+  "theme16": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme16/",
+   "adopted_count": 3,
+   "result_expected": null,
+   "name": "高精度衛星編隊飛行技術"
+  },
+  "theme17": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme17/",
+   "adopted_count": 2,
+   "result_expected": null,
+   "name": "国際競争力と自立・自在性を有する物資補給システムに係る技術"
+  },
+  "theme18": {
+   "period": 1,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme18/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "固体モータ主要材料量産化のための技術開発"
+  },
+  "theme19": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme19/",
+   "adopted_count": 7,
+   "result_expected": null,
+   "name": "衛星データ利用システム海外実証(フィージビリティスタディ)"
+  },
+  "theme20": {
+   "period": 1,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme20/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "半永久電源システムに係る要素技術"
+  },
+  "theme21": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme21/",
+   "adopted_count": 10,
+   "result_expected": null,
+   "name": "衛星サプライチェーン構築のための衛星部品・コンポーネントの開発・実証"
+  },
+  "theme21-2": {
+   "period": 1,
+   "field": "衛星等",
+   "call_type": "追加公募",
+   "url": "https://fund.jaxa.jp/techlist/theme21-2/",
+   "adopted_count": 3,
+   "result_expected": null,
+   "name": "(追加公募)衛星サプライチェーン構築のための衛星部品・コンポーネントの開発・実証"
+  },
+  "theme22": {
+   "period": 1,
+   "field": "分野共通",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme22/",
+   "adopted_count": 5,
+   "result_expected": null,
+   "name": "SX研究開発拠点"
+  },
+  "theme2_1": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_1/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "衛星光通信を活用したデータ中継サービスの実現に向けた研究開発・実証"
+  },
+  "theme2_2": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_2/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "衛星光通信の導入・活用拡大に向けた端末間相互接続技術等の開発"
+  },
+  "theme2_3": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_3/",
+   "adopted_count": 3,
+   "result_expected": null,
+   "name": "衛星光通信の実装を見据えた衛星バス及び光通信端末の開発及び製造に関するフィージビリティスタディ"
+  },
+  "theme2_4": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_4/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "国際競争力ある通信ペイロードに関する技術の開発・実証"
+  },
+  "theme2_5": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_5/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "衛星通信と地上ネットワークの統合運用の実現に向けた周波数共用技術等の開発・実証"
+  },
+  "theme2_6": {
+   "period": 2,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_6/",
+   "adopted_count": 0,
+   "result_expected": null,
+   "name": "スマート射場の実現に向けた基盤システム技術"
+  },
+  "theme2_6-2": {
+   "period": 2,
+   "field": "宇宙輸送",
+   "call_type": "再公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_6-2/",
+   "adopted_count": null,
+   "result_expected": "2026年12月頃",
+   "name": "(再公募)スマート射場の実現に向けた基盤システム技術"
+  },
+  "theme2_7": {
+   "period": 2,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_7/",
+   "adopted_count": 4,
+   "result_expected": null,
+   "name": "有人宇宙輸送システムにおける安全確保の基盤技術"
+  },
+  "theme2_8": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_8/",
+   "adopted_count": 2,
+   "result_expected": null,
+   "name": "次世代地球観測衛星に向けた観測機能高度化技術"
+  },
+  "theme2_9": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_9/",
+   "adopted_count": 3,
+   "result_expected": null,
+   "name": "地球環境衛星データ利用の加速に向けた先端技術"
+  },
+  "theme2_10": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_10/",
+   "adopted_count": 5,
+   "result_expected": null,
+   "name": "空間自在移動の実現に向けた技術"
+  },
+  "theme2_11": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_11/",
+   "adopted_count": 6,
+   "result_expected": null,
+   "name": "空間自在利用の実現に向けた技術"
+  },
+  "theme2_12": {
+   "period": 2,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_12/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "軌道上データセンター構築技術"
+  },
+  "theme2_13": {
+   "period": 2,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_13/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "船外利用効率化技術"
+  },
+  "theme2_14": {
+   "period": 2,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_14/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "高頻度物資回収システム技術"
+  },
+  "theme2_15": {
+   "period": 2,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_15/",
+   "adopted_count": 3,
+   "result_expected": null,
+   "name": "月面インフラ構築に資する要素技術"
+  },
+  "theme2_16": {
+   "period": 2,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_16/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "月極域における高精度着陸技術"
+  },
+  "theme2_17": {
+   "period": 2,
+   "field": "分野共通",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_17/",
+   "adopted_count": 5,
+   "result_expected": null,
+   "name": "宇宙転用・新産業シーズ創出拠点「SX-CRANE」"
+  },
+  "theme2_18": {
+   "period": 2,
+   "field": "分野共通",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_18/",
+   "adopted_count": 31,
+   "result_expected": null,
+   "name": "SX中核領域発展研究「SX-ARK」"
+  },
+  "theme2_19": {
+   "period": 2,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_19/",
+   "adopted_count": 7,
+   "result_expected": null,
+   "name": "高頻度打上げに資するロケット部品・コンポーネント等の開発"
+  },
+  "theme2_19-2": {
+   "period": 2,
+   "field": "宇宙輸送",
+   "call_type": "追加公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_19-2/",
+   "adopted_count": null,
+   "result_expected": "2027年03月頃",
+   "name": "(追加公募)高頻度打上げに資するロケット部品・コンポーネント等の開発"
+  },
+  "theme2_20": {
+   "period": 2,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_20/",
+   "adopted_count": 9,
+   "result_expected": null,
+   "name": "高頻度打上げに資するロケット製造プロセスの刷新"
+  },
+  "theme2_21": {
+   "period": 2,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_21/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "射場における高頻度打上げに資する汎用設備のあり方についてのフィージビリティスタディ"
+  },
+  "theme2_22": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_22/",
+   "adopted_count": 17,
+   "result_expected": null,
+   "name": "衛星データ利用システム実装加速化事業"
+  },
+  "theme2_22-2": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "追加公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_22-2/",
+   "adopted_count": null,
+   "result_expected": "2027年03月頃",
+   "name": "(追加公募)衛星データ利用システム実装加速化事業"
+  },
+  "theme2_23": {
+   "period": 2,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_23/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "革新的衛星ミッション技術実証支援"
+  },
+  "theme2_24": {
+   "period": 2,
+   "field": "分野共通",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme2_24/",
+   "adopted_count": 7,
+   "result_expected": null,
+   "name": "宇宙機の環境試験の課題解決"
+  },
+  "theme3_1": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_1/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "衛星通信利活用を拡大するための汎用地上アンテナ及びユースケースの開発・実証"
+  },
+  "theme3_2": {
+   "period": 3,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_2/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "月・地球間通信インフラの実現に必要な地球局の開発・実証"
+  },
+  "theme3_3": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_3/",
+   "adopted_count": null,
+   "result_expected": "2027年1月頃",
+   "name": "衛星を取り巻くセキュリティ技術(電波の妨害・傍受対処技術)の開発・実証"
+  },
+  "theme3_4": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_4/",
+   "adopted_count": null,
+   "result_expected": "2027年1月頃",
+   "name": "Q/V帯等通信機器の開発・実証"
+  },
+  "theme3_5": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_5/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "次世代衛星通信を実現する革新的衛星搭載アンテナの開発・実証"
+  },
+  "theme3_6": {
+   "period": 3,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_6/",
+   "adopted_count": null,
+   "result_expected": "2026年12月頃",
+   "name": "打上げシステムへの洋上活用技術"
+  },
+  "theme3_7": {
+   "period": 3,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_7/",
+   "adopted_count": null,
+   "result_expected": "2027年1月頃",
+   "name": "宇宙輸送機の大気圏再突入における熱防護技術"
+  },
+  "theme3_8": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_8/",
+   "adopted_count": 2,
+   "result_expected": null,
+   "name": "衛星応用に向けた光・量子センシング技術"
+  },
+  "theme3_9": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_9/",
+   "adopted_count": null,
+   "result_expected": "2027年1月頃",
+   "name": "物理AI等による宇宙システムの革新技術"
+  },
+  "theme3_10": {
+   "period": 3,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_10/",
+   "adopted_count": 4,
+   "result_expected": null,
+   "name": "LEO利用促進技術"
+  },
+  "theme3_11": {
+   "period": 3,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_11/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "LEO拠点リブースト技術"
+  },
+  "theme3_12": {
+   "period": 3,
+   "field": "探査等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_12/",
+   "adopted_count": null,
+   "result_expected": "2026年12月頃",
+   "name": "月・小惑星等の宇宙資源活用に向けた技術"
+  },
+  "theme3_13": {
+   "period": 3,
+   "field": "分野共通",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_13/",
+   "adopted_count": null,
+   "result_expected": "2027年1月から2月頃",
+   "name": "SX技術シーズ統合・人材育成拠点(SX-CRANE)"
+  },
+  "theme3_14": {
+   "period": 3,
+   "field": "分野共通",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_14/",
+   "adopted_count": null,
+   "result_expected": "2027年2月から3月頃",
+   "name": "SX基盤領域発展研究「SX-ARK」"
+  },
+  "theme3_15": {
+   "period": 3,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_15/",
+   "adopted_count": 2,
+   "result_expected": null,
+   "name": "民間ロケット打上げ実証加速化(STAND)"
+  },
+  "theme3_16": {
+   "period": 3,
+   "field": "宇宙輸送",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_16/",
+   "adopted_count": null,
+   "result_expected": "2027年1月頃",
+   "name": "ロケット飛行運用の効率化・高機能化"
+  },
+  "theme3_17": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_17/",
+   "adopted_count": 4,
+   "result_expected": null,
+   "name": "宇宙交通管理を見据えた自律性確保に資する事業化加速"
+  },
+  "theme3_18": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_18/",
+   "adopted_count": 4,
+   "result_expected": null,
+   "name": "デジタル技術を前提とした衛星開発・製造プロセスの刷新及び機能高度化の技術開発・実証"
+  },
+  "theme3_19": {
+   "period": 3,
+   "field": "衛星等",
+   "call_type": "初回公募",
+   "url": "https://fund.jaxa.jp/techlist/theme3_19/",
+   "adopted_count": 1,
+   "result_expected": null,
+   "name": "宇宙実証機会の拡大に資する衛星を活用した軌道上実証の低コスト・高頻度化技術の開発実証"
+  }
+ },
+ "rows": [
+  {
+   "id": "fund-197",
+   "call": "theme3_18",
+   "date": "2026-12-25",
+   "org": "株式会社INDUSTRIAL-X",
+   "title": "衛星の開発から製造までのデータをつなぐ業界共通の標準づくり",
+   "words": "デジタルスレッド SDS 標準化 衛星開発 データ連携",
+   "sectors": [
+    "satellite"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme197/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_18.pdf#page=1"
+  },
+  {
+   "id": "fund-196",
+   "call": "theme3_18",
+   "date": "2026-12-25",
+   "org": "株式会社アークエッジ・スペース",
+   "title": "「分散協調型」の衛星開発と製造をデータでつなぐ基盤の開発・実証",
+   "words": "デジタルスレッド 分散協調 衛星開発 衛星製造 データ連携",
+   "sectors": [
+    "satellite"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme196/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_18.pdf#page=2",
+   "company": "arkedge"
+  },
+  {
+   "id": "fund-195",
+   "call": "theme3_18",
+   "date": "2026-12-25",
+   "org": "日本電気株式会社",
+   "title": "デジタル技術を使う半注文型の衛星ミッション用プラットフォームの開発",
+   "words": "セミオーダ ミッションプラットフォーム 衛星開発 デジタル技術",
+   "sectors": [
+    "satellite"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme195/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_18.pdf#page=3",
+   "company": "nec"
+  },
+  {
+   "id": "fund-194",
+   "call": "theme3_18",
+   "date": "2026-12-25",
+   "org": "三菱電機株式会社",
+   "title": "一機ごとの個別開発を改め、共通の土台から造る衛星の開発方式",
+   "words": "衛星プラットフォーム 共通化 衛星開発 衛星製造 デジタル技術",
+   "sectors": [
+    "satellite"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme194/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_18.pdf#page=4",
+   "company": "mitsubishi-electric"
+  },
+  {
+   "id": "fund-189",
+   "call": "theme3_2",
+   "date": "2026-12-18",
+   "org": "KDDI株式会社",
+   "title": "月との間で大容量のデータをやり取りする地球側の通信局の開発",
+   "words": "月通信 月地球間通信 地球局 地上局 大容量通信",
+   "sectors": [
+    "ground",
+    "moon"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme189/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_2.pdf#page=1",
+   "company": "kddi",
+   "note": "技術開発テーマの名称は、採択結果PDFと課題ページにある「月・地球間通信」を採用しています。"
+  },
+  {
+   "id": "fund-188",
+   "call": "theme3_10",
+   "date": "2026-12-18",
+   "org": "株式会社 センノ・セラピューティクス",
+   "title": "地球低軌道で立体組織をつくる製造設備の実現に向けた技術",
+   "words": "立体組織 軌道上製造 宇宙実験 低軌道",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme188/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_10.pdf#page=1"
+  },
+  {
+   "id": "fund-187",
+   "call": "theme3_10",
+   "date": "2026-12-18",
+   "org": "株式会社 BEAM Technologies",
+   "title": "次世代半導体の結晶を宇宙で成長させる実証実験",
+   "words": "半導体 結晶成長 軌道上実証 宇宙実験",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme187/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_10.pdf#page=2"
+  },
+  {
+   "id": "fund-186",
+   "call": "theme3_10",
+   "date": "2026-12-18",
+   "org": "有人宇宙システム株式会社",
+   "title": "新しい素材を地球低軌道で造るための製造基盤技術",
+   "words": "新素材 材料製造 軌道上製造 宇宙実験 低軌道",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme186/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_10.pdf#page=3",
+   "company": "jamss"
+  },
+  {
+   "id": "fund-185",
+   "call": "theme3_10",
+   "date": "2026-12-18",
+   "org": "株式会社 日本低軌道社中",
+   "title": "地上と軌道上を一体にし、低軌道利用の課題解消を狙う支援基盤の開発",
+   "words": "低軌道利用 宇宙実験 シミュレーション 利用支援",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme185/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_10.pdf#page=4"
+  },
+  {
+   "id": "fund-183",
+   "call": "theme3_5",
+   "date": "2026-11-27",
+   "org": "株式会社 Space Quarters",
+   "title": "宇宙で組み立てる大型・高精度の通信用アンテナ反射鏡",
+   "words": "アンテナ リフレクター 反射鏡 軌道上組立 衛星通信",
+   "sectors": [
+    "satellite",
+    "orbit"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme183/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_5.pdf#page=1"
+  },
+  {
+   "id": "fund-182",
+   "call": "theme3_17",
+   "date": "2026-11-27",
+   "org": "LSAS Tec 株式会社",
+   "title": "衛星運用と一体で軌道上の危険を未然に防ぐ飛行安全サービスの基盤開発",
+   "words": "飛行安全 宇宙交通管理 STM 衝突回避 衛星運用",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme182/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_17.pdf#page=1"
+  },
+  {
+   "id": "fund-181",
+   "call": "theme3_17",
+   "date": "2026-11-27",
+   "org": "Star Signal Solutions 株式会社",
+   "title": "世界規模の光学観測網で衛星や宇宙ごみを見張る国産の監視基盤",
+   "words": "宇宙状況把握 SSA 光学観測 宇宙ごみ スペースデブリ",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme181/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_17.pdf#page=2"
+  },
+  {
+   "id": "fund-180",
+   "call": "theme3_17",
+   "date": "2026-11-27",
+   "org": "株式会社 インフォステラ",
+   "title": "複数の衛星をまとめて運用する手順の共通化と地上設備のデジタル化",
+   "words": "衛星運用 標準化 地上設備 統合運用 DX",
+   "sectors": [
+    "ground"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme180/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_17.pdf#page=3",
+   "company": "infostellar"
+  },
+  {
+   "id": "fund-179",
+   "call": "theme3_17",
+   "date": "2026-11-27",
+   "org": "一般社団法人 Japan Space ISAC",
+   "title": "宇宙産業への脅威情報の共有基盤と、サイバー対策を試す環境の開発",
+   "words": "サイバーセキュリティ 脅威情報 情報共有 テストベッド",
+   "sectors": [],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme179/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_17.pdf#page=4"
+  },
+  {
+   "id": "fund-178",
+   "call": "theme3_8",
+   "date": "2026-11-13",
+   "org": "株式会社島津製作所",
+   "title": "宇宙の時刻基盤づくりに向けた小型・長寿命の光格子時計の開発",
+   "words": "光格子時計 原子時計 時刻基盤 量子センシング",
+   "sectors": [
+    "navigation"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme178/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_8.pdf#page=2",
+   "company": "shimadzu"
+  },
+  {
+   "id": "fund-177",
+   "call": "theme3_8",
+   "date": "2026-11-13",
+   "org": "キヤノン株式会社",
+   "title": "朝・昼・夜の高精細なカラー撮影を狙う超高感度センサー衛星の開発",
+   "words": "SPADセンサー 光学衛星 夜間撮影 高感度 高分解能",
+   "sectors": [
+    "satellite",
+    "data"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme177/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_8.pdf#page=1"
+  },
+  {
+   "id": "fund-176",
+   "call": "theme3_15",
+   "date": "2026-10-30",
+   "org": "スペースワン株式会社",
+   "title": "小型ロケットを複数回打ち上げて実証し、「固体増強型」も開発・実証する計画",
+   "words": "民間ロケット 小型ロケット 固体増強型ロケット 打上げ実証",
+   "sectors": [
+    "launch"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme176/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_15.pdf#page=2",
+   "company": "space-one"
+  },
+  {
+   "id": "fund-175",
+   "call": "theme3_15",
+   "date": "2026-10-30",
+   "org": "インターステラテクノロジズ株式会社",
+   "title": "海外と競える打上げサービスを高い頻度で行うための民間ロケット技術",
+   "words": "民間ロケット 高頻度打上げ 打上げサービス 打上げ実証",
+   "sectors": [
+    "launch"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme175/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_15.pdf#page=1",
+   "company": "interstellar"
+  },
+  {
+   "id": "fund-174",
+   "call": "theme3_19",
+   "date": "2026-10-30",
+   "org": "株式会社アクセルスペース",
+   "title": "顧客の部品を衛星に載せ、宇宙で動作を確かめる実証基盤の構築",
+   "words": "軌道上実証 宇宙実証 コンポーネント 実証衛星 衛星部品",
+   "sectors": [
+    "orbit",
+    "satellite"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme174/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_19.pdf#page=1",
+   "company": "axelspace"
+  },
+  {
+   "id": "fund-173",
+   "call": "theme3_1",
+   "date": "2026-10-30",
+   "org": "シャープ株式会社",
+   "title": "建設機械や車に載せ、5G対応の衛星通信につなぐ小型端末",
+   "words": "5G-NTN 衛星通信端末 建設機械 車載端末 モビリティ",
+   "sectors": [
+    "ground"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme173/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_1.pdf#page=1",
+   "company": "sharp"
+  },
+  {
+   "id": "fund-172",
+   "call": "theme3_11",
+   "date": "2026-10-16",
+   "org": "株式会社日本低軌道社中",
+   "title": "宇宙ステーションと協調して軌道の高さを引き上げる推進技術",
+   "words": "リブースト 軌道高度維持 宇宙ステーション 推進系 低軌道拠点",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme172/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3_11.pdf#page=1"
+  },
+  {
+   "id": "fund-148",
+   "call": "theme2_23",
+   "date": "2026-03-23",
+   "org": "Sarmony株式会社",
+   "title": "超低軌道から少ない電力で細かく撮る薄型のレーダー観測衛星",
+   "words": "SAR衛星 合成開口レーダー 超低軌道 VLEO 薄型衛星",
+   "sectors": [
+    "satellite",
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme148/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_23.pdf#page=1"
+  },
+  {
+   "id": "fund-147",
+   "call": "theme2_8",
+   "date": "2026-03-23",
+   "org": "株式会社Synspective",
+   "title": "幅90km以上・1m台の細かさを目標にした小型レーダー観測衛星",
+   "words": "SAR衛星 合成開口レーダー 周波数スキャン 広域観測 高分解能",
+   "sectors": [
+    "satellite",
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme147/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_8.pdf#page=2",
+   "company": "synspective"
+  },
+  {
+   "id": "fund-146",
+   "call": "theme2_8",
+   "date": "2026-03-23",
+   "org": "株式会社アクセルスペース",
+   "title": "衛星の編隊と旅客機から発生源ごとのCO2排出と吸収を捉える観測",
+   "words": "CO2 二酸化炭素 排出量 吸収量 編隊飛行",
+   "sectors": [
+    "data",
+    "satellite"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme146/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_8.pdf#page=1",
+   "company": "axelspace"
+  },
+  {
+   "id": "fund-140",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "一般財団法人リモート・センシング技術センター",
+   "title": "国産小型衛星ごとのデータのばらつきを評価し、補正する手法",
+   "words": "校正 検証 補正 小型衛星 データ品質",
+   "sectors": [
+    "data",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme140/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=19"
+  },
+  {
+   "id": "fund-139",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "株式会社三菱総合研究所",
+   "title": "中東で衛星データ事業を広げるための情報・人材・企業連携の拠点",
+   "words": "中東 UAE サウジアラビア 海外展開 ビジネスマッチング",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme139/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=17"
+  },
+  {
+   "id": "fund-138",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "株式会社野村総合研究所",
+   "title": "インド市場を調べ、日本の衛星データ企業の参入と連携を支える活動",
+   "words": "インド 市場調査 海外展開 マッチング 事業化支援",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme138/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=16"
+  },
+  {
+   "id": "fund-137",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "一般財団法人日本宇宙フォーラム",
+   "title": "ASEANで衛星・測位・IoTのデータを使う事業を支える基盤",
+   "words": "ASEAN 東南アジア 衛星データ 測位 事業化支援",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme137/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=15"
+  },
+  {
+   "id": "fund-136",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "デロイトトーマツスペースアンドセキュリティ合同会社",
+   "title": "豪州と太平洋の島国で衛星事業を進めるための共通の土台づくり",
+   "words": "オーストラリア 豪州 太平洋島嶼国 衛星事業 海外展開",
+   "sectors": [
+    "data"
+   ],
+   "overview": false,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme136/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=14"
+  },
+  {
+   "id": "fund-135",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "一般社団法人クロスユー",
+   "title": "アフリカの事業者が日本の衛星データで地域課題を解くための基盤",
+   "words": "アフリカ 衛星データ基盤 人材育成 社会課題 海外展開",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme135/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=13"
+  },
+  {
+   "id": "fund-134",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "一般財団法人衛星システム技術推進機構",
+   "title": "日本の衛星機器を欧米の展示会で紹介し、市場の需要を探る調査",
+   "words": "海外展開 衛星機器 展示会 市場調査 カタログ",
+   "sectors": [
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme134/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=12"
+  },
+  {
+   "id": "fund-133",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "Location Mind株式会社",
+   "title": "中東の大規模イベント時の移動需要を予測し、バスの運行計画を助けるAI",
+   "words": "需要予測 人流データ GNSS 交通計画 バス運行",
+   "sectors": [
+    "data",
+    "navigation"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme133/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=10"
+  },
+  {
+   "id": "fund-132",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "一般財団法人リモート・センシング技術センター",
+   "title": "細かな衛星画像を学習し、行政の業務向けアプリに応用するAI",
+   "words": "地理空間 基盤モデル AI 自治体 業務効率化",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme132/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=9"
+  },
+  {
+   "id": "fund-131",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "東京海上レジリエンス株式会社",
+   "title": "衛星による危険評価や被害把握を損害保険に組み込む事業モデルづくり",
+   "words": "損害保険 防災 災害リスク 被害把握 復旧支援",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme131/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=8"
+  },
+  {
+   "id": "fund-130",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "住友林業株式会社",
+   "title": "熱帯の泥炭地の水位と火災の危険を衛星と地上計測で見守る仕組み",
+   "words": "泥炭地 地下水位 火災予測 温室効果ガス インドネシア",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme130/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=7"
+  },
+  {
+   "id": "fund-129",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "Space Tech Accelerator株式会社",
+   "title": "パームやカカオの産地の森林破壊と病害を衛星で見守る調達支援基盤",
+   "words": "サステナブル調達 森林破壊 パーム油 カカオ 収量予測",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme129/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=6"
+  },
+  {
+   "id": "fund-128",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "国際航業株式会社",
+   "title": "衛星が捉えた地盤の動きの原因をAIが推定して示すツール",
+   "words": "地盤変動 InSAR 干渉SAR AIエージェント インフラ管理",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme128/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=5"
+  },
+  {
+   "id": "fund-127",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "Green Carbon株式会社",
+   "title": "ベトナムの農業が出す温室効果ガスを衛星とアプリで算定する仕組み",
+   "words": "温室効果ガス カーボンクレジット 農業排出量 土壌マップ ベトナム",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme127/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=4"
+  },
+  {
+   "id": "fund-126",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "沖電気工業株式会社",
+   "title": "地すべりや陥没の兆しを衛星と地上センサーで早く知らせる仕組み",
+   "words": "地すべり 陥没 シンクホール インフラ監視 SAR衛星",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme126/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=3"
+  },
+  {
+   "id": "fund-125",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "株式会社ウエスコ",
+   "title": "衛星画像から違法な盛り土を見つけ、土砂崩れの危険を評価するAI",
+   "words": "盛土 違法盛土 土砂災害 土砂崩れ 自治体",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme125/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=2"
+  },
+  {
+   "id": "fund-124",
+   "call": "theme2_22",
+   "date": "2026-03-13",
+   "org": "株式会社Archeda",
+   "title": "アジアの自然由来カーボンクレジットを衛星とAIで分析する基盤",
+   "words": "カーボンクレジット 自然由来 衛星データ AI 東南アジア",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme124/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_22.pdf#page=1"
+  },
+  {
+   "id": "fund-101",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人横浜国立大学",
+   "title": "一つの推進剤で大きな推力と燃費のよさを使い分ける小型推進機",
+   "words": "小型推進機 イオン液体 電気推進 化学推進 光造形",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme101/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=31"
+  },
+  {
+   "id": "fund-100",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "株式会社フコク",
+   "title": "衛星や月面機器の揺れを広い温度範囲で抑える防振部品",
+   "words": "防振 振動減衰 ダンパー アイソレータ 月面探査",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme100/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=30",
+   "note": "月面で想定する温度域は結果PDFの30ページで−170〜110℃。課題ページには下限のマイナス記号がありません。"
+  },
+  {
+   "id": "fund-99",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "合同会社パッチドコニックス",
+   "title": "多数の宇宙機や月面車の位置を測り、時計も同時にそろえる測距装置",
+   "words": "測距 時刻同期 測位 月面ローバー 軌道上実証",
+   "sectors": [
+    "navigation",
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme99/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=29"
+  },
+  {
+   "id": "fund-98",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "八田・山本宇宙推進機製作所株式会社",
+   "title": "周囲の電子を噴き出して進む、推進剤のいらない超小型衛星用装置",
+   "words": "電子スラスタ 推進剤不要 超小型衛星 カーボンナノチューブ 姿勢制御",
+   "sectors": [
+    "satellite",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme98/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=28"
+  },
+  {
+   "id": "fund-97",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "日本化薬株式会社",
+   "title": "低毒の固体推進薬ですばやく確実に点火する超小型衛星用推進装置",
+   "words": "固体推進薬 スラスタ 点火技術 超小型衛星 低毒性",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme97/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=27"
+  },
+  {
+   "id": "fund-96",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人東海国立大学機構名古屋大学",
+   "title": "液体水素と強い磁場で大きな推力を狙う宇宙機の電気推進",
+   "words": "電気推進 液体水素 超伝導 プラズマ 比推力",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme96/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=26"
+  },
+  {
+   "id": "fund-95",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人東北大学",
+   "title": "宇宙ごみに触れず、プラズマの噴射で減速させる推進機",
+   "words": "宇宙ごみ スペースデブリ デブリ除去 プラズマスラスタ 電気推進",
+   "sectors": [
+    "orbit",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme95/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=25"
+  },
+  {
+   "id": "fund-94",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "学校法人東京理科大学",
+   "title": "残った推進薬を生かし、耐熱材なしの帰還を狙うロケットタンクの地上実証",
+   "words": "再使用型ロケット 推進薬タンク 大気圏再突入 耐熱材",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme94/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=24"
+  },
+  {
+   "id": "fund-93",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人東京大学",
+   "title": "揺れや微小重力で再使用ロケットの推進薬がどう動くかを予測する技術",
+   "words": "推進薬マネジメント 極低温 液体メタン 熱流動解析 再使用型ロケット",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme93/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=23"
+  },
+  {
+   "id": "fund-92",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "株式会社SteraVision",
+   "title": "数mから数km先の宇宙機の位置と速さを追うレーザーセンサー",
+   "words": "LiDAR FMCW 編隊飛行 ランデブー 測距",
+   "sectors": [
+    "component",
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme92/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=22"
+  },
+  {
+   "id": "fund-91",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人島根大学",
+   "title": "1600℃での耐酸化を目指すエンジン燃焼室向けタンタル合金と保護膜",
+   "words": "タンタル合金 積層造形 耐酸化コーティング 燃焼室 2液式エンジン",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme91/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=21"
+  },
+  {
+   "id": "fund-90",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "大学共同利用機関法人自然科学研究機構国立天文台",
+   "title": "GPSに頼らず宇宙機の動きを捉える超高精度の慣性センサー",
+   "words": "慣性センサー 慣性計測 自律航行 編隊飛行",
+   "sectors": [
+    "component",
+    "navigation"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme90/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=20"
+  },
+  {
+   "id": "fund-89",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "三洋化成工業株式会社",
+   "title": "超高真空でも使える油圧で月の砂を掘るロボットアーム",
+   "words": "油圧アーム 超高真空 月面土木 レゴリス 掘削",
+   "sectors": [
+    "moon",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme89/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=19"
+  },
+  {
+   "id": "fund-88",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立研究開発法人産業技術総合研究所",
+   "title": "金属とセラミックスを一体で造形する人工衛星用スラスタの製法",
+   "words": "レーザDED 金属3Dプリンター スラスタ 異種材造形 セラミックス",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme88/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=18"
+  },
+  {
+   "id": "fund-87",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人神戸大学",
+   "title": "薄い大気を吸い込んで超低軌道を飛ぶ衛星用イオンエンジン",
+   "words": "大気吸入イオンエンジン ABIE 超低軌道 VLEO 電気推進",
+   "sectors": [
+    "satellite",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme87/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=17"
+  },
+  {
+   "id": "fund-86",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人京都大学",
+   "title": "小型推進装置の着火と燃焼を可視化と計算で見極める評価技術",
+   "words": "スラスタ 小型推進装置 可視化計測 数値解析 燃焼",
+   "sectors": [
+    "component",
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme86/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=16"
+  },
+  {
+   "id": "fund-85",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人九州大学",
+   "title": "レーザー核融合の力を磁場で推力に変える装置の設計則づくりと性能実証",
+   "words": "核融合ロケット レーザー核融合 磁気スラストチャンバ 比推力 火星探査",
+   "sectors": [
+    "launch",
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme85/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=15"
+  },
+  {
+   "id": "fund-84",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "NECスペーステクノロジー株式会社",
+   "title": "小型衛星の位置と時刻を求める、機能を足しやすい中級クラスの受信機",
+   "words": "GNSS受信機 ソフトウェア無線 SDR 測位 妨害波対策",
+   "sectors": [
+    "navigation",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme84/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=14",
+   "company": "nec-space"
+  },
+  {
+   "id": "fund-83",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人北海道大学",
+   "title": "捨てていた熱を水の電気分解に生かす宇宙用の電解セル",
+   "words": "水電解 再生型燃料電池 熱制御 エネルギー循環 月面探査",
+   "sectors": [
+    "component",
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme83/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=13"
+  },
+  {
+   "id": "fund-82",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人東海国立大学機構名古屋大学",
+   "title": "放射線への強さと省電力を狙うカーボンナノチューブ製マイクロプロセッサ",
+   "words": "カーボンナノチューブ CNT マイクロプロセッサ 耐放射線 低消費電力",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme82/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=12"
+  },
+  {
+   "id": "fund-81",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人東海国立大学機構名古屋大学",
+   "title": "狭いすき間を通して電子機器の熱を逃がす極薄の熱輸送ケーブル",
+   "words": "サーマルストラップ 二相流体 放熱 熱制御 金属積層造形",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme81/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=11"
+  },
+  {
+   "id": "fund-80",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人名古屋工業大学",
+   "title": "ポンプも電力も使わず、排熱と磁石で流体を巡らせる熱輸送装置",
+   "words": "磁性流体 熱輸送 排熱 熱制御 永久磁石",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme80/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=10"
+  },
+  {
+   "id": "fund-79",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "ダイキン工業株式会社",
+   "title": "発熱の小さいアメリシウムから効率よく電気を得る熱電素子",
+   "words": "熱電素子 RTG 放射性同位体 アメリシウム 傾斜機能材料",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme79/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=9"
+  },
+  {
+   "id": "fund-78",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立研究開発法人産業技術総合研究所",
+   "title": "軌道上データセンターの冷却や月面拠点の温度調整を担うヒートポンプ",
+   "words": "ヒートポンプ 冷却 排熱 軌道上データセンター 月面拠点",
+   "sectors": [
+    "component",
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme78/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=8"
+  },
+  {
+   "id": "fund-77",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "株式会社ケミトックス",
+   "title": "機器のすき間に曲げて収められる宇宙用の全固体電池",
+   "words": "全固体電池 フレキシブル電池 固体電解質 蓄電 宇宙電源",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme77/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=7",
+   "company": "chemitox"
+  },
+  {
+   "id": "fund-76",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "キオクシア株式会社",
+   "title": "宇宙線による故障からの復活と、熱による劣化回復を狙う宇宙向けSSD",
+   "words": "SSD フラッシュメモリ 宇宙線 放射線対策 民生品",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme76/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=6"
+  },
+  {
+   "id": "fund-75",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人大阪大学",
+   "title": "数十℃の温度差から宇宙機用の電力を取り出す電源回路",
+   "words": "熱電発電 温度差発電 電源回路 耐放射線",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme75/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=5"
+  },
+  {
+   "id": "fund-74",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "大熊ダイヤモンドデバイス株式会社",
+   "title": "レーダー衛星の熱の制約を和らげるダイヤモンド半導体の電波素子",
+   "words": "ダイヤモンド半導体 SAR衛星 RF素子 放熱 耐放射線",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme74/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=4"
+  },
+  {
+   "id": "fund-73",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人愛媛大学",
+   "title": "観測機器を冷やす極低温冷凍機の能力を高める磁性材料",
+   "words": "極低温冷凍機 蓄冷材 スターリング冷凍機 磁性合金",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme73/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=3"
+  },
+  {
+   "id": "fund-72",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "株式会社エネコートテクノロジーズ",
+   "title": "軽さと発電量の両立を狙う、発電層を重ねたペロブスカイト太陽電池",
+   "words": "ペロブスカイト太陽電池 タンデム型 軽量 フレキシブル 月面基地",
+   "sectors": [
+    "component",
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme72/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=2"
+  },
+  {
+   "id": "fund-71",
+   "call": "theme2_18",
+   "date": "2026-03-13",
+   "org": "国立大学法人岩手大学",
+   "title": "温度の変化だけで熱の通り道を開閉する形状記憶合金のスイッチ",
+   "words": "熱伝導スイッチ 形状記憶合金 熱制御 極低温 月面越夜",
+   "sectors": [
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme71/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_18.pdf#page=1"
+  },
+  {
+   "id": "fund-52",
+   "call": "theme21-2",
+   "date": "2026-03-13",
+   "org": "ナノブリッジ・セミコンダクター株式会社",
+   "title": "放射線に強く省電力な、回路を書き換えられる国産半導体",
+   "words": "FPGA 半導体 耐放射線 低消費電力 国産化",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme52/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21-2.pdf#page=3",
+   "company": "nanobridge"
+  },
+  {
+   "id": "fund-51",
+   "call": "theme21-2",
+   "date": "2026-03-13",
+   "org": "太陽金網株式会社",
+   "title": "衛星の展開アンテナに使うベリリウム銅線の国産金属メッシュ",
+   "words": "展開アンテナ 金属メッシュ 金網 ベリリウム銅 国産化",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme51/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21-2.pdf#page=2"
+  },
+  {
+   "id": "fund-49",
+   "call": "theme21-2",
+   "date": "2026-03-13",
+   "org": "出光興産株式会社",
+   "title": "放射線に強いCIGS太陽電池を宇宙用に高効率化し、量産する技術",
+   "words": "CIGS太陽電池 太陽電池セル 耐放射線 量産技術 宇宙用電源",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme49/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21-2.pdf#page=1"
+  },
+  {
+   "id": "fund-170",
+   "call": "theme2_7",
+   "date": "2026-02-20",
+   "org": "三菱重工業株式会社",
+   "title": "0.1秒以内の応答を目指す有人宇宙船の緊急切り離しと退避技術",
+   "words": "有人宇宙船 有人宇宙輸送 緊急退避 異常検知 飛行計画",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme170/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_7.pdf#page=4",
+   "company": "mhi"
+  },
+  {
+   "id": "fund-169",
+   "call": "theme2_7",
+   "date": "2026-02-20",
+   "org": "将来宇宙輸送システム株式会社",
+   "title": "ロケット異常の兆しをAIでつかみ、乗員を早く逃がす安全システム",
+   "words": "有人宇宙輸送 異常検知 緊急退避 AI 安全システム",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme169/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_7.pdf#page=3",
+   "company": "innovative-space-carrier"
+  },
+  {
+   "id": "fund-168",
+   "call": "theme2_7",
+   "date": "2026-02-20",
+   "org": "宇宙システム開発株式会社",
+   "title": "打上げの振動や加速に耐え、空気と気圧を保つ軽量キャビン機能の試作検証",
+   "words": "与圧キャビン 生命維持 環境制御 ECLSS 有人宇宙輸送",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme168/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_7.pdf#page=2",
+   "company": "space-sd"
+  },
+  {
+   "id": "fund-167",
+   "call": "theme2_7",
+   "date": "2026-02-20",
+   "org": "株式会社岩谷技研",
+   "title": "有人気球の実績を生かした宇宙船用の気密キャビンと生命維持装置",
+   "words": "与圧キャビン 生命維持装置 ECLSS 与圧服 有人宇宙船",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme167/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_7.pdf#page=1",
+   "company": "iwaya"
+  },
+  {
+   "id": "fund-70",
+   "call": "theme2_24",
+   "date": "2026-02-13",
+   "org": "SEESE株式会社",
+   "title": "複数施設の放射線試験の申請窓口を一本化する支援基盤の構築",
+   "words": "放射線試験 照射施設 民生部品 COTS データベース",
+   "sectors": [
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme70/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_24.pdf#page=8",
+   "company": "seese"
+  },
+  {
+   "id": "fund-69",
+   "call": "theme2_24",
+   "date": "2026-02-13",
+   "org": "国立研究開発法人量子科学技術研究開発機構",
+   "title": "陽子線や重粒子線の治療施設を宇宙機用の放射線試験にも生かす技術",
+   "words": "放射線試験 粒子線治療 重イオン 陽子 サイクロトロン",
+   "sectors": [
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme69/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_24.pdf#page=7"
+  },
+  {
+   "id": "fund-68",
+   "call": "theme2_24",
+   "date": "2026-02-13",
+   "org": "国立研究開発法人理化学研究所",
+   "title": "学術実験と並行して半導体に重イオンを当てる放射線試験設備の整備",
+   "words": "放射線試験 重イオンビーム 半導体 シングルイベント 加速器",
+   "sectors": [
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme68/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_24.pdf#page=6"
+  },
+  {
+   "id": "fund-67",
+   "call": "theme2_24",
+   "date": "2026-02-13",
+   "org": "国立研究開発法人日本原子力研究開発機構",
+   "title": "年30日の宇宙用試験枠の確保を目指すイオン加速器の照射設備",
+   "words": "放射線試験 照射試験 イオンビーム タンデム加速器 ビームライン",
+   "sectors": [
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme67/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_24.pdf#page=5"
+  },
+  {
+   "id": "fund-66",
+   "call": "theme2_24",
+   "date": "2026-02-13",
+   "org": "国立研究開発法人日本原子力研究開発機構",
+   "title": "最高400MeVの陽子を50cm四方に当てる宇宙機用放射線試験施設の開発",
+   "words": "放射線試験 陽子ビーム シングルイベント 加速器 大面積照射",
+   "sectors": [
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme66/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_24.pdf#page=4"
+  },
+  {
+   "id": "fund-65",
+   "call": "theme2_24",
+   "date": "2026-02-13",
+   "org": "大学共同利用機関法人高エネルギー加速器研究機構",
+   "title": "電子部品の放射線試験で、陽子のエネルギーを短時間で変える設備の開発",
+   "words": "放射線試験 陽子ビーム シングルイベント 加速器 J-PARC",
+   "sectors": [
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme65/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_24.pdf#page=3"
+  },
+  {
+   "id": "fund-64",
+   "call": "theme2_24",
+   "date": "2026-02-13",
+   "org": "IMV株式会社",
+   "title": "200kg級の宇宙機や部品の環境試験を一括で担う受託試験所の設立計画",
+   "words": "環境試験 受託試験 信頼性評価 衛星試験 コンサルティング",
+   "sectors": [
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme64/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_24.pdf#page=1",
+   "company": "imv",
+   "second": "https://fund.jaxa.jp/content/uploads/kekka2_24.pdf#page=2",
+   "note": "結果PDFの1・2ページが同じ課題の委託分と補助分です。ここでは1件と数えます。"
+  },
+  {
+   "id": "fund-63",
+   "call": "theme2_17",
+   "date": "2026-02-06",
+   "org": "学校法人早稲田大学",
+   "title": "訓練の少ない一般の人が低軌道で健康に過ごすための研究拠点",
+   "words": "宇宙滞在 QOL 生活の質 健康維持 人間工学",
+   "sectors": [],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme63/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_17.pdf#page=5"
+  },
+  {
+   "id": "fund-62",
+   "call": "theme2_17",
+   "date": "2026-02-06",
+   "org": "国立大学法人山形大学",
+   "title": "ゲルや粉末からフードプリンターで「未来のフルーツ」を造る開発拠点",
+   "words": "宇宙食 フードプリンター 3Dプリンター 食感 栄養",
+   "sectors": [],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme62/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_17.pdf#page=4"
+  },
+  {
+   "id": "fund-61",
+   "call": "theme2_17",
+   "date": "2026-02-06",
+   "org": "国立大学法人東京科学大学",
+   "title": "心身の不調の兆しを先に捉える、医療と一体の宇宙居住空間の開発拠点",
+   "words": "宇宙医療 予兆検知 生体センサ 居住空間 バーチャル医療",
+   "sectors": [],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme61/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_17.pdf#page=3"
+  },
+  {
+   "id": "fund-60",
+   "call": "theme2_17",
+   "date": "2026-02-06",
+   "org": "国立大学法人東京科学大学",
+   "title": "火星の気象や放射線、生命の有無を調べる小型センサーの開発拠点",
+   "words": "火星探査 環境センサ 小型ペイロード 気象 放射線",
+   "sectors": [
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme60/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_17.pdf#page=2"
+  },
+  {
+   "id": "fund-59",
+   "call": "theme2_17",
+   "date": "2026-02-06",
+   "org": "国立大学法人東京海洋大学",
+   "title": "宇宙から都市・屋内・海中までを対象にする次世代測位・時刻技術の研究拠点",
+   "words": "PNT 測位 時刻 自律移動 低軌道衛星",
+   "sectors": [
+    "navigation"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme59/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_17.pdf#page=1"
+  },
+  {
+   "id": "fund-145",
+   "call": "theme2_10",
+   "date": "2026-01-23",
+   "org": "横浜国立大学",
+   "title": "月以遠までの宇宙物流の需要・経路・採算を試算する解析ツール",
+   "words": "宇宙ロジスティクス 宇宙物流 需要予測 軌道設計 事業性評価",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme145/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_10.pdf#page=5"
+  },
+  {
+   "id": "fund-144",
+   "call": "theme2_10",
+   "date": "2026-01-23",
+   "org": "株式会社アストロスケール",
+   "title": "静止衛星の電気推進に使うキセノンの軌道上補給に向けた技術と地上実証",
+   "words": "燃料補給 静止軌道 キセノン 電気推進 軌道上サービス",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme144/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_10.pdf#page=4"
+  },
+  {
+   "id": "fund-143",
+   "call": "theme2_10",
+   "date": "2026-01-23",
+   "org": "三菱電機株式会社",
+   "title": "宇宙で荷物に自動で近づき、積み降ろしまで担う軌道間輸送機",
+   "words": "軌道間輸送機 OTV ランデブー ドッキング RPOD",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme143/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_10.pdf#page=3",
+   "company": "mitsubishi-electric"
+  },
+  {
+   "id": "fund-142",
+   "call": "theme2_10",
+   "date": "2026-01-23",
+   "org": "株式会社Pale Blue",
+   "title": "小型の荷物を月周辺やその先へ個別に届ける水推進の超小型輸送機",
+   "words": "軌道間輸送機 OTV 水推進機 シスルナ 深宇宙探査",
+   "sectors": [
+    "moon",
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme142/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_10.pdf#page=2",
+   "company": "pale-blue"
+  },
+  {
+   "id": "fund-141",
+   "call": "theme2_10",
+   "date": "2026-01-23",
+   "org": "日本電気株式会社",
+   "title": "衛星などを目的の軌道へ、安く短期間で届けることを目指す宇宙の輸送機",
+   "words": "軌道間輸送機 OTV 宇宙ロジスティクス 宇宙輸送",
+   "sectors": [
+    "orbit",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme141/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_10.pdf#page=1",
+   "company": "nec"
+  },
+  {
+   "id": "fund-149",
+   "call": "theme2_5",
+   "date": "2026-01-16",
+   "org": "楽天モバイル株式会社",
+   "title": "携帯電話の地上回線と衛星通信で限られた電波を分け合う技術",
+   "words": "周波数共用 衛星ダイレクト通信 干渉調整 携帯電話",
+   "sectors": [
+    "ground"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme149/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_5.pdf#page=1"
+  },
+  {
+   "id": "fund-108",
+   "call": "theme2_16",
+   "date": "2026-01-16",
+   "org": "株式会社ispace",
+   "title": "月の南極付近への高精度着陸と中継衛星による通信確保を目指す計画",
+   "words": "月着陸船 月南極 LiDAR 高精度着陸 通信中継衛星",
+   "sectors": [
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme108/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_16.pdf#page=1",
+   "company": "ispace"
+  },
+  {
+   "id": "fund-107",
+   "call": "theme2_12",
+   "date": "2026-01-16",
+   "org": "株式会社SpaceBlast",
+   "title": "民生品の高性能コンピューターを宇宙で働かせるデータセンター",
+   "words": "軌道上データセンター エッジコンピューティング 民生品 異常検出 自動復帰",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme107/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_12.pdf#page=1"
+  },
+  {
+   "id": "fund-165",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "株式会社UACJ",
+   "title": "大型ロケット用のアルミリングを国内で一貫して造る圧延設備",
+   "words": "リング鍛造 アルミニウム合金 圧延機 大型鍛造品 国内生産",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme165/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=9"
+  },
+  {
+   "id": "fund-164",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "北斗株式会社",
+   "title": "ロケット内部の狭い場所でも穴あけとリベット打ちを行う自動装置",
+   "words": "リベット 穴あけ ドリル加工 構造組立 自動化",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme164/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=8"
+  },
+  {
+   "id": "fund-163",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "富士精工株式会社",
+   "title": "ロケット配管用の伸縮管を立てたまま熱処理する大型真空炉",
+   "words": "ベローズ 伸縮管 真空熱処理 液体燃料ロケット 燃料配管",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme163/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=7"
+  },
+  {
+   "id": "fund-162",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "株式会社光製作所",
+   "title": "5m級や削りにくい材料のロケット部品を自動で加工する技術",
+   "words": "機械加工 切削 難削材 大型部品 自動化",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme162/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=6"
+  },
+  {
+   "id": "fund-161",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "徳田工業株式会社",
+   "title": "薄くて大きい高精度ロケット部品の生産能力2倍を目指す省人化",
+   "words": "薄肉部品 大型加工 機械加工 省人化 リードタイム短縮",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme161/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=5",
+   "company": "tokuda"
+  },
+  {
+   "id": "fund-160",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "東レ・カーボンマジック株式会社",
+   "title": "炭素繊維の材料を機械で貼り重ねて造るロケットの大型部品",
+   "words": "CFRP 炭素繊維強化プラスチック 自動積層 プリプレグ ロケット構造",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme160/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=4"
+  },
+  {
+   "id": "fund-159",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "スペースワン株式会社",
+   "title": "固体ロケットモーターの充填・搬送・検査を自動化する生産設備",
+   "words": "固体燃料モータ ロボット 自動充填 非破壊検査 小型ロケット",
+   "sectors": [
+    "launch",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme159/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=3",
+   "company": "space-one"
+  },
+  {
+   "id": "fund-158",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "赤星工業株式会社",
+   "title": "高強度アルミを丸めて接合するロケットタンク胴体の製造技術",
+   "words": "推進薬タンク アルミ合金 ロール加工 摩擦撹拌接合 TIG溶接",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme158/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=2"
+  },
+  {
+   "id": "fund-157",
+   "call": "theme2_20",
+   "date": "2025-12-19",
+   "org": "株式会社IHI",
+   "title": "ロケットの燃焼器を一体で造形し、組立や検査の手間を減らす製法",
+   "words": "ロケットエンジン 燃焼器 金属3Dプリンター 一体造形 リードタイム短縮",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme157/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_20.pdf#page=1"
+  },
+  {
+   "id": "fund-123",
+   "call": "theme2_2",
+   "date": "2025-12-19",
+   "org": "株式会社ワープスペース",
+   "title": "規格の違う光通信端末をつなぐ宇宙用モデムと模擬検証環境",
+   "words": "衛星光通信 光通信モデム 相互接続 光通信端末 デジタルツイン",
+   "sectors": [
+    "ground",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme123/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_2.pdf#page=1",
+   "company": "warpspace"
+  },
+  {
+   "id": "fund-122",
+   "call": "theme2_4",
+   "date": "2025-12-19",
+   "org": "三菱電機株式会社",
+   "title": "ソフトの書き換えで通信の機能や性能を変えられる衛星搭載機器",
+   "words": "フルデジタル通信ペイロード 通信衛星 DBF ソフトウェア定義",
+   "sectors": [
+    "satellite",
+    "ground"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme122/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_4.pdf#page=1",
+   "company": "mitsubishi-electric"
+  },
+  {
+   "id": "fund-114",
+   "call": "theme2_9",
+   "date": "2025-12-19",
+   "org": "株式会社 Preferred Networks",
+   "title": "ひまわりの観測データとAIで台風や線状降水帯を予測する基盤",
+   "words": "気象予測 天気予報 線状降水帯 台風 ひまわり",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme114/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_9.pdf#page=3"
+  },
+  {
+   "id": "fund-113",
+   "call": "theme2_9",
+   "date": "2025-12-19",
+   "org": "株式会社Tellus",
+   "title": "種類の違う衛星データをAIでまとめ、専門知識なしでの活用を目指す基盤",
+   "words": "衛星データ基盤 マルチモーダルAI 基盤モデル SAR 光学衛星",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme113/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_9.pdf#page=2"
+  },
+  {
+   "id": "fund-112",
+   "call": "theme2_9",
+   "date": "2025-12-19",
+   "org": "株式会社スペースデータ",
+   "title": "災害の兆候の検知から衛星観測までをつなぎ、状況を3Dで示す防災基盤",
+   "words": "防災 災害予測 デジタルツイン AI 衛星観測",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme112/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_9.pdf#page=1",
+   "company": "space-data"
+  },
+  {
+   "id": "fund-121",
+   "call": "theme2_11",
+   "date": "2025-11-28",
+   "org": "株式会社パワーレーザー",
+   "title": "高度600km付近を飛ぶ1cm以上の宇宙ごみをレーザーで追う監視技術",
+   "words": "宇宙ごみ スペースデブリ 地上レーザー 軌道予測 宇宙状況把握",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme121/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_11.pdf#page=6"
+  },
+  {
+   "id": "fund-120",
+   "call": "theme2_11",
+   "date": "2025-11-28",
+   "org": "Star Signal Solutions株式会社",
+   "title": "10cm以下の宇宙ごみも天文観測装置で捉え、一覧化する技術",
+   "words": "宇宙ごみ スペースデブリ 宇宙状況把握 SSA カタログ化",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme120/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_11.pdf#page=4"
+  },
+  {
+   "id": "fund-119",
+   "call": "theme2_11",
+   "date": "2025-11-28",
+   "org": "株式会社IHI",
+   "title": "遠くの小さな宇宙ごみや衛星の形をレーザーで細かく写す技術",
+   "words": "ISAL 逆合成開口 レーザレーダ 宇宙状況把握 宇宙ごみ",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme119/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_11.pdf#page=5"
+  },
+  {
+   "id": "fund-118",
+   "call": "theme2_11",
+   "date": "2025-11-28",
+   "org": "株式会社パワーレーザー",
+   "title": "1〜10cmの宇宙ごみの軌道を地上からのレーザーで変える技術",
+   "words": "宇宙ごみ スペースデブリ デブリ除去 地上レーザー",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme118/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_11.pdf#page=3"
+  },
+  {
+   "id": "fund-117",
+   "call": "theme2_11",
+   "date": "2025-11-28",
+   "org": "三菱電機株式会社",
+   "title": "3Dプリンターとロボットアームで構造物を軌道上で造る要素技術",
+   "words": "軌道上製造 3Dプリンター マニピュレータ 形状計測 積層造形",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme117/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_11.pdf#page=1",
+   "company": "mitsubishi-electric"
+  },
+  {
+   "id": "fund-116",
+   "call": "theme2_11",
+   "date": "2025-11-28",
+   "org": "東レ株式会社",
+   "title": "必要な部品を宇宙で造るための樹脂材料と3Dプリンター",
+   "words": "樹脂3Dプリンター 軌道上製造 積層造形 高機能ポリマー 炭素繊維",
+   "sectors": [
+    "orbit",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme116/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_11.pdf#page=2",
+   "company": "toray"
+  },
+  {
+   "id": "fund-106",
+   "call": "theme2_13",
+   "date": "2025-11-28",
+   "org": "株式会社日本低軌道社中",
+   "title": "さまざまな装置を共通の接続口で取り付ける宇宙拠点の船外設備",
+   "words": "船外利用 船外プラットフォーム ペイロード 標準インタフェース 電力供給",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme106/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_13.pdf#page=1"
+  },
+  {
+   "id": "fund-166",
+   "call": "theme2_21",
+   "date": "2025-11-21",
+   "org": "株式会社IHIエアロスペース",
+   "title": "異なるロケットで共用できる射場設備の概念設計と採算の検討",
+   "words": "射場 汎用設備 打上げ 事業成立性 フィージビリティスタディ",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme166/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_21.pdf#page=1",
+   "company": "ihi-aerospace"
+  },
+  {
+   "id": "fund-156",
+   "call": "theme2_19",
+   "date": "2025-11-21",
+   "org": "株式会社MJOLNIR SPACEWORKS",
+   "title": "高圧ガスをためる軽量タンクを塑性加工で安く早く造る技術",
+   "words": "気蓄器 高圧ガス容器 塑性加工 軽量化 国産化",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme156/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_19.pdf#page=7",
+   "company": "mjolnir"
+  },
+  {
+   "id": "fund-155",
+   "call": "theme2_19",
+   "date": "2025-11-21",
+   "org": "Space BD株式会社",
+   "title": "国内の異なるロケットに複数の小型衛星を載せる共通の取り付け装置",
+   "words": "衛星搭載アダプタ PAF 小型衛星 複数衛星搭載 互換性",
+   "sectors": [
+    "launch",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme155/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_19.pdf#page=6",
+   "company": "space-bd"
+  },
+  {
+   "id": "fund-154",
+   "call": "theme2_19",
+   "date": "2025-11-21",
+   "org": "株式会社SUIHO SPACE INNOVATIONS",
+   "title": "液化メタンエンジンの推力を調整する低価格の電動弁と噴射器",
+   "words": "電動弁 予燃焼器 噴射器 液化メタン 再使用型ロケット",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme154/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_19.pdf#page=5"
+  },
+  {
+   "id": "fund-153",
+   "call": "theme2_19",
+   "date": "2025-11-21",
+   "org": "シンフォニアテクノロジー株式会社",
+   "title": "ロケットの噴射の向きを変える、駆動部と制御部が一体の小型装置",
+   "words": "TVC 推力方向制御 アクチュエータ コントローラ 機電一体",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme153/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_19.pdf#page=4"
+  },
+  {
+   "id": "fund-152",
+   "call": "theme2_19",
+   "date": "2025-11-21",
+   "org": "NECスペーステクノロジー株式会社",
+   "title": "ロケットと低軌道衛星の両方に載せられるソフトウェア無線機",
+   "words": "ソフトウェア無線 無線機 ロケット搭載機器 衛星搭載機器 量産",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme152/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_19.pdf#page=3",
+   "company": "nec-space"
+  },
+  {
+   "id": "fund-151",
+   "call": "theme2_19",
+   "date": "2025-11-21",
+   "org": "エア・ウォーター株式会社",
+   "title": "家畜のふん尿からロケット燃料用の液化メタンを造る設備",
+   "words": "液化バイオメタン LBM バイオメタン ロケット燃料 家畜ふん尿",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme151/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_19.pdf#page=2"
+  },
+  {
+   "id": "fund-150",
+   "call": "theme2_19",
+   "date": "2025-11-21",
+   "org": "イーグル工業株式会社",
+   "title": "ロケットエンジンのポンプに使う高精度シールの量産技術",
+   "words": "ターボポンプ シール 密封部品 量産化",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme150/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_19.pdf#page=1"
+  },
+  {
+   "id": "fund-115",
+   "call": "theme2_1",
+   "date": "2025-11-21",
+   "org": "株式会社Space Compass",
+   "title": "観測衛星のデータを中継する光通信の経路を自動で組む管制技術",
+   "words": "衛星光通信 データ中継 静止衛星 ネットワーク制御 経路制御",
+   "sectors": [
+    "ground",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme115/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_1.pdf#page=1",
+   "company": "space-compass"
+  },
+  {
+   "id": "fund-105",
+   "call": "theme2_14",
+   "date": "2025-11-07",
+   "org": "株式会社ElevationSpace",
+   "title": "宇宙ステーションの物資を海に降ろして回収する再使用型の機体",
+   "words": "物資回収 地球帰還 着水回収 再使用 商業宇宙ステーション",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme105/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_14.pdf#page=1",
+   "company": "elevationspace"
+  },
+  {
+   "id": "fund-111",
+   "call": "theme2_3",
+   "date": "2025-10-10",
+   "org": "三菱電機株式会社",
+   "title": "静止衛星などを光通信の中継点にするための需要と機体要件の調査",
+   "words": "静止衛星 衛星光通信 中継 衛星バス 需要調査",
+   "sectors": [
+    "ground",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme111/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_3.pdf#page=3",
+   "company": "mitsubishi-electric"
+  },
+  {
+   "id": "fund-110",
+   "call": "theme2_3",
+   "date": "2025-10-10",
+   "org": "日本電気株式会社",
+   "title": "衛星用光通信端末の国産化へ、需要と必要な性能を探る調査",
+   "words": "光通信端末 衛星光通信 国産化 需要調査",
+   "sectors": [
+    "ground",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme110/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_3.pdf#page=2",
+   "company": "nec",
+   "reviews": [
+    [
+     "2026年6月 ステージゲート評価",
+     "https://fund.jaxa.jp/content/uploads/sg_kekka2_3_2.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-109",
+   "call": "theme2_3",
+   "date": "2025-10-10",
+   "org": "国立研究開発法人情報通信研究機構",
+   "title": "天候や大気の揺らぎに強い、長波長の衛星光通信端末の実現性調査",
+   "words": "衛星光通信 光通信端末 長波長 大気ゆらぎ フィージビリティスタディ",
+   "sectors": [
+    "ground",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme109/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_3.pdf#page=1"
+  },
+  {
+   "id": "fund-104",
+   "call": "theme2_15",
+   "date": "2025-10-10",
+   "org": "学校法人立命館",
+   "title": "月面拠点の候補地で地形と地盤を調べる測量・土質試験システム",
+   "words": "月面測量 地盤調査 土質試験 レゴリス 月面建設",
+   "sectors": [
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme104/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_15.pdf#page=2"
+  },
+  {
+   "id": "fund-103",
+   "call": "theme2_15",
+   "date": "2025-10-10",
+   "org": "国立大学法人東北大学",
+   "title": "月の砂を電子ビームで溶かして固める四輪の作業ロボット",
+   "words": "レゴリス 月面ロボット 電子ビーム 月面建設 月面インフラ",
+   "sectors": [
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme103/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_15.pdf#page=1"
+  },
+  {
+   "id": "fund-102",
+   "call": "theme2_15",
+   "date": "2025-10-10",
+   "org": "国立大学法人東京大学",
+   "title": "月面の水や金属元素の濃度と量を現地で測る資源探査装置",
+   "words": "月資源探査 水氷 金属元素 分光カメラ 中性子センサー",
+   "sectors": [
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme102/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2_15.pdf#page=3"
+  },
+  {
+   "id": "fund-21",
+   "call": "theme4-2",
+   "date": "2025-04-25",
+   "org": "国立大学法人東京科学大学",
+   "title": "月の地下浅くで氷や資源がありそうな場所をテラヘルツ波で探す周回衛星",
+   "words": "月資源探査 水氷 テラヘルツ波 リモートセンシング 月周回衛星",
+   "sectors": [
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme21/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka4-2.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/4155762631c2ee80f579d6eb2444ac23.pdf"
+  },
+  {
+   "id": "fund-58",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "シャープエネルギーソリューション株式会社",
+   "title": "衛星に載せる薄膜太陽電池シートの標準設計と自動生産",
+   "words": "薄膜太陽電池 太陽電池シート 自動化 量産",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme58/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=5",
+   "sheet": "https://fund.jaxa.jp/content/uploads/3517d702881cf96a6d1ce4f56d811438.pdf"
+  },
+  {
+   "id": "fund-50",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "一般財団法人衛星システム技術推進機構",
+   "title": "衛星の環境試験設備の実態調査と市販部品を使うための指針づくり",
+   "words": "宇宙環境試験 COTS部品 民生部品 ガイドライン サプライチェーン",
+   "sectors": [
+    "test",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme50/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=10",
+   "sheet": "https://fund.jaxa.jp/content/uploads/5443311df1db019cf7f11117940f627d.pdf"
+  },
+  {
+   "id": "fund-48",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "株式会社INDUSTRIAL-X",
+   "title": "衛星メーカー間で設計の枠組みを共有し、開発手順も標準化するための調査",
+   "words": "標準化 衛星アーキテクチャ 開発プロセス DX モデルベース開発",
+   "sectors": [
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme48/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=9",
+   "sheet": "https://fund.jaxa.jp/content/uploads/cac41114d087787e053d28bc2a18030f.pdf"
+  },
+  {
+   "id": "fund-47",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "三菱電機株式会社",
+   "title": "国産太陽電池セルと保護ガラスを開発し、載せたアレイの認定試験まで行う計画",
+   "words": "CIGS ペロブスカイト カバーガラス 太陽電池アレイ 国産化",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme47/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=8",
+   "company": "mitsubishi-electric",
+   "sheet": "https://fund.jaxa.jp/content/uploads/cac6a87b93d457b868dcb7d37249fefe.pdf",
+   "reviews": [
+    [
+     "2026年2月 ステージゲート評価",
+     "https://fund.jaxa.jp/content/uploads/sg_kekka21_1.pdf#page=1"
+    ]
+   ],
+   "note": "委託区分（B）。同じ代表機関・同じ原題の補助課題と分けて掲載しています。"
+  },
+  {
+   "id": "fund-46",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "三菱電機株式会社",
+   "title": "国産セルの搭載に先駆け、海外製セルで築く太陽電池アレイの量産技術",
+   "words": "太陽電池アレイ 太陽電池セル カバーガラス 量産化 国産化",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme46/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=7",
+   "company": "mitsubishi-electric",
+   "sheet": "https://fund.jaxa.jp/content/uploads/cac6a87b93d457b868dcb7d37249fefe.pdf",
+   "note": "補助区分（A）。同じ代表機関・同じ原題の委託課題と分けて掲載しています。"
+  },
+  {
+   "id": "fund-45",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "株式会社 ジーエス・ユアサ テクノロジー",
+   "title": "低軌道での利用可能容量を最大約2倍に高める狙いの衛星用電池",
+   "words": "リチウムイオン電池 バッテリー 高エネルギー密度 量産 寿命予測",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme45/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=6",
+   "company": "gs-yuasa-technology",
+   "sheet": "https://fund.jaxa.jp/content/uploads/45f32451e215eeacd2d32108788cca97.pdf"
+  },
+  {
+   "id": "fund-43",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "コンポジットテーラーズ株式会社",
+   "title": "鏡も主な構造も炭素繊維で造る、地球観測衛星用の軽い望遠鏡",
+   "words": "CFRP 炭素繊維強化プラスチック 望遠鏡 主鏡 光学衛星",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme43/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=4",
+   "sheet": "https://fund.jaxa.jp/content/uploads/89d931b55aec531ba988281761d8c3ef.pdf"
+  },
+  {
+   "id": "fund-42",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "NU-Rei株式会社",
+   "title": "ナノグラフェンの負極で重さ半減を目指す小型衛星用電池",
+   "words": "リチウムイオン電池 バッテリー ナノグラフェン 負極材料 軽量化",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme42/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=3",
+   "sheet": "https://fund.jaxa.jp/content/uploads/777408a1094d2c9adb7a69fc10a5ee49.pdf"
+  },
+  {
+   "id": "fund-41",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "NECスペーステクノロジー株式会社",
+   "title": "国産の市販電池セルを生かした長寿命の衛星用バッテリー",
+   "words": "リチウムイオン電池 バッテリー COTS 民生品 長寿命化",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme41/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=2",
+   "company": "nec-space",
+   "sheet": "https://fund.jaxa.jp/content/uploads/08a8f87292838a9c1303e02a8c1c79a0.pdf"
+  },
+  {
+   "id": "fund-40",
+   "call": "theme21",
+   "date": "2025-02-28",
+   "org": "株式会社ウェルリサーチ",
+   "title": "衛星の熱を運ぶループヒートパイプを、選べる標準設計で国産化",
+   "words": "ループヒートパイプ LHP 熱制御 国産化 衛星部品",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme40/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka21.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/3b50aae5a7c2714c9b4f1498bb70b850.pdf"
+  },
+  {
+   "id": "fund-39",
+   "call": "theme19",
+   "date": "2025-02-07",
+   "org": "一般財団法人日本宇宙フォーラム",
+   "title": "衛星データ事業の海外展開を現地拠点や助言で支える体制づくり",
+   "words": "海外展開 事業化支援 衛星データ利用 現地拠点",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme39/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka19.pdf#page=7",
+   "sheet": "https://fund.jaxa.jp/content/uploads/3e5356c93630ab2fff396502edb9f151.pdf"
+  },
+  {
+   "id": "fund-38",
+   "call": "theme19",
+   "date": "2025-02-07",
+   "org": "オーシャンソリューションテクノロジー株式会社",
+   "title": "東南アジアの海で違法漁業が疑われる船を衛星とAIで見つける仕組み",
+   "words": "IUU漁業 違法漁業 不審船 船舶監視 AI",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme38/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka19.pdf#page=3",
+   "sheet": "https://fund.jaxa.jp/content/uploads/5f085cd97500217a052702712db31dd3.pdf"
+  },
+  {
+   "id": "fund-37",
+   "call": "theme19",
+   "date": "2025-02-07",
+   "org": "パシフィックコンサルタンツ株式会社",
+   "title": "世界各地の洪水を衛星画像で解析し、浸水範囲や被災要因を示すツール",
+   "words": "洪水 浸水 水害 被害把握 3次元解析",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme37/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka19.pdf#page=6",
+   "sheet": "https://fund.jaxa.jp/content/uploads/f2904b2999a7e85a5e574e1bc415fdfe.pdf"
+  },
+  {
+   "id": "fund-36",
+   "call": "theme19",
+   "date": "2025-02-07",
+   "org": "株式会社Solafune",
+   "title": "鉱山の開発状況を衛星画像で追い、専門知識なしでの利用を目指すAIソフト",
+   "words": "鉱物資源 資源探査 鉱山モニタリング 大規模言語モデル ハイパースペクトル",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme36/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka19.pdf#page=5",
+   "company": "solafune",
+   "sheet": "https://fund.jaxa.jp/content/uploads/0b118cdd994bb18b520acb06bf46ca52.pdf"
+  },
+  {
+   "id": "fund-35",
+   "call": "theme19",
+   "date": "2025-02-07",
+   "org": "Space Tech Accelerator株式会社",
+   "title": "衛星で見たヤシの健康状態をパーム農家の栽培に生かすアプリ",
+   "words": "パーム油 ヤシ農園 農業支援 サステナブル調達 インドネシア",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme35/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka19.pdf#page=4",
+   "sheet": "https://fund.jaxa.jp/content/uploads/abdcfc5cc18358330b91483e8bf06093.pdf"
+  },
+  {
+   "id": "fund-34",
+   "call": "theme19",
+   "date": "2025-02-07",
+   "org": "株式会社オーシャンアイズ",
+   "title": "インドネシアの漁業者に好漁場と危険海域を知らせるスマホアプリ",
+   "words": "漁場予測 海況予測 水産業 スマートフォンアプリ インドネシア",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme34/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka19.pdf#page=2",
+   "sheet": "https://fund.jaxa.jp/content/uploads/0fe6d9f12dac875e9c7e37dea7eac9ea.pdf"
+  },
+  {
+   "id": "fund-33",
+   "call": "theme19",
+   "date": "2025-02-07",
+   "org": "ウミトロン株式会社",
+   "title": "海藻養殖に向く海域を探し、収量も予測する衛星データの地図",
+   "words": "海藻養殖 適地選定 収量予測 海洋データ 衛星データ",
+   "sectors": [
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme33/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka19.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/c7fb630b1f8ba690d0b2b8346534d8a8.pdf"
+  },
+  {
+   "id": "fund-57",
+   "call": "theme18",
+   "date": "2025-01-31",
+   "org": "株式会社IHIエアロスペース",
+   "title": "固体ロケットモーターの主要材料の生産能力2倍以上を目指す量産技術",
+   "words": "固体モータ 固体ロケット 材料量産 製造方法",
+   "sectors": [
+    "launch",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme57/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka18.pdf#page=1",
+   "company": "ihi-aerospace",
+   "sheet": "https://fund.jaxa.jp/content/uploads/75bea97d7a61074b5d50a93d05feeb60.pdf"
+  },
+  {
+   "id": "fund-09",
+   "call": "theme22",
+   "date": "2025-01-31",
+   "org": "大学共同利用機関法人自然科学研究機構国立天文台",
+   "title": "天文観測の技術と設備で宇宙機器の試作や試験を支える共用拠点づくり",
+   "words": "天文観測 光学系 赤外線検出器 試作 共用施設",
+   "sectors": [
+    "component",
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme09/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka22.pdf#page=5",
+   "sheet": "https://fund.jaxa.jp/content/uploads/1a45ed8c79afb6a96844b3ec6cf26d4e.pdf"
+  },
+  {
+   "id": "fund-08",
+   "call": "theme22",
+   "date": "2025-01-31",
+   "org": "学校法人立命館",
+   "title": "月面環境を再現した試験場を整え、機器開発を支える共用拠点づくり",
+   "words": "月面探査 試験装置 実証フィールド 地盤工学 人材育成",
+   "sectors": [
+    "moon",
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme08/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka22.pdf#page=4",
+   "sheet": "https://fund.jaxa.jp/content/uploads/bad9b4868f668fde75afce438ccac397.pdf"
+  },
+  {
+   "id": "fund-07",
+   "call": "theme22",
+   "date": "2025-01-31",
+   "org": "国立大学法人東京大学",
+   "title": "月や小惑星の資源を探して使うまでをつなぐ研究開発拠点",
+   "words": "宇宙資源 月資源 小惑星 資源探査 模擬土壌",
+   "sectors": [
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme07/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka22.pdf#page=3",
+   "sheet": "https://fund.jaxa.jp/content/uploads/1146c9b1e5b14a32f52a61955f45c739.pdf",
+   "reviews": [
+    [
+     "2026年7月10日 共通環境整備費による追加支援",
+     "https://fund.jaxa.jp/content/uploads/kekka_rfp.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-06",
+   "call": "theme22",
+   "date": "2025-01-31",
+   "org": "国立大学法人東京大学",
+   "title": "効率40％を目指す宇宙用太陽電池の研究と国内供給の拠点",
+   "words": "宇宙用太陽電池 高効率化 集光ユニット 研究拠点 人材育成",
+   "sectors": [
+    "component",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme06/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka22.pdf#page=2",
+   "sheet": "https://fund.jaxa.jp/content/uploads/9642f4ab41d3452ed837552df4480425.pdf",
+   "reviews": [
+    [
+     "2026年7月10日 共通環境整備費による追加支援",
+     "https://fund.jaxa.jp/content/uploads/kekka_rfp.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-05",
+   "call": "theme22",
+   "date": "2025-01-31",
+   "org": "国立大学法人東海国立大学機構名古屋大学",
+   "title": "衝撃波を伴う高速燃焼を使う軽量ロケットエンジンの研究拠点",
+   "words": "デトネーションエンジン ロケットエンジン 推進系 観測ロケット 研究拠点",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme05/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka22.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/1c519b4a82cc8effd6c158db09c677d9.pdf",
+   "reviews": [
+    [
+     "2026年7月10日 共通環境整備費による追加支援",
+     "https://fund.jaxa.jp/content/uploads/kekka_rfp.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-53",
+   "call": "theme1",
+   "date": "2025-01-30",
+   "org": "丸八株式会社",
+   "title": "内張りなしで極低温に耐える炭素繊維製のロケット用大型タンク",
+   "words": "熱可塑CFRP 炭素繊維強化プラスチック 推進薬タンク 複合材 自動積層",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme53/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka1_A.pdf#page=1",
+   "other_date": "2024-10-25",
+   "sheet": "https://fund.jaxa.jp/content/uploads/4bcb06beb0838491eb33881d43e8859b.pdf"
+  },
+  {
+   "id": "fund-55",
+   "call": "theme6",
+   "date": "2025-01-17",
+   "org": "SPACE COTAN株式会社",
+   "title": "北海道の射場で試す、打上げ回数を増やす地上設備と事業モデル",
+   "words": "射場 宇宙港 スペースポート 地上設備 高頻度打上げ",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme55/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka6_B.pdf#page=1",
+   "company": "space-cotan",
+   "sheet": "https://fund.jaxa.jp/content/uploads/0ee7d544465d52119f99052b0cd1c444.pdf"
+  },
+  {
+   "id": "fund-20",
+   "call": "theme20",
+   "date": "2025-01-10",
+   "org": "国立研究開発法人日本原子力研究開発機構",
+   "title": "アメリシウムの熱を電気に変える、長期間使う宇宙用電源の要素技術",
+   "words": "半永久電源 アメリシウム Am-241 熱電変換 放射性同位体",
+   "sectors": [
+    "moon",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme20/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka20.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/96355ad98de0d6660825f47a64e7ac10.pdf"
+  },
+  {
+   "id": "fund-19",
+   "call": "theme14",
+   "date": "2025-01-10",
+   "org": "次世代宇宙システム技術研究組合",
+   "title": "広がる耐熱シェルで減速する地球帰還実験機と超小型の火星着陸機",
+   "words": "展開型エアロシェル 大気圏突入 火星着陸機 空力減速 地球帰還",
+   "sectors": [
+    "moon",
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme19/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka14.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/bbc3ebf61e4aca66352483cae68a248c.pdf"
+  },
+  {
+   "id": "fund-54",
+   "call": "theme6",
+   "date": "2024-12-20",
+   "org": "日本郵船株式会社",
+   "title": "海上に戻る再使用ロケットを受け止める回収船の要素技術と試作船の実証",
+   "words": "再使用型ロケット 洋上回収 回収船 着陸甲板",
+   "sectors": [
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme54/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka6.pdf#page=1",
+   "other_date": "2025-01-17",
+   "sheet": "https://fund.jaxa.jp/content/uploads/efe54bdabc19f96d8b52bd1e488c7e9e.pdf"
+  },
+  {
+   "id": "fund-32",
+   "call": "theme16",
+   "date": "2024-12-20",
+   "org": "東京大学 大学院",
+   "title": "3機編隊で1mm未満の制御精度と赤外線干渉計の実証を目指す超小型衛星",
+   "words": "編隊飛行 赤外線干渉計 超小型衛星 精密制御",
+   "sectors": [
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme32/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka16.pdf#page=3",
+   "sheet": "https://fund.jaxa.jp/content/uploads/a3b892383db0ea0ffb0e1dcd84b5c4ed.pdf"
+  },
+  {
+   "id": "fund-31",
+   "call": "theme16",
+   "date": "2024-12-20",
+   "org": "国立大学法人東海国立大学機構 名古屋大学",
+   "title": "推進剤なしで隊列を保ち、多数のIoT機器とつながる超小型衛星",
+   "words": "編隊飛行 推進剤フリー 超小型衛星 MIMO通信 IoT",
+   "sectors": [
+    "satellite",
+    "ground"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme31/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka16.pdf#page=2",
+   "sheet": "https://fund.jaxa.jp/content/uploads/49a0972623852f0d43ade27c2ebf786c.pdf"
+  },
+  {
+   "id": "fund-30",
+   "call": "theme16",
+   "date": "2024-12-20",
+   "org": "インターステラテクノロジズ株式会社",
+   "title": "磁力で引き合い反発させ、超小型衛星の大群をcm単位の精度で並べる技術",
+   "words": "編隊飛行 フォーメーションフライト 超小型衛星 電磁石 分散制御",
+   "sectors": [
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme30/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka16.pdf#page=1",
+   "company": "interstellar",
+   "sheet": "https://fund.jaxa.jp/content/uploads/e25dfd2cd60ce88efffb7fe446d5d7a1.pdf",
+   "reviews": [
+    [
+     "2026年2月 ステージゲート評価",
+     "https://fund.jaxa.jp/content/uploads/sg_kekka16_1.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-29",
+   "call": "theme10",
+   "date": "2024-12-20",
+   "org": "国立研究開発法人情報通信研究機構",
+   "title": "将来の盗聴に備えた暗号鍵を可搬型の地上局と共有する小型衛星",
+   "words": "量子暗号通信 量子鍵配送 QKD 光地上局 衛星光通信",
+   "sectors": [
+    "ground",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme29/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka10.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/54def778539fd343cfef071337bb6dea.pdf"
+  },
+  {
+   "id": "fund-18",
+   "call": "theme17",
+   "date": "2024-12-13",
+   "org": "株式会社IHIエアロスペース",
+   "title": "宇宙での自動結合と切り離しを模擬して確かめるドッキング検証装置",
+   "words": "ドッキング機構 自動ドッキング 検証システム 物資補給機",
+   "sectors": [
+    "orbit",
+    "test"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme18/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka17.pdf#page=2",
+   "company": "ihi-aerospace",
+   "sheet": "https://fund.jaxa.jp/content/uploads/b7f05cadf8e89f618554c45dc0bf680b.pdf",
+   "reviews": [
+    [
+     "2026年11月 ステージゲート評価",
+     "https://fund.jaxa.jp/content/uploads/sg_kekka17_2.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-17",
+   "call": "theme17",
+   "date": "2024-12-13",
+   "org": "株式会社日本低軌道社中",
+   "title": "商業宇宙ステーションへ荷物を運ぶ補給システムと接近時の通信装置",
+   "words": "物資補給 補給機 商業宇宙ステーション 近傍通信 ランデブー",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme17/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka17.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/406953b502c21b44e58f45e5691812f6.pdf"
+  },
+  {
+   "id": "fund-28",
+   "call": "theme9",
+   "date": "2024-11-29",
+   "org": "京都大学",
+   "title": "地形や森林を衛星から測るライダー用の超小型レーザー光源",
+   "words": "衛星ライダー LiDAR フォトニック結晶レーザー 高度計 森林計測",
+   "sectors": [
+    "satellite",
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme28/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka9.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/ab4f375d40e45a5b8cd276c05f8c2191.pdf",
+   "reviews": [
+    [
+     "2026年7月10日 共通環境整備費による追加支援",
+     "https://fund.jaxa.jp/content/uploads/kekka_rfp.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-27",
+   "call": "theme8",
+   "date": "2024-11-29",
+   "org": "株式会社Marble Visions",
+   "title": "40cm級の細かさで撮る小型光学衛星と立体地図データの生成",
+   "words": "光学衛星 高分解能 3次元地図 デジタルツイン 立体視",
+   "sectors": [
+    "data",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme27/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka8.pdf#page=1",
+   "company": "marble-visions",
+   "sheet": "https://fund.jaxa.jp/content/uploads/12bb24e40924b08c8ca58617f0e5c5d1.pdf"
+  },
+  {
+   "id": "fund-26",
+   "call": "theme2",
+   "date": "2024-11-29",
+   "org": "日本電気株式会社",
+   "title": "地上回線に頼らない通信を目指す、光で結ぶ衛星通信網の技術と実証",
+   "words": "光通信衛星 衛星光通信 衛星コンステレーション 通信インフラ",
+   "sectors": [
+    "ground",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme26/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2.pdf#page=4",
+   "company": "nec",
+   "sheet": "https://fund.jaxa.jp/content/uploads/38c09388473851b4be7d5f1d57cf965a.pdf",
+   "reviews": [
+    [
+     "2026年3月 ステージゲート評価",
+     "https://fund.jaxa.jp/content/uploads/kekka2_sg_4.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-25",
+   "call": "theme2",
+   "date": "2024-11-29",
+   "org": "株式会社Synspective",
+   "title": "軌道を自動で整え、同じ場所を高頻度で見比べるレーダー衛星群",
+   "words": "小型SAR衛星 干渉SAR 軌道制御 衛星間通信 即応観測",
+   "sectors": [
+    "satellite",
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme25/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2.pdf#page=3",
+   "company": "synspective",
+   "sheet": "https://fund.jaxa.jp/content/uploads/e651886d87cd6ad5aef596ca2b987707.pdf",
+   "reviews": [
+    [
+     "2026年3月 ステージゲート評価",
+     "https://fund.jaxa.jp/content/uploads/kekka2_sg_3.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-24",
+   "call": "theme2",
+   "date": "2024-11-29",
+   "org": "株式会社QPS研究所",
+   "title": "高精細なレーダー観測衛星を年6機以上造る体制と性能を高めた次世代機",
+   "words": "小型SAR衛星 合成開口レーダー 量産 衛星コンステレーション 地球観測",
+   "sectors": [
+    "satellite",
+    "data"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme24/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2.pdf#page=2",
+   "company": "qps",
+   "sheet": "https://fund.jaxa.jp/content/uploads/4cc60f26a5fb83e6ee054c97c372759f.pdf",
+   "reviews": [
+    [
+     "2026年3月 ステージゲート評価",
+     "https://fund.jaxa.jp/content/uploads/kekka2_sg_2.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-23",
+   "call": "theme2",
+   "date": "2024-11-29",
+   "org": "株式会社アークエッジ・スペース",
+   "title": "船舶・IoT通信や電波収集をこなす小型衛星群と共通機体の量産",
+   "words": "衛星コンステレーション VDES IoT 電波収集 小型衛星",
+   "sectors": [
+    "satellite",
+    "ground"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme23/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka2.pdf#page=1",
+   "company": "arkedge",
+   "sheet": "https://fund.jaxa.jp/content/uploads/7381f40315130a4cfe727841f0dad041.pdf",
+   "reviews": [
+    [
+     "2026年3月 ステージゲート評価",
+     "https://fund.jaxa.jp/content/uploads/kekka2_sg_1.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-11",
+   "call": "theme3",
+   "date": "2024-11-29",
+   "org": "トヨタ自動車株式会社",
+   "title": "水を電気分解し、水素と酸素を高圧でためる再生型燃料電池の装置",
+   "words": "再生型燃料電池 水電解 水素貯蔵 酸素液化 昇圧",
+   "sectors": [
+    "moon",
+    "component"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme11/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka3.pdf#page=1",
+   "company": "toyota",
+   "sheet": "https://fund.jaxa.jp/content/uploads/969ec6a0d32cd5cccfcb5160e38cd6ef.pdf"
+  },
+  {
+   "id": "fund-22",
+   "call": "theme11",
+   "date": "2024-11-22",
+   "org": "日本電気株式会社",
+   "title": "衛星間の光通信網でデータの行き先を振り分ける宇宙用ルーター",
+   "words": "光ルータ 光ルーター 衛星間光通信 通信ネットワーク 低軌道衛星",
+   "sectors": [
+    "ground",
+    "satellite"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme22/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka11.pdf#page=1",
+   "company": "nec",
+   "sheet": "https://fund.jaxa.jp/content/uploads/43f634ec704a9a517222fb42733c0d1a.pdf"
+  },
+  {
+   "id": "fund-16",
+   "call": "theme15",
+   "date": "2024-11-22",
+   "org": "株式会社アークエッジ・スペース",
+   "title": "月の測位に向け、軌道と時刻を自ら割り出す超小型の実証衛星",
+   "words": "月測位 LNSS 月周回衛星 軌道時刻決定 GNSS",
+   "sectors": [
+    "navigation",
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme16/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka15.pdf#page=1",
+   "company": "arkedge",
+   "sheet": "https://fund.jaxa.jp/content/uploads/55f35cee426c86aeefc92e6c6d6fd441.pdf"
+  },
+  {
+   "id": "fund-14",
+   "call": "theme13",
+   "date": "2024-11-22",
+   "org": "Space BD株式会社",
+   "title": "細胞培養と結晶づくりを自動で進める低軌道の実験システム",
+   "words": "宇宙実験 細胞培養 結晶化 自動化 ライフサイエンス",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme14/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka13.pdf#page=1",
+   "company": "space-bd",
+   "sheet": "https://fund.jaxa.jp/content/uploads/15321f2eae365fa9e0033e5e9c591f51.pdf"
+  },
+  {
+   "id": "fund-56",
+   "call": "theme7",
+   "date": "2024-11-15",
+   "org": "三菱プレシジョン株式会社",
+   "title": "ロケットの位置と動きを測る小型航法装置と異常飛行の模擬検証装置",
+   "words": "統合航法装置 GNSS受信機 慣性計測装置 自律飛行安全 飛行シミュレーター",
+   "sectors": [
+    "launch",
+    "navigation"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme56/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka7.pdf#page=1",
+   "company": "mitsubishi-precision",
+   "sheet": "https://fund.jaxa.jp/content/uploads/09593542f0e25a32c5ade1600cc8581c.pdf"
+  },
+  {
+   "id": "fund-15",
+   "call": "theme12",
+   "date": "2024-11-15",
+   "org": "株式会社日本低軌道社中",
+   "title": "商業宇宙ステーションへの接続を見据えた自律飛行モジュールの詳細設計",
+   "words": "低軌道モジュール 商業宇宙ステーション 自律飛行 宇宙環境利用 ポストISS",
+   "sectors": [
+    "orbit"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme15/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka12.pdf#page=1",
+   "sheet": "https://fund.jaxa.jp/content/uploads/99451b25750ff2b92a363381813d3fa1.pdf"
+  },
+  {
+   "id": "fund-12",
+   "call": "theme5",
+   "date": "2024-11-15",
+   "org": "KDDI株式会社",
+   "title": "月と地球、月面の大容量通信に向けた地上局と基地局の設計検討",
+   "words": "月通信 月地球間通信 地上局 月面基地局 モバイル通信",
+   "sectors": [
+    "moon",
+    "ground"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme12/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka5.pdf#page=1",
+   "company": "kddi",
+   "sheet": "https://fund.jaxa.jp/content/uploads/9285a0641755a0d14047e9158d307202.pdf",
+   "reviews": [
+    [
+     "2026年3月 事後評価",
+     "https://fund.jaxa.jp/content/uploads/kekka5_jigo_1.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-10",
+   "call": "theme5",
+   "date": "2024-11-15",
+   "org": "福井工業大学",
+   "title": "13.5m地上局を土台に考える、月との通信を担う地上局網の基本設計",
+   "words": "月地球間通信 地上局 アンテナ 深宇宙通信 ソフトウェア無線",
+   "sectors": [
+    "ground",
+    "moon"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme10/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka5.pdf#page=2",
+   "sheet": "https://fund.jaxa.jp/content/uploads/7ede9a95b58b03f373973d3d86a2c819.pdf",
+   "reviews": [
+    [
+     "2026年3月 事後評価",
+     "https://fund.jaxa.jp/content/uploads/kekka5_jigo_2.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-44",
+   "call": "theme1",
+   "date": "2024-10-25",
+   "org": "三菱重工業株式会社",
+   "title": "極低温ロケットタンクを金属の積層で強く造り、欠陥も確かめる製法",
+   "words": "WAAM 金属積層造形 極低温 推進薬タンク 欠陥検査",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme44/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka1_B-2.pdf#page=2",
+   "company": "mhi",
+   "other_date": "2025-01-30",
+   "sheet": "https://fund.jaxa.jp/content/uploads/a5ea855f413082ed69bf010120d7e571.pdf"
+  },
+  {
+   "id": "fund-03",
+   "call": "theme1",
+   "date": "2024-10-25",
+   "org": "株式会社ニコン",
+   "title": "ロケットの大型精密部品を銅合金などで造形する金属3Dプリンター",
+   "words": "金属3Dプリンター 金属積層造形 銅合金 精密部品",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme03/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka1_B-1.pdf#page=1",
+   "company": "nikon",
+   "sheet": "https://fund.jaxa.jp/content/uploads/5781fb24e39f4d007fe84b2bb2d3dbb6.pdf",
+   "reviews": [
+    [
+     "2026年7月10日 共通環境整備費による追加支援",
+     "https://fund.jaxa.jp/content/uploads/kekka_rfp.pdf#page=1"
+    ]
+   ]
+  },
+  {
+   "id": "fund-02",
+   "call": "theme1",
+   "date": "2024-10-25",
+   "org": "清水建設株式会社",
+   "title": "アークで溶かしたワイヤを積んで造る直径2.5mの試験用ロケットタンク",
+   "words": "WAAM 金属3Dプリンター アルミ合金 推進薬タンク 燃料タンク",
+   "sectors": [
+    "component",
+    "launch"
+   ],
+   "overview": true,
+   "url": "https://fund.jaxa.jp/selectedcompany/theme02/",
+   "pdf": "https://fund.jaxa.jp/content/uploads/kekka1_B-2.pdf#page=1",
+   "company": "shimizu",
+   "sheet": "https://fund.jaxa.jp/content/uploads/317fde549125be255667b9643f726161.pdf"
+  }
+ ]
+}

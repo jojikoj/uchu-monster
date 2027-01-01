@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header('SPACE IN USE', '水道、農業、防災、物流など' ~ (hub.fields|length) ~ '分野の事例を、使った人の仕事から探せます。現場で得られた結果と、次に確かめることを並べました。') %}
+  <a href="#find" class="js-only">条件を選ぶ ↓</a><a href="#list">活用事例 {{ hub.rows|length }}件 ↓</a><a href="#compare">漏水調査の5市比較 ↓</a><a href="{{ base }}/industry/data/">衛星データの入手先 →</a><a href="#method">資料の読み方 ↓</a>
+{% endcall %}
+<div class="section hub" data-research="cases" data-page-size="10" data-checked="{{ hub.checked }}">
+  {% call tool.controls("業務・利用者・技術", "漏水、除雪、Starlink") %}
+    <label>利用分野<select data-facet="sector"><option value="">全{{ hub.fields|length }}分野</option>
+      {% for key,n in hub.fields.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>発表時の段階<select data-facet="mode"><option value="">すべての段階</option>
+      {% for key,n in hub.usage.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="技術で絞り込む">
+    {% for code,label in [('data','地球観測'),('ground','衛星通信'),('navigation','衛星測位'),('orbit','宇宙実験')] %}
+    <button type="button" class="chip" data-filter="use" data-value="{{ code }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+  </div>
+  {{ tool.count() }}
+  <div class="case-collection">
+    {% for x in hub.rows %}
+    <article class="case-item research-hit" id="{{ x.id }}" tabindex="-1" data-research-item data-sector="{{ x.field }}" data-mode="{{ x.mode }}" data-use="{{ x.use }}" data-words="{{ '衛星データ' if x.use=='data' else '' }}">
+      <div class="work-labels"><b data-col="分野">{{ x.field }}</b><span data-col="段階">{{ x.stage }}</span></div>
+      <h3><a href="#{{ x.id }}" data-col="活用例">{{ x.title }}</a></h3>
+      <dl class="case-who">
+        <dt>利用側</dt><dd data-col="利用側">{{ x.user }}</dd>
+        <dt>技術</dt><dd data-col="技術">{{ x.tech }}</dd>
+        <dt>関係機関</dt><dd data-col="関係機関">{{ x.provider }}</dd>
+      </dl>
+      <p data-col="公表された事実">{{ x.fact }}</p>
+      <p class="case-limit" data-col="数字の読み方">{{ x.limit }}</p>
+      <p class="sector-ask"><b>導入前の問い</b><span data-col="編集部の問い">{{ x.question }}</span></p>
+      <div class="work-links">
+        {% for c in x.firms %}<a href="{{ base }}/kigyo/#{{ c.id }}">{{ c.name }}の企業情報 →</a>{% endfor %}
+        <a href="{{ base }}/industry/#{{ x.use }}">{{ x.sector }}の商流 →</a>
+        {% if x.sample %}<a href="{{ base }}/industry/data/#{{ x.sample.id }}">参考に見る別データ・{{ x.sample.short }} →</a>{% endif %}
+      </div>
+      <div class="case-refs">
+        <span data-col="資料日">{{ x.date|replace('-', '/') if x.date else (x.published or '資料に日付の明記なし') }}</span>
+        <a data-col="公表資料" data-href href="{{ x.url }}">{{ x.source }}{% if '.pdf' in x.url %}（PDF）{% endif %} ↗</a>
+        {% if x.more %}<a data-col="補足資料" data-href href="{{ x.more }}">{{ x.link }}{% if '.pdf' in x.more %}（PDF）{% endif %} ↗</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section id="compare" class="hub-block">
+    <span class="kicker">FIELD NOTES</span>
+    <h2>漏水調査で5市が分かったこと</h2>
+    <p class="hub-blurb">どれだけ範囲を絞れたか。絞った先で漏水が見つかったか。5市の公表資料を、現地調査の前後に分けて読みます。</p>
+    <div class="market-facts">
+      <a href="#toyota-water-leak"><small>豊田市　調査距離</small><strong>約1/10</strong>従来と比べた距離 ↑</a>
+      <a href="#wakayama-water-leak"><small>和歌山市　現地調査の進捗</small><strong>約22<span>%</span></strong>候補613か所のうち134か所 ↑</a>
+      <a href="#kameyama-water-risk"><small>亀山市　リスクの高い区域</small><strong>約6<span>%</span></strong>給水区域の面積に占める割合 ↑</a>
+    </div>
+    <h3>候補を絞った後の、二つの結果</h3>
+    <div class="policy-list">
+      <a href="#kamogawa-water-survey"><span><b>鴨川市は候補148か所のうち50か所で漏水を発見</b>約34％は、候補を分母にした割合です。全ての漏水を分母にした検出率は、ここからは分かりません。</span><strong>鴨川市の資料 ↑</strong></a>
+      <a href="#morioka-water-pilot"><span><b>盛岡市は調査範囲を絞れたが、期待した発見率に届かず</b>埋設位置が分からない管路が多い地域で試行し、解析結果を受け取るまで2〜3か月かかりました。</span><strong>盛岡市の資料 ↑</strong></a>
+    </div>
+    <p class="hub-blurb">調査の予算を組むなら、現地で1日に回れる箇所数と、候補が外れた場合の再調査費も見積もります。衛星の解析料だけで比較すると、自治体が負担する作業を見落とします。</p>
+    <section class="crew-days js-only" id="estimate" aria-labelledby="crew-title">
+      <h3 id="crew-title">現地調査は何日かかるか</h3>
+      <p>候補を1回ずつ回る前提です。初期値は和歌山市の候補数と調査済みの数を使い、班数と作業量は仮に置きました。</p>
+      <div class="crew-fields">
+        {% for name,label,min,initial in [('total','候補数',1,613), ('done','調査済み',0,134), ('teams','同時に動く班の数',1,2), ('daily','1班が1日に回る数',1,5)] %}
+        <label>{{ label }}<input data-crew="{{ name }}" type="number" min="{{ min }}" max="1000000" value="{{ initial }}" step="1" inputmode="numeric"></label>
+        {% endfor %}
+      </div>
+      <p><output aria-live="polite" data-crew-result></output> <button type="button" class="reset-link" data-crew-reset>例に戻す</button></p>
+      <small>残りの候補数を全班が1日に回る合計で割り、端数を切り上げます。再調査・修繕・休業日は含みません。入力値は端末内で計算します。</small>
+    </section>
+    <div class="directory-jumps"><a href="{{ base }}/guide/satellite-image-archive/">衛星画像を探す →</a><a href="{{ base }}/kigyo/service/">衛星データを扱う企業 →</a><a href="{{ base }}/industry/#data">地球観測の契約例 →</a></div>
+  </section>
+  <section id="method" class="hub-block">
+    <h2>資料の読み方</h2>
+    <p class="hub-blurb">公的機関、利用企業、提供企業の発表から、現場と結果をたどれる事例を選びました。「実利用」には一時的な災害対応や有償の宇宙実験を含みます。「導入決定・準備」は計画や搬入まで、「実証・研究」は検証時点の報告です。現在の運用状況や、別の現場で同じ成果が出ることを保証するものではありません。</p>
+    <p class="hub-fine">各事例の日付は公表資料にある発表日・掲載日です。写真は能登半島の光学画像で、隆起の解析には別の衛星が使われました。「導入前の問い」と数字の読み方は編集部が作成。資料確認 {{ hub.checked|replace('-', '/') }}　／　<a href="{{ base }}/about/">編集方針・情報の訂正 →</a></p>
+  </section>
+</div>
+{% endblock %}

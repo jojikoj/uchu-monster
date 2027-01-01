@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header('INDUSTRY BRIEFING', '企業と公的機関が発表した内容を、事業がどこまで進んだかで整理しました。日付は公表日です。各項目で原資料と、次に確かめたいことを読めます。') %}
+  <a href="#find" class="js-only">分野から探す ↓</a><a href="#follow">推進機の続報を追う ↓</a><a href="#analysis">新しい解説 ↓</a><a href="{{ base }}/industry/budget/">国の宇宙予算 →</a><a href="#feed">新着を購読 ↓</a>
+{% endcall %}
+<div class="section hub" data-research="updates" data-page-size="18" data-checked="{{ hub.checked }}">
+  {% call tool.controls("企業・機関・技術", "Pale Blue、月面、水道") %}
+    <label>分野<select data-facet="field"><option value="">すべての分野</option>
+      {% for key,n in hub.fields.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>発表の種類<select data-facet="stage"><option value="">すべての発表</option>
+      {% for key,n in hub.stages.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  <p class="hub-fine">資料確認 {{ hub.checked|replace('-', '/') }}。合意の時期と発表日は異なる場合があります。確認日までに公表された資料から編集部が選んでいます。</p>
+  {{ tool.count() }}
+  <div class="bulletin">
+    {% for x in hub.rows %}
+    <article id="{{ x.id }}" tabindex="-1" class="research-hit bulletin-row" data-research-item data-stage="{{ x.stage }}" data-field="{{ x.field }}">
+      <div>
+        <div class="work-labels"><b data-col="公表の内容">{{ x.tag }}</b><time data-col="公表日" datetime="{{ x.date }}">{{ x.date|replace('-', '/') }}</time><span data-col="発表元">{{ x.org }}</span></div>
+        <h3><a href="#{{ x.id }}" data-col="見出し">{{ x.title }}</a></h3>
+        <p data-col="発表の要点">{{ x.fact }}</p>
+        <div class="work-links">
+          <a data-col="一次資料" data-href href="{{ x.url }}">発表を読む{{ '（PDF）' if '.pdf' in x.url else '' }} ↗</a>
+          {% if x.more %}<a data-col="関連資料" data-href href="{{ x.more }}">{{ x.extra }} ↗</a>{% endif %}
+          {% if x.company %}<a href="{{ base }}/kigyo/#{{ x.company }}">{{ 'グループ企業' if x.group else x.name }}の情報 →</a>{% endif %}
+          {% if x.sector %}<a href="{{ base }}/industry/#{{ x.sector }}" data-col="産業分野">{{ x.field }} →</a>{% endif %}
+        </div>
+      </div>
+      <aside><b>次に確かめること</b><p data-col="編集部の着眼点">{{ x.next }}</p>
+      {% if x.related %}<a class="sub-link" href="{{ base }}/{{ x.related[0] }}" data-col="関連ページ" data-href>{{ x.related[1] }} →</a>{% endif %}</aside>
+    </article>
+    {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section id="follow" class="hub-block">
+    <span class="kicker">FOLLOW THE PROJECT</span>
+    <h2>推進機ができた後、どの衛星で試すのか</h2>
+    <p class="hub-blurb">推進機の納入準備完了と実証契約の解約は、2日違いで発表されました。契約の協議が始まったのは、それより2か月以上前です。Pale Blueの小型推進機「PBH-100」の経緯を、機器と実証の契約に分けて追います。</p>
+    <div class="policy-list">
+      <a href="https://pale-blue.co.jp/news/1246/"><span><b>2025年12月16日　実証サービスの契約</b>アクセルスペースの衛星で推進機を実証する計画を公表しました。</span><strong>契約の発表（英語）↗</strong></a>
+      <a href="https://pale-blue.co.jp/jpn_news/1463/"><span><b>2026年10月6日　契約解除の協議を開始</b>衛星固有の技術課題を受けてPale Blueが解除を申し入れ、両社で協議を始めました。</span><strong>解除申し入れの発表 ↗</strong></a>
+      <a href="#pale-blue-pbh-100-ready"><span><b>2026年12月16日　機器を納める準備が完了</b>推進機の納入準備が進む間も、実証サービスの契約については解除の協議が続いていました。</span><strong>納入準備を読む ↑</strong></a>
+      <a href="#pale-blue-axelspace-termination"><span><b>2026年12月18日　実証サービス契約を合意解約</b>同社は、推進機自体に起因する技術課題はなかったと説明しました。次に注目するのは実証に使う衛星の選定です。</span><strong>解約の発表を読む ↑</strong></a>
+    </div>
+    <p class="hub-blurb">軌道上実証を外部に依頼するときは、載せる衛星が変わった場合に試験をやり直す範囲や、追加費用の分担についても確認しておきましょう。</p>
+  </section>
+  <section id="analysis" class="hub-block">
+    <span class="kicker">ANALYSIS</span>
+    <h2>最近の解説</h2>
+    <div class="work-pending">{% for g in hub.features %}<a href="{{ base }}/guide/{{ g.slug }}/"><small>{{ g.publish|replace('-', '/') }}　／　{{ g.kind }}</small>{{ g.h1 }} →</a>{% endfor %}</div>
+    <div class="directory-jumps"><a href="{{ base }}/guide/">解説とガイドの一覧 →</a><a href="{{ base }}/nyusatsu/calendar/">次の期限とイベント →</a><a href="{{ base }}/about/">編集方針・訂正窓口 →</a></div>
+  </section>
+  <section class="hub-block" id="feed">
+    <h2>発表と解説の新着を読む</h2>
+    <p class="hub-blurb">RSSリーダーに下のリンクを登録すると、編集部が選んだ発表と実務ガイドの新着をまとめて読めます。日付は発表元の公表日か、ガイドの公開日です。</p>
+    <div class="directory-jumps"><a href="{{ base }}/industry/feed.xml">UCHUの新着フィードを開く（RSS）→</a></div>
+  </section>
+</div>
+{% endblock %}

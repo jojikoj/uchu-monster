@@ -1,7 +1,7 @@
 /* すべての予定と実績をHTMLで提供し、ブラウザ内で絞り込む。 */
 (() => {
   "use strict";
-  const {one, all, norm, terms, match} = Uchu;
+  const {one, all, searchKey, terms, match} = Uchu;
   const board = one(".flight-board"), search = one("[data-flight-q]");
   const country = one("[data-flight-country]"), group = one("[data-flight-group]");
   const japan = one("[data-japan-only]"), live = one("[data-video-only]");
@@ -12,7 +12,7 @@
   const sections = all("[data-flight-section]").map(section => ({
     section, kind:section.dataset.flightSection,
     rows:all(".launch-card", section).map(card => ({
-      card, date:card.dataset.day, key:norm([card.dataset.region, card.dataset.rocket, card.dataset.provider,
+      card, date:card.dataset.day, key:searchKey([card.dataset.region, card.dataset.rocket, card.dataset.provider,
         card.dataset.day || "", ...all(".card-title,.launch-specs,.card-meta,.net-abs,.card-live", card).map(n => n.textContent)].join(" ")),
       region:card.dataset.region, video:!!one(".card-live a",card)
     })),

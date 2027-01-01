@@ -100,6 +100,8 @@
 </section>
 {% endif %}
 
+{% set site_code = p.site %}
+{% include "flight_industry.html" %}
 {{ m.sources(p.sources, p.checked or checked) }}
 <p class="ics-line" style="margin-top:24px"><a class="btn btn-primary" href="webcal://{{ base | replace('https://', '') }}/calendar/japan.ics">日本の打ち上げをカレンダーに追加</a></p>
 </div>

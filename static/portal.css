@@ -597,3 +597,125 @@ body:has(.compare-sheet[open]) .compare-bar { display:none; }
 .feed-status .on-hold { background:var(--amber-soft); color:#714201; }
 .feed-status .is-ok { background:var(--teal-soft); color:#006556; }
 .feed-status .updated { margin:0; flex-basis:100%; padding:0; color:var(--text-2); }
+
+.search-variants {display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 8px 14px;font-size:.82rem;color:var(--muted)}
+.search-variants .reset-link {padding:4px 0}
+
+/* 左側の一覧は、ノートPCでも調達と打ち上げの両方が目に入る高さに。 */
+@media (min-width:1001px) {
+  .sidebar {padding:19px 17px;gap:11px}
+  .sidebar > * {flex-shrink:0}
+  .side-nav {gap:1px}
+  .side-nav a {font-size:.89rem;line-height:1.46;padding:clamp(3px, calc((100vh - 724px) / 40), 10px) 11px}
+  .side-foot {padding-top:9px}
+  .side-tagbtn {padding:7px 10px}
+}
+@media (max-width:1000px) {
+  .sidebar > * {flex-shrink:0}
+  .side-nav a {display:flex;align-items:center;min-height:44px;line-height:1.5;padding:8px 12px}
+  .side-nav {gap:0}
+}
+.portal-hero .portal-links a:nth-child(n+5) {background:#f2f6ff}
+.portal-hero .portal-links a:is(:hover,:focus-visible) {background:#e6edff}
+.today-flights {display:flex;align-items:center;gap:10px 18px;margin-left:auto}
+.today-flights .today-more {margin:0}
+.industry-brief {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,2.2vw,40px);margin:0 0 18px}
+.brief-top {display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-bottom:5px;border-bottom:2px solid var(--line)}
+.brief-top h3 {font-size:.96rem;margin:0;font-weight:800}
+.brief-top a,.brief-item[data-no-dates] {color:var(--accent-ink);font-size:.82rem;font-weight:650}
+.brief-item {display:grid;grid-template-columns:5ch minmax(4.5em,auto) minmax(0,1fr);align-items:baseline;gap:11px;line-height:1.55;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.brief-item[data-no-dates] {display:block}
+.brief-item time {font:500 .78rem/1.5 var(--mono);color:var(--muted)}
+.brief-item span {font-size:.74rem;color:var(--accent-ink);font-weight:700;text-align:center;line-height:1.5;background:var(--accent-soft);padding:2px 7px;border-radius:4px}
+[data-date-preview] .brief-item span {background:var(--teal-soft);color:#006556}
+.brief-item strong {font-weight:650}
+.brief-top a:hover,.brief-item:hover strong,.today-more:hover {text-decoration:underline;text-underline-offset:3px;color:var(--accent-ink)}
+@media (max-width:1160px) and (min-width:961px), (max-width:860px) {
+  .industry-brief {gap:18px}
+  .brief-item {grid-template-columns:auto 1fr;gap:3px 12px}
+  .brief-item strong {grid-column:1/-1}
+  .brief-item span {justify-self:start}
+}
+@media (max-width:680px) {
+  .today-head {row-gap:3px;margin-bottom:13px}
+  .today-flights {margin-left:0;flex-basis:100%;gap:20px}
+  .industry-brief {grid-template-columns:1fr;gap:18px}
+  .brief-item {padding:9px 0}
+  .brief-item strong {font-size:.91rem}
+  .brief-top a {padding-block:5px}
+}
+@media (min-width:1100px) {
+  .portal-hero .portal-links a {min-height:52px}
+}
+
+/* 調査リストは公募・企業・製品・実績を行き来しても同じ場所から開く。 */
+.open-pins,.bar-pins,.keep-item {display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.45;min-height:36px;color:var(--accent-ink);background:none;border:0;font-weight:700;border-radius:8px;cursor:pointer}
+.open-pins {justify-content:flex-start;gap:9px;font-size:.86rem;padding:6px 12px;border:1px solid var(--line);margin-top:-5px}
+.bar-pins {margin-left:auto;min-height:44px;min-width:44px;padding:0 5px}
+.bar-pins+.mobile-search {margin-left:0}
+[data-pin-count] {min-width:23px;font-size:.75rem;line-height:1.7;background:var(--accent-soft);border-radius:10px;padding:1px 5px;margin-left:auto}
+.bar-pins [data-pin-count] {margin:0}
+.keep-item {font-size:.79rem;gap:4px;padding:4px 6px;flex-shrink:0;white-space:nowrap}
+.keep-item svg {width:15px;height:17px}
+.keep-compact {width:42px;height:42px}
+.keep-compact svg {width:18px;height:20px}
+.keep-item[aria-pressed=true] {background:#e8f7f2;color:#006051}
+.keep-item[aria-pressed=true] svg {fill:currentColor}
+:is(.open-pins,.bar-pins,.keep-item):hover {background:var(--accent-soft);color:var(--accent-ink)}
+.hit-pair {display:flex;align-items:center;gap:3px}
+.hit-pair .search-hit {flex:1;min-width:0;overflow-wrap:anywhere}
+.pin-sheet {max-width:715px}
+.pin-tools {display:flex;gap:0 20px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.pin-tools button {min-height:42px}
+.pin-explain,.pin-feedback {color:var(--muted);font-size:.88rem;line-height:1.7;margin:0}
+.pin-feedback {margin:10px 0}
+.kept-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.kept-row a {text-decoration:none;display:grid;gap:4px;padding:15px 0;color:var(--ink)}
+.kept-row small,.kept-row span,.kept-row b {font-size:.8rem;color:var(--muted)}
+.kept-row b {color:#8a430a}
+.sheet .kept-row a:hover {text-decoration:none;background:var(--surface-2)}
+.kept-row a strong {text-decoration:underline;text-decoration-color:#b6c5e4;text-underline-offset:4px}
+.industry-route {padding:17px 20px;border:1px solid var(--line);border-radius:var(--r-md);background:white}
+.industry-route .grp {margin-top:0}
+.industry-route p.small {font-size:.8rem;color:var(--muted)}
+.kept-row button {min-height:44px;min-width:44px}
+.pin-reply {position:fixed;z-index:85;left:50%;bottom:clamp(80px,14vh,150px);transform:translateX(-50%);font-size:.87rem;font-weight:700;color:white;background:var(--ink);padding:10px 15px;border-radius:9px;width:max-content;max-width:90vw;pointer-events:none;box-shadow:var(--sh-2)}
+.deal-links .keep-item {min-height:30px}
+.record-total .keep-item {justify-self:end}
+@media (max-width:680px){
+ .keep-item {min-height:42px}
+ .pin-sheet .sheet-body {padding:12px 16px}
+ .bar-pins {gap:2px}
+ .bar-pins [data-pin-count] {min-width:20px}
+}
+@media print{.keep-item,.pin-reply,.open-pins,.bar-pins {display:none!important}}
+
+tr[id^=planned-],#undated {scroll-margin-top:80px}
+tr[id^=planned-]:target td {background:var(--accent-soft)}
+.proof-filters {scroll-margin-top:78px;border:0;border-top:1px solid var(--line);margin:13px 0 0;padding:7px 0 0;display:flex;flex-wrap:wrap;gap:5px 20px;min-width:0}
+.proof-filters legend {font-size:.84rem;padding:0 12px 0 0;font-weight:700;color:var(--ink)}
+.proof-filters legend span {color:var(--muted);font-size:.76rem;font-weight:500}
+.proof-filters label {display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.85rem;min-height:33px;font-weight:650;color:var(--text-2)}
+.proof-filters b {font-size:.78rem;color:var(--accent-ink)}
+.proof-filters input {width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.proof-filters label:has(:checked) {color:var(--accent-ink)}
+@media(max-width:660px){.proof-filters{gap:0 14px}.proof-filters label{min-height:38px;font-size:.8rem}.proof-filters legend{padding-right:0}}
+
+/* 保存した検索は一覧自体の絞り込みや、調査リストの資料とは分ける。 */
+.search-results:has(.watch-list) .search-report [data-saved-searches] {display:none}
+.search-report button[data-saved-searches] {color:var(--accent-ink);min-height:36px}
+.watch-tools,.watch-list {font-size:.82rem;line-height:1.6;color:var(--muted);margin:0 5px 8px}
+.watch-list>p {margin:0 0 8px}
+.watch-tools {display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.watch-tools button,.watch-query button {min-height:36px;font:inherit;font-weight:700;padding:5px 0;background:transparent;border:0;color:var(--accent-ink)}
+.watch-tools summary {cursor:pointer;padding:7px 0}
+.watch-tools p {margin:0}
+.watch-tools.watch-on {background:var(--accent-soft);padding:8px 12px;border-radius:9px}
+.watch-tools .watch-save {border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+.watch-query {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;border-bottom:1px solid var(--line);padding:3px 0}
+.watch-query .watch-name {text-align:left;overflow-wrap:anywhere;color:var(--ink)}
+.watch-query .reset-link,.watch-query .watch-count:disabled {color:var(--muted);font-weight:500}
+.watch-count:disabled {cursor:default}
+.watch-query button:enabled:hover,.watch-tools button:hover,.watch-tools summary:hover {text-decoration:underline}
+.watch-note:not(:empty) {display:block;width:100%;color:var(--text-2);font-weight:600}
+.watch-note:empty {display:none}

@@ -13,7 +13,10 @@
     </div>
     {% else %}
     <div class="directory-jumps">
+      <a href="{{ base }}/industry/">産業マップと市場規模 →</a>
+      {% if not cat %}<a href="{{ base }}/industry/startups/">宇宙スタートアップを調べる →</a><a href="{{ base }}/nyusatsu/vendors/">JAXAの契約先を探す →</a>{% endif %}
       <a href="{{ base }}/nyusatsu/needs/">企業が探す技術を見る →</a>
+      {% if cat and cat.id == 'service' %}<a href="{{ base }}/industry/cases/">利用者の導入例を調べる →</a>{% endif %}
       <a href="{{ base }}/products/">型番・仕様から探す →</a>
       {% for test in testing.values() %}<a href="{{ base }}/{{ test.path }}">{{ test.subject }}の設備と料金 →</a>{% endfor %}
     </div>
@@ -58,6 +61,13 @@
       {% for c in cats if c.members %}<button type="button" class="chip" data-cf-cat="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
     </div>
     {% endif %}
+    <fieldset class="proof-filters"{% if not cat %} id="j-startup"{% endif %}>
+      <legend>関連資料で絞る<span>（複数選ぶと全条件に一致）</span></legend>
+      {% for code,label in [('projects','基金採択'), ('trade_count','JAXA契約'), ('needs','公開ニーズ'), ('updates','企業発表'), ('cases','活用事例'), ('sales','通期決算'), ('startup','J-Startup')] %}
+      {% set n = comps|selectattr(code,'defined')|selectattr(code)|list|length %}
+      {% if n %}<label><input type="checkbox" data-has="{{ code }}">{{ label }} <b>{{ n }}社</b></label>{% endif %}
+      {% endfor %}
+    </fieldset>
   </div>
   {% if cat %}
   <aside class="compare-guide" aria-label="比べるときのポイント"><strong>比べるときのポイント</strong> {{ cat.brief.ask }}{% if related %} <a href="{{ base }}/guide/{{ related.slug }}/">{{ related.short }} →</a>{% endif %}</aside>
@@ -70,7 +80,7 @@
   </div>
   <div class="empty-panel" data-cf-empty hidden>
     <strong>条件に合う会社がありません。</strong>
-    <p>地域や分野の条件を減らすか、製品名を短くしてみてください。</p>
+    <p>関連資料や地域の条件を減らすか、製品名を短くしてみてください。</p>
     <button type="button" data-cf-reset class="soft-btn">条件をすべて外す</button>
     <button type="button" class="soft-btn" data-cf-search>記事・公募も探す</button>
   </div>

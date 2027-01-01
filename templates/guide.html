@@ -44,6 +44,12 @@
       </article>
       <div class="article-tail">
         <a class="soft-btn" href="{{ base }}{{ g.topic_info.link }}">{{ g.topic_info.label }} →</a>
+        {% if g.topic == 'earth' %}<a class="sub-link" href="{{ base }}/industry/data/">目的別に衛星データを探す →</a><a class="sub-link" href="{{ base }}/industry/cases/">活用事例と現場での評価 →</a>
+        {% elif g.topic == 'order' %}<a class="sub-link" href="{{ base }}/nyusatsu/contracts/">契約額・受注先を調べる →</a><a class="sub-link" href="{{ base }}/nyusatsu/forecast/">公告予定から探す →</a>
+        {% elif g.topic == 'test' %}<a class="sub-link" href="{{ base }}/industry/#test">試験を発注する側と受ける側 →</a>
+        {% elif g.topic == 'price' %}<a class="sub-link" href="{{ base }}/nyusatsu/contracts/#fabrication">機器の開発・製作の契約例 →</a>
+        {% elif g.topic == 'start' %}<a class="sub-link" href="{{ base }}/industry/fund/">基金の採択先と技術テーマ →</a><a class="sub-link" href="{{ base }}/industry/#market">市場規模と推移 →</a>
+        {% else %}<a class="sub-link" href="{{ base }}/industry/updates/">宇宙企業の発表と続報 →</a>{% endif %}
         <a class="sub-link" href="#main">記事の先頭へ ↑</a>
       </div>
     </div>

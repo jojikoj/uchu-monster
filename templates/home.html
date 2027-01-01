@@ -5,7 +5,7 @@
   <h1>{{ h1 }}</h1>
   {% include "search.html" %}
   <div class="quick-terms js-only">
-    {% for term in ['衛星 部品', '熱真空試験', 'JAXA 公募', '福岡'] %}<button type="button" data-term="{{ term }}">{{ term }}</button>{% endfor %}
+    {% for term in ['市場規模', '熱真空試験', 'JAXA 公募', '福岡'] %}<button type="button" data-term="{{ term }}">{{ term }}</button>{% endfor %}
   </div>
 </header>
 <section class="portal-hero" aria-label="おすすめの記事">
@@ -35,6 +35,10 @@
     <a href="{{ base }}/products/"><span class="quick-label">製品・加工</span><small>{{ catalog.total }}件</small><span aria-hidden="true">↗</span></a>
     <a href="{{ base }}/nyusatsu/"><span class="quick-label">公募を探す</span><small><span data-open-count>{{ proc.open|length }}</span>件</small><span aria-hidden="true">↗</span></a>
     <a href="{{ base }}/guide/"><span class="quick-label">参入ガイド</span><small>{{ guides|length }}本</small><span aria-hidden="true">↗</span></a>
+    <a href="{{ base }}/industry/"><span class="quick-label">産業マップ</span><small>{{ portal.sectors|length }}分野</small><span aria-hidden="true">↗</span></a>
+    <a href="{{ base }}/industry/fund/"><span class="quick-label">基金の採択</span><small>{{ portal.fund.rows|length }}件</small><span aria-hidden="true">↗</span></a>
+    <a href="{{ base }}/nyusatsu/contracts/"><span class="quick-label">契約金額</span><small>{{ '{:,}'.format(portal.history.rows|length) }}行</small><span aria-hidden="true">↗</span></a>
+    <a href="{{ base }}/industry/cases/"><span class="quick-label">活用事例</span><small>{{ portal.cases.rows|length }}件</small><span aria-hidden="true">↗</span></a>
   </nav>
 </section>
 {# 今日の宇宙：次の日本の打ち上げ・今日と今週の本数・最近の結果を1画面に（旧サイトの盤面と同じ形） #}
@@ -43,8 +47,22 @@
     <span class="live-dot" aria-hidden="true"></span>
     <h2 class="today-title" id="today-h">今日の宇宙</h2>
     <span class="today-date" data-local-today>{{ schedule.label }}</span>
-    <a class="today-more" href="{{ base }}/launches/">打ち上げ予定 →</a>
-    <a class="today-more" href="{{ base }}/launches/japan/">日本の打ち上げ →</a>
+    <div class="today-flights"><a class="today-more" href="{{ base }}/launches/">打ち上げ予定 →</a><a class="today-more" href="{{ base }}/launches/japan/">日本の打ち上げ →</a></div>
+  </div>
+  <div class="industry-brief">
+    <section aria-labelledby="brief-news">
+      <div class="brief-top"><h3 id="brief-news">企業発表と政策</h3><a href="{{ base }}/industry/updates/">発表と続報を見る →</a></div>
+      {% for r in portal.updates.rows[:3] %}
+      <a class="brief-item" href="{{ base }}/industry/updates/#{{ r.id }}"><time datetime="{{ r.date }}">{{ r.date[5:]|replace('-','/') }}</time><span>{{ r.tag }}</span><strong>{{ r.title }}</strong></a>
+      {% endfor %}
+    </section>
+    <section aria-labelledby="brief-dates" data-date-preview>
+      <div class="brief-top"><h3 id="brief-dates">募集・イベント</h3><a href="{{ base }}/nyusatsu/calendar/">締切と日程を見る →</a></div>
+      {% for r in portal.agenda.active if r.category != 'bid' %}
+      <a class="brief-item" href="{{ base }}/nyusatsu/calendar/#{{ r.id }}" data-close-at="{{ r.expires }}"{% if loop.index > 3 %} hidden{% endif %}><time datetime="{{ r.at }}">{{ r.at[5:10]|replace('-','/') }}</time><span>{{ '締切' if r.deadline_kind else '開催' }}</span><strong>{{ r.title }}</strong></a>
+      {% endfor %}
+      <a data-no-dates class="brief-item" href="{{ base }}/nyusatsu/calendar/#standing"{% if portal.agenda.active|rejectattr('category','eq','bid')|list %} hidden{% endif %}>通年の相談先と募集情報を確認する →</a>
+    </section>
   </div>
   <div class="today-grid">
     {% if jnext %}{% set p = jnext[0] %}
@@ -90,7 +108,9 @@
   <div class="grid grid-4">{% for r in proc.check[:4] %}{{ m.proc_card(r, compact=true) }}{% endfor %}</div>
   {% endif %}
   <div class="action-row">
-    <a class="action-link" href="{{ base }}/nyusatsu/results/">過去の契約先と金額を見る →</a>
+    <a class="action-link" href="{{ base }}/nyusatsu/forecast/">JAXAの公告予定と過去の契約を照合 →</a>
+    <a class="sub-link" href="{{ base }}/nyusatsu/contracts/">契約先・金額を調べる →</a>
+    <a class="sub-link" href="{{ base }}/nyusatsu/vendors/">契約先別の年度集計 →</a>
     <a class="sub-link" href="{{ base }}/nyusatsu/statistics/">契約額の5年比較とCSV →</a>
     <a class="sub-link" href="{{ base }}/guide/jaxa-nyusatsu/">JAXAの入札に参加するには？</a>
   </div>
@@ -103,7 +123,7 @@
     {% for item in business.values() %}
     <a href="{{ base }}/{{ item.path }}" class="field-link">
       <img width="{{ item.img.w }}" height="{{ item.img.h }}" src="{{ base }}/static/img/needs/{{ item.key }}-small.webp" loading="lazy" alt="{{ item.img.caption }}" style="object-position:{{ item.img.position }}">
-      <span><small>{{ ('公開ニーズ　' ~ item.count ~ '件') if item.key == 'needs' else '商談会・技術提案　2027年1〜2月' }}</small><strong>{{ '加工・検査の条件から探す' if item.key == 'needs' else '参加条件と締切を確認する' }} <i>→</i></strong></span>
+      <span><small>{{ ('公開ニーズ　' ~ item.count ~ '件') if item.key == 'needs' else '商談会・技術提案　' ~ (item.events|length) ~ '件' }}</small><strong>{{ '加工・検査の条件から探す' if item.key == 'needs' else '参加条件と締切を確認する' }} <i>→</i></strong></span>
     </a>
     {% endfor %}
   </div>
@@ -119,6 +139,7 @@
   </div>
   <div class="action-row">
     <a class="action-link" href="{{ base }}/kigyo/">地域・技術で企業を探す →</a>
+    <a class="sub-link" href="{{ base }}/industry/startups/">スタートアップと仕事の例 →</a>
     <a class="sub-link" href="{{ base }}/products/">製品・加工{{ catalog.total }}件を比較する →</a>
     <a class="sub-link" href="{{ base }}/guide/space-supplier-contacts/">技術提案を受け付ける窓口は？</a>
     <a class="sub-link" href="{{ base }}/guide/satellite-test-facilities/">熱真空・振動試験を外注するには？</a>

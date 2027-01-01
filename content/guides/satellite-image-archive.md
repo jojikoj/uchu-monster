@@ -6,6 +6,7 @@ description: 過去の地表を調べるときに使える国土地理院の空�
 lead: 工場の建物を見たいなら、まず国土地理院の空中写真で撮影日を探します。工業団地と周囲の田畑の変化を月ごとに追うならSentinel-2、広い範囲の長期変化ならLandsatが候補です。見たいものの大きさと必要な時期から選びます。
 checked: 2026-12-29
 publish: 2026-12-29
+modified: 2027-01-01
 order: -20261229
 priority: 4
 heading_break: 過去の衛星画像は|どこで探す？
@@ -22,7 +23,7 @@ teaser: 撮影日の探し方と、同じ海岸を捉えた2枚の画像
 | 確かめたいこと | 入口 | データを選ぶときの注意 |
 |---|---|---|
 | 古い建物や道路の位置 | [地理院地図](https://maps.gsi.go.jp/)で年代を切り替え、[地図・空中写真閲覧サービス](https://service.gsi.go.jp/map-photos/)で1枚ごとに確認 | 航空機の写真も含みます。最高画質でのオンライン閲覧には[無料の登録](https://service.gsi.go.jp/map-photos/app/help)が必要です。 |
-| 周囲の田畑や広い造成地が変わった時期 | [Copernicus Browser](https://dataspace.copernicus.eu/browser/)でSentinel-2を選択 | [無料アカウントが必要](https://documentation.dataspace.copernicus.eu/Applications/Browser.html)です。画素の幅はバンドによって[10m・20m・60m](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-2/facts-and-figures)と異なります。 |
+| 周囲の田畑や広い造成地が変わった時期 | [Copernicus Browser](https://dataspace.copernicus.eu/browser/)でSentinel-2を選択 | [操作説明](https://documentation.dataspace.copernicus.eu/Applications/Browser.html)は無料アカウントを前提にしています。2027年1月1日の確認では[匿名での閲覧](/industry/data/#sentinel-2)もできました。分析用の取得には登録が必要です。画素の幅はバンドによって[10m・20m・60m](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-2/facts-and-figures)と異なります。 |
 | 広域の土地利用や植生の長期変化 | 米国地質調査所（USGS）の[EarthExplorer](https://earthexplorer.usgs.gov/)でLandsatを選択 | [アーカイブからの取得は無料](https://www.usgs.gov/landsat-missions/landsat-data-access)です。[検索は登録不要、ダウンロードには無料アカウントが必要](https://www.usgs.gov/observatories/yvo/news/a-step-step-guide-accessing-satellite-images-yellowstone)です。[Landsat 8](https://www.usgs.gov/landsat-missions/landsat-8)と[9](https://www.usgs.gov/landsat-missions/landsat-9)の可視光の赤・緑・青は各30mです。 |
 | 海や陸の広範囲の観測データ | [JAXAのデータ案内](https://earth.jaxa.jp/ja/data/help/index.html)と[G-Portalの利用案内](https://earth.jaxa.jp/ja/data/2503/index.html) | 「しきさい」などの中・低分解能データが中心です。個々の建物を調べる目的に合うかは、データごとに確かめます。 |
 
@@ -49,6 +50,8 @@ teaser: 撮影日の探し方と、同じ海岸を捉えた2枚の画像
 <!--uchu:resolution-->
 
 画面で拡大しても、撮影時の情報は増えません。仮に地上の1画素が20cmの空中写真を入手できれば、同じ建物が横300画素、縦200画素に相当します。古い航空写真は場所や撮影時期で精細さが変わるので、画像の縮尺と対象物を確認します。ダウンロードした分析用バンドから植生の度合い（NDVI）を算出する場合は、計算前の換算式を[Landsat 9の換算式と表計算テスト](/guide/landsat-9-bear-river-ndvi/)で確認してください。
+
+[自分の区画の縦横を入れて、10m・30mなどの格子で何画素分になるかを比べる](/industry/data/#size)こともできます。
 
 ## 工場用地の撮影日を探す手順
 

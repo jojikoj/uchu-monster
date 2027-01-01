@@ -330,6 +330,7 @@
  ],
  "undated": [
   {
+   "anchor": "planned-htv-x2",
    "name": "新型宇宙ステーション補給機 HTV-X 2号機",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -341,6 +342,7 @@
    ]
   },
   {
+   "anchor": "planned-htv-x3",
    "name": "HTV-X 3号機",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -352,6 +354,7 @@
    ]
   },
   {
+   "anchor": "planned-htv-x4",
    "name": "HTV-X 4号機",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -363,6 +366,7 @@
    ]
   },
   {
+   "anchor": "planned-htv-x5",
    "name": "HTV-X 5号機",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -374,6 +378,7 @@
    ]
   },
   {
+   "anchor": "planned-pmm",
    "name": "降水レーダ衛星（PMM）",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -385,6 +390,7 @@
    ]
   },
   {
+   "anchor": "planned-destiny-plus",
    "name": "深宇宙探査技術実証機（DESTINY+）",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -396,6 +402,7 @@
    ]
   },
   {
+   "anchor": "planned-solar-c",
    "name": "高感度太陽紫外線分光観測衛星（SOLAR-C）",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -407,6 +414,7 @@
    ]
   },
   {
+   "anchor": "planned-jasmine",
    "name": "赤外線位置天文観測衛星（JASMINE）",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -418,6 +426,7 @@
    ]
   },
   {
+   "anchor": "planned-litebird",
    "name": "マイクロ波背景放射偏光観測宇宙望遠鏡（LiteBIRD）",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -429,6 +438,7 @@
    ]
   },
   {
+   "anchor": "planned-ets-9",
    "name": "技術試験衛星9号機（ETS-9）",
    "site": "",
    "official": "JAXA の「打上げ予定」は、打ち上げを「2026年度（令和8年度）以降」とだけ書いています。",
@@ -440,6 +450,7 @@
    ]
   },
   {
+   "anchor": "planned-lupex",
    "name": "月極域探査機（LUPEX）",
    "site": "tanegashima",
    "official": "JAXA の「打上げ予定」では2026年度以降の枠に入っています。LUPEX のページは、打ち上げを2028年度としています。",
@@ -455,6 +466,7 @@
    ]
   },
   {
+   "anchor": "planned-zero",
    "name": "ZERO（インターステラテクノロジズ）",
    "site": "taiki",
    "official": "初号機の日程は公式サイトに載っていません。",

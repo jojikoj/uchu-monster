@@ -2,6 +2,7 @@
 
 作るページは、うちが中身を足したものだけ（旧 uchuchu.tech の反省。HANDOFF 2026-11-29）。
   /                     トップ（次の日本の打ち上げ・今週の世界の打ち上げ・受付中の公募）
+  /industry/            宇宙産業マップ、国内・世界の分野別統計
   /launches/            ロケット打ち上げ予定（日本時間）。世界の予定を1枚に（ページ送りなし）
   /launches/japan/      日本のロケット打ち上げ予定と、これまでの打ち上げ実績
   /launches/<号機>/      日本の号機ごとのページ（公式発表と照合した日時・見学・中継・延期の記録）
@@ -30,7 +31,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import awards, bids, config, contract_stats, flight_board, industry, labs, opportunities, selection, tender_sources, visits
+from . import agenda, awards, bids, budget, config, contract_stats, earth, feed, fiscal, flight_board, industry, labs, market, opportunities, research, sales, selection, startups, statistics_index, tender_sources, terms, trade, vendors, visits, work_stats
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -397,7 +398,7 @@ class Site:
         viewing = load(config.CONTENT_DIR / "viewing.json")
         rhist = load(config.CONTENT_DIR / "rocket_history.json")
         notices = load(config.DATA_DIR / "procurement.json", {"items": {}})["items"]
-        proc = prepare_procurement(notices, self.now)
+        proc = prepare_procurement(bids.with_direct(notices), self.now)
         proc["feeds"] = tender_sources.summarize(status, notices, self.now)
 
         bids.write_calendars(proc, self.now, self._ics_esc)
@@ -451,18 +452,67 @@ class Site:
         jnext.sort(key=lambda p: p["ws"])
 
         photos = load(config.CONTENT_DIR / "photos.json", {"sites": {}})["sites"]
+        hub = market.prepare(kigyo, catalog, business["needs"], guides)
+        firms = {c["id"]: c for c in comps}
+        sectors = {s["id"]: s for s in hub["sectors"]}
+        articles = {g["slug"]: g for g in guides}
+        cases = research.cases(firms, sectors, articles)
+        hub["cases"] = cases
+        hub["earth"] = earth.prepare(cases, articles)
+        research.render(self, hub["earth"])
+        hub["history"] = trade.history(firms, contracts, articles)
+        hub["history"]["work"] = work_stats.prepare(hub["history"])
+        hub["vendors"] = vendors.prepare(hub["history"], firms)
+        hub["history"]["vendors"] = hub["vendors"]
+        vendors.write(hub["vendors"])
+        research.render(self, hub["vendors"], research.BUY)
+        hub["forecast"] = trade.forecast(hub["history"], articles, self.now.astimezone(JST).date())
+        research.render(self, hub["forecast"], research.BUY)
+        hub["agenda"] = agenda.prepare(proc, business, self.now, self._ics_esc)
+        research.render(self, hub["agenda"], research.BUY)
+        hub["fund"] = research.fund(firms, sectors, articles)
+        hub["updates"] = research.updates(firms, sectors, articles)
+        hub["sales"] = sales.prepare(firms, sectors, articles)
+        hub["budget"] = budget.prepare(articles, sectors)
+        stats = contract_stats.load(contracts)
+        contract_stats.write(stats)
+        stats["fiscal"] = hub["history"]["fiscal"]
+        fiscal.write(stats["fiscal"])
+        stats["work"] = hub["history"]["work"]
+        work_stats.write(stats["work"], stats["years"])
+        hub["terms"] = terms.prepare(articles)
+        research.render(self, hub["terms"])
+        hub["startups"] = startups.prepare(hub, firms, sectors, articles)
+        research.render(self, hub["startups"])
+        startups.write(hub["startups"])
+        research.render(self, hub["history"], research.BUY)
+        statistics_index.aggregate(hub["fund"], hub["fund"]["source_calls"])
+        statistics_index.prepare(hub, stats, business["needs"])
+        research.render(self, hub["budget"])
+        budget.write(hub["budget"])
+        research.connect(firms)
+        research.render(self, hub["sales"])
+        sales.write(hub["sales"])
+        research.render(self, hub["updates"])
+        research.render(self, hub["fund"])
+        research.render(self, cases)
+        market.write(hub["facts"])
+        self.render("industry.html", market.PATH, h1=hub["title"], hub=hub,
+                    title="宇宙産業マップ｜市場規模・9分野の仕事と企業・契約例｜UCHU",
+                    description=market.DESCRIPTION, crumbs=[("ホーム",""), (market.TITLE,market.PATH)],
+                    jsonld=market.schema(hub))
         common = dict(data_label=data_label, checked=jp["checked"], photos=photos, topics=topics, catalog=catalog, contracts=contracts, testing=testing, business=business)
         board = visits.chart(jnext, viewing["sites"])
         schedule = flight_board.prepare(dated, undated, results, history, self.now)
-        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"], testing, business)
+        industry.search_data(comps, guides, proc, jnext, viewing["sites"], dated + undated, catalog["rows"], contracts, catalog["selection"], testing, business, hub=hub, plans=jp["undated"])
 
         # トップ
         this_week = schedule["week"]
-        self.render("home.html", "", title=f"{config.SITE_NAME}｜宇宙産業ポータル（宇宙の入札・公募、宇宙企業データベース、ロケット打ち上げ予定）",
+        self.render("home.html", "", title=f"{config.SITE_NAME}｜宇宙産業ポータル（企業・市場・入札・公募・ロケット打ち上げ予定）",
                     description=self.home_desc(jnext, dated),
                     h1="宇宙産業ポータル",
                     jnext=jnext, this_week=[x for x in this_week if not x.get("page")][:12], week_count=len(this_week), proc=proc, viewing=viewing["sites"], kigyo=kigyo, guides=guides, picks=[g for g in guides if g["img"]["kind"] == "photo"][:5],
-                    schedule=schedule, results=results[:4],
+                    schedule=schedule, results=results[:4], portal=hub,
                     jsonld=[self.ld_website(), self.ld_org()], **common)
 
         # 世界の打ち上げ予定
@@ -538,14 +588,12 @@ class Site:
                                 ("公開ニーズ" if op["key"] == "needs" else "商談会と技術提案", op["path"])],
                         op=op, **common)
 
-        stats = contract_stats.load(contracts)
-        contract_stats.write(stats)
         self.render("contract_stats.html", contract_stats.PATH,
                     title=f"JAXAの契約金額を5年比較｜物品・役務の月別中央値とCSV（2022〜2026年）｜{config.SITE_NAME}",
                     description=stats["description"], h1="JAXAの契約金額は4月とその後でどう違う？",
                     crumbs=[("ホーム", ""), ("入札・公募", "nyusatsu/"), ("契約実績と金額", "nyusatsu/results/"),
                             ("5年の比較", contract_stats.PATH)],
-                    jsonld=[contract_stats.schema(stats)], stats=stats, **common)
+                    jsonld=[contract_stats.schema(stats), *statistics_index.contract_schemas(stats)], stats=stats, **common)
 
         self.render("results.html", "nyusatsu/results/",
                     title=f"JAXAの契約実績・金額を調べる｜2026年4〜10月の物品・役務、{contracts['total']}例｜{config.SITE_NAME}",
@@ -636,6 +684,7 @@ class Site:
                             **common)
 
         self.write_ics(dated, jnext)
+        feed.write(guides, hub["updates"]["rows"], self.now)
         self.write_extras()
         if not config.SITE_BASE_URL.startswith("http://localhost"):
             self.lm_path.write_text(json.dumps(self.lm, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
@@ -683,7 +732,7 @@ class Site:
 
     # --- 説明文（検索結果に出る文。実データから作る） -----------------------
     def home_desc(self, jnext, dated) -> str:
-        parts = ["宇宙部品の加工・試験先を探し、製品・所在地・提案窓口を比較。JAXAの公募と参加期限、見積りの計算例、日本と世界の打ち上げ予定を掲載しています。"]
+        parts = ["宇宙産業の市場規模と9分野の仕事を調べ、企業・製品・試験先を比較。企業発表、宇宙戦略基金の採択課題、JAXAの入札・契約金額から日本と世界の打ち上げ予定まで、公式資料とともに紹介します。"]
         if jnext:
             p = jnext[0]
             parts.append(f"次の日本の打ち上げは{p['name']}（{p['when']}、{p['site_detail'].split('（')[0]}）。")

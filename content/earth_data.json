@@ -1,0 +1,878 @@
+{
+  "checked": "2027-01-01",
+  "paths": [
+    {
+      "id": "sentinel-2",
+      "purpose": "畑、森林、造成地の変化を見る",
+      "title": "Copernicus BrowserのSentinel-2",
+      "operator": "EU・ESA（Copernicus Data Space Ecosystem）",
+      "category": "衛星",
+      "satellite": "Sentinel-2（MSI）",
+      "product": "Sentinel-2 L2A（True color、NDVIなど）",
+      "observes": "地表の色と、植物の茂り具合の目安（NDVI）",
+      "resolution": "1画素10m・20m・60m（波長で異なる）",
+      "time": {
+        "observation": "標準的な2機体制で赤道付近の再訪は5日ごと。雲のない画像が5日ごとに手に入るとは限らない",
+        "delivery": "「Show latest date」は雲量などの条件に合う最新日を表示。最後に観測した日とは限らない",
+        "shown": "確認時、能登は2026年10月23日を表示"
+      },
+      "url": "https://browser.dataspace.copernicus.eu/?zoom=12&lat=37.27&lng=136.75",
+      "steps": [
+        "匿名で試す場合は案内を読み「Use anonymously」を選ぶ。紹介画面が出たら「Remind me later」",
+        "緑色の「Show latest date」を押す（能登半島の西側を表示）",
+        "「NDVI」を押して、植物の茂り具合の図に変える"
+      ],
+      "login": {
+        "view": "確認時は「Use anonymously」で閲覧。Cookieについての案内がある。公式の操作説明は無料アカウントを前提としている",
+        "download": "分析用の取得やタイムラプスにはログインが必要。登録の案内を確認"
+      },
+      "cost": {
+        "free": "閲覧と、無料アカウントの利用枠",
+        "paid": "利用枠を広げる商用サービスあり。枠は公式の表で確認"
+      },
+      "get": {
+        "label": "無料アカウントの登録手順（英語）",
+        "url": "https://documentation.dataspace.copernicus.eu/Registration.html"
+      },
+      "terms": [
+        {
+          "label": "Copernicus Data Space Ecosystem 利用条件（英語）",
+          "url": "https://dataspace.copernicus.eu/terms-and-conditions"
+        },
+        {
+          "label": "Sentinelデータの法的通知（英語PDF）",
+          "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+        }
+      ],
+      "cannot": "雲の下の地面は見えない。幅10mより細かい物の形も見分けにくい。",
+      "field": "農地・森林・土地",
+      "short": "植生と土地の色",
+      "access": "分析用は登録制",
+      "words": "植生指数 耕作放棄地 農業 センチネル2 緑 被覆 作物 光学 衛星画像",
+      "sources": [
+        {
+          "label": "衛星と観測波長",
+          "url": "https://sentiwiki.copernicus.eu/web/s2-mission"
+        },
+        {
+          "label": "ブラウザ操作",
+          "url": "https://documentation.dataspace.copernicus.eu/Applications/Browser.html"
+        },
+        {
+          "label": "利用案内",
+          "url": "https://documentation.dataspace.copernicus.eu/FAQ.html"
+        },
+        {
+          "label": "利用枠",
+          "url": "https://documentation.dataspace.copernicus.eu/Quotas.html"
+        }
+      ]
+    },
+    {
+      "id": "jma-sst",
+      "purpose": "海面の水温を見る",
+      "title": "気象庁「日別海面水温」",
+      "operator": "気象庁",
+      "category": "衛星と現場観測を合わせた解析",
+      "satellite": "衛星名の記載なし（人工衛星とブイ・船舶の観測を合わせて解析）",
+      "product": "日別海面水温、平年差",
+      "observes": "海面の水温（℃）と、1991～2020年の平均との差",
+      "resolution": "掲載ページに格子の幅の記載なし",
+      "time": {
+        "observation": "複数の観測を1日分の図にまとめたもの。衛星1機の観測間隔ではない",
+        "delivery": "毎日11時頃、前日の図を掲載",
+        "shown": "資料確認時に表示したのは2026年12月31日の図"
+      },
+      "url": "https://www.data.jma.go.jp/kaiyou/data/db/kaikyo/daily/sst_HQ.html?areano=2",
+      "steps": [
+        "リンクを開く（黒潮域の図）",
+        "「海域」を近くの海に変える",
+        "「平年差」を選び、いつもの年より高いか低いかを見る"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "気象庁の図は登録なしで表示。沿岸部の画像は、別の観測資料であるJAXAのしきさいでも見られる"
+      },
+      "cost": {
+        "free": "図の閲覧",
+        "paid": ""
+      },
+      "get": {
+        "label": "しきさいの海面水温（JAXA、1画素約250m）",
+        "url": "https://earth.jaxa.jp/dashboard/analysis?id=JAXA.G-Portal_GCOM-C.SGLI_standard.L3-SST.daytime.v3_global_monthly&band=SST&color=jet&colorMin=0&colorMax=30&deleteMinMax=false&opacity=1&log=false&lng=141.5&lat=38.5&zoomLevel=7&ver=1.0"
+      },
+      "terms": [
+        {
+          "label": "気象庁ホームページ 利用規約",
+          "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
+        },
+        {
+          "label": "JAXA 研究データ等の利用条件",
+          "url": "https://earth.jaxa.jp/ja/data/policy/"
+        },
+        {
+          "label": "JAXA Earth API ご利用条件",
+          "url": "https://data.earth.jaxa.jp/ja/"
+        }
+      ],
+      "cannot": "海の中の水温や、魚がいる場所は示さない。",
+      "field": "海・雲・雨・熱",
+      "short": "海面水温",
+      "access": "画面での閲覧中心",
+      "words": "海水温 漁場 漁業 漁海況 黒潮 潮目",
+      "sources": [
+        {
+          "label": "海面水温の資料",
+          "url": "https://www.data.jma.go.jp/kaiyou/data/db/kaikyo/daily/sst_HQ.html"
+        },
+        {
+          "label": "衛星の海面水温",
+          "url": "https://data.earth.jaxa.jp/ja/"
+        }
+      ]
+    },
+    {
+      "id": "gsi-insar",
+      "purpose": "地面が沈んだり隆起したりした場所を探す",
+      "title": "地理院地図の干渉SAR時系列解析",
+      "operator": "国土地理院（観測データはJAXA）",
+      "category": "衛星",
+      "satellite": "だいち2号（ALOS-2）、だいち4号（ALOS-4）",
+      "product": "全国変動分布図（衛星SAR地盤変動測量成果）／災害別のSAR解析結果",
+      "observes": "地表が動いた速さと向き（準上下・準東西・衛星視線方向）",
+      "resolution": "全国の変位速度を色で表示。地図上の1画素の幅は公表資料に明記なし",
+      "time": {
+        "observation": "だいち2号が同じ軌道に戻る間隔は14日",
+        "delivery": "全国図の更新は1年に1回、3月末の予定",
+        "shown": "2026年3月31日公開の図。2025年11月23日までの観測データを解析"
+      },
+      "url": "https://maps.gsi.go.jp/#8/36.2/140.0/&base=std&base_grayscale=1&ls=std%7Cmerge_sbas_regular_japan_20260331_qu_u16&blend=0&disp=11&lcd=merge_sbas_regular_japan_20260331_qu_u16&vs=c0g1j0h0k0l0u0t0z0r0s0m0f1&d=m",
+      "steps": [
+        "リンクを開く（関東周辺の準上下方向の変位速度）",
+        "「変位速度（準上下方向）」の横の i を押して色の意味を読む",
+        "能登の例は「近年の災害」→「地震」→「令和6年(2024年)能登半島地震」→「SAR解析結果(ALOS-2)」→「2.5次元解析結果」の順に開く"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "測量成果の閲覧・ダウンロードは登録不要（2025年8月21日以降）"
+      },
+      "cost": {
+        "free": "閲覧と、測量成果・測量記録のダウンロード",
+        "paid": ""
+      },
+      "get": {
+        "label": "衛星SAR地盤変動測量成果ダウンロードサービス",
+        "url": "https://sarprod.gsi.go.jp/"
+      },
+      "terms": [
+        {
+          "label": "国土地理院コンテンツ利用規約",
+          "url": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html"
+        },
+        {
+          "label": "ダウンロードサービスの利用規約",
+          "url": "https://sarprod.gsi.go.jp/termsOfService"
+        },
+        {
+          "label": "SAR解析結果の注意事項",
+          "url": "https://www.gsi.go.jp/uchusokuchi/gsi_sar_seika.html"
+        }
+      ],
+      "cannot": "地下の水道管の漏水箇所は示さない。水蒸気や地表の状態による誤差も含む。",
+      "field": "地形・地盤・災害",
+      "short": "地盤の動き",
+      "access": "登録なしで取得",
+      "words": "地盤沈下 隆起 地殻変動 変位 変動 InSAR 干渉SAR 災害 インフラ ダム 能登",
+      "sources": [
+        {
+          "label": "全国図の公表資料",
+          "url": "https://www.gsi.go.jp/uchusokuchi/uchusokuchi20260331.html"
+        },
+        {
+          "label": "地震別の解析",
+          "url": "https://www.gsi.go.jp/uchusokuchi/gsi_sar_ALOS2_seika.html"
+        },
+        {
+          "label": "成果の取得方法",
+          "url": "https://sarprod.gsi.go.jp/faq"
+        },
+        {
+          "label": "だいち2号",
+          "url": "https://www.satnavi.jaxa.jp/ja/project/alos-2/"
+        }
+      ]
+    },
+    {
+      "id": "jma-himawari",
+      "purpose": "いまの雲の動きを見る",
+      "title": "気象庁「気象衛星ひまわり」",
+      "operator": "気象庁",
+      "category": "衛星",
+      "satellite": "ひまわり9号（8号は待機）",
+      "product": "トゥルーカラー再現画像、赤外画像など",
+      "observes": "雲、水蒸気、昼間の地表や海の見た目",
+      "resolution": "衛星の真下で1画素0.5～2km（観測する波長で異なる）",
+      "time": {
+        "observation": "衛星から見える地球全体を10分ごとに観測",
+        "delivery": "画像の時刻は10分間隔・30分間隔に切り替えられる。観測から表示までに時間差がある",
+        "shown": "開いた時点の新しい画像と、約1日前までのコマ"
+      },
+      "url": "https://www.jma.go.jp/bosai/map.html#5/34.5/137/&elem=color&contents=himawari",
+      "steps": [
+        "リンクを開く（日本付近のカラー画像）",
+        "「10分毎」を選ぶ",
+        "時刻のつまみを動かして雲の移動を追う。夜は「赤外画像」に切り替える"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "この画面に数値データの取得機能は見当たらない"
+      },
+      "cost": {
+        "free": "画像の閲覧",
+        "paid": "データ配信の負担金は気象業務支援センターの案内で確認"
+      },
+      "get": {
+        "label": "気象業務支援センター 情報提供負担金",
+        "url": "https://www.jmbsc.or.jp/jp/online/c-onlineF.html"
+      },
+      "terms": [
+        {
+          "label": "気象庁ホームページ 利用規約",
+          "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
+        }
+      ],
+      "cannot": "建物や畑1枚は見分けられない。1画素が最も細かい波長でも約0.5kmある。",
+      "field": "海・雲・雨・熱",
+      "short": "雲の動き",
+      "access": "画面での閲覧中心",
+      "words": "天気 気象 雲量 台風 雲画像 赤外 可視",
+      "sources": [
+        {
+          "label": "画像の見方",
+          "url": "https://www.data.jma.go.jp/sat_info/himawari/satobs.html"
+        },
+        {
+          "label": "観測衛星",
+          "url": "https://www.data.jma.go.jp/sat_info/himawari/satellite.html"
+        },
+        {
+          "label": "センサーの仕様",
+          "url": "https://www.data.jma.go.jp/mscweb/en/himawari89/space_segment/spsg_ahi.html"
+        }
+      ]
+    },
+    {
+      "id": "jaxa-gsmap",
+      "purpose": "過去の大雨の広がりを見る",
+      "title": "JAXA Earth Dashboard「降水量（日平均）」",
+      "operator": "JAXA",
+      "category": "衛星",
+      "satellite": "GPM主衛星、ほかのGPM関連衛星、静止気象衛星",
+      "product": "衛星全球降水マップ（GSMaP）",
+      "observes": "雨の強さの日平均（mm/h）。1日の合計雨量ではない",
+      "resolution": "1画素0.1度（南北で約11km。配信データの画素数から換算）",
+      "time": {
+        "observation": "複数の衛星を合わせた日平均。衛星1機の観測間隔ではない",
+        "delivery": "2027年1月1日の確認では、日平均の最新日は2026年11月15日",
+        "shown": "開くと2026年9月28日。データは2000年3月から"
+      },
+      "url": "https://earth.jaxa.jp/dashboard/analysis?id=JAXA.EORC_GSMaP_standard.Gauge.00Z-23Z.v6_daily&band=PRECIP&color=jet&colorMin=0.1&colorMax=10&deleteMinMax=true&opacity=1&log=true&date=2026-09-28T00%3A00%3A00.000Z&lng=139.7414&lat=35.6581&zoomLevel=5&ver=1.0",
+      "steps": [
+        "リンクを開く（2026年9月28日の日本周辺）",
+        "左上の日付を押して、調べたい日に変える",
+        "「比較」を押し、別の日の地図と並べる"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "不要（JAXA Earth APIはユーザー登録・APIキーなし）"
+      },
+      "cost": {
+        "free": "Dashboardでの閲覧と、JAXA Earth APIからの取得",
+        "paid": ""
+      },
+      "get": {
+        "label": "JAXA Earth APIのデータ詳細",
+        "url": "https://data.earth.jaxa.jp/ja/datasets/#/id/JAXA.EORC_GSMaP_standard.Gauge.00Z-23Z.v6_daily"
+      },
+      "terms": [
+        {
+          "label": "JAXA 研究データ等の利用条件",
+          "url": "https://earth.jaxa.jp/ja/data/policy/"
+        },
+        {
+          "label": "JAXA Earth API ご利用条件",
+          "url": "https://data.earth.jaxa.jp/ja/"
+        }
+      ],
+      "cannot": "1画素が南北約11km。道路ごとの冠水の判定や、今日の雨の把握には使えません。",
+      "field": "海・雲・雨・熱",
+      "short": "降水量",
+      "access": "登録なしで取得",
+      "words": "雨量 水害 豪雨 台風 浸水 降雨 GPM",
+      "sources": [
+        {
+          "label": "雨量の単位と原理",
+          "url": "https://data.earth.jaxa.jp/ja/"
+        },
+        {
+          "label": "データの仕様（JSON）",
+          "url": "https://s3.ap-northeast-1.wasabisys.com/je-pds/cog/v1/JAXA.EORC_GSMaP_standard.Gauge.00Z-23Z.v6_daily/collection.json"
+        }
+      ]
+    },
+    {
+      "id": "jaxa-aw3d30",
+      "purpose": "山や谷の高さを見る",
+      "title": "JAXA Earth Dashboard「地形（数値表層モデル）」",
+      "operator": "JAXA",
+      "category": "衛星",
+      "satellite": "だいち（ALOS）のPRISM",
+      "product": "ALOS全球数値地表モデル AW3D30（画面のデータは3.2版）",
+      "observes": "建物や樹木を含む表面の高さ（m）",
+      "resolution": "1画素が約30m",
+      "time": {
+        "observation": "過去の多数の画像から作った1枚の地形。繰り返し観測の図ではない",
+        "delivery": "JAXAの案内では数年ごとに更新",
+        "shown": "2021年2月版。観測した日ではなくデータの版の時期"
+      },
+      "url": "https://earth.jaxa.jp/dashboard/analysis?id=JAXA.EORC_ALOS.PRISM_AW3D30.v3.2_global&band=DSM&color=jet&colorMin=0&colorMax=3000&deleteMinMax=false&opacity=1&log=false&lng=138.73&lat=35.36&zoomLevel=10&ver=1.0",
+      "steps": [
+        "リンクを開く（富士山周辺）",
+        "地図を自分の地域へ動かす",
+        "左下の色の目盛りで高さを読む"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "不要（JAXA Earth APIはユーザー登録・APIキーなし）"
+      },
+      "cost": {
+        "free": "約30m版",
+        "paid": "より細かい版は有償のAW3D"
+      },
+      "get": {
+        "label": "JAXAのAW3D案内（無償版・有償版）",
+        "url": "https://earth.jaxa.jp/ja/data/2552/index.html"
+      },
+      "terms": [
+        {
+          "label": "JAXA 研究データ等の利用条件",
+          "url": "https://earth.jaxa.jp/ja/data/policy/"
+        },
+        {
+          "label": "JAXA Earth API ご利用条件",
+          "url": "https://data.earth.jaxa.jp/ja/"
+        }
+      ],
+      "cannot": "地面だけの高さは分からない。建物や木の高さを含む。",
+      "field": "地形・地盤・災害",
+      "short": "地形の高さ",
+      "access": "登録なしで取得",
+      "words": "標高 DSM 高さ 地表 地形図 造成地 地図 3D",
+      "sources": [
+        {
+          "label": "製品の説明",
+          "url": "https://earth.jaxa.jp/ja/data/2552/index.html"
+        },
+        {
+          "label": "データの仕様（JSON）",
+          "url": "https://s3.ap-northeast-1.wasabisys.com/je-pds/cog/v1/JAXA.EORC_ALOS.PRISM_AW3D30.v3.2_global/collection.json"
+        }
+      ]
+    },
+    {
+      "id": "jaxa-forest",
+      "purpose": "森林と、それ以外の土地を見分ける",
+      "title": "JAXA Earth Dashboard「森林・非森林マップ」",
+      "operator": "JAXA",
+      "category": "衛星",
+      "satellite": "だいち2号（ALOS-2）のPALSAR-2",
+      "product": "全球森林・非森林マップ（FNF）",
+      "observes": "森林、非森林、水域の区分",
+      "resolution": "元の地図は1画素25m",
+      "time": {
+        "observation": "年ごとにまとめた区分図。衛星の観測間隔とは別",
+        "delivery": "この地図では資料確認時の最新年が2020年",
+        "shown": "開くと2020年"
+      },
+      "url": "https://earth.jaxa.jp/dashboard/analysis?id=JAXA.EORC_ALOS-2.PALSAR-2_FNF.v2.1.0_global_yearly&band=FNF&deleteMinMax=false&opacity=1&log=false&lng=140.56&lat=40.27&zoomLevel=12&ver=1.0",
+      "steps": [
+        "リンクを開く（秋田県大館市周辺）",
+        "緑は森林、黄色は非森林、青は水域として見る",
+        "地図を1か所押す。1と2は森林、3は非森林、4は水域"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "不要（JAXA Earth APIはユーザー登録・APIキーなし）"
+      },
+      "cost": {
+        "free": "Dashboardでの閲覧と、JAXA Earth APIからの取得",
+        "paid": ""
+      },
+      "get": {
+        "label": "JAXA Earth APIのデータ詳細",
+        "url": "https://data.earth.jaxa.jp/ja/datasets/#/id/JAXA.EORC_ALOS-2.PALSAR-2_FNF.v2.1.0_global_yearly"
+      },
+      "terms": [
+        {
+          "label": "JAXA 研究データ等の利用条件",
+          "url": "https://earth.jaxa.jp/ja/data/policy/"
+        },
+        {
+          "label": "JAXA Earth API ご利用条件",
+          "url": "https://data.earth.jaxa.jp/ja/"
+        }
+      ],
+      "cannot": "最近の伐採は分からない。確認日の最新が2020年の区分図のため。",
+      "field": "農地・森林・土地",
+      "short": "森林の分布",
+      "access": "登録なしで取得",
+      "words": "伐採 林業 森林管理 土地被覆 PALSAR レーダー",
+      "sources": [
+        {
+          "label": "データの仕様（JSON）",
+          "url": "https://s3.ap-northeast-1.wasabisys.com/je-pds/cog/v1/JAXA.EORC_ALOS-2.PALSAR-2_FNF.v2.1.0_global_yearly/collection.json"
+        },
+        {
+          "label": "地図の表示",
+          "url": "https://earth.jaxa.jp/dashboard/analysis"
+        }
+      ]
+    },
+    {
+      "id": "sentinel-1",
+      "purpose": "雲がある日や夜の地表を見る",
+      "title": "Copernicus BrowserのSentinel-1",
+      "operator": "EU・ESA（Copernicus Data Space Ecosystem）",
+      "category": "衛星",
+      "satellite": "Sentinel-1（CバンドSAR）",
+      "product": "Sentinel-1 IW（RGB ratioなど）",
+      "observes": "地表に当てた電波の跳ね返りの強さ",
+      "resolution": "IWモードの公称分解能は5m × 20m。配信画像の画素間隔は10m。両者は異なる",
+      "time": {
+        "observation": "1機で12日、2機で6日ごとに同じ軌道へ戻る",
+        "delivery": "資料確認時には3日前の観測画像を表示。場所により撮影日が異なる",
+        "shown": "確認時、東京湾は2026年12月29日を表示"
+      },
+      "url": "https://browser.dataspace.copernicus.eu/?zoom=11&lat=35.55&lng=139.85&datasetId=S1_CDAS_IW_VVVH",
+      "steps": [
+        "匿名で試す場合は案内を読み「Use anonymously」を選ぶ。紹介画面が出たら「Remind me later」",
+        "緑色の「Show latest date」を押す（東京湾を表示）",
+        "日付の左矢印で前の観測に変え、海上の点や岸の見え方を比べる"
+      ],
+      "login": {
+        "view": "確認時は「Use anonymously」で閲覧。Cookieについての案内がある。公式の操作説明は無料アカウントを前提としている",
+        "download": "分析用の取得やタイムラプスにはログインが必要。登録の案内を確認"
+      },
+      "cost": {
+        "free": "閲覧と、無料アカウントの利用枠",
+        "paid": "利用枠を広げる商用サービスあり。枠は公式の表で確認"
+      },
+      "get": {
+        "label": "無料アカウントの登録手順（英語）",
+        "url": "https://documentation.dataspace.copernicus.eu/Registration.html"
+      },
+      "terms": [
+        {
+          "label": "Copernicus Data Space Ecosystem 利用条件（英語）",
+          "url": "https://dataspace.copernicus.eu/terms-and-conditions"
+        },
+        {
+          "label": "Sentinelデータの法的通知（英語PDF）",
+          "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+        }
+      ],
+      "cannot": "写真のような自然な色では見えない。この図だけで地面が何cm動いたかも測れない。",
+      "field": "地形・地盤・災害",
+      "short": "レーダー画像",
+      "access": "分析用は登録制",
+      "words": "レーダ SAR画像 浸水 洪水 台風 センチネル1 合成開口レーダー",
+      "sources": [
+        {
+          "label": "観測の仕組み",
+          "url": "https://sentiwiki.copernicus.eu/web/s1-mission"
+        },
+        {
+          "label": "画像の種類",
+          "url": "https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel1.html"
+        },
+        {
+          "label": "利用枠",
+          "url": "https://documentation.dataspace.copernicus.eu/Quotas.html"
+        },
+        {
+          "label": "ブラウザ操作",
+          "url": "https://documentation.dataspace.copernicus.eu/Applications/Browser.html"
+        }
+      ]
+    },
+    {
+      "id": "landsat-hls",
+      "purpose": "広い土地の変化を、2013年まで戻って見る",
+      "title": "NASA WorldviewのLandsat画像",
+      "operator": "NASA（LandsatはNASAとUSGSの共同計画）",
+      "category": "衛星",
+      "satellite": "Landsat 8（OLI）・9（OLI-2）",
+      "product": "HLS L30（Landsatの地表面反射率）",
+      "observes": "地表の色",
+      "resolution": "1画素30m",
+      "time": {
+        "observation": "1機は16日ごと。2機を合わせて8日ごと",
+        "delivery": "観測から提供まで時間差がある。ここではHLSのうちLandsatによるL30を選択",
+        "shown": "開くと2026年12月18日。画像は2013年4月から"
+      },
+      "url": "https://worldview.earthdata.nasa.gov/?v=139.5,35.2,140.3,35.8&l=Coastlines_15m,HLS_L30_Nadir_BRDF_Adjusted_Reflectance&t=2026-12-18",
+      "steps": [
+        "リンクを開く（東京湾）",
+        "地図を自分の地域へ動かす",
+        "画像がない日は、左下の矢印で1日ずつ動かして観測日を探す"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "USGSのEarthExplorerからLandsat製品を取得するには登録が必要。掲載図はNASAのHLS処理後の画像"
+      },
+      "cost": {
+        "free": "閲覧と、USGSが保管するLandsat製品の取得",
+        "paid": "商用クラウドでの利用は各社の料金を確認"
+      },
+      "get": {
+        "label": "USGS Landsatデータの入手先（英語）",
+        "url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+      },
+      "terms": [
+        {
+          "label": "NASA GIBS データ利用の案内（英語）",
+          "url": "https://nasa-gibs.github.io/gibs-api-docs/#data-use-guidance-and-acknowledgements"
+        },
+        {
+          "label": "USGS 著作権とクレジット（英語）",
+          "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+        }
+      ],
+      "cannot": "住宅1棟の増築は見分けにくい。1画素の幅が30mある。",
+      "field": "農地・森林・土地",
+      "short": "Landsatの画像",
+      "access": "分析用は登録制",
+      "words": "衛星画像 過去の写真 土地利用 履歴 海岸線 光学 ランドサット",
+      "sources": [
+        {
+          "label": "HLSの概要",
+          "url": "https://hls.gsfc.nasa.gov/"
+        },
+        {
+          "label": "観測機器",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-9"
+        },
+        {
+          "label": "データ配布",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+        },
+        {
+          "label": "旧サービスの終了",
+          "url": "https://www.usgs.gov/landsat-missions/news/usgs-retires-cloud-based-visualization-tool"
+        }
+      ]
+    },
+    {
+      "id": "jaxa-lst",
+      "purpose": "地域ごとの地面の熱さを比べる",
+      "title": "JAXA Earth Dashboard「地表面温度」",
+      "operator": "JAXA",
+      "category": "衛星",
+      "satellite": "しきさい（GCOM-C）のSGLI",
+      "product": "地表面温度（昼／月平均）",
+      "observes": "地表面の温度（℃）。気温ではない",
+      "resolution": "1画素が約5km",
+      "time": {
+        "observation": "昼は各地の午前10時半頃の観測。画面はその月平均",
+        "delivery": "資料確認時は2026年11月の月平均まで掲載",
+        "shown": "開くと2026年8月"
+      },
+      "url": "https://earth.jaxa.jp/dashboard/analysis?id=JAXA.G-Portal_GCOM-C.SGLI_standard.L3-LST.daytime.v3_global_monthly&band=LST&color=jet&colorMin=273.15&colorMax=323.15&deleteMinMax=false&opacity=1&log=false&date=2026-08-01T00%3A00%3A00.000Z&lng=136.45&lat=34.85&zoomLevel=7&ver=1.0",
+      "steps": [
+        "リンクを開く（2026年8月の三重県周辺）",
+        "地図を1か所押して温度を読む",
+        "日付を別の年の8月に変えて比べる"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "不要（JAXA Earth APIはユーザー登録・APIキーなし）"
+      },
+      "cost": {
+        "free": "Dashboardでの閲覧と、JAXA Earth APIからの取得",
+        "paid": ""
+      },
+      "get": {
+        "label": "JAXA Earth APIのデータ一覧",
+        "url": "https://data.earth.jaxa.jp/ja/datasets/"
+      },
+      "terms": [
+        {
+          "label": "JAXA 研究データ等の利用条件",
+          "url": "https://earth.jaxa.jp/ja/data/policy/"
+        },
+        {
+          "label": "JAXA Earth API ご利用条件",
+          "url": "https://data.earth.jaxa.jp/ja/"
+        }
+      ],
+      "cannot": "道路や建物ごとの温度は分からない。1画素の幅が約5kmある。",
+      "field": "海・雲・雨・熱",
+      "short": "地表面温度",
+      "access": "登録なしで取得",
+      "words": "暑さ ヒートアイランド 熱 温度 地温 都市",
+      "sources": [
+        {
+          "label": "地表面温度の解説",
+          "url": "https://data.earth.jaxa.jp/ja/"
+        },
+        {
+          "label": "データの仕様（JSON）",
+          "url": "https://s3.ap-northeast-1.wasabisys.com/je-pds/cog/v1/JAXA.G-Portal_GCOM-C.SGLI_standard.L3-LST.daytime.v3_global_monthly/collection.json"
+        }
+      ]
+    },
+    {
+      "id": "nasa-night",
+      "purpose": "夜の街明かりを見る",
+      "title": "NASA Worldviewの夜間光",
+      "operator": "NASA",
+      "category": "衛星",
+      "satellite": "NOAA-20（VIIRS）",
+      "product": "Black Marble Nighttime At Sensor Radiance（VJ146A1）",
+      "observes": "夜に上空へ届いた光の強さ",
+      "resolution": "センサーは真下で750m、画面の画像は500m",
+      "time": {
+        "observation": "毎日",
+        "delivery": "速報版。資料確認時の表示範囲は2026年12月31日まで",
+        "shown": "開くと2026年12月28日。この表示データは2024年3月25日から"
+      },
+      "url": "https://worldview.earthdata.nasa.gov/?v=127,29,147,46&l=Coastlines_15m,VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance&t=2026-12-28",
+      "steps": [
+        "リンクを開く（日本列島）",
+        "左下の矢印で前後の日に変える",
+        "雲の少ない日を選び、都市の明かりを比べる"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "表示用画像の配信仕様はNASA GIBSで確認。数値データの取得手順は対象外"
+      },
+      "cost": {
+        "free": "画像の閲覧",
+        "paid": ""
+      },
+      "get": {
+        "label": "NASA GIBSの画像配信の説明（英語）",
+        "url": "https://nasa-gibs.github.io/gibs-api-docs/"
+      },
+      "terms": [
+        {
+          "label": "NASA GIBS データ利用の案内（英語）",
+          "url": "https://nasa-gibs.github.io/gibs-api-docs/#data-use-guidance-and-acknowledgements"
+        }
+      ],
+      "cannot": "明るさだけでは、人の数や停電の原因は分からない。雲や月明かりも写る。",
+      "field": "夜間光・人流",
+      "short": "夜間光",
+      "access": "画面での閲覧中心",
+      "words": "夜景 街明かり 夜の光 照明 夜間光 衛星写真 停電",
+      "sources": [
+        {
+          "label": "Worldview",
+          "url": "https://worldview.earthdata.nasa.gov/"
+        },
+        {
+          "label": "配信仕様（XML）",
+          "url": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance/default/500m/all/all.xml"
+        }
+      ]
+    },
+    {
+      "id": "gsi-photo",
+      "purpose": "同じ場所の昔と今を見比べる",
+      "title": "地理院地図「年代別の写真」",
+      "operator": "国土地理院",
+      "category": "主に空中写真",
+      "satellite": "主に航空機。全国最新写真の一部にLandsat 8とAxelspaceのGRUSを使用",
+      "product": "年代別の写真／全国最新写真（シームレス）",
+      "observes": "地表の見た目（建物、道路、造成地、海岸線）",
+      "resolution": "年代と場所で変わる。撮影時期と縮尺を写真ごとに確認",
+      "time": {
+        "observation": "定期観測ではない。年代ごとに撮影した写真",
+        "delivery": "更新の間隔は一律ではない",
+        "shown": "開くと1974年～1978年の写真を表示"
+      },
+      "url": "https://maps.gsi.go.jp/#15/35.68/139.76/&base=std&ls=std%7Cgazo1&disp=11&lcd=gazo1&vs=c1g1j0h0k0l0u0t0z0r0s0m0f1&d=m",
+      "steps": [
+        "リンクを開く（東京駅周辺の1974年～1978年の写真）",
+        "上の検索欄に自分の地域の住所を入れる",
+        "左の「年代別の写真」で年代を切り替える"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "地理院地図の閲覧とは別。空中写真を最高画質でオンライン閲覧するには、地図・空中写真閲覧サービスの無料登録が必要"
+      },
+      "cost": {
+        "free": "地理院地図での閲覧",
+        "paid": "空中写真のデータや印画は日本地図センターで購入"
+      },
+      "get": {
+        "label": "地図・空中写真閲覧サービス（1枚ごとの撮影日を調べる）",
+        "url": "https://service.gsi.go.jp/map-photos/"
+      },
+      "terms": [
+        {
+          "label": "国土地理院コンテンツ利用規約",
+          "url": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html"
+        }
+      ],
+      "cannot": "年代の表示だけでは撮影日を特定できない。1枚ごとの撮影日は閲覧サービスで確かめる。",
+      "field": "農地・森林・土地",
+      "short": "昔の空中写真",
+      "access": "画面での閲覧中心",
+      "words": "過去の写真 航空写真 地理院地図 造成地 古い地図",
+      "sources": [
+        {
+          "label": "地図の一覧",
+          "url": "https://maps.gsi.go.jp/development/ichiran.html"
+        },
+        {
+          "label": "年代別の切替",
+          "url": "https://maps.gsi.go.jp/help/intro/looklist/2-nendai.html"
+        },
+        {
+          "label": "撮影日の見方",
+          "url": "https://service.gsi.go.jp/map-photos/app/help"
+        }
+      ]
+    },
+    {
+      "id": "tourism-flow",
+      "purpose": "市区町村を訪れた人の数を見る",
+      "title": "デジタル観光統計オープンデータ",
+      "operator": "日本観光振興協会",
+      "category": "スマホの位置情報",
+      "satellite": "衛星画像を使わず、来訪者数を推計した統計",
+      "product": "都道府県・市区町村の観光来訪者数",
+      "observes": "月ごとの観光来訪者数（推計）。日ごとの人数を月で合算",
+      "resolution": "都道府県・市区町村ごと。地図の画素ではない",
+      "time": {
+        "observation": "月ごとに集計",
+        "delivery": "毎月、前月分を公表",
+        "shown": "資料確認時は2021年1月から2026年11月分まで掲載"
+      },
+      "url": "https://www.nihon-kankou.or.jp/home/jigyou/research/d-toukei/",
+      "steps": [
+        "ページを開き、利用規約を読む",
+        "「市区町村観光来訪者数」の公表月を選ぶ",
+        "表計算ソフトで自分の市区町村を探す"
+      ],
+      "login": {
+        "view": "不要",
+        "download": "不要。利用規約への同意が前提"
+      },
+      "cost": {
+        "free": "CSVの取得",
+        "paid": "営利目的での利用については所定の判断基準と申請書を確認"
+      },
+      "get": {
+        "label": "CSVの一覧",
+        "url": "https://www.nihon-kankou.or.jp/home/jigyou/research/d-toukei/"
+      },
+      "terms": [
+        {
+          "label": "利用規約（PDF）",
+          "url": "https://www.nihon-kankou.or.jp/home/userfiles/files/d-toukei/riyoukiyaku240924.pdf"
+        },
+        {
+          "label": "営利目的利用判断基準（PDF）",
+          "url": "https://www.nihon-kankou.or.jp/home/userfiles/files/d-toukei/eirikijun20261118.pdf"
+        }
+      ],
+      "cannot": "施設ごと、時間帯ごとの人数は分からない。自宅から20km未満の外出も数えない。",
+      "field": "夜間光・人流",
+      "short": "観光来訪者数",
+      "access": "登録なしで取得",
+      "words": "観光 モバイル 統計 オープンデータ 来訪者 人流 地域経済",
+      "sources": [
+        {
+          "label": "統計の概要（PDF）",
+          "url": "https://www.nihon-kankou.or.jp/home/userfiles/files/d-toukei/gaiyou240924.pdf"
+        },
+        {
+          "label": "利用案内（PDF）",
+          "url": "https://www.nihon-kankou.or.jp/home/userfiles/files/d-toukei/guideline240924.pdf"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "case": "kameyama-water-risk",
+      "examples": [
+        "jaxa-lst",
+        "jaxa-aw3d30"
+      ],
+      "note": "事例が使う地表面温度・地形と同じ種類の情報。衛星名の記載がなく、同じデータかは不明"
+    },
+    {
+      "case": "nilim-dam-sar",
+      "examples": [
+        "gsi-insar"
+      ],
+      "note": "同じ干渉SARの考え方で地表の動きを見る図。事例のダム19基の解析結果ではない"
+    },
+    {
+      "case": "aomori-rice-navi",
+      "examples": [
+        "sentinel-2"
+      ],
+      "note": "植物の茂り具合を自分で見る入口。青天ナビの収穫適期やタンパク質の情報ではない"
+    },
+    {
+      "case": "onomichi-farmland",
+      "examples": [
+        "sentinel-2",
+        "gsi-photo"
+      ],
+      "note": "農地の見た目の変化を見る入口。アクタバの判定結果ではない"
+    },
+    {
+      "case": "jafic-ebisukun",
+      "examples": [
+        "jma-sst"
+      ],
+      "note": "取得先に載せたJAXAの水温図は、事例と同じ「しきさい」の観測。エビスくんの配信図ではない"
+    },
+    {
+      "case": "odate-forest",
+      "examples": [
+        "sentinel-2",
+        "jaxa-forest"
+      ],
+      "note": "Sentinel-2は事例と同じ衛星。市が使った撮影日の画像やFAMOSTの抽出結果とは照合していない"
+    },
+    {
+      "case": "gsi-noto-uplift",
+      "examples": [
+        "gsi-insar"
+      ],
+      "note": "同じ地震を、同じ国土地理院がだいち2号で解析した図を表示できる。事例ページの図と同一かは未照合"
+    },
+    {
+      "case": "nagoya-embankment",
+      "examples": [
+        "gsi-photo",
+        "sentinel-2",
+        "jaxa-aw3d30"
+      ],
+      "note": "造成の前後や地形を見る入口。事例の画像やAIの判定結果ではない"
+    },
+    {
+      "case": "tokio-satellite-claims",
+      "examples": [
+        "sentinel-1"
+      ],
+      "note": "SAR画像の見え方を試す入口。事例のICEYEなどの画像や損害判定ではない"
+    }
+  ]
+}

@@ -1,0 +1,767 @@
+{
+  "checked": "2027-01-01",
+  "sources": {
+    "gps": [
+      "内閣府の測位用語集",
+      "https://qzss.go.jp/glossary/index.html"
+    ],
+    "gnss": [
+      "国土地理院の測位方法",
+      "https://www.gsi.go.jp/denshi/denshi_aboutGNSS.html"
+    ],
+    "qzss": [
+      "内閣府の「みちびき」の軌道",
+      "https://qzss.go.jp/overview/services/tech01_orbit.html"
+    ],
+    "clas": [
+      "内閣府のCLAS解説",
+      "https://qzss.go.jp/overview/services/sv06_clas.html"
+    ],
+    "madoca": [
+      "内閣府の高精度測位補強サービス",
+      "https://qzss.go.jp/overview/services/sv13_madoca.html"
+    ],
+    "eo": [
+      "欧州宇宙機関の地球観測ガイド（英語）",
+      "https://business.esa.int/newcomers-earth-observation-guide"
+    ],
+    "insar": [
+      "国土地理院の干渉SARの原理",
+      "https://www.gsi.go.jp/uchusokuchi/gsi_sar_faq1.html"
+    ],
+    "ndvi": [
+      "NASAの植生指標の解説（英語）",
+      "https://science.nasa.gov/earth/earth-observatory/measuring-vegetation-ndvi-evi/"
+    ],
+    "leo": [
+      "JAXAの軌道の分類",
+      "https://www.satnavi.jaxa.jp/ja/satellite-knowledge/whats-eosatellite/satellite-type/index.html"
+    ],
+    "geo": [
+      "JAXAの軌道の選び方",
+      "https://humans-in-space.jaxa.jp/faq/detail/000680.html"
+    ],
+    "orbit": [
+      "欧州宇宙機関の軌道の種類（英語）",
+      "https://www.esa.int/articles/about-us/directorates/space-transportation/types-of-orbits"
+    ],
+    "bus": [
+      "JAXAの惑星分光観測衛星の構造",
+      "https://www.isas.jaxa.jp/j/column/sprint-a/05.shtml"
+    ],
+    "sat": [
+      "NASAの衛星の調達・運用形態（英語）",
+      "https://www.nasa.gov/smallsat-institute/sst-soa/platforms/"
+    ],
+    "cube": [
+      "JAXAの小型衛星放出機構",
+      "https://humans-in-space.jaxa.jp/kibouser/provide/j-ssod/"
+    ],
+    "attitude": [
+      "NASAの小型衛星の姿勢制御（英語）",
+      "https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/"
+    ],
+    "model": [
+      "JAXAの開発段階別のモデル",
+      "https://humans-in-space.jaxa.jp/faq/detail/000491.html"
+    ],
+    "test": [
+      "JAXAの環境試験の解説",
+      "https://shiken.jaxa.jp/testing/index.html"
+    ],
+    "tvac": [
+      "NASAの熱真空試験設備（英語）",
+      "https://www.nasa.gov/reference/jsc-thermal-vacuum/"
+    ],
+    "gas": [
+      "JAXAの材料データの読み方",
+      "https://matdb.jaxa.jp/Outgas/Outgasdoc2_j.html"
+    ],
+    "trade": [
+      "JAXAの調達手続き（PDF 3ページ）",
+      "https://stage.tksc.jaxa.jp/compe/file/policy2.pdf#page=3"
+    ]
+  },
+  "groups": [
+    {
+      "id": "position",
+      "name": "位置・時刻",
+      "question": "GPSとGNSSの違いは？",
+      "answer": "GPSは米国が運用する一つのシステムで、GNSSは衛星測位システムの総称です。受信機がみちびき対応でも、センチメータ級の補強まで利用できるかは別の確認が必要です。",
+      "links": [
+        "gps",
+        "gnss",
+        "clas"
+      ]
+    },
+    {
+      "id": "earth",
+      "name": "地球観測",
+      "question": "「10mの画像」で幅10mの建物が見える？",
+      "answer": "画素の中心どうしが地上で10m離れているとき、幅10mは約1画素分です。建物の輪郭を読み取れるかは、周囲との明るさの差や撮影条件などにも左右されます。",
+      "links": [
+        "gsd",
+        "optical",
+        "sar"
+      ]
+    },
+    {
+      "id": "orbit",
+      "name": "軌道・搭載物",
+      "question": "地球を90分で1周すれば、90分ごとに同じ場所を撮れる？",
+      "answer": "衛星が地球を回っている間に地球も自転します。撮りたい地点を次に見られる時刻は、衛星の軌道、撮れる範囲、運用する衛星の数で変わります。",
+      "links": [
+        "leo",
+        "revisit",
+        "constellation"
+      ]
+    },
+    {
+      "id": "attitude",
+      "name": "機体・姿勢制御",
+      "question": "星を見る装置と機体を回す装置はどう違う？",
+      "answer": "星の並びから自分の向きを求めるのがスタートラッカー。狙った方向に向けるため、機体に回転の力を与える装置の一つがリアクションホイールです。",
+      "links": [
+        "star-tracker",
+        "rw",
+        "adcs"
+      ]
+    },
+    {
+      "id": "test",
+      "name": "開発・環境試験",
+      "question": "試作機の見積もりをそのまま実機に使える？",
+      "answer": "試作で設計を確かめるときと、飛ばす実機を受け入れるときでは、部品の品質区分や試験の目的が異なります。図面が共通でも、検査と記録の作業量を見直します。",
+      "links": [
+        "em",
+        "pm",
+        "fm"
+      ]
+    },
+    {
+      "id": "trade",
+      "name": "JAXAの調達",
+      "question": "価格と技術を評価するのは、どの方式？",
+      "answer": "JAXAでは総合評価方式の入札に加え、技術提案方式でも価格と技術提案を評価します。前者で示すのは調達仕様、後者で示すのは求める機能です。",
+      "links": [
+        "combined",
+        "rfp",
+        "price"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "gps",
+      "topic": "position",
+      "label": "GPS",
+      "name": "全地球測位システム",
+      "english": "Global Positioning System",
+      "definition": "米国が運用する衛星測位システム。複数の衛星からの信号を受信機が処理し、現在の位置や時刻を求めます。衛星に積んで使う受信機もあります。",
+      "question": "受信機の見積もりにアンテナと取り付け費用も含まれますか。",
+      "caption": "静止軌道で使うGPS受信機の運用支援契約",
+      "link": "nyusatsu/contracts/#contract-2025-111",
+      "source": "gps",
+      "also": [
+        "gnss",
+        "qzss"
+      ],
+      "keywords": "全地球測位システム ジーピーエス カーナビ アメリカ"
+    },
+    {
+      "id": "gnss",
+      "topic": "position",
+      "label": "GNSS",
+      "name": "衛星測位システムの総称",
+      "english": "Global Navigation Satellite System",
+      "definition": "GPSや欧州のGalileoなどをまとめて呼ぶ言葉です。複数の衛星システムを利用する製品は「マルチGNSS」と表記されることがあります。",
+      "question": "利用する地域でどの衛星のどの信号を同時に受信できますか。",
+      "caption": "小型衛星向けGNSS受信機の開発課題",
+      "link": "industry/fund/#fund-84",
+      "source": "gps",
+      "also": [
+        "gps",
+        "qzss"
+      ],
+      "keywords": "ジーエヌエスエス マルチGNSS 衛星航法"
+    },
+    {
+      "id": "qzss",
+      "topic": "position",
+      "label": "QZSS",
+      "name": "準天頂衛星システム「みちびき」",
+      "english": "Quasi-Zenith Satellite System",
+      "definition": "日本の衛星測位システム。日本の上空で高い位置に長く見える準天頂軌道の衛星などを使います。測位信号に加え、位置の誤差を小さくするためのデータも送ります。",
+      "question": "仕様書の「みちびき対応」は、どの補強サービスまで利用できる意味ですか。",
+      "caption": "みちびき向けデータの表示に関する公告予定",
+      "link": "nyusatsu/forecast/#jaxa-2026q4-044",
+      "source": "qzss",
+      "also": [
+        "gps",
+        "clas"
+      ],
+      "keywords": "準天頂衛星 測位補強 日本版GPS"
+    },
+    {
+      "id": "clas",
+      "topic": "position",
+      "label": "CLAS",
+      "name": "センチメータ級測位補強サービス",
+      "english": "Centimeter Level Augmentation Service",
+      "definition": "国内の電子基準点を使って計算した補正情報を、みちびきから送ります。利用にはL6D信号に対応した受信機が必要です。",
+      "question": "作業場所はサービスの対象ですか。農機が動いているときの精度はどの条件で測りましたか。",
+      "caption": "測位補強を組み込むためのソフトの例",
+      "link": "industry/updates/#core-gnss-software-license",
+      "source": "clas",
+      "also": [
+        "qzss",
+        "madoca"
+      ],
+      "keywords": "L6D 農業 高精度測位"
+    },
+    {
+      "id": "rtk",
+      "topic": "position",
+      "label": "RTK",
+      "name": "リアルタイムキネマティック測位",
+      "english": "Real-Time Kinematic",
+      "definition": "位置が分かっている地点と測りたい地点で同時に衛星信号を受け、電波の位相を使って位置を求める方式。ネットワーク型では電子基準点などのデータを使います。",
+      "question": "現場に基準局を置く方式ですか。補正データの配信料や通信費は毎月いくらかかりますか。",
+      "caption": "測位サービスの買い手と利用条件",
+      "link": "industry/#navigation",
+      "source": "gnss",
+      "also": [
+        "gnss",
+        "clas"
+      ],
+      "keywords": "測量 基準局 移動局 RTK測位 電子基準点"
+    },
+    {
+      "id": "madoca",
+      "topic": "position",
+      "label": "MADOCA-PPP",
+      "name": "高精度測位補強サービス",
+      "english": "Multi-GNSS Advanced Orbit and Clock Augmentation – Precise Point Positioning",
+      "definition": "国内外の監視局を使い、衛星の軌道や時計などに由来する誤差の補正情報をみちびきから送ります。アジア・オセアニアの広い範囲で利用でき、精度が安定するまでの待ち時間があります。",
+      "question": "電源を入れた直後や、信号が途切れた後に、必要な精度に戻るまで何分かかりますか。",
+      "caption": "高精度測位を端末に組み込む事例",
+      "link": "industry/updates/#core-gnss-software-license",
+      "source": "madoca",
+      "also": [
+        "clas",
+        "rtk"
+      ],
+      "keywords": "MADOCA PPP 精密単独測位 L6 収束時間"
+    },
+    {
+      "id": "sar",
+      "topic": "earth",
+      "label": "SAR",
+      "name": "合成開口レーダー",
+      "english": "Synthetic Aperture Radar",
+      "definition": "自ら電波を送り、地表から戻る反射波を観測します。移動しながら受けた信号を組み合わせ、大きなアンテナで観測したような画像を作ります。暗い場所や雲がある日の観測にも使います。",
+      "question": "対象地域をどの向きから観測しましたか。比較する前後の画像も同じ条件で入手できますか。",
+      "caption": "雲がある日のSentinel-1のデータ",
+      "link": "industry/data/#sentinel-1",
+      "source": "insar",
+      "also": [
+        "insar",
+        "optical"
+      ],
+      "keywords": "合成開口レーダ サー レーダー画像 マイクロ波 衛星画像"
+    },
+    {
+      "id": "insar",
+      "topic": "earth",
+      "label": "InSAR",
+      "name": "干渉SAR",
+      "english": "Interferometric Synthetic Aperture Radar",
+      "definition": "同じ地域を別の時点に観測したSARデータの位相差を使い、衛星と地表の間の距離がどれだけ変化したかを調べます。衛星から見た方向の変化には、地表が横に動いた影響も含まれます。",
+      "question": "資料の「変位」は衛星から見た方向の値ですか。上下方向に換算した値ですか。",
+      "caption": "ダムでの観測と現地計測の比較",
+      "link": "industry/cases/#nilim-dam-sar",
+      "source": "insar",
+      "also": [
+        "sar",
+        "revisit"
+      ],
+      "keywords": "干渉合成開口レーダー 地盤沈下 地殻変動 干渉解析"
+    },
+    {
+      "id": "optical",
+      "topic": "earth",
+      "label": "光学画像",
+      "name": "可視光や赤外線で観測した画像",
+      "english": "Optical imagery",
+      "definition": "地表の色や植生を調べる画像では、地表が反射した太陽光を波長の範囲ごとに記録します。撮影日に雲がかかると、その下の地表は見えません。",
+      "question": "画像全体の雲の割合に加えて、調査したい区画が雲や影で隠れていないか確認できますか。",
+      "caption": "Sentinel-2で畑や造成地を探す",
+      "link": "industry/data/#sentinel-2",
+      "source": "eo",
+      "also": [
+        "sar",
+        "ndvi"
+      ],
+      "keywords": "光学衛星 光学センサー 衛星写真 可視光 近赤外"
+    },
+    {
+      "id": "gsd",
+      "topic": "earth",
+      "label": "GSD",
+      "name": "地上画素寸法",
+      "english": "Ground Sample Distance",
+      "definition": "隣の画素の中心までの距離を地上で表したもの。10m間隔の格子なら、幅60mは幅方向におよそ6画素分です。境界を読み取れる細かさは、画像のぼけや対象物との明暗差にも左右されます。",
+      "question": "納品時の画素間隔と、元の観測時の画素間隔はそれぞれ何mですか。",
+      "caption": "土地の縦横を入力して画素数を比較",
+      "link": "industry/data/#size",
+      "source": "eo",
+      "also": [
+        "optical",
+        "revisit"
+      ],
+      "keywords": "画素サイズ 空間分解能 地上分解能 解像度 ピクセル"
+    },
+    {
+      "id": "ndvi",
+      "topic": "earth",
+      "label": "NDVI",
+      "name": "正規化植生指数",
+      "english": "Normalized Difference Vegetation Index",
+      "definition": "近赤外と赤の反射率の差を、両者の和で割った値です。葉が増えたときの変化を追う手がかりになります。収量に換算するには、作物や地域に合った現地のデータが必要です。",
+      "question": "対象の作物の生育時期をそろえましたか。雲や水面の画素はどう処理しましたか。",
+      "caption": "Landsat 9のデータを使った計算例",
+      "link": "guide/landsat-9-bear-river-ndvi/",
+      "source": "ndvi",
+      "also": [
+        "optical",
+        "gsd"
+      ],
+      "keywords": "植生指数 植物 農業 バンド 赤色光"
+    },
+    {
+      "id": "revisit",
+      "topic": "earth",
+      "label": "再訪時間",
+      "name": "同じ場所を再び観測できるまでの間隔",
+      "english": "Revisit time",
+      "definition": "ある場所を観測する次の機会までの時間です。衛星が地球を1周する間に地球も回転するので、1周ごとに同じ場所を観測できるとは限りません。",
+      "question": "資料の「毎日」は撮影できる機会の頻度ですか。解析に使える画像が届く頻度ですか。",
+      "caption": "レーダー衛星群で観測頻度を上げる開発課題",
+      "link": "industry/fund/#fund-25",
+      "source": "eo",
+      "also": [
+        "constellation",
+        "leo"
+      ],
+      "keywords": "再訪周期 周回周期 撮影頻度 撮影間隔"
+    },
+    {
+      "id": "leo",
+      "topic": "orbit",
+      "label": "LEO",
+      "name": "地球低軌道",
+      "english": "Low Earth Orbit",
+      "definition": "地球に近い軌道。JAXAの分類では高度2,000kmまでで、およそ90～120分で地球を1周します。地上の1地点から衛星が見えるのは、周回のうちの一部です。",
+      "question": "地上局が対象の衛星と通信できるのは1日何回、1回何分ですか。",
+      "caption": "低軌道の測位衛星網を調べる契約",
+      "link": "nyusatsu/contracts/#contract-2025-1609",
+      "source": "leo",
+      "also": [
+        "geo",
+        "sso"
+      ],
+      "keywords": "レオ 低軌道衛星 高度 周回周期"
+    },
+    {
+      "id": "geo",
+      "topic": "orbit",
+      "label": "GEO",
+      "name": "静止軌道",
+      "english": "Geostationary Earth Orbit",
+      "definition": "赤道上空の高度約3万6,000kmで、地球の自転に合わせて同じ向きに周回する円軌道。地上からは、ほぼ同じ方向に衛星が見え続けます。",
+      "question": "この静止衛星で見える範囲のどこまでが、契約するサービスの対象地域ですか。",
+      "caption": "気象衛星ひまわりで雲の動きを見る",
+      "link": "industry/data/#jma-himawari",
+      "source": "geo",
+      "also": [
+        "leo",
+        "constellation"
+      ],
+      "keywords": "静止衛星 気象衛星 放送衛星"
+    },
+    {
+      "id": "sso",
+      "topic": "orbit",
+      "label": "SSO",
+      "name": "太陽同期軌道",
+      "english": "Sun-Synchronous Orbit",
+      "definition": "同じ場所の上空を通るときに、現地の太陽の時刻がほぼそろう軌道です。地表を撮った画像を日付をまたいで比べるときに、光の当たり方の違いを抑えられます。",
+      "question": "観測地点を通るのは現地の午前ですか、午後ですか。比較用の画像も同じ時間帯ですか。",
+      "caption": "過去の衛星画像で撮影日と影を確認",
+      "link": "guide/satellite-image-archive/",
+      "source": "orbit",
+      "also": [
+        "revisit",
+        "leo"
+      ],
+      "keywords": "太陽同期極軌道 太陽同期衛星 通過時刻"
+    },
+    {
+      "id": "constellation",
+      "topic": "orbit",
+      "label": "衛星コンステレーション",
+      "name": "複数の衛星を組み合わせた仕組み",
+      "english": "Satellite constellation",
+      "definition": "複数の衛星を連携させて一つのサービスを提供する仕組み。地球観測で同じ場所をより頻繁に撮ったり、通信で一つの衛星が見えなくなる時間を補ったりします。",
+      "question": "公表している機数のうち、サービスを提供できる状態の衛星は何機ですか。",
+      "caption": "船舶向け通信などに使う衛星群の課題",
+      "link": "industry/fund/#fund-23",
+      "source": "orbit",
+      "also": [
+        "revisit",
+        "leo"
+      ],
+      "keywords": "衛星群 コンステ 衛星網"
+    },
+    {
+      "id": "bus",
+      "topic": "orbit",
+      "label": "衛星バス",
+      "name": "衛星に共通する機能を担う本体",
+      "english": "Satellite bus",
+      "definition": "電力を供給し、温度や機体の向きを保つなど、衛星の任務に必要な共通の機能を担います。同じバスを別の任務に使うときにも、搭載機器の取り付け方や熱の逃がし方を合わせます。",
+      "question": "搭載機器に割り当てられる電力と、同時には使えない機器の組み合わせを教えてください。",
+      "caption": "コネクタの寸法と信号の取り決めを確認",
+      "link": "guide/satellite-interface-standard/",
+      "source": "bus",
+      "also": [
+        "payload",
+        "adcs"
+      ],
+      "keywords": "バス部 標準バス ミッション機器 インターフェース"
+    },
+    {
+      "id": "payload",
+      "topic": "orbit",
+      "label": "ペイロード",
+      "name": "任務のための搭載物",
+      "english": "Payload",
+      "definition": "地球観測衛星なら、地表を撮影するカメラやレーダーなど、任務そのものを担う機器を指します。衛星事業者の機体に他社の観測装置などを載せて運用する形もあります。",
+      "question": "取り付け、衛星全体での試験、打ち上げ後の運用のどこまでが搭載費用に入りますか。",
+      "caption": "探査機に搭載したカメラの試験例",
+      "link": "guide/mmx-camera-test/",
+      "source": "sat",
+      "also": [
+        "bus",
+        "cubesat"
+      ],
+      "keywords": "ミッション部 ミッション機器 ホステッドペイロード 観測装置"
+    },
+    {
+      "id": "cubesat",
+      "topic": "attitude",
+      "label": "CubeSat",
+      "name": "キューブサットの寸法規格",
+      "english": "CubeSat",
+      "definition": "一辺約10cmの立方体を1Uの目安とする小型衛星の規格。3Uなどの表記はこの単位を使ったサイズです。放出装置に取り付けるときの質量や突起の制約は個別に確認します。",
+      "question": "予定している放出装置の型式と、外形やレール寸法を指定する図面の版はどれですか。",
+      "caption": "CubeSatの構体を長さと参考質量で比較",
+      "link": "products/body/",
+      "source": "cube",
+      "also": [
+        "payload",
+        "bus"
+      ],
+      "keywords": "1U 2U 3U 6U 超小型衛星 キューブサット"
+    },
+    {
+      "id": "adcs",
+      "topic": "attitude",
+      "label": "ADCS",
+      "name": "姿勢決定制御系",
+      "english": "Attitude Determination and Control System",
+      "definition": "衛星が今どちらを向いているかをセンサーで求め、目的の方向に機体を向けて保つための一式です。向きを知る精度と、狙った向きに保つ精度は別々に示すことがあります。",
+      "question": "示されている精度は、向きを推定する誤差ですか。目標に向けたときのずれですか。",
+      "caption": "姿勢制御・推進系の解析を支援する契約",
+      "link": "nyusatsu/contracts/#contract-2022-269",
+      "source": "attitude",
+      "also": [
+        "star-tracker",
+        "rw"
+      ],
+      "keywords": "姿勢制御 衛星姿勢 指向精度"
+    },
+    {
+      "id": "star-tracker",
+      "topic": "attitude",
+      "label": "スタートラッカー",
+      "name": "星を使って衛星の向きを知るセンサー",
+      "english": "Star tracker",
+      "definition": "空の星の並びを撮影し、搭載した星のカタログと照合して、機体の向きを推定します。太陽や地球などの明るい対象が視野に近づくと、使いにくい場合があります。",
+      "question": "カメラを取り付けたい方向で、太陽や地球からどれだけ角度を離す必要がありますか。",
+      "caption": "姿勢センサーの公開ニーズ「北海道 5-17」",
+      "link": "nyusatsu/needs/#need-h5-17",
+      "source": "attitude",
+      "also": [
+        "adcs",
+        "rw"
+      ],
+      "keywords": "恒星センサ スタートラッカ 星センサ 姿勢センサー"
+    },
+    {
+      "id": "rw",
+      "topic": "attitude",
+      "label": "RW",
+      "name": "リアクションホイール",
+      "english": "Reaction wheel",
+      "definition": "機体の中で車輪の回転速度を変え、その反作用で衛星の向きを変えたり保ったりする装置。向きを変える力の大きさはトルク、蓄えられる回転運動の量は角運動量で比べます。",
+      "question": "最大トルク、蓄えられる角運動量、撮影時に許容できる振動はどの範囲ですか。",
+      "caption": "ホイールの仕様をトルクと角運動量で比較",
+      "link": "products/wheel/",
+      "source": "attitude",
+      "also": [
+        "adcs",
+        "mtq"
+      ],
+      "keywords": "反作用ホイール 姿勢制御 トルク 角運動量"
+    },
+    {
+      "id": "mtq",
+      "topic": "attitude",
+      "label": "磁気トルカ",
+      "name": "地磁気を利用して衛星の向きに働きかける装置",
+      "english": "Magnetic torquer",
+      "definition": "衛星に積んだコイルなどで磁場をつくり、地球の磁場との作用で機体を回す力を得ます。低軌道の小型衛星では、ホイールにたまった角運動量を減らす目的にも使います。",
+      "question": "機体のどこに取り付けますか。近くに磁場の影響を受ける計測器はありますか。",
+      "caption": "磁気トルカを扱う企業の掲載例",
+      "link": "kigyo/#meisei",
+      "source": "attitude",
+      "also": [
+        "rw",
+        "adcs"
+      ],
+      "keywords": "MTQ 磁気トルカ マグネトルカ 地磁気 姿勢制御"
+    },
+    {
+      "id": "imu",
+      "topic": "attitude",
+      "label": "IMU",
+      "name": "慣性計測装置",
+      "english": "Inertial Measurement Unit",
+      "definition": "機体がどの方向にどれだけ加速したか、どれくらいの速さで向きが変わったかを調べる装置です。加速度計とジャイロを組み合わせ、位置や姿勢を求める手がかりにします。",
+      "question": "仕様値はセンサー単体の誤差ですか。衛星測位などを加えたシステム全体での誤差ですか。",
+      "caption": "慣性計測装置と衛星測位を組み合わせる開発課題",
+      "link": "industry/fund/#fund-56",
+      "source": "attitude",
+      "also": [
+        "adcs",
+        "gnss"
+      ],
+      "keywords": "慣性センサー ジャイロ 加速度計 慣性計測ユニット"
+    },
+    {
+      "id": "em",
+      "topic": "test",
+      "label": "EM",
+      "name": "エンジニアリングモデル",
+      "english": "Engineering Model",
+      "definition": "基本設計をもとに作り、機能や性能を試して詳細設計に反映するためのモデル。実際に飛ばす機体と同じ品質区分の部品を使うとは限りません。",
+      "question": "今回の試作で実機と同じにする部品、材料、検査項目はどれですか。",
+      "caption": "試作品の材料・加工・検査の費用を試算",
+      "link": "guide/space-entry-cost/",
+      "source": "model",
+      "also": [
+        "pm",
+        "fm"
+      ],
+      "keywords": "試作機 開発試験 設計検証"
+    },
+    {
+      "id": "pm",
+      "topic": "test",
+      "label": "PM",
+      "name": "プロトタイプモデル",
+      "english": "Prototype Model",
+      "definition": "詳細設計をもとに、実機に近い仕様で製作するモデル。設計が要求を満たすか、実際の使用時より厳しい環境を含む試験で確かめます。",
+      "question": "試験用の予備品と、試験後に分解して確認する費用は見積もりに含めますか。",
+      "caption": "衛星の試験を外注するときの確認事項",
+      "link": "guide/satellite-test-facilities/",
+      "source": "model",
+      "also": [
+        "em",
+        "fm"
+      ],
+      "keywords": "認定試験 試験機 試作"
+    },
+    {
+      "id": "fm",
+      "topic": "test",
+      "label": "FM",
+      "name": "フライトモデル",
+      "english": "Flight Model",
+      "definition": "実際に打ち上げる機体や搭載機器。設計を認定した後にFMを製作する進め方では、製造・組立の結果を受入試験で確かめます。開発モデルの組み合わせは案件によって異なります。",
+      "question": "試作時から変更した部品はありますか。納める実機ごとにどの製造記録を残しますか。",
+      "caption": "部品の見積もりで確認するJMR-012の適用範囲",
+      "link": "guide/jmr-012/",
+      "source": "model",
+      "also": [
+        "em",
+        "pm"
+      ],
+      "keywords": "実機 フライト品 受入試験"
+    },
+    {
+      "id": "tvac",
+      "topic": "test",
+      "label": "TVAC",
+      "name": "熱真空試験",
+      "english": "Thermal Vacuum Test",
+      "definition": "真空に近い環境で機器を高温や低温にして、動作や性能などを確かめる試験。槽の大きさだけでなく、配線を通せるか、機器から出る熱をどう逃がすかも設備選びに関わります。",
+      "question": "温度を変える時間、温度を保つ時間、真空にする時間はそれぞれ何時間で見積もりますか。",
+      "caption": "国内の熱真空試験設備を寸法・料金で比較",
+      "link": "kigyo/test/thermal-vacuum/",
+      "source": "tvac",
+      "also": [
+        "pm",
+        "vibration"
+      ],
+      "keywords": "熱真空 熱真空槽 真空チャンバー サーマルバキューム"
+    },
+    {
+      "id": "vibration",
+      "topic": "test",
+      "label": "振動試験",
+      "name": "打ち上げ時の揺れを地上で再現する試験",
+      "english": "Vibration test",
+      "definition": "機体や機器を加振機に固定し、指定した振動を与えて異常がないかを調べます。同じ質量の機器でも、固定に使う治具の大きさや重さで使える設備が変わります。",
+      "question": "試験体に治具を足した質量はいくらですか。方向を変えるための付け替え時間も試験料金に入りますか。",
+      "caption": "加振機ごとの条件と料金を確認",
+      "link": "kigyo/test/vibration/",
+      "source": "test",
+      "also": [
+        "tvac",
+        "pm"
+      ],
+      "keywords": "加振 振動 試験機 治具 ランダム振動 正弦波"
+    },
+    {
+      "id": "outgas",
+      "topic": "test",
+      "label": "TML・CVCM",
+      "name": "真空中の質量減少と再凝縮を示す指標",
+      "english": "Total Mass Loss / Collected Volatile Condensable Materials",
+      "definition": "材料を真空中で加熱したとき、試料から失われた質量の割合がTML、放出後に捕集板に凝縮した物質の割合がCVCMです。どちらも試験前の試料質量を基準とします。",
+      "question": "同じ接着剤でも、混合比や硬化条件、試験前の保管条件は実際の使い方と一致していますか。",
+      "caption": "同じ材料名で測定結果が分かれる例",
+      "link": "guide/outgas-data/",
+      "source": "gas",
+      "also": [
+        "tvac",
+        "fm"
+      ],
+      "keywords": "TML CVCM アウトガス 全質量損失比 再凝縮物質量比 接着剤 真空"
+    },
+    {
+      "id": "price",
+      "topic": "trade",
+      "label": "価格評価方式",
+      "name": "入札価格で相手を決める方式",
+      "english": "",
+      "definition": "JAXAが調達する物品・役務の入札では、仕様や参加条件を満たすことが前提です。価格評価方式では、入札価格で契約相手を決めます。",
+      "question": "納品場所での据え付け、検査、梱包や輸送の費用まで含めた価格ですか。",
+      "caption": "価格評価で決まった契約の明細",
+      "link": "nyusatsu/contracts/#by-price",
+      "source": "trade",
+      "also": [
+        "combined",
+        "plan"
+      ],
+      "keywords": "JAXA 入札 一般競争入札 価格評価"
+    },
+    {
+      "id": "combined",
+      "topic": "trade",
+      "label": "総合評価方式",
+      "name": "入札価格と技術内容を評価する方式",
+      "english": "",
+      "definition": "JAXAの入札方式の一つです。価格と技術内容の両面を評価して契約相手を決めるため、公表された契約金額だけから他社との技術点の差は分かりません。",
+      "question": "必ず満たす条件と、追加で評価を受けられる項目はどこに書かれていますか。",
+      "caption": "総合評価で決まった契約の明細",
+      "link": "nyusatsu/contracts/#by-score",
+      "source": "trade",
+      "also": [
+        "price",
+        "rfp"
+      ],
+      "keywords": "JAXA 入札 一般競争入札 総合評価 技術点"
+    },
+    {
+      "id": "plan",
+      "topic": "trade",
+      "label": "企画競争",
+      "name": "提案内容を評価して相手を選ぶ手続き",
+      "english": "",
+      "definition": "JAXAでは必要な機能や目的を示し、応募者の企画提案を評価して相手を決めます。まず、何を実現したいのかと提案をどの基準で見るのかを公告で読みます。",
+      "question": "提案書の前に、参加の意思表示や説明会への出席が必要ですか。",
+      "caption": "実際の公告で説明会と締切を読む",
+      "link": "guide/jaxa-nyusatsu/",
+      "source": "trade",
+      "also": [
+        "rfp",
+        "combined"
+      ],
+      "keywords": "JAXA 公告 企画提案 プロポーザル"
+    },
+    {
+      "id": "rfp",
+      "topic": "trade",
+      "label": "RFP",
+      "name": "技術提案方式での提案依頼",
+      "english": "Request for Proposal",
+      "definition": "発注者が目的や求める機能を示し、実現方法の提案を求めるときに使う言葉です。JAXAの調達方式の表では、技術提案方式をRFPと記し、価格と技術提案を選定基準にしています。",
+      "question": "要求への回答と費用の内訳はどの様式で示しますか。質問の受付期限はいつですか。",
+      "caption": "技術提案の公告と募集状況を確かめる",
+      "link": "nyusatsu/",
+      "source": "trade",
+      "also": [
+        "plan",
+        "combined"
+      ],
+      "keywords": "提案依頼書 技術提案書 JAXA 技術提案方式"
+    },
+    {
+      "id": "interest",
+      "topic": "trade",
+      "label": "参加者確認公募",
+      "name": "業務を実施できる別の候補がいるか確かめる公募",
+      "english": "",
+      "definition": "JAXAでは随意契約に進む前に、ほかにその業務を実施できる事業者がいるかを確かめるために行います。参加の意思と実施できる根拠を示す手続きです。",
+      "question": "必要な技術や体制を示す資料と提出先は、公告のどこに指定されていますか。",
+      "caption": "参加者確認公募の探し方と提出前の確認",
+      "link": "guide/jaxa-nyusatsu/",
+      "source": "trade",
+      "also": [
+        "direct",
+        "price"
+      ],
+      "keywords": "公募 参加表明 JAXA 契約予定先"
+    },
+    {
+      "id": "direct",
+      "topic": "trade",
+      "label": "随意契約",
+      "name": "競争入札を経ずに結ぶ契約",
+      "english": "",
+      "definition": "JAXAの資料では業務の性質から競争ができない場合や緊急の必要がある場合などが挙げられています。UCHUの競争入札の金額集計は、この契約を対象外としています。",
+      "question": "金額を比較する前に、どの方式の契約が原表に含まれているか確認しましたか。",
+      "caption": "競争入札の金額集計に含めた契約の範囲",
+      "link": "nyusatsu/contracts/#method",
+      "source": "trade",
+      "also": [
+        "interest",
+        "combined"
+      ],
+      "keywords": "JAXA 随契 競争性 公表資料"
+    }
+  ]
+}

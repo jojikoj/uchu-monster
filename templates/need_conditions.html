@@ -1,0 +1,54 @@
+<section class="read-needs need-conditions" id="requirements" data-condition-table>
+  <div class="match-head">
+    <h2>宇宙関連の仕事に実績や認証は必要か</h2>
+    <a href="#method" class="sub-link">判定方法と出典 ↓</a>
+  </div>
+  <p>北海道と長野の全{{ op.count }}件のうち、実績を必須としない項目は{{ op.flag_counts.r }}件、認証を必須としない項目も{{ op.flag_counts.a }}件です。<b>両方を必須としない{{ op.cross[1].overlap|length }}件はすべて航空分野</b>でした。<a href="#need-n1-a">長野 ①-Aから見る ↑</a></p>
+  <div class="requirement-examples">
+    <div>
+      <h3>宇宙での実績を問わない例</h3>
+      <p>Letaraの樹脂部品の試作は、小型の試作や工法の相談から。詳しい形状の開示には秘密保持契約が必要です。</p>
+      <a href="#need-h2-9">北海道 2-9　一体造形 ↑</a><a href="#need-h2-10">北海道 2-10　厚肉部品 ↑</a>
+    </div>
+    <div>
+      <h3>組織の認証を必須としない例</h3>
+      <p>同じLetaraの少量切削は北海道内の企業が対象。JIS Q 9100などの認証は必須ではなく、寸法検査成績書の添付を歓迎しています。</p>
+      <a href="#need-h2-3">北海道 2-3　図面支給の少量切削 ↑</a>
+    </div>
+  </div>
+  <h3 id="processes">16工程別に条件を見る</h3>
+  <p>「ロケット・宇宙機」「人工衛星」「宇宙」「航空宇宙」の4分野と、「航空」「成層圏気球」を加えた全6分野の集計です。</p>
+  <div class="needs-switch js-only" role="group" aria-label="集計する分野">
+    {% for scope in op.cross %}
+    <button type="button" class="chip" data-scope-key="{{ scope.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ scope.label }} {{ scope.total }}件</button>
+    {% endfor %}
+  </div>
+  <label class="needs-column js-only">見比べる条件
+    <select data-condition-column>{% for code,label in op.flags.items() %}<option value="{{ code }}"{% if code == 'r' %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  </label>
+  <p class="requirement-note"><span class="js-only">青い件数を押すと該当する項目に絞れます。</span>「0」は条件の明記がなかったことを示します。工程・条件は重複するので足し合わせられません。</p>
+  {% set short = {'p':'分担可','r':'実績は必須でない','a':'認証は必須でない','q':'記録指定','s':'試作・少量','n':'秘密保持'} %}
+  {% for scope in op.cross %}
+  <table class="needs-totals" data-table-key="{{ scope.key }}">
+    <caption>{{ scope.label }}　買い手{{ scope.rows[0].buyers }}者の{{ scope.total }}件</caption>
+    <thead>
+      <tr><th scope="col">工程・技術</th><th scope="col">件数</th>
+        {% for code,label in op.flags.items() %}<th scope="col" data-cond="{{ code }}"><span class="cond-short">{% if code in ('r','a') %}{{ short[code][:3] }}<br>{{ short[code][3:] }}{% else %}{{ short[code] }}{% endif %}</span><span class="cond-name">{{ label }}</span></th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in scope.rows %}
+      <tr><th scope="row">{{ line.name }}</th>
+        {% for cell in line.cells %}
+        <td{% if not loop.first %} data-cond="{{ cell.code }}"{% endif %}>
+          {% if cell.anchor %}<a class="js-only" href="#{{ cell.anchor }}" data-skill-link aria-label="{{ cell.n }}件　{{ cell.label }}">{{ cell.n }}</a><span class="count-print">{{ cell.n }}</span>{% else %}<span>0</span>{% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endfor %}
+  <p class="requirement-note">「分担可」には一つの工程だけを頼める場合を含みます。「記録指定」は記録や証明書の指定、「試作・少量」は試作または少量、「秘密保持」は契約後に詳細を開示する項目です。</p>
+  <div class="action-row"><a href="{{ base }}/{{ op.cross_csv }}" class="action-link" download>工程と条件の集計をCSVで保存 ↓</a><a href="{{ base }}/guide/space-startup-approach/" class="sub-link">技術提案の記入例を見る →</a></div>
+</section>

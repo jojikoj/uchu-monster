@@ -7,7 +7,7 @@ lead: 仮の単価と工数を使った計算例から、数量変更に対応�
 checked: 2026-12-27
 order: 17
 modified: 2026-12-29
-keywords: 見積書 見積もり 費用 原価 量産 追加 例 町工場
+keywords: 宇宙産業 参入費用 新規参入 見積書 見積もり 費用 原価 量産 追加 例 町工場
 jump: estimate
 jump_label: 試作と追加分を試算
 ---

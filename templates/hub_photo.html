@@ -1,0 +1,4 @@
+<figure class="hub-photo">
+  <img src="{{ base }}/static/img/{{ photo.folder|default('guides') }}/{{ photo.file }}" width="{{ photo.w }}" height="{{ photo.h }}" fetchpriority="high" alt="{{ photo.caption }}">
+  <figcaption>{{ photo.caption }} <a href="{{ photo.source_url }}">{{ photo.credit }}&nbsp;↗</a></figcaption>
+</figure>

@@ -5,7 +5,7 @@
   <span class="kicker">TENDERS</span>
   <h1>{{ h1 }}</h1>
   <p class="page-sub">JAXA・官公庁・大学などの案件を、次の手続きが早い順に掲載しています。説明書の交付や参加連絡が、入札書の提出より先に終わることがあります。時刻はすべて日本時間です。</p>
-  <div class="directory-jumps"><a href="{{ base }}/nyusatsu/needs/">公開ニーズ{{ business.needs.count }}件を探す →</a><a href="{{ base }}/nyusatsu/matching/">商談会の参加条件と締切 →</a><a href="{{ base }}/nyusatsu/results/">過去の契約先と金額を調べる →</a><a href="{{ base }}/nyusatsu/statistics/">5年分の金額を比べる →</a></div>
+  <div class="directory-jumps"><a href="{{ base }}/nyusatsu/calendar/">次の締切から探す →</a><a href="{{ base }}/nyusatsu/forecast/">JAXAの公告予定 →</a><a href="{{ base }}/nyusatsu/needs/">公開ニーズ{{ business.needs.count }}件を探す →</a><a href="{{ base }}/nyusatsu/matching/">商談会の参加条件と締切 →</a><a href="{{ base }}/nyusatsu/contracts/">過去の契約先と金額を調べる →</a><a href="{{ base }}/nyusatsu/vendors/">契約先を年度別に比較 →</a><a href="{{ base }}/nyusatsu/statistics/">5年分の金額を比べる →</a></div>
 </header>
 <div class="section bids" data-bids>
   {{ m.source_notice(proc.feeds) }}
@@ -61,7 +61,8 @@
     </div>
     <ul>
       <li><a href="https://stage.tksc.jaxa.jp/compe/index_j.html">JAXAの契約・調達情報</a>から、参加者確認公募、企画競争、技術提案、コンピュータ関連の調達、情報提供要請などを収集します。別途公開される一般競争入札はJAXAの「入札情報公開システム」でもご確認ください。</li>
-      <li>官公庁や大学は中小企業庁の<a href="https://www.kkj.go.jp/">官公需情報ポータルサイト</a>で「宇宙」「衛星データ」「ロケット」などの語を検索して掲載しています。調達ポータルへ移動したら、案件番号か件名で原文を探せます。</li>
+      <li>官公庁や大学は中小企業庁の<a href="https://www.kkj.go.jp/s/">官公需情報ポータルサイト</a>で「宇宙」「衛星データ」「ロケット」などの語を検索して掲載しています。調達ポータルへ移動したら、案件番号か件名で原文を探せます。</li>
+      <li><a href="https://www.gsi.go.jp/SERVICE/keiyaku/kokoku2011.html">国土地理院</a>など、発注機関が個別に公開する資料からも一部の案件を補っています。原資料の照合日は案件ごとに記載しています。</li>
       <li>分類は件名を基に付けています。自動で取得できた提出期限に加え、編集部で公告を照合した案件には確認日と手続きの要点を掲載しています。掲載件数には履歴も含みます。</li>
     </ul>
   </section>

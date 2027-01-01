@@ -1,0 +1,459 @@
+{
+  "checked": "2027-01-01",
+  "request": "https://www8.cao.go.jp/space/budget/r09/fy09yosan.pdf",
+  "index": "https://www8.cao.go.jp/space/budget/yosan.html",
+  "bill": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
+  "agencies": [
+    {
+      "name": "内閣官房",
+      "request": {
+        "total": 1833,
+        "regular": 617,
+        "growth": 1216,
+        "fund": null
+      },
+      "base": {
+        "total": 950,
+        "sup": 328,
+        "initial": 622,
+        "fund": null
+      },
+      "pending": false
+    },
+    {
+      "name": "内閣府",
+      "request": {
+        "total": 1123,
+        "regular": 259,
+        "growth": 863,
+        "fund": null
+      },
+      "base": {
+        "total": 404,
+        "sup": 190,
+        "initial": 214,
+        "fund": null
+      },
+      "pending": false
+    },
+    {
+      "name": "警察庁",
+      "request": {
+        "total": 9,
+        "regular": 9,
+        "growth": 0,
+        "fund": null
+      },
+      "base": {
+        "total": 9,
+        "sup": 0,
+        "initial": 9,
+        "fund": null
+      },
+      "pending": false
+    },
+    {
+      "name": "デジタル庁",
+      "request": {
+        "total": 0,
+        "regular": 0,
+        "growth": 0,
+        "fund": null
+      },
+      "base": {
+        "total": 0,
+        "sup": 0,
+        "initial": 0,
+        "fund": null
+      },
+      "pending": false
+    },
+    {
+      "name": "防災庁",
+      "request": {
+        "total": 11,
+        "regular": 9,
+        "growth": 2,
+        "fund": null
+      },
+      "base": {
+        "total": null,
+        "sup": null,
+        "initial": null,
+        "fund": null
+      },
+      "pending": false
+    },
+    {
+      "name": "総務省",
+      "request": {
+        "total": 529,
+        "regular": 108,
+        "growth": 421,
+        "fund": null
+      },
+      "base": {
+        "total": 1911,
+        "sup": 1825,
+        "initial": 87,
+        "fund": null
+      },
+      "pending": false
+    },
+    {
+      "name": "外務省",
+      "request": {
+        "total": 12,
+        "regular": 3,
+        "growth": 9,
+        "fund": null
+      },
+      "base": {
+        "total": 8,
+        "sup": 5,
+        "initial": 3,
+        "fund": null
+      },
+      "pending": false
+    },
+    {
+      "name": "文部科学省",
+      "request": {
+        "total": 3949,
+        "regular": 2076,
+        "growth": 1674,
+        "fund": 199
+      },
+      "base": {
+        "total": 3252,
+        "sup": 1555,
+        "initial": 1518,
+        "fund": 179
+      },
+      "pending": false
+    },
+    {
+      "name": "農林水産省",
+      "request": {
+        "total": 136,
+        "regular": 41,
+        "growth": 95,
+        "fund": null
+      },
+      "base": {
+        "total": 135,
+        "sup": 100,
+        "initial": 35,
+        "fund": null
+      },
+      "pending": true
+    },
+    {
+      "name": "経済産業省",
+      "request": {
+        "total": 1223,
+        "regular": 2,
+        "growth": 1018,
+        "fund": 203
+      },
+      "base": {
+        "total": 1196,
+        "sup": 886,
+        "initial": 53,
+        "fund": 257
+      },
+      "pending": false
+    },
+    {
+      "name": "国土交通省",
+      "request": {
+        "total": 251,
+        "regular": 191,
+        "growth": 59,
+        "fund": null
+      },
+      "base": {
+        "total": 309,
+        "sup": 121,
+        "initial": 188,
+        "fund": null
+      },
+      "pending": true
+    },
+    {
+      "name": "環境省",
+      "request": {
+        "total": 62,
+        "regular": 62,
+        "growth": 0,
+        "fund": null
+      },
+      "base": {
+        "total": 58,
+        "sup": 3,
+        "initial": 55,
+        "fund": null
+      },
+      "pending": false
+    },
+    {
+      "name": "防衛省",
+      "request": {
+        "total": 1653,
+        "regular": 1653,
+        "growth": 0,
+        "fund": null
+      },
+      "base": {
+        "total": 2213,
+        "sup": 30,
+        "initial": 2183,
+        "fund": null
+      },
+      "pending": true
+    }
+  ],
+  "total": {
+    "name": "合計",
+    "request": {
+      "total": 10791,
+      "regular": 5032,
+      "growth": 5357,
+      "fund": 401
+    },
+    "base": {
+      "total": 10446,
+      "sup": 5043,
+      "initial": 4967,
+      "fund": 436
+    },
+    "pending": false
+  },
+  "history": [
+    {
+      "year": 2022,
+      "initial": 3879,
+      "sup": 1340,
+      "fund": null,
+      "total": 5219,
+      "url": "https://www8.cao.go.jp/space/budget/r04/fy4_yosan_fy3hosei.pdf"
+    },
+    {
+      "year": 2023,
+      "initial": 4268,
+      "sup": 1851,
+      "fund": null,
+      "total": 6119,
+      "url": "https://www8.cao.go.jp/space/budget/r05/fy05yosan_fy4hosei.pdf"
+    },
+    {
+      "year": 2024,
+      "initial": 4336,
+      "sup": 4609,
+      "fund": null,
+      "total": 8945,
+      "url": "https://www8.cao.go.jp/space/budget/r06/fy06yosan_fy5hosei.pdf"
+    },
+    {
+      "year": 2025,
+      "initial": 4160,
+      "sup": 4761,
+      "fund": 445,
+      "total": 9365,
+      "url": "https://www8.cao.go.jp/space/budget/r07/fy07yosan_fy6hosei.pdf"
+    },
+    {
+      "year": 2026,
+      "initial": 4967,
+      "sup": 5043,
+      "fund": 436,
+      "total": 10446,
+      "url": "https://www8.cao.go.jp/space/budget/r08/fy08yosan_fy7hosei.pdf"
+    }
+  ],
+  "programs": [
+    {
+      "id": "plan-launch-purchase",
+      "title": "政府衛星の打ち上げをまとめて調達",
+      "org": "内閣府",
+      "sector": "launch",
+      "million": 13000,
+      "stage": "特別会計案",
+      "url": "https://www.cao.go.jp/yosan/cascao/r09/kikiseityou04_r09.pdf#page=5",
+      "page": 5,
+      "summary": "2031年度までに打ち上げる複数の政府衛星などをまとめて調達し、事業者が打ち上げの回数を見通せるようにする計画です。",
+      "note": "同じ事業名で概算要求の資料には178億円、政府案の特別会計分は130億円。いずれも打ち上げ1回の単価や発注日を示す数字ではありません。",
+      "link": [
+        "nyusatsu/forecast/",
+        "JAXAが公表した公告予定"
+      ],
+      "more": "https://www8.cao.go.jp/space/budget/r09/fy09yosan.pdf#page=2",
+      "extra": "概算要求の項目",
+      "goal": "2031年度までに政府衛星などの打ち上げ5件を目指す。2027〜2031年度の支出見込みは650億円。",
+      "plan_page": 71,
+      "target_year": 2031,
+      "estimate": 650
+    },
+    {
+      "id": "plan-optical-stations",
+      "title": "衛星と光で通信する地上局をつなぐ",
+      "org": "総務省",
+      "sector": "ground",
+      "million": 500,
+      "stage": "特別会計案",
+      "url": "https://www.cao.go.jp/yosan/soumu/r09/kikiseityou05_r09.pdf#page=7",
+      "page": 7,
+      "summary": "衛星と光でデータをやり取りする地上局、複数の局をつなぐ回線や制御設備の整備を支援する計画です。",
+      "note": "総務省が示す総額20億円には2027年度の5億円が含まれます。工事や機器調達の個別の金額は発注資料で確かめます。",
+      "link": [
+        "industry/fund/",
+        "通信に関わる採択課題を探す"
+      ],
+      "more": "https://www.soumu.go.jp/main_content/001109424.pdf#page=3",
+      "extra": "総務省の年度額と総額",
+      "goal": "2029年度までの光地上局ネットワークのサービス開始が目標。2027〜2031年度の支出見込みは20億円。",
+      "plan_page": 54,
+      "target_year": 2029,
+      "estimate": 20
+    },
+    {
+      "id": "plan-radar-services",
+      "title": "小型レーダー衛星の解析を公共事業で試す",
+      "org": "内閣府",
+      "sector": "data",
+      "million": 260,
+      "stage": "特別会計案",
+      "url": "https://www.cao.go.jp/yosan/cascao/r09/kikiseityou04_r09.pdf#page=6",
+      "page": 6,
+      "summary": "複数の小型SAR衛星で捉えたデータを使い、インフラ点検や防災などの課題に応じて干渉解析を利用する計画です。",
+      "note": "画像を買う費用と、変位の推定や精度検証まで委託する費用では対象が異なります。成果物に何が含まれるかを確かめます。",
+      "link": [
+        "industry/cases/#nilim-dam-sar",
+        "ダムの観測例と誤差"
+      ],
+      "more": "",
+      "extra": "",
+      "goal": "2029年までに、平時のインフラ管理にも小型SAR衛星を使うことを目指す。",
+      "plan_page": 72,
+      "target_year": 2029,
+      "estimate": null
+    },
+    {
+      "id": "plan-launch-test",
+      "title": "射場と大型試験施設を整える",
+      "org": "経済産業省",
+      "sector": "test",
+      "million": 8100,
+      "stage": "特別会計案",
+      "url": "https://www.cao.go.jp/yosan/keisann/r09/kikiseityou11_r09.pdf#page=22",
+      "page": 22,
+      "summary": "民間のロケット打ち上げに使う射場の整備と、衛星・ロケットを開発する際に必要な大型の試験施設をJAXAに整備する計画です。",
+      "note": "射場向けと試験向けを合わせた事業規模です。試験会社に発注する金額、個々の施設の利用料金とは区別します。",
+      "link": [
+        "kigyo/test/",
+        "現在使える試験設備と料金"
+      ],
+      "more": "",
+      "extra": ""
+    },
+    {
+      "id": "plan-michibiki-dev",
+      "title": "みちびきの後続機と地上システムを開発",
+      "org": "内閣府",
+      "sector": "navigation",
+      "million": 32800,
+      "stage": "特別会計案",
+      "url": "https://www.cao.go.jp/yosan/cascao/r09/kikiseityou04_r09.pdf#page=4",
+      "page": 4,
+      "summary": "準天頂衛星システムの7機、11機での運用を見据えて、後続の衛星と地上システムの開発・整備を進める計画です。",
+      "note": "ここでの328億円は特別会計案の開発・整備の項目です。既存衛星の運用まで含む事業全体の金額とは区別してください。",
+      "link": [
+        "industry/cases/#nexco-snowplow",
+        "除雪車の高精度測位の事例"
+      ],
+      "more": "",
+      "extra": "",
+      "goal": "2031年度の7機体制を目指し、11機体制に向けた開発も進める。",
+      "plan_page": 72,
+      "target_year": 2031,
+      "estimate": null
+    },
+    {
+      "id": "plan-weather",
+      "title": "気象衛星ひまわりを整備",
+      "org": "気象庁",
+      "sector": "satellite",
+      "million": 6994,
+      "stage": "予算案",
+      "url": "https://www.jma.go.jp/jma/press/2612/25a/09kettei.pdf#page=4",
+      "page": 4,
+      "summary": "線状降水帯や台風の予測に向け、赤外サウンダで大気を立体的に観測できる次の静止気象衛星を整備する計画です。",
+      "note": "資料の6,994百万円を億円に換算。現在のひまわりの画像を使うための料金ではありません。",
+      "link": [
+        "industry/data/#jma-himawari",
+        "いまの雲画像を見る"
+      ],
+      "more": "",
+      "extra": "",
+      "goal": "次期静止気象衛星は2030年度の運用開始を目指す。",
+      "plan_page": 72,
+      "target_year": 2030,
+      "estimate": null
+    },
+    {
+      "id": "plan-fund-share",
+      "title": "宇宙戦略基金の研究開発を支援",
+      "org": "内閣府",
+      "sector": "satellite",
+      "million": 8500,
+      "stage": "特別会計案",
+      "url": "https://www.cao.go.jp/yosan/cascao/r09/kikiseityou04_r09.pdf#page=2",
+      "page": 2,
+      "summary": "企業や大学などが複数年で研究開発に取り組むための基金への計上分です。JAXAが公表するテーマごとに支援の対象が異なります。",
+      "note": "原表は億円単位に丸めています。宇宙戦略基金の積み上げ総額や1件の交付額とは区別します。各省の資料に同じ一括計上分が出てくる場合は重ねて足せません。",
+      "link": [
+        "industry/fund/",
+        "採択課題と代表機関"
+      ],
+      "more": "https://www.mext.go.jp/content/20261215-ope_dev02-000051778_1.pdf#page=96",
+      "extra": "文部科学省の一括計上の注記"
+    },
+    {
+      "id": "plan-flight-research",
+      "title": "航空・宇宙の研究開発を進める",
+      "org": "文部科学省",
+      "sector": "launch",
+      "million": 77400,
+      "stage": "特別会計案",
+      "url": "https://www.cao.go.jp/yosan/monnka/r09/kikiseityou08_r09.pdf#page=3",
+      "page": 3,
+      "summary": "基幹ロケットの高度化や打ち上げ回数の増加に向けた取り組みなどを含む、航空・宇宙分野の研究開発費です。",
+      "note": "航空分も含むため、宇宙分野だけの金額としては使えません。文部科学省の資料で特別会計の額がどう含まれているかも確認できます。",
+      "link": [
+        "industry/#launch",
+        "打ち上げを支える仕事"
+      ],
+      "more": "https://www.mext.go.jp/content/20261215-ope_dev02-000051778_1.pdf#page=96",
+      "extra": "一般会計と特別会計の関係"
+    },
+    {
+      "id": "plan-atmosphere",
+      "title": "温室効果ガスの観測を続ける",
+      "org": "環境省",
+      "sector": "data",
+      "million": 2576,
+      "stage": "予算案",
+      "url": "https://www.env.go.jp/content/000454774.pdf#page=1",
+      "page": 1,
+      "summary": "GOSATシリーズによる観測を続け、観測データの品質や、温室効果ガスの排出量を推計する手法の精度を高める計画です。",
+      "note": "衛星で濃度を観測する仕事と、その観測値を使って排出量を推計する仕事に分けて、評価方法を確認します。",
+      "link": [
+        "industry/data/",
+        "地球観測データを試す"
+      ],
+      "more": "",
+      "extra": ""
+    }
+  ],
+  "plan": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/pdf/jgs_plan2026.pdf"
+}

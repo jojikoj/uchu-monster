@@ -1,0 +1,54 @@
+{% import "macros.html" as m with context %}
+{% macro header(label, lead) %}
+<header class="page-head hub-head">
+  <div>
+    <span class="kicker">{{ label }}</span>
+    <h1>{{ h1 }}</h1>
+    <p class="hub-lead">{{ lead }}</p>
+    <nav class="directory-jumps" aria-label="このページで調べる">{{ caller() }}</nav>
+  </div>
+  {% set photo=hub.image %}{% include "hub_photo.html" %}
+</header>
+{% endmacro %}
+
+{% macro controls(label, placeholder) %}
+<div class="finder js-only work-finder" id="find" role="search" aria-label="{{ h1 }}を絞り込む">
+  <div class="finder-fields">
+    <label class="finder-text">{{ label }}
+      <span class="search-box">{{ m.search_icon() }}<input type="search" data-local-query autocomplete="off" maxlength="120" placeholder="例　{{ placeholder }}"></span>
+    </label>
+    {{ caller() }}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro filter_summary() %}
+<div class="active-summary" tabindex="-1" data-active-summary hidden>
+  <span><b>絞り込み中</b><strong data-active-description></strong></span>
+  <a href="#find">条件を変える ↑</a>
+</div>
+{% endmacro %}
+
+{% macro count(unit="件", csv=True) %}
+<div class="hub-line work-count" id="list">
+  <h2 role="status" aria-live="polite" data-local-count data-unit="{{ unit }}">全{{ hub.rows|length }}{{ unit }}</h2>
+  <div class="work-buttons js-only">
+    <button type="button" class="reset-link" data-local-reset>条件をクリア</button>
+    {% if csv %}<button type="button" class="soft-btn" data-local-csv>結果をCSVで保存 ↓</button>{% endif %}
+  </div>
+</div>
+<div class="empty-panel" data-local-empty hidden>
+  <strong>条件に合う項目がありません。</strong>
+  <p>条件を減らすか、サイト全体から企業や製品も探してみてください。</p>
+  <button type="button" class="soft-btn" data-local-reset>絞り込みを外す</button>
+  <button type="button" class="soft-btn" data-local-site>サイト全体で探す</button>
+</div>
+{% endmacro %}
+
+{% macro more() %}
+<div class="work-more js-only">
+  <button type="button" class="soft-btn" data-local-more hidden>さらに表示</button>
+  <button type="button" class="reset-link" data-local-all hidden>すべて表示</button>
+  <a href="#find" class="sub-link">条件を変える ↑</a>
+</div>
+{% endmacro %}

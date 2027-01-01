@@ -3,7 +3,7 @@
 {% block main %}
 <header class="page-head"><span class="kicker">JAPAN</span><h1>{{ h1 }}</h1>
   <p class="page-sub">日本時間での打ち上げ予定です。号機を選ぶと、予備期間・見学・中継と公式の発表を確認できます。</p>
-  <div class="directory-jumps">{% if board %}<a href="#travel-dates">旅行日・予備期間を照合 ↓</a>{% endif %}<a href="#history-1">過去の打ち上げ結果 ↓</a><a href="{{ base }}/kengaku/">見学場所を比較 →</a><a href="{{ base }}/calendar/japan.ics">日程を保存（.ics）</a></div>
+  <div class="directory-jumps">{% if board %}<a href="#travel-dates">旅行日・予備期間を照合 ↓</a>{% endif %}<a href="#undated">日付の発表前 ↓</a><a href="#history-1">過去の打ち上げ結果 ↓</a><a href="{{ base }}/kengaku/">見学場所を比較 →</a><a href="{{ base }}/calendar/japan.ics">日程を保存（.ics）</a></div>
 </header>
 
 <div class="section">
@@ -23,13 +23,13 @@
 </section>
 
 <section class="sec">
-  <h2 class="grp">日付がまだ発表されていない打ち上げ</h2>
+  <h2 class="grp" id="undated">日付がまだ発表されていない打ち上げ</h2>
   <div class="table-wrap">
   <table class="tbl stack">
     <thead><tr><th scope="col">ロケット・搭載物</th><th scope="col">公式に出ていること</th></tr></thead>
     <tbody>
     {% for u in jundated %}
-    <tr><td data-label="ロケット"><strong>{{ u.name }}</strong></td><td data-label="公式の発表">{{ u.official }}{% for s in u.sources %} <a href="{{ s.url }}" rel="noopener">（{{ s.title }}）</a>{% endfor %}</td></tr>
+    <tr{% if u.anchor %} id="{{ u.anchor }}"{% endif %}><td data-label="名称"><strong>{{ u.name }}</strong></td><td data-label="公式の発表">{{ u.official }}{% for s in u.sources %} <a href="{{ s.url }}" rel="noopener">（{{ s.title }}）</a>{% endfor %}</td></tr>
     {% endfor %}
     </tbody>
   </table>
@@ -56,6 +56,8 @@
 </section>
 {% endfor %}
 
+{% set site_code = 'japan' %}
+{% include "flight_industry.html" %}
 <section class="sec">
   <h2 class="grp">イプシロンSロケットの開発の経過</h2>
   <p>イプシロンSは、第2段モータの地上燃焼試験で2023年と2024年に爆発が起き、2026年7月23日の試験で正常に燃焼しました（JAXA の発表）。</p>
