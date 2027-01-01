@@ -17,6 +17,7 @@
   const vendors=new Map(), selectedVendor=one(".vendor-picked",root);
   const cards = all("[data-research-item]",root).map((card,index) => {
     const d = {...card.dataset};
+    if (root.dataset.research==="fleet") d.satellite=Uchu.norm(one("[data-col=衛星]",card).textContent);
     if (routeList) {
       d.price=Number(d.price);
       d.size=d.price<10000000 ? "small" : "large";
@@ -38,7 +39,7 @@
     // 分類ラベルや操作リンクを含めると「清掃」に輸送契約まで混ざり、金額の集計が変わる。
     const text = historyList
       ? [one("h3 a",card).textContent, one(".party",card).textContent, one("time",card).dateTime].join(" ")
-      : ["fund","forecast","earth","startups","financing","jobs","flights","terms","routes","deals"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
+      : ["fund","forecast","earth","startups","financing","jobs","flights","terms","routes","deals","fleet"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
     return {card, index, d, key:searchKey(text+" "+(d.words||""))};
   });
   function summary() {
@@ -91,10 +92,13 @@
     const ref=historyList && q.value.match(/^(\d{4}-\d\d-\d\d) No\.(\d+)$/);
     const number=(historyList || routeList) && q.value.normalize("NFKC").trim().match(/^(?:原表|no\.?|番号|#)\s*(\d+)$/i);
     const words = ref || number ? [] : terms(root.dataset.research==="terms" ? q.value.replace(/(?:とは何の略|は何の略|とは|の意味|って何|の略)[？?。]?\s*$/,"") : q.value);
+    // StriX-1の検索で、11機目や14機目が混ざらないようにする。
+    const satellite=root.dataset.research==="fleet" && Uchu.norm(q.value);
+    const unit=satellite && cards.find(({d})=>d.satellite===satellite);
     const selected=Array.from(active);
     hits = cards.filter(({d,key,card}) =>
-      (!ref || (d.no===ref[2] && one("time",card).dateTime===ref[1])) &&
-      (!number || d.no===number[1]) && selected.every(([k,v]) => d[k]===v || (d[k]||"").split("|").includes(v)) && match(key,words));
+      (!unit || unit.card===card) && (!ref || (d.no===ref[2] && one("time",card).dateTime===ref[1])) &&
+      (!number || d.no===number[1]) && selected.every(([k,v]) => d[k]===v || (d[k]||"").split("|").includes(v)) && (unit || match(key,words)));
     if (selection) {
       const parts=selected.map(([key,value])=>{
         const facet=filters.find(f=>f.dataset.facet===key);
@@ -151,7 +155,7 @@
       (hits.length>limit ? "（" + visible.size + counter.dataset.unit + "表示）" : "");
     if (csv) csv.disabled = !hits.length;
     more.hidden = showAll.hidden = limit>=hits.length;
-    if (!more.hidden) more.textContent = "次の" + Math.min(size,hits.length-limit) + "件を表示";
+    if (!more.hidden) more.textContent = "次の" + Math.min(size,hits.length-limit) + (counter.dataset.unit==="機"?"機":"件")+"を表示";
     root.dispatchEvent(new CustomEvent("research:change",{detail:{count:hits.length}}));
   }
   // 絞り込みはこのタブの履歴のみに保持。検索語をURLや計測イベントに渡さない。
@@ -197,7 +201,7 @@
         const item=all("[data-job]",root).find(o=>o.dataset.job===params.get("job"));
         if (item) set("kind",item.value);
       }
-      for (const name of ["year","month","span","period","maker","owner"]) {
+      for (const name of ["year","month","span","period","maker","owner","included"]) {
         const choice=dst.dataset["jump"+name[0].toUpperCase()+name.slice(1)];
         if (choice) set(name,choice);
       }

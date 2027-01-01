@@ -163,6 +163,9 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
         if "timeline" in hub:
             from . import timeline
             timeline.index(hub["timeline"], add)
+        if "fleet" in hub:
+            from . import fleet
+            fleet.index(hub["fleet"], add)
         if "sbir" in hub:
             from . import sbir
             sbir.index(hub["sbir"], add)

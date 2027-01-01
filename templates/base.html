@@ -66,6 +66,7 @@
 {% if hub is defined and hub.key == 'answers' and hub.group == 'materials' %}<link rel="stylesheet" href="{{ base }}/static/materials.css?v={{ asset_v }}">{% endif %}
 {% if not path or path == 'industry/' or (hub is defined and hub.key == 'answers') %}<link rel="stylesheet" href="{{ base }}/static/answers.css?v={{ asset_v }}">{% endif %}
 {% if path == 'industry/timeline/' %}<link rel="stylesheet" href="{{ base }}/static/timeline.css?v={{ asset_v }}">{% endif %}
+{% if path == 'industry/fleet/' %}<link rel="stylesheet" href="{{ base }}/static/fleet.css?v={{ asset_v }}">{% endif %}
 {% if path == 'industry/sbir/' %}<link rel="stylesheet" href="{{ base }}/static/sbir.css?v={{ asset_v }}">{% endif %}
 {% if path == 'industry/deals/' %}<link rel="stylesheet" href="{{ base }}/static/deals.css?v={{ asset_v }}">{% endif %}
 {% if path == 'launches/japan/results/' %}<link rel="stylesheet" href="{{ base }}/static/flight-results.css?v={{ asset_v }}">{% endif %}
@@ -121,6 +122,7 @@ gtag('config','{{ ga_id }}');
       <a href="{{ base }}/industry/fund/" class="{{ 'on' if path == 'industry/fund/' }}">宇宙戦略基金の採択</a>
       <a href="{{ base }}/industry/cases/" class="{{ 'on' if path == 'industry/cases/' }}">宇宙技術の活用事例</a>
       <a href="{{ base }}/industry/data/" class="{{ 'on' if path == 'industry/data/' }}">衛星データの入手先</a>
+      <a href="{{ base }}/industry/fleet/" class="{{ 'on' if path == 'industry/fleet/' }}">観測衛星の運用状況</a>
       {% if has_kigyo %}<a href="{{ base }}/kigyo/" class="{{ 'on' if path == 'industry/startups/' or (path.startswith('kigyo') and not path.startswith('kigyo/test/')) }}">企業データベース</a>
       <a href="{{ base }}/products/" class="{{ 'on' if path.startswith('products') }}">製品・加工事例</a>
       <a href="{{ base }}/kigyo/test/" class="{{ 'on' if path.startswith('kigyo/test/') }}">試験設備・料金</a>{% endif %}
@@ -177,6 +179,7 @@ gtag('config','{{ ga_id }}');
           <a href="{{ base }}/industry/fund/">宇宙戦略基金の採択課題</a>
           <a href="{{ base }}/industry/cases/">宇宙技術の活用事例</a>
           <a href="{{ base }}/industry/data/">衛星データの入手先</a>
+          <a href="{{ base }}/industry/fleet/">観測衛星の運用状況</a>
           {% if has_kigyo %}<a href="{{ base }}/kigyo/">宇宙企業データベース</a>
           <a href="{{ base }}/products/">製品・加工事例</a>
           <a href="{{ base }}/kigyo/test/">試験設備・料金</a>{% endif %}

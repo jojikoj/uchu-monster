@@ -163,6 +163,11 @@ def prepare(hub, stats, needs):
             ("資金調達企業の年表", "企業ごとの調達発表、基金の採択課題、競争入札の契約日と原資料。",
              info["compare"]["file"],info["path"]+"#compare",len(info["compare"]["events"])),
             ("上場時の公表資料", "連結決算を掲載した会社の上場日・証券コードと発表資料。",info["list_file"],info["path"]+"#listings",len(info["listings"]))]))
+    if "fleet" in hub:
+        fleet = hub["fleet"]
+        hub["downloads"].insert(1,("地球観測衛星", [
+            ("国内企業の衛星の打ち上げ・運用状況", "QPS-SAR、StriX、GRUSを1機1行。会社ごとに基準日と公表機数の定義が異なります。",
+             fleet["file"],fleet["path"]+"#method",len(fleet["rows"]))]))
     if "sbir" in hub:
         grants = hub["sbir"]
         hub["downloads"].insert(1,("実証補助金", [

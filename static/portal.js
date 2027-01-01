@@ -243,6 +243,7 @@
       if (row.path.includes("#") && /トハ|ッテ何|何ノ略|ノ意味|ノ略|違イ/.test(query)) return 38;
       return row.title.flat.startsWith(query) ? 6 : -4;
     }
+    if (row.type==="地球観測衛星" && /機数|何機|稼働|運用|衛星数|打上数/.test(query)) return 21;
     if (row.type==="観測データ" && /海面水温|夜間光|地盤沈下|植生指数|降水量/.test(query)) return 18;
     if (row.type==="採択課題" && /採択/.test(query)) return 12;
     if (row.type==="取引と協業" && row.path.includes("#by-") && /取引先|納入先|発注先|顧客|協力会社|仕入先/.test(query)) return 34;

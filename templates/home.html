@@ -197,7 +197,11 @@
   {% endfor %}
   </div>
   {% else %}<p class="block-lead">7日以内に日時が決まっている打ち上げはありません。</p>{% endif %}
-  <p class="block-lead"><a href="{{ base }}/launches/japan/">日本の打ち上げ予定 →</a>　<a href="{{ base }}/launches/japan/results/">機種別の打ち上げ実績 →</a></p>
+  <div class="action-row">
+    <a class="sub-link" href="{{ base }}/launches/japan/">日本の打ち上げ予定 →</a>
+    <a class="sub-link" href="{{ base }}/launches/japan/results/">機種別の打ち上げ実績 →</a>
+    <a class="sub-link" href="{{ base }}/industry/fleet/">国内3社の観測衛星{{ portal.fleet.rows|length }}機の履歴 →</a>
+  </div>
 </section>
 
 <section class="block">
