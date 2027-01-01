@@ -74,6 +74,37 @@
     },
     "JAOPS": {
       "name": "株式会社JAOPS"
+    },
+    "日本低軌道社中": {
+      "name": "株式会社日本低軌道社中"
+    },
+    "Oceanic Constellations": {
+      "name": "株式会社Oceanic Constellations"
+    },
+    "衛星データサービス": {
+      "name": "衛星データサービス企画株式会社",
+      "number": "6010001219079"
+    },
+    "EdgeCortix": {
+      "name": "EDGECORTIX株式会社"
+    },
+    "ALE": {
+      "name": "株式会社ALE"
+    },
+    "INDUSTRIAL-X": {
+      "name": "株式会社INDUSTRIAL-X"
+    },
+    "スカイマティクス": {
+      "name": "株式会社スカイマティクス"
+    },
+    "BEAM Technologies": {
+      "name": "株式会社BEAM Technologies"
+    },
+    "パワーレーザー": {
+      "name": "株式会社パワーレーザー"
+    },
+    "スペースデータ": {
+      "name": "株式会社スペースデータ"
     }
   },
   "rows": [
@@ -122,6 +153,20 @@
       "firm": "space-bd"
     },
     {
+      "id": "jleo-20260126",
+      "date": "2026-01-26",
+      "title": "日本低軌道社中",
+      "sector": "orbit",
+      "stage": "事業会社2社の出資",
+      "method": "第三者割当増資",
+      "amount": "非公表",
+      "parties": "三菱重工業、三菱電機",
+      "purpose": "地球低軌道で使う商用の物資補給船や有人施設の日本モジュールを開発し、利用先を開拓する。",
+      "note": "三井物産の全額出資で設立。今回の2社の出資完了を4社連名で発表しました。出資額・比率の記載はありません。",
+      "url": "https://www.mitsubishielectric.co.jp/ja/pr/2026/pdf/0126.pdf#page=1",
+      "firm": "japan-leo-shachu"
+    },
+    {
       "id": "amateras-20260127",
       "date": "2026-01-27",
       "title": "Amateras Space",
@@ -166,6 +211,24 @@
       "syndicated": true
     },
     {
+      "id": "oceanic-20260212",
+      "date": "2026-02-12",
+      "title": "Oceanic Constellations",
+      "sector": "launch",
+      "stage": "シリーズB1払込完了",
+      "method": "第三者割当増資",
+      "amount": "約20億円",
+      "parties": "グロービス・キャピタル・パートナーズ、ジャフコ グループ、日本郵船など",
+      "purpose": "小型無人艇を複数同時に動かす技術を開発。日本郵船と再使用型ロケットの洋上回収でも協力する。",
+      "note": "1月16日に決定を発表した増資について、払込完了を確認しました。金額は海洋事業を含む全社分です。洋上回収船の宇宙戦略基金の代表機関は日本郵船です。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000012.000165174.html",
+      "mixed": true,
+      "more": "https://prtimes.jp/main/html/rd/p/000000011.000165174.html",
+      "more_label": "日本郵船との洋上回収の取り組み",
+      "decision": "https://prtimes.jp/main/html/rd/p/000000010.000165174.html",
+      "syndicated": true
+    },
+    {
       "id": "suicte-20260218",
       "date": "2026-02-18",
       "title": "SUiCTE",
@@ -193,6 +256,20 @@
       "url": "https://kickspacetech.com/finace_1",
       "more": "https://prtimes.jp/main/html/rd/p/000000006.000170697.html",
       "more_label": "2月25日の調達方法と引受先"
+    },
+    {
+      "id": "sds-20260302",
+      "date": "2026-03-02",
+      "title": "衛星データサービス",
+      "sector": "data",
+      "stage": "事業会社への移行",
+      "method": "追加出資・新規出資",
+      "amount": "非公表",
+      "parties": "三菱電機、三菱UFJ銀行、ID&Eホールディングス、国際航業、ゼンリン",
+      "purpose": "衛星の開発・運用からデータの解析までを手がけ、インフラ管理や災害対応に役立てる。",
+      "note": "三菱電機、三菱UFJ銀行、ID&Eの3社が追加出資し、国際航業とゼンリンが新たに株主に加わりました。公表当時の社名は衛星データサービス企画です。",
+      "url": "https://www.sd-services.co.jp/wp/wp-content/uploads/2026/03/20260302_JP.pdf#page=1",
+      "firm": "sds"
     },
     {
       "id": "solafune-20260310",
@@ -256,6 +333,60 @@
       "firm": "new-space-intelligence"
     },
     {
+      "id": "edgecortix-20260415",
+      "date": "2026-04-15",
+      "title": "EdgeCortix",
+      "sector": "component",
+      "stage": "半導体事業への出資",
+      "method": "出資",
+      "amount": "非公表",
+      "parties": "Axiro Semiconductor、MPower Partners",
+      "purpose": "省電力のAIプロセッサを開発して商用化する。宇宙での利用に関しては、SAKURA-IIの地上での放射線試験結果を公表。",
+      "note": "今回の2社からの出資額は記載されていません。用途には宇宙以外も含まれます。放射線試験は軌道上での動作実績を示すものではありません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000035.000053504.html",
+      "mixed": true,
+      "more": "https://www.edgecortix.com/en/press-releases/edgecortix-validates-radiation-resilient-sakura-ii-ai-accelerator-for-orbital-and-lunar-missions",
+      "more_label": "重イオン照射試験の結果（英語）",
+      "syndicated": true
+    },
+    {
+      "id": "ale-20260421",
+      "date": "2026-04-21",
+      "title": "ALE",
+      "sector": "satellite",
+      "stage": "資本増強の完了",
+      "method": "新株予約権・債務の株式化",
+      "amount": "約3億円",
+      "parties": "4月の発表に記載なし",
+      "purpose": "人工流れ星の技術を生かした宇宙エンターテインメント事業を進める。",
+      "note": "1月7日に公表した資本増強の完了報告です。新株予約権を使うJ-KISSのほか、既存の債務を株式に替えるDESを含みます。新たに得た現金の額は不明です。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000033.000042372.html",
+      "firm": "ale",
+      "startup": "startup-ale",
+      "aggregate": "prior",
+      "more": "https://prtimes.jp/main/html/rd/p/000000030.000042372.html",
+      "more_label": "1月の発表",
+      "syndicated": true
+    },
+    {
+      "id": "industrial-x-20260528",
+      "date": "2026-05-28",
+      "title": "INDUSTRIAL-X",
+      "sector": "data",
+      "stage": "シリーズC",
+      "method": "出資・融資",
+      "amount": "19.3億円",
+      "parties": "杉本商事、テクノア、QR2号ファンドなど",
+      "purpose": "企業のAI活用を支援し、宇宙産業への参入や衛星データ利用を支える事業にも取り組む。",
+      "note": "出資14.2億円、融資5.1億円。宇宙向けの内訳は不明です。テクノアの出資には4月にも発表があり、重ねて数えていません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000169.000051016.html",
+      "mixed": true,
+      "more": "https://prtimes.jp/main/html/rd/p/000000171.000051016.html",
+      "more_label": "宇宙事業の内容",
+      "syndicated": true,
+      "firm": "industrial-x"
+    },
+    {
       "id": "mjolnir-20260529",
       "date": "2026-05-29",
       "title": "MJOLNIR SPACEWORKS",
@@ -313,6 +444,40 @@
       "note": "同社によると累計は101億円。今回の調達を含みます。",
       "url": "https://elevation-space.com/posts/news_20260619",
       "firm": "elevationspace"
+    },
+    {
+      "id": "skymatix-20260619",
+      "date": "2026-06-19",
+      "title": "スカイマティクス",
+      "sector": "data",
+      "stage": "シリーズC",
+      "method": "手法の記載なし",
+      "amount": "非公表",
+      "parties": "フェムトパートナーズ",
+      "purpose": "衛星・ドローン・地上センサーなどの空間データを扱う「くみき」を建設やインフラの管理に広げる。",
+      "note": "鹿島建設とナレルグループとは資本業務提携を発表。調達の引受先として明記されたのはフェムトパートナーズです。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000119.000025718.html",
+      "mixed": true,
+      "more": "https://prtimes.jp/main/html/rd/p/000000130.000025718.html",
+      "more_label": "衛星レーダーで道路の異変を探る取り組み",
+      "syndicated": true
+    },
+    {
+      "id": "beam-20260624",
+      "date": "2026-06-24",
+      "title": "BEAM Technologies",
+      "sector": "orbit",
+      "stage": "シード",
+      "method": "第三者割当増資",
+      "amount": "2.2億円",
+      "parties": "UntroD Capital Japan、DG Daiwa Ventures、シンニチ工業、ごうぎんキャピタル、個人2人",
+      "purpose": "宇宙の微小重力を使い、地上では作りにくい化合物半導体の結晶を製造する。",
+      "note": "金額は第三者割当の総額。12月に日本低軌道社中と発表した国際宇宙ステーションでの結晶成長実験は、2027年に向けて準備中です。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000005.000147216.html",
+      "more": "https://prtimes.jp/main/html/rd/p/000000009.000147216.html",
+      "more_label": "日本低軌道社中との実証準備",
+      "syndicated": true,
+      "firm": "beam-technologies"
     },
     {
       "id": "star-signal-20260715",
@@ -387,6 +552,24 @@
       "firm": "tellus-global"
     },
     {
+      "id": "power-laser-20260902",
+      "date": "2026-09-02",
+      "title": "パワーレーザー",
+      "sector": "orbit",
+      "stage": "事業化に向けた増資等",
+      "method": "出資・融資",
+      "amount": "約12億円",
+      "parties": "Frontier Innovations1号、DBJキャピタル、日本政策金融公庫など",
+      "purpose": "小型の宇宙ごみの位置や動きを調べる事業と、レーザー核融合に使う光源の開発を進める。",
+      "note": "一部に融資を含みます。出資と融資の内訳、宇宙事業に充てる額は公表されていません。累計の約16億円には今回の分も入ります。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000001.000189551.html",
+      "mixed": true,
+      "more": "https://powerlaser.co.jp/",
+      "more_label": "開発中のレーザー技術",
+      "syndicated": true,
+      "firm": "power-laser"
+    },
+    {
       "id": "jaops-20261001",
       "date": "2026-10-01",
       "title": "JAOPS",
@@ -403,6 +586,24 @@
       "more_label": "会社サイトの発表（英語）"
     },
     {
+      "id": "space-data-20261112",
+      "date": "2026-11-12",
+      "title": "スペースデータ",
+      "sector": "data",
+      "stage": "ゼンリン系からの出資",
+      "method": "出資",
+      "amount": "非公表",
+      "parties": "ゼンリンフューチャーパートナーズが運営するファンド",
+      "purpose": "衛星データなどから現実の空間をデジタル上に再現し、ゼンリングループの地図情報と組み合わせる事業連携を検討する。",
+      "note": "11月19日の増資と引受先が異なります。同じ調達ラウンドかどうかは不明です。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000272.000080352.html",
+      "firm": "space-data",
+      "mixed": true,
+      "more": "https://prtimes.jp/main/html/rd/p/000000104.000080352.html",
+      "more_label": "衛星データを使った事業",
+      "syndicated": true
+    },
+    {
       "id": "space-quarters-20261113",
       "date": "2026-11-13",
       "title": "Space Quarters",
@@ -414,6 +615,24 @@
       "purpose": "軌道上で構造物を組み立てるロボットDAIQの開発と実証。",
       "note": "累計約18.2億円には、以前のエンジェルやシードでの調達が含まれます。",
       "url": "https://prtimes.jp/main/html/rd/p/000000024.000115275.html",
+      "syndicated": true
+    },
+    {
+      "id": "space-data-20261119",
+      "date": "2026-11-19",
+      "title": "スペースデータ",
+      "sector": "data",
+      "stage": "森ビル・クラフティア系からの出資",
+      "method": "第三者割当増資",
+      "amount": "非公表",
+      "parties": "森ビルイノベーションファンド、KRAFTIA Innovation Fund",
+      "purpose": "衛星データとAIを活用して都市やインフラをデジタル上に再現し、都市開発や建設に活用する。",
+      "note": "11月12日とは別の発表として掲載。11月10日のベクトルとの資本業務提携は、新株の発行か譲渡かが発表に書かれていないため、調達件数に入れていません。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000279.000080352.html",
+      "firm": "space-data",
+      "mixed": true,
+      "more": "https://prtimes.jp/main/html/rd/p/000000269.000080352.html",
+      "more_label": "11月10日の資本業務提携",
       "syndicated": true
     },
     {

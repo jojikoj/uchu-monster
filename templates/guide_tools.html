@@ -24,7 +24,8 @@
   </div>
 </div>
 {% elif tool in ['lab-cost', 'lab-size', 'gas-cost', 'estimate', 'cashflow', 'hours', 'resolution', 'mass'] %}
-<div id="{{ tool }}" class="article-tool js-only" data-calculator="{{ tool }}">
+<div id="{{ tool }}" class="article-tool js-only nojs-stub" data-calculator="{{ tool }}">
+  <noscript><p>この試算欄を使うにはJavaScriptが必要です。計算の前提と例は、前後の本文で確認できます。</p></noscript>
   {% if tool == 'lab-cost' %}
   <h3>熱真空・振動試験の利用料を試算する</h3>
   <div class="calc-grid">

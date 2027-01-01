@@ -137,13 +137,13 @@ def prepare(firms, sectors, articles, startups, sales, fund, history):
         report["listing"] = r["id"]
     research.validate(listings, doc["checked"])
     year=doc["year"]
-    title="宇宙スタートアップの資金調達と上場"
+    title="宇宙関連企業の資金調達と上場"
     desc=(f"{year}年に国内{len(index)}社が発表した資金調達{len(rows)}件を整理。出資と融資、融資枠や以前の発表を含む総額を区別し、"
           "企業別の発表と引受先、上場企業の公表資料を確認できます。")
     datasets=[
-        statistics_index.schema(f"{year}年の宇宙スタートアップの資金調達発表",desc,
+        statistics_index.schema(f"{year}年の宇宙関連企業の資金調達発表",desc,
             PATH+"#list",[("資金調達の発表",FILE)],[r["url"] for r in rows],
-            ["公表日","企業","調達の方法","金額（公表の範囲）","引受先・貸し手"]),
+            ["公表日","企業","調達の方法","金額（公表の範囲）","引受先・貸し手","宇宙以外の事業を含む例"]),
         statistics_index.schema("宇宙企業の上場時の発表","東京証券取引所グロース市場に上場した連結決算掲載企業の上場日と当日の公表資料。",
             PATH+"#listings",[("上場時の発表",LISTINGS)],[r[k] for r in listings for k in ("url","outline")],
             ["上場日・公表日","会社名","証券コード"])]
@@ -167,10 +167,11 @@ def write(page):
     with (config.DIST_DIR / FILE).open("w",encoding="utf-8-sig",newline="") as stream:
         out=csv.writer(stream)
         out.writerow(["公表日","会社名","分野","段階","調達の方法","公表額（合計不可）","金額の範囲",
-                      "引受先・貸し手の例","事業・使途","内訳・補足","発表","資料確認日","UCHU"])
+                      "引受先・貸し手の例","事業・使途","内訳・補足","発表","資料確認日","UCHU","宇宙以外の事業を含む例","補足資料"])
         for r in page["rows"]:
             out.writerow([r[k] for k in ("date","title","section","stage","method","amount","flag","parties",
-                                         "purpose","note","url")]+[page["checked"],base+r["id"]])
+                                         "purpose","note","url")]+[page["checked"],base+r["id"],
+                                         "該当" if r.get("mixed") else "",r.get("more","")])
     with (config.DIST_DIR / LISTINGS).open("w",encoding="utf-8-sig",newline="") as stream:
         out=csv.writer(stream)
         out.writerow(["上場日・公表日","会社名","証券コード","市場","事業・補足","当日の公表資料","事前の資料","資料確認日","UCHU"])
@@ -181,7 +182,7 @@ def write(page):
 
 def index(page, add):
     add("資金調達",page["title"],PATH,page["description"],
-        f"宇宙企業 出資 融資 銀行 {page['year']}年 直近 最近の動き 動向 国内 日本 上場 IPO まとめ 調達額 投資家 引受先 発表 一覧")
+        f"宇宙企業 スタートアップ ベンチャー 宇宙スタートアップ 資金調達 出資 融資 銀行 {page['year']}年 直近 最近の動き 動向 国内 日本 上場 IPO まとめ 調達額 投資家 引受先 発表 一覧")
     add("資金調達","資金調達・宇宙戦略基金の採択・JAXAとの契約を企業ごとに比較",PATH+"#compare",
         "企業別の年表とCSV","スタートアップ 受注実績 融資 出資 調達額 補助金 競争入札 比較表 照合 時系列")
     add("資金調達","上場した宇宙企業の発表と決算",PATH+"#listings","東証グロース上場時の資料",

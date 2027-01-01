@@ -14,10 +14,11 @@
     <a href="{{ base }}/guide/space-entry-cost/"><span>見積書を作る</span><strong>試作品の原価を試算 →</strong></a>
     <a href="{{ base }}/guide/satellite-test-facilities/"><span>試験を外注する</span><strong>国内10窓口を比べる →</strong></a>
   </nav>
+  {% for key, topic in topics.items() %}{{ m.jump(key, '.guide-grid .guide-card:not([data-topic="'~key~'"])', topic.name~'の記事'~topic.count~'本', base~'/guide/') }}{% endfor %}
   <div class="guide-filters js-only" role="search" aria-label="記事の絞り込み">
     <div class="filter-row">
       <button type="button" class="chip" data-guide-topic="" aria-pressed="true">すべて</button>
-      {% for key, topic in topics.items() %}<button type="button" id="{{ key }}" class="chip" data-guide-topic="{{ key }}" aria-pressed="false" title="{{ topic.intro }}">{{ topic.name }} <span>{{ topic.count }}</span></button>{% endfor %}
+      {% for key, topic in topics.items() %}<button type="button" class="chip" data-guide-topic="{{ key }}" aria-pressed="false" title="{{ topic.intro }}">{{ topic.name }} <span>{{ topic.count }}</span></button>{% endfor %}
     </div>
     <label class="search-box">{{ m.search_icon() }}<input type="search" autocomplete="off" maxlength="100" aria-label="記事を検索" placeholder="記事を検索" data-guide-q></label>
   </div>

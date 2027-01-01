@@ -1,0 +1,242 @@
+{
+  "checked": "2027-01-02",
+  "qzss": {
+    "overview": "https://qzss.go.jp/events/ceatec_261221.html",
+    "hardware": "https://www.isas.jaxa.jp/visit/audio/jp/guide/15/",
+    "publications": {
+      "2025": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2025nendo.pdf",
+      "2026": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2026nendo.pdf"
+    },
+    "jobs": [
+      {
+        "id": "payload",
+        "title": "測位ミッションペイロードの開発",
+        "party": "日本電気株式会社",
+        "events": [
+          {
+            "year": 2025,
+            "page": 185,
+            "no": 1569,
+            "date": "2025-07-18",
+            "amount": 7828667000,
+            "change": false
+          },
+          {
+            "year": 2025,
+            "page": 196,
+            "no": 1823,
+            "date": "2025-08-22",
+            "amount": 11675851000,
+            "change": true
+          },
+          {
+            "year": 2026,
+            "page": 135,
+            "no": 1381,
+            "date": "2026-08-18",
+            "amount": 17932156000,
+            "change": true
+          },
+          {
+            "year": 2026,
+            "page": 156,
+            "no": 1802,
+            "date": "2026-10-15",
+            "amount": 717200000,
+            "change": true
+          }
+        ]
+      },
+      {
+        "id": "accuracy",
+        "title": "SIS-URE等精度評価及びΔV高精度化実証支援",
+        "party": "ライトハウステクノロジー・アンド・コンサルティング株式会社",
+        "events": [
+          {
+            "year": 2025,
+            "page": 212,
+            "no": 2169,
+            "date": "2025-10-06",
+            "amount": 42900000,
+            "change": false
+          }
+        ]
+      },
+      {
+        "id": "bus-a",
+        "title": "衛星バス/システム等の開発(その1)",
+        "party": "三菱電機株式会社",
+        "events": [
+          {
+            "year": 2025,
+            "page": 217,
+            "no": 2268,
+            "date": "2025-10-21",
+            "amount": 1632202000,
+            "change": false
+          },
+          {
+            "year": 2026,
+            "page": 158,
+            "no": 1852,
+            "date": "2026-10-22",
+            "amount": 1626900000,
+            "change": true
+          }
+        ]
+      },
+      {
+        "id": "bus-b",
+        "title": "衛星バス/システム等の開発(その2)",
+        "party": "三菱電機株式会社",
+        "events": [
+          {
+            "year": 2025,
+            "page": 217,
+            "no": 2269,
+            "date": "2025-10-21",
+            "amount": 4686429000,
+            "change": false
+          },
+          {
+            "year": 2025,
+            "page": 255,
+            "no": 3118,
+            "date": "2026-02-16",
+            "amount": 14501421000,
+            "change": true
+          },
+          {
+            "year": 2026,
+            "page": 107,
+            "no": 831,
+            "date": "2026-05-27",
+            "amount": 2237290000,
+            "change": true
+          },
+          {
+            "year": 2026,
+            "page": 130,
+            "no": 1294,
+            "date": "2026-07-31",
+            "amount": 404635000,
+            "change": true
+          },
+          {
+            "year": 2026,
+            "page": 149,
+            "no": 1671,
+            "date": "2026-09-29",
+            "amount": 3895650000,
+            "change": true
+          },
+          {
+            "year": 2026,
+            "page": 158,
+            "no": 1853,
+            "date": "2026-10-22",
+            "amount": 1037234000,
+            "change": true
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "title": "衛星開発に係る評価解析業務支援",
+        "party": "宇宙技術開発株式会社",
+        "events": [
+          {
+            "year": 2025,
+            "page": 252,
+            "no": 3053,
+            "date": "2026-02-10",
+            "amount": 75513900,
+            "change": false
+          }
+        ]
+      },
+      {
+        "id": "amplifier",
+        "title": "L帯固体電力増幅器の開発",
+        "party": "日本電気株式会社",
+        "events": [
+          {
+            "year": 2026,
+            "page": 107,
+            "no": 832,
+            "date": "2026-05-27",
+            "amount": 879527000,
+            "change": false
+          },
+          {
+            "year": 2026,
+            "page": 154,
+            "no": 1776,
+            "date": "2026-10-09",
+            "amount": 1114377000,
+            "change": true
+          }
+        ]
+      }
+    ]
+  },
+  "sar": {
+    "overview": "https://www8.cao.go.jp/space/taskforce/rs/dai4/siryou1-9.pdf#page=7",
+    "awards": {
+      "qps": [
+        "https://i-qps.net/news/3559/",
+        "受注金額"
+      ],
+      "synspective": [
+        "https://www2.jpx.co.jp/disc/290A0/140120260401595252.pdf#page=1",
+        "落札金額"
+      ]
+    },
+    "bid_dates": {
+      "synspective": "2026-03-31"
+    },
+    "bundle": {
+      "firm": "qps",
+      "date": "2025-03-31",
+      "million": 856,
+      "url": "https://www2.jpx.co.jp/disc/55950/140120250328503786.pdf#page=1",
+      "contracts": [
+        "cao-6z-416",
+        "cao-7k-165"
+      ]
+    }
+  },
+  "charter": {
+    "investment": "https://www.sd-services.co.jp/wp/wp-content/uploads/2026/03/20260302_JP.pdf#page=1",
+    "service": "https://www.sd-services.co.jp/service/",
+    "drill": {
+      "publication": "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2024nendo.pdf",
+      "lines": [
+        {
+          "date": "2024-10-16",
+          "page": 79,
+          "no": 1192,
+          "amount": 19897900,
+          "remark": "-"
+        },
+        {
+          "date": "2024-12-16",
+          "page": 107,
+          "no": 1671,
+          "amount": 7839920,
+          "remark": "変更契約"
+        },
+        {
+          "date": "2025-03-11",
+          "page": 146,
+          "no": 2337,
+          "amount": 0,
+          "remark": "変更契約"
+        }
+      ]
+    },
+    "registry": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=6010001219079",
+    "renamed_plan": "2026-04-01",
+    "renamed_registry": "2026-04-06"
+  }
+}

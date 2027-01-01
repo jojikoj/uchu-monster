@@ -1,5 +1,6 @@
 """産業、予告、実績を区別し、記事の根拠とページ間の参照を再現する。"""
 import csv
+import re
 from collections import Counter
 from copy import deepcopy
 from datetime import date, datetime
@@ -9,7 +10,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from gen import agenda, answers, awards, bids, budget, build, config, deals, earth, financing, fiscal, fund_periods, industry, japan_results, labs, market, occupations, opportunities, qualified, regions, research, routes, sales, startups, statistics_index, terms, timeline, trade, vendors, work_stats
+from jinja2 import Environment, FileSystemLoader
+
+from gen import agenda, answers, awards, bids, budget, build, cabinet, config, deals, earth, financing, fiscal, fund_periods, industry, japan_results, labs, market, occupations, opportunities, projects, qualified, regions, research, routes, sales, startups, statistics_index, terms, timeline, trade, vendors, work_stats
 
 
 def fixtures():
@@ -61,8 +64,9 @@ class ContractTest(unittest.TestCase):
         self.assertTrue(page["index"][1132]["company"])
         self.assertFalse(page["index"][103]["firm"])
         self.assertEqual(page["index"][1878]["firm"],"arkedge")
-        self.assertEqual(sum(n for k,name,n in page["firms"]),12)
-        self.assertEqual(len(page["firms"]),8)
+        self.assertEqual(sum(n for k,name,n in page["firms"]),13)
+        self.assertEqual(len(page["firms"]),9)
+        self.assertEqual((page["index"][1445]["firm"],page["index"][1445]["price"]),("sds",5999950))
         # 2つの公表表に同じ番号がある場合も、別の契約として扱う。
         self.assertEqual(page["index"][695]["id"],"proposal-695")
         self.assertNotEqual(page["index"][695]["price"],self.work["by_id"]["2026-695"]["price"])
@@ -100,7 +104,7 @@ class ContractTest(unittest.TestCase):
         self.assertTrue(all(r["story"]["url"] in page["datasets"][0]["isBasedOn"] for r in page["rows"]))
         self.assertIn("早稲田大学",areas["佐賀県"]["story"]["fact"])
         self.assertIn("振動試験",areas["神奈川県"]["story"]["fact"])
-        self.assertEqual(page["totals"],dict(orders=3598,firms=152,labs=87,case=15))
+        self.assertEqual(page["totals"],dict(orders=3598,firms=157,labs=87,case=15))
         self.assertEqual((page["selected"],page["parties"],page["multi"]),(13,998,4))
         self.assertEqual([n for label,n in page["excluded"]],[27,7,2,11])
         self.assertEqual(page["mode_counts"]["orders"],40)
@@ -228,7 +232,8 @@ class ContractTest(unittest.TestCase):
         self.assertEqual(data["distribution"]["機器の開発・製作"]["years"][0],114)
         self.assertEqual(sum(r["same"] for r in data["rows"]),12)
         self.assertEqual(sum(bool(r["alternate"]) for r in data["rows"]),19)
-        self.assertEqual(sum(bool(r["firm"]) for r in data["rows"]),54)
+        self.assertEqual(sum(bool(r["firm"]) for r in data["rows"]),55)
+        self.assertEqual(self.work["by_id"]["2024-1192"]["company"],"sds")
         self.assertEqual(len({v["id"] for v in data["rows"]}),1008)
         for v in data["rows"]:
             self.assertEqual(sum(v["years"]),v["count"])
@@ -248,9 +253,9 @@ class ContractTest(unittest.TestCase):
                 by_name.setdefault(r["party"],set()).add(r["vendor_id"])
         self.assertEqual(len(by_name["有限会社木村商店"]), 2)
         self.assertEqual(by_name["三菱スペース・ソフトウエア株式会社"], by_name["三菱電機ソフトウエア株式会社"])
-        self.assertEqual(sum(1 for r in self.rows if r["company"]),603)
-        self.assertEqual(sum(bool(c.get("trade_count")) for c in self.firms.values()),54)
-        self.assertEqual(sum(1 for r in self.full if r["company"]),732)
+        self.assertEqual(sum(1 for r in self.rows if r["company"]),604)
+        self.assertEqual(sum(bool(c.get("trade_count")) for c in self.firms.values()),55)
+        self.assertEqual(sum(1 for r in self.full if r["company"]),733)
         self.assertFalse(self.work["by_id"]["2022-605"]["company"])
 
     def test_plans(self):
@@ -295,12 +300,28 @@ class ResearchTest(unittest.TestCase):
                    deals=deals.prepare(firms,sectors,catalog["rows"],guides))
         companies = startups.prepare(hub,firms,sectors,guides)
         hub["financing"] = financing.prepare(firms,sectors,guides,companies,hub["sales"],hub["fund"],hub["history"])
+        hub["cabinet"] = cabinet.prepare(firms,guides)
+        hub["projects"] = projects.prepare(hub,guides)
         return hub
 
     def test_log_semantics(self):
         page = timeline.prepare(self.company_timeline(),self.firms,self.guides)
         firms = {r["firm"]: r for r in page["rows"]}
-        self.assertEqual((len(firms),page["total"],page["undated"],page["merged"]), (35,455,2,3))
+        self.assertEqual((len(firms),page["total"],page["undated"],page["merged"]), (43,668,2,3))
+        self.assertEqual(page["totals"],dict(fund=59,history=461,routes=13,cabinet=52,financing=17,
+                                             deals=45,sales=6,updates=15))
+        self.assertEqual({k:firms[k]["counts"]["cabinet"] for k in ("hirec","pasco","aes")},
+                         {"hirec":3,"pasco":5,"aes":1})
+        # 旧社名の競争入札と、社名変更後の契約・出資を同じ会社の年表にする。
+        self.assertEqual({e["kind"]:(e["day"],e["amount"]) for e in firms["sds"]["events"]},
+                         {"history":("2024-10-16","19,897,900円"), "financing":("2026-03-02","非公表"),
+                          "cabinet":("2026-08-17","59,400,000円"), "routes":("2026-08-27","5,999,950円")})
+        self.assertEqual({k:len(firms[k]["events"]) for k in
+                          ("japan-leo-shachu","beam-technologies","power-laser","industrial-x")},
+                         {"japan-leo-shachu":7,"beam-technologies":2,"power-laser":3,"industrial-x":3})
+        self.assertEqual({k:firms[k]["project"][0] for k in ("sds","qps","synspective","nec","mitsubishi-electric")},
+                         {"sds":"charter","qps":"sar","synspective":"sar","nec":"qzss","mitsubishi-electric":"qzss"})
+        self.assertIsNone(firms["beam-technologies"]["project"])
         for key, log in firms.items():
             self.assertGreaterEqual(len(log["counts"]), 2)
             self.assertEqual(self.firms[key]["timeline"], len(log["events"]))
@@ -319,6 +340,221 @@ class ResearchTest(unittest.TestCase):
                   if e["kind"]=="deals" and e["day"]<"2026-04-01"]
         self.assertEqual(merger, [timeline.MERGER]*3)
         self.assertEqual(firms["arkedge"]["needs"]["count"], 24)
+
+    def reject(self, name, change, message, call):
+        """資料の1か所を壊すと、公開前に止まることを確かめる。"""
+        original = industry.read
+        doc = original(name)
+        change(doc)
+        with patch.object(industry,"read",side_effect=lambda key: doc if key==name else original(key)):
+            with self.assertRaisesRegex(ValueError,message):
+                call()
+
+    def test_cabinet_contracts(self):
+        page = cabinet.prepare(self.firms,self.guides)
+        rows = {r["id"]:r for r in page["rows"]}
+        self.assertEqual((len(rows),page["units"],len(page["tables"]),page["total"]>len(rows)),(167,6,8,True))
+        self.assertEqual(sum(bool(r.get("firm")) for r in rows.values()),62)
+        self.assertEqual(page["series"]["sar"],10)
+        self.assertTrue(all(r["amount"] is None and r["text"]=="単価契約" for r in rows.values() if r["mode"]=="単価契約"))
+        self.assertTrue(all(r["url"].startswith("https://www.cao.go.jp/") for r in rows.values()))
+        self.assertEqual((rows["cao-8z-327"]["amount"],rows["cao-8z-327"]["firm"]),(59400000,"sds"))
+        self.assertEqual(rows["cao-6z-422"]["amount"],56463294000)
+        self.assertEqual([r["date"] for r in page["rows"]],sorted((r["date"] for r in page["rows"]),reverse=True))
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            cabinet.write(page)
+            with (Path(tmp)/cabinet.FILE).open(encoding="utf-8-sig",newline="") as stream:
+                out = list(csv.DictReader(stream))
+        self.assertEqual((len(out),list(out[0])),(167,cabinet.HEADERS))
+        self.assertEqual(sum(r["契約金額（円）"]=="" for r in out),6)
+        self.assertTrue(all(r["UCHU"].startswith(config.SITE_BASE_URL+"/nyusatsu/cabinet/#cao-") for r in out))
+        found = []
+        cabinet.index(page,lambda *values: found.append(values))
+        self.assertEqual(len(found),1+len(page["fields"])+167)
+        self.assertEqual(len({v[2] for v in found}),len(found))
+
+    def test_cabinet_rejects_invalid_records(self):
+        def first(doc, **values):
+            doc["rows"][0].update(values)
+
+        def source(doc, **values):
+            next(iter(doc["sources"].values())).update(values)
+
+        def after_merger(doc):
+            row = next(r for r in doc["rows"] if r.get("firm")=="skyperfect-jsat" and r["date"]<"2026-04-01")
+            source_2026 = next(k for k,v in doc["sources"].items() if v["fy"]==2026)
+            row.update(date="2026-04-01",source=source_2026,no=1)
+            doc["rows"] = [row]
+
+        for change, message in [
+                (lambda d: source(d,pdf="https://example.com/a.pdf"), "内閣府・原表"),
+                (lambda d: source(d,csv="http://www.cao.go.jp/a.csv"), "内閣府・原表"),
+                (lambda d: source(d,listed="2027-12-31"), "内閣府・原表"),
+                (lambda d: first(d,date="2020-04-01"), "契約年度"),
+                (lambda d: first(d,no=0), "契約年度"),
+                (lambda d: d["rows"].append(dict(d["rows"][0])), "契約年度"),
+                (lambda d: first(d,party=""), "公表欄"),
+                (lambda d: first(d,amount=0), "契約金額"),
+                (lambda d: first(d,amount="100"), "契約金額"),
+                (lambda d: first(d,ref=["補足","http://example.com/"]), "補足資料"),
+                (after_merger, "合併")]:
+            self.reject("cabinet",change,message,lambda: cabinet.prepare(deepcopy(self.firms),self.guides))
+
+        def two_labels(doc):
+            next(r for r in doc["rows"] if r.get("firm")=="qps")["label"] = "別の名義"
+        self.reject("cabinet",two_labels,"内閣府の契約先",lambda: cabinet.prepare(deepcopy(self.firms),self.guides))
+
+    def test_cabinet_links_work_without_javascript(self):
+        page = cabinet.prepare(self.firms,self.guides)
+        # JSなしの絞り込み(data-buyer)は、JSありの掲載名での絞り込みと同じ行になる。
+        for key,label in page["by_firm"].items():
+            self.assertEqual({r["id"] for r in page["rows"] if r["buyer"]==key},
+                             {r["id"] for r in page["rows"] if r["label"]==label})
+        env = Environment(loader=FileSystemLoader(str(config.TEMPLATES_DIR)),autoescape=True)
+        env.filters["nobr"] = str  # 読み込み時にフィルター名が要るだけ。jumpでは使わない。
+        html = str(env.get_template("macros.html").module.jump(
+            "series-sar",'.fund-list [data-research-item]:not([data-series="sar"])',"小型SARの実証","/x/","series","sar"))
+        self.assertIn('id="series-sar" data-jump="series" data-choice="sar"',html)
+        self.assertIn('<style>#series-sar:target ~ .fund-list [data-research-item]:not([data-series="sar"])',html)
+        # JSオフで非表示になる要素を、#リンクの行き先にしない。
+        for path in config.TEMPLATES_DIR.glob("*.html"):
+            for tag in re.findall(r"<\w+ [^<>]*data-jump=[^<>]*>",path.read_text()):
+                self.assertNotIn("js-only",tag,path.name)
+        source = (config.TEMPLATES_DIR/"cabinet.html").read_text()
+        self.assertIn("関係する契約をすべて集めた一覧ではありません",source)
+        self.assertIn('id="cab-sources"',source)
+
+    def test_projects_trace_contracts_without_sums(self):
+        hub = self.company_timeline()
+        page = hub["projects"]
+        self.assertEqual((len(page["events"]),page["changes"],len(page["qzss"]["jobs"])),(16,10,6))
+        self.assertEqual([(year,[len(both[k]) for k in ("qps","synspective")]) for year,both in page["years"]],
+                         [(2026,[1,1]),(2025,[2,2]),(2024,[1,1]),(2023,[1,1])])
+        # 件名の対象年度で分けるので、前年度3月の契約も翌年度の実証に入る。
+        self.assertTrue(any(r["date"]<"2025-04-01" for r in page["years"][1][1]["qps"]))
+        self.assertEqual((page["drill"]["price"],page["sds"]["amount"],page["demo"]["price"]),(19897900,59400000,5999950))
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            projects.write(page)
+            with (Path(tmp)/projects.FILE).open(encoding="utf-8-sig",newline="") as stream:
+                out = list(csv.DictReader(stream))
+        self.assertEqual((len(out),list(out[0])),(16,projects.HEADERS))
+        self.assertEqual(sum(r["備考の変更契約表記"]=="変更契約" for r in out),10)
+        found = []
+        projects.index(page,lambda *values: found.append(values))
+        self.assertEqual(len(found),3+6)
+        charter = next(v for v in found if v[2].endswith("#charter"))
+        self.assertTrue(all(word in charter[4] for word in ("防災訓練","変更契約","衛星データサービス企画","法人番号")))
+
+    def test_drill_changes_stay_outside_statistics(self):
+        hub = self.company_timeline()
+        page = hub["projects"]
+        self.assertEqual([(r["no"],r["date"],r["amount"],r["change"],r["page"]) for r in page["drill_lines"]],
+                         [(1192,"2024-10-16",19897900,False,79),(1671,"2024-12-16",7839920,True,107),
+                          (2337,"2025-03-11",0,True,146)])
+        self.assertTrue(all(r["url"].endswith("zui2024nendo.pdf#page="+str(r["page"])) for r in page["drill_lines"]))
+        # 変更契約は競争入札の行にも合計にも入れない。
+        history = {r["id"]:r for r in hub["history"]["rows"]}
+        self.assertFalse({"contract-2024-1671","contract-2024-2337"} & set(history))
+        self.assertEqual(history["contract-2024-1192"]["price"],19897900)
+        log = timeline.prepare(hub,self.firms,self.guides)
+        events = next(r for r in log["rows"] if r["firm"]=="sds")["events"]
+        drill = next(e for e in events if e["kind"]=="history")
+        self.assertEqual((drill["day"],drill["amount"],drill["extra_url"],drill["extra_label"]),
+                         ("2024-10-16","19,897,900円",page["drill_lines"][1]["url"],"変更契約の原表"))
+        self.assertEqual((drill["checked"],log["checked"]),(page["checked"],page["checked"]))
+        for text in ("当初契約","2024/12/16（7,839,920円）","2025/03/11（0円）","合算していません"):
+            self.assertIn(text,drill["detail"])
+        self.assertEqual([e["key"] for r in log["rows"] for e in r["events"] if e["extra_label"]],
+                         ["contract-2024-1192"])
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            timeline.write(log)
+            with (Path(tmp)/timeline.FILE).open(encoding="utf-8-sig",newline="") as stream:
+                row = next(r for r in csv.DictReader(stream) if r["年表"].endswith("#sds-contract-2024-1192"))
+        self.assertIn("2025/03/11（0円）",row["注意点と経過"])
+        self.assertEqual(row["関連資料"],page["drill_lines"][1]["url"])
+
+        def lines(doc):
+            return doc["charter"]["drill"]["lines"]
+
+        for change, message in [
+                (lambda d: lines(d)[0].update(amount=19897901), "当初契約"),
+                (lambda d: lines(d)[0].update(page=80), "当初契約"),
+                (lambda d: lines(d)[1].update(remark="-"), "契約行"),
+                (lambda d: lines(d)[2].update(amount=None), "契約行"),
+                (lambda d: lines(d)[2].update(amount=-1), "契約行"),
+                (lambda d: lines(d).reverse(), "契約行"),
+                (lambda d: lines(d)[2].update(date="2025-04-11"), "契約行"),
+                (lambda d: lines(d).__delitem__(slice(1,None)), "当初契約")]:
+            self.reject("industry_projects",change,message,lambda: projects.prepare(hub,self.guides))
+
+    def test_sar_single_announcement_matches_two_rows(self):
+        hub = self.company_timeline()
+        page = hub["projects"]
+        self.assertEqual([(r["id"],r["amount"],r["date"]) for r in page["bundle"]["rows"]],
+                         [("cao-6z-416",602706143,"2025-03-27"),("cao-7k-165",339479879,"2025-04-01")])
+        self.assertEqual((page["bundle"]["million"],page["sar"]["bid_dates"]),(856,{"synspective":"2026-03-31"}))
+        for change in (lambda d: d["sar"]["bundle"].update(contracts=["cao-6z-416","cao-7k-166"]),
+                       lambda d: d["sar"]["bundle"].update(contracts=["cao-6z-416"]),
+                       lambda d: d["sar"]["bundle"].update(date="2026-03-31")):
+            self.reject("industry_projects",change,"SARの会社発表",lambda: projects.prepare(hub,self.guides))
+
+    def test_home_reaches_main_topics(self):
+        home = (config.TEMPLATES_DIR/"home.html").read_text(encoding="utf-8")
+        nav = home.split('<nav class="portal-topics"',1)[1].split("</nav>",1)[0]
+        paths = ("deals","projects","financing","budget","fleet","regions","jobs","terms")
+        self.assertEqual(nav.count("<a "),len(paths))
+        for name in paths:
+            self.assertIn('href="{{ base }}/industry/%s/"' % name, nav)
+        self.assertIn("発注と受注",nav)
+        self.assertIn("for r in portal.projects.rows",home)
+
+    def test_projects_reject_mismatched_evidence(self):
+        hub = self.company_timeline()
+
+        def events(doc, key):
+            return next(j["events"] for j in doc["qzss"]["jobs"] if j["id"]==key)
+
+        def amplifier(doc):
+            events(doc,"amplifier")[0]["amount"] += 1
+
+        for change, message in [
+                (lambda d: d["qzss"]["jobs"].append(deepcopy(d["qzss"]["jobs"][0])), "契約ID"),
+                (lambda d: events(d,"bus-b")[1].update(change=False), "契約行"),
+                (lambda d: events(d,"bus-b").reverse(), "契約行"),
+                (lambda d: events(d,"bus-b")[0].update(amount="1"), "契約行"),
+                (amplifier, "技術提案方式"),
+                (lambda d: d["charter"].update(investment="https://example.com/"), "社名・原表・出資")]:
+            self.reject("industry_projects",change,message,lambda: projects.prepare(hub,self.guides))
+        broken = dict(hub, history=dict(hub["history"], rows=deepcopy(hub["history"]["rows"])))
+        next(r for r in broken["history"]["rows"] if r["id"]=="contract-2024-1192")["company"] = ""
+        with self.assertRaisesRegex(ValueError,"社名・原表・出資"):
+            projects.prepare(broken,self.guides)
+        rows = deepcopy(hub["cabinet"]["rows"])
+        next(r for r in rows if r.get("topic")=="sar")["title"] = cabinet.SAR
+        with self.assertRaisesRegex(ValueError,"SARの年度"):
+            projects.sar_by_year(rows)
+
+    def test_renamed_company_funding_and_mixed_business(self):
+        hub = self.company_timeline()
+        page = hub["financing"]
+        rows = {r["id"]:r for r in page["rows"]}
+        self.assertEqual((rows["sds-20260302"]["method"],rows["sds-20260302"]["amount"],rows["sds-20260302"]["firm"]),
+                         ("追加出資・新規出資","非公表","sds"))
+        track = next(r for r in page["compare"]["rows"] if r["firm"]=="sds")
+        self.assertEqual((track["name"],track["contracts"],track["projects"]),("衛星データサービス企画株式会社",1,0))
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            (Path(tmp)/financing.PATH).mkdir(parents=True)
+            financing.write(page)
+            with (Path(tmp)/financing.FILE).open(encoding="utf-8-sig",newline="") as stream:
+                out = list(csv.DictReader(stream))
+        self.assertEqual((len(out),sum(r["宇宙以外の事業を含む例"]=="該当" for r in out)),
+                         (36,sum(bool(r.get("mixed")) for r in rows.values())))
+        self.assertTrue(all(not r["補足資料"] or r["補足資料"].startswith("https://") for r in out))
+
+        # 旧社名の契約は、法人番号が合わなければ接続しない。
+        def number(doc):
+            doc["organizations"]["衛星データサービス"]["number"] = "0000000000000"
+        self.reject("company_funding",number,"法人番号",lambda: self.company_timeline())
 
     def test_log_examples_have_the_promised_records(self):
         page = timeline.prepare(self.company_timeline(), self.firms, self.guides)
@@ -456,8 +692,11 @@ class ResearchTest(unittest.TestCase):
         self.assertEqual(len(data["rows"]),188)
         self.assertEqual((data["calls"],data["adopted"],len(data["none"]),len(data["pending"])),(70,56,2,12))
         self.assertEqual([m["total"] for m in data["table"]],[55,112,21])
-        self.assertEqual(data["seen_companies"],41)
-        self.assertEqual(sum(bool(x.get("company")) for x in data["rows"]),64)
+        self.assertEqual(data["seen_companies"],45)
+        self.assertEqual(sum(bool(x.get("company")) for x in data["rows"]),74)
+        self.assertEqual(Counter(x["company"] for x in data["rows"] if x.get("company") in
+                                 ("japan-leo-shachu","industrial-x","power-laser","beam-technologies")),
+                         {"japan-leo-shachu":5,"industrial-x":2,"power-laser":2,"beam-technologies":1})
         who = Counter(x["who"] for x in data["rows"])
         self.assertEqual(who["国立大学法人東京大学"],5)
         for k in ("国立大学法人京都大学","国立大学法人横浜国立大学"):
@@ -571,15 +810,20 @@ class ResearchTest(unittest.TestCase):
         companies=startups.prepare({"fund":grant,"history":history},self.firms,self.sectors,self.guides)
         annual=sales.prepare(self.firms,self.sectors,self.guides)
         page=financing.prepare(self.firms,self.sectors,self.guides,companies,annual,grant,history)
-        self.assertEqual((len(page["rows"]),page["firms"],page["previous"],page["undisclosed"]),(25,23,3,4))
-        self.assertEqual(sum("financing" in c for c in self.firms.values()),12)
-        self.assertEqual(sum("financing" in c for c in companies["rows"]),5)
-        self.assertEqual(sum("financing" in c and "startup" in c for c in self.firms.values()),4)
+        self.assertEqual((len(page["rows"]),page["firms"],page["previous"],page["undisclosed"]),(36,33,4,10))
+        self.assertEqual(sum("financing" in c for c in self.firms.values()),19)
+        self.assertEqual(sum("financing" in c for c in companies["rows"]),6)
+        self.assertEqual(sum("financing" in c and "startup" in c for c in self.firms.values()),5)
         articles={r["id"]:r for r in page["rows"]}
         june=articles["space-bd-20260617"]
         self.assertEqual((june["aggregate"],june["amount"]),("prior","35億円超"))
         self.assertEqual(june["related"][0][0],"space-bd-20260123")
         self.assertEqual(articles["mjolnir-20260529"]["aggregate"],"ceiling")
+        # 約3億円のうち債務の株式化があり、新しい現金の額とは読めない。
+        self.assertEqual((articles["ale-20260421"]["aggregate"],articles["ale-20260421"]["amount"]),("prior","約3億円"))
+        self.assertIn("DES",articles["ale-20260421"]["note"])
+        self.assertTrue(all(articles[k]["mixed"] for k in ("oceanic-20260212","industrial-x-20260528","power-laser-20260902")))
+        self.assertEqual(sum(r["title"]=="スペースデータ" for r in page["rows"]),2)
         self.assertEqual([x["code"] for x in page["listings"]],["9348","186A","290A","402A","464A"])
         self.assertEqual(page["listings"][-1]["sales"],"sales-qps")
 
@@ -593,22 +837,25 @@ class ResearchTest(unittest.TestCase):
         orgs=source["organizations"]
         data=financing.compare(orgs,idx,grant,history)
         self.assertEqual((len(data["rows"]),len(data["others"]),data["funded"],data["vendors"],data["both"]),
-                         (11,12,11,4,4))
+                         (17,16,16,5,4))
         self.assertEqual(Counter(e["label"] for _,_,e in data["events"]),
-                         {"基金採択":17, "競争入札":12, "資金調達":25})
-        self.assertEqual(len({e["path"] for _,_,e in data["events"]}),54)
+                         {"基金採択":28, "競争入札":13, "資金調達":36})
+        self.assertEqual(len({e["path"] for _,_,e in data["events"]}),77)
         self.assertTrue(all(not e["amount"] for _,_,e in data["events"] if e["label"]=="基金採択"))
         seq=next(r["timeline"] for r in data["rows"] if r["firm"]=="solafune")
         self.assertEqual([r["amount"] for r in seq],["","4,785,000円","50億円超","44,000,000円"])
         self.assertEqual([r["date"] for r in seq],sorted(r["date"] for r in seq))
-        self.assertEqual(set(r["track"] for r in grant["rows"] if "track" in r),{x["id"] for x in data["rows"]})
-        self.assertEqual(sum("track" in r for r in history["rows"]),12)
+        # 衛星データサービスは基金の代表課題がなく、旧社名の競争入札だけで年表に載る。
+        self.assertEqual(set(r["track"] for r in grant["rows"] if "track" in r),
+                         {x["id"] for x in data["rows"] if x["projects"]})
+        self.assertEqual([x["firm"] for x in data["rows"] if not x["projects"]],["sds"])
+        self.assertEqual(sum("track" in r for r in history["rows"]),13)
         with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
             (Path(tmp)/financing.PATH).mkdir(parents=True)
             financing.write_comparison(data,source["checked"])
             with (Path(tmp)/financing.TIMELINE).open(encoding="utf-8-sig") as stream:
                 rows=list(csv.DictReader(stream))
-            self.assertEqual(len(rows),54)
+            self.assertEqual(len(rows),77)
             self.assertTrue(all(r["資料"].startswith("https://") and r["UCHU"].startswith(config.SITE_BASE_URL)
                                 and r["資料確認日"]==source["checked"] for r in rows))
         orgs["Solafune"]["number"]=orgs["Space BD"]["number"]

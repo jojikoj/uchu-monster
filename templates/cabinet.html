@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% import "macros.html" as m with context %}
+{% block main %}
+{% call tool.header("CABINET OFFICE", hub.description) %}
+  <a href="#find" class="js-only">契約先や金額で絞る ↓</a><a href="#list">契約一覧 ↓</a>
+  <a href="#method">収録条件と原表 ↓</a>
+  <a href="{{ base }}/industry/projects/">発注から部品開発まで追う →</a>
+{% endcall %}
+<div class="section hub cabinet" data-research="cabinet" data-checked="{{ hub.checked }}" data-csv-fields='{{ hub.headers|tojson }}' data-page-size="12">
+  <section class="cab-picks">
+    <h2>どんな仕事が発注された？</h2>
+    <p class="hub-blurb">編集部が選んだ{{ hub.rows|length }}件です。内閣府が公表した契約日で年度を分けました。2026年度は12月11日現在の途中集計です。</p>
+    <div class="cab-fields">
+      {% for code,name,n in hub.fields %}
+        <a href="#field-{{ code }}"><b>{{ name }}</b><span>{{ n }}件 ↓</span></a>
+      {% endfor %}
+    </div>
+    <div class="directory-jumps">
+      <a href="#series-sar">小型SARの実証 {{ hub.series.sar }}件 ↓</a>
+      <a href="#series-qzss">みちびき11機体制 {{ hub.series.qzss }}件 ↓</a>
+      <a href="#series-dcr">災害・危機管理通報 {{ hub.series.dcr }}件 ↓</a>
+    </div>
+  </section>
+  {% call tool.controls("件名・契約先・原表番号", "みちびき、QPS、No.291") %}
+    <label>契約先<select data-facet="firm"><option value="">すべての契約先</option>
+      {% for name,n in hub.parties %}<option value="{{ name }}">{{ name }}（{{ n }}件）</option>{% endfor %}
+    </select></label>
+    <label>契約年度<select data-facet="year"><option value="">すべての年度</option>
+      {% for year,n in hub.years %}<option value="{{ year }}">{{ year }}年度（{{ n }}件）</option>{% endfor %}
+    </select></label>
+    <label>分野<select data-facet="field"><option value="">すべての分野</option>
+      {% for code,name,n in hub.fields %}<option value="{{ code }}">{{ name }}（{{ n }}件）</option>{% endfor %}
+    </select></label>
+    <label>契約方式<select data-facet="type"><option value="">すべての方式</option>
+      {% for name,n in hub.kinds %}<option value="{{ name }}">{{ name }}（{{ n }}件）</option>{% endfor %}
+    </select></label>
+    <label>契約金額<select data-facet="size"><option value="">すべての金額</option>
+      <option value="small">1,000万円未満</option><option value="large">1,000万円以上</option><option value="unit">単価契約（金額記載なし）</option>
+    </select></label>
+    <label>並び順<select data-order><option value="date">契約が新しい順</option><option value="older">契約が古い順</option>
+      <option value="large">金額が高い順</option><option value="small">金額が低い順</option></select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="事業を絞る">
+    <button class="chip" type="button" data-filter="series" data-value="sar" aria-pressed="false">小型SAR実証</button>
+    <button class="chip" type="button" data-filter="series" data-value="qzss" aria-pressed="false">みちびき11機体制</button>
+    <button class="chip" type="button" data-filter="series" data-value="dcr" aria-pressed="false">災害通報</button>
+    <button class="chip" type="button" data-filter="failed" data-value="yes" aria-pressed="false">入札不調後の随意契約</button>
+  </div>
+  {{ tool.filter_summary() }}
+  <div class="history-summary js-only">
+    <div><small>金額の記載あり</small><strong data-summary="count">—</strong></div>
+    <div><small>契約金額の中央値</small><strong data-summary="median">—</strong></div>
+    <div><small>1,000万円未満</small><strong data-summary="low">—</strong></div>
+    <div><small>金額記載なし</small><strong data-summary="unit">—</strong></div>
+  </div>
+  <p class="hub-fine">金額欄が「単価契約」の行は、中央値と金額別の集計から除いています。複数年度の開発や画像の利用権など、契約内容や期間は異なります。</p>
+  <p class="hub-fine cab-scope">探している仕事がないときは、<a href="#cab-sources">内閣府の原表8点</a>で件名や会社名を確認してください。この一覧は<a href="#method">編集部が選んだ例</a>で、関係する契約のすべてではありません。</p>
+  {% set here = base ~ '/' ~ hub.path %}
+  {% for code,name,n in hub.fields %}{{ m.jump('field-'~code, '.fund-list [data-research-item]:not([data-field="'~code~'"])', name~'の契約'~n~'件', here, 'field', code) }}{% endfor %}
+  {% for key,name in [('sar','小型SARの実証'),('qzss','みちびき11機体制'),('dcr','災害・危機管理通報')] %}{{ m.jump('series-'~key, '.fund-list [data-research-item]:not([data-series="'~key~'"])', name~'の契約'~hub.series[key]~'件', here, 'series', key) }}{% endfor %}
+  {% for firm,label in hub.by_firm.items() %}{{ m.jump('buyer-'~firm, '.fund-list [data-research-item]:not([data-buyer="'~firm~'"])', label~'の契約', here, 'firm', label) }}{% endfor %}
+  {{ tool.count() }}
+  <div class="fund-list" data-route-list>
+    {% for r in hub.rows %}
+    <article id="{{ r.id }}" class="research-hit fund-item" tabindex="-1" data-research-item data-report-item
+      data-field="{{ r.field }}" data-firm="{{ r.label }}" data-buyer="{{ r.buyer }}" data-year="{{ r.year }}" data-type="{{ r.kind }}" data-series="{{ r.topic or '' }}"
+      data-no="{{ r.no }}" data-failed="{{ 'yes' if r.basis=='入札が不調' }}" data-price="{{ r.amount if r.amount is not none else '' }}" data-words="{{ r.keywords }}">
+      <div class="work-labels">
+        <b data-col="公表区分">{{ r.kind }}</b><span data-col="分野">{{ r.section }}</span>
+        <span data-col="契約年度" data-raw="{{ r.year }}">{{ r.year }}年度</span>
+      </div>
+      <h3><a href="#{{ r.id }}" data-col="件名">{{ r.title }}</a></h3>
+      <p class="fund-name">契約先　<strong data-col="相手方（原表）">{{ r.party }}</strong></p>
+      <p class="fund-name">{{ '選定方法' if r.kind=='競争入札' else '随意契約の理由' }}　<span data-col="方式・随意契約の理由（要約）">{{ r.basis }}</span></p>
+      <div class="work-links">
+        {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}">企業情報 →</a>{% endif %}
+        {% for label,path in r.routes %}<a href="{{ base }}/{{ path }}">{{ label }} →</a>{% endfor %}
+        {% if r.ref %}<a href="{{ r.ref[1] }}" data-col="補足資料" data-href>{{ r.ref[0] }} ↗</a>{% endif %}
+      </div>
+      <div class="fund-cite route-price">
+        <time datetime="{{ r.date }}" data-col="契約日" data-raw="{{ r.date }}">{{ r.date|replace('-', '/') }} 契約</time>
+        {% if r.amount is not none %}<strong data-col="契約金額（円）" data-raw="{{ r.amount }}">{{ r.text }}</strong>
+        {% else %}<strong>単価契約</strong><small>金額の記載なし</small>{% endif %}
+        <a class="sub-link" href="{{ r.url }}" data-col="内閣府の原表" data-href>内閣府 PDF　<span data-col="PDFページ" data-raw="{{ r.page }}">{{ r.page }}ページ</span>・<span data-col="原表番号" data-raw="{{ r.no }}">No.{{ r.no }}</span> ↗</a>
+      </div>
+      {% if r.note %}<p class="fund-note" data-col="注記">{{ r.note }}</p>{% endif %}
+      <span hidden data-col="検索用の名称" data-raw="{{ r.label }}"></span>
+      <span hidden data-col="金額の記載" data-raw="{{ r.mode }}"></span>
+      <span hidden data-col="資料の基準日" data-raw="{{ r.issued }}"></span>
+    </article>
+    {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section id="method" class="hub-block">
+    <h2>内閣府の原表と掲載範囲</h2>
+    <p class="hub-blurb">確認日 {{ hub.checked|replace('-', '/') }}。<a href="{{ hub.sources }}">内閣府「公共調達に関する公表」</a>の物品・役務等の原表8点、計{{ '{:,}'.format(hub.total) }}行から、件名・サービス名などから宇宙分野の仕事と判断した{{ hub.rows|length }}件を編集部が選び、分類した例です。関係する契約をすべて集めた一覧ではありません。</p>
+    <p class="hub-blurb">次のような契約は載せていません。</p>
+    <ul class="cab-omitted">
+      <li>施設の電気、緑地管理、清掃、賃借、什器や事務用品</li>
+      <li>情報収集衛星の地上システム・通信回線に関する個別の契約と、画像の判読・解析の教育訓練やソフト講習</li>
+      <li>雪氷環境でのSAR解析手法の調査など、解析・研究の一部</li>
+      <li>地理情報の調査、データ製作、画像の購入などのうち、衛星との関係を件名から特定しにくいもの</li>
+    </ul>
+    <p class="hub-blurb">ここにない契約があるかは、下の原表（PDF・CSV）で確認してください。</p>
+    <p class="hub-blurb">年度は4月から翌年3月まで。原表の1行を1件とし、件名が同じでも別行は分けています。原表番号は年度と区分ごとに振り直されます。法人名は原表の表記を残し、絞り込みでは略称や表記の違いを一部まとめています。</p>
+    <p class="hub-blurb">金額は「契約金額」欄をそのまま表示。予定価格、企業が発表する税抜の落札額、当年度の支払額とは区別します。金額欄が「単価契約」の{{ hub.units }}件はCSVの金額を空欄にしました。内閣府の予算総額や国内全体の受注額は推計していません。</p>
+    <div class="directory-jumps"><a href="{{ base }}/{{ hub.file }}" download>全{{ hub.rows|length }}件をCSVで保存 ↓</a><a href="{{ base }}/nyusatsu/contracts/">JAXAが発注した契約 →</a></div>
+    <div class="cab-sources" id="cab-sources">
+    {% for code,s in hub.tables.items() %}
+      <div><strong>{{ s.fy }}年度　{{ s.kind }}</strong>
+        <small>{{ s.listed|replace('-', '/') }}現在</small>
+        <div class="work-links"><a href="{{ s.pdf }}">原表PDF ↗</a><a href="{{ s.csv }}">内閣府CSV ↗</a></div>
+      </div>
+    {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

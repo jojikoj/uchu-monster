@@ -45,6 +45,7 @@
         <dt>予定納期</dt><dd data-col="予定納期">{{ x.due }}</dd>
         {% if x.terms %}<dt>照合する語</dt><dd data-col="公告を探す語">{{ x.terms|join('、') }}</dd>{% endif %}
       </dl>
+      {% if x.id=="jaxa-2026q4-083" %}<div class="work-links"><a href="{{ base }}/industry/projects/#qzss">みちびきの開発契約をたどる →</a></div>{% endif %}
       <div class="work-links"><a href="{{ x.url }}" data-col="計画表" data-href>予定表PDF（<span data-col="原表番号">No.{{ x.no }}</span>、p.{{ x.page }}）↗</a>
         <a href="{{ x.official.url }}" data-col="正式公告の確認先" data-href>公告を探す ↗</a></div>
       {% if x.history %}

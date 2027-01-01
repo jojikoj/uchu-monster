@@ -1,6 +1,17 @@
 /* 探す・比べる・手続きを確認する */
 :root { --muted:#54637b; --text-3:#596781; --ink:#101f3d; --gutter:28px; }
 [hidden], .no-js .js-only, dialog:not([open]) { display:none !important; }
+/* JavaScriptが無効なときの行き先。絞り込みの指定は macros.html の jump が出す。 */
+.jump-mark { display:block; height:0; scroll-margin-top:76px; }
+.jump-picked { display:none; margin:12px 0; padding:12px 16px; border-radius:8px; background:var(--accent-soft); font-weight:700; }
+.jump-picked a { color:var(--accent-ink); text-decoration:underline; }
+.jump-mark:target + noscript .jump-picked { display:block; }
+.no-js .jump-mark:target ~ .work-count [data-local-count], .no-js .jump-mark:target ~ .result-line :is([data-cf-result],[data-guide-count]),
+.no-js .jump-mark:target ~ noscript .nojs-all, .no-js .jump-mark:target ~ .history-summary { display:none; }
+.no-js .js-only.nojs-stub { display:block !important; }
+.no-js .nojs-stub > :not(h3,summary,noscript) { display:none !important; }
+.no-js .article-tool.nojs-stub { display:flex !important; flex-direction:column; }
+.no-js .article-tool.nojs-stub > h3 { order:-1; }
 html { scroll-padding-top:20px; }
 button, input, select { font:inherit; color:inherit; }
 button { cursor:pointer; }
@@ -727,3 +738,21 @@ tr[id^=planned-]:target td {background:var(--accent-soft)}
 .region-backlinks {display:flex;gap:4px 13px;flex-wrap:wrap;margin:5px 0 9px}
 .region-backlinks a {color:var(--accent-ink);font-weight:650;font-size:.82rem}
 .region-backlinks a:hover {text-decoration:underline;text-underline-offset:3px}
+
+/* トップ：8つの入口に無い分野を、最初の画面の近くに置く。 */
+.portal-topics {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:8px}
+.portal-topics a {display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 3px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--accent-ink);font-size:.82rem;font-weight:700;line-height:1.4;text-align:center}
+.portal-topics a:is(:hover,:focus-visible) {background:#e6edff}
+.home-sub {margin:28px 0 0;font-size:.96rem;font-weight:800}
+.purpose-links.home-cases {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.purpose-links.home-cases a:nth-child(n) {border-top:0;border-left:1px solid var(--line)}
+.purpose-links.home-cases a:first-child {border-left:0}
+@media (max-width:1300px) {.portal-topics {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:860px) {
+  .purpose-links.home-cases {grid-template-columns:1fr}
+  .purpose-links.home-cases a:nth-child(n) {padding:13px 0;border-left:0}
+  .purpose-links.home-cases a + a:nth-child(n) {border-top:1px solid var(--line)}
+}
+@media (max-width:600px) {.portal-topics {gap:5px}.portal-topics a {font-size:.74rem}}
+/* 背の低いスマホは写真の枠を詰め、分野の入口2段を最初の画面に収める。 */
+@media (max-width:640px) and (max-height:720px) {.portal-gallery {min-height:256px}}
