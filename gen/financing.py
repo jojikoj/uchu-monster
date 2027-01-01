@@ -99,7 +99,7 @@ def write(page):
 
 def index(page, add):
     add("資金調達",page["title"],PATH,page["description"],
-        f"宇宙企業 出資 融資 銀行 {page['year']}年 直近 日本 国内 上場 IPO 調達額 投資家 引受先 発表 一覧")
+        f"宇宙企業 出資 融資 銀行 {page['year']}年 直近 最近の動き 動向 国内 日本 上場 IPO まとめ 調達額 投資家 引受先 発表 一覧")
     add("資金調達","上場した宇宙企業の発表と決算",PATH+"#listings","東証グロース上場時の資料",
         "新規上場 IPO いつ 宇宙スタートアップ 東証 証券コード " + " ".join(
             t["title"]+" "+t["code"] for t in page["listings"]))

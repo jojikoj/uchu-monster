@@ -1,7 +1,10 @@
 {
   "checked": "2027-01-01",
   "survey": "https://www.sjac.or.jp/wp-content/uploads/2026/10/5_R7_uchu.pdf#page=3",
-  "target": "https://www.meti.go.jp/policy/mono_info_service/mono/space_industry/",
+  "target": "https://www8.cao.go.jp/space/plan/plan2/kaitei_fy05/honbun_fy05.pdf#page=11",
+  "decision": "https://www8.cao.go.jp/space/plan/keikaku.html",
+  "indicator": "https://www8.cao.go.jp/hyouka/r8bunseki/r8bunseki-29.pdf#page=8",
+  "projection": "https://www8.cao.go.jp/space/comittee/dai125/kiso.pdf#page=26",
   "world": "https://sia.org/affordability-productivity-drive-historic-satellite-industry-growth-satellite-industry-association-releases-29th-annual-state-of-the-satellite-industry-report/",
   "roadmap": "https://www8.cao.go.jp/space/plan/plan2/kaitei_fy07/081225_gaiyou.pdf",
   "japan_columns": ["年度", "合計", "飛翔体", "地上施設", "ソフトウェア"],

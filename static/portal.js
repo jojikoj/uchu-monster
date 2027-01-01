@@ -140,6 +140,7 @@
       "/industry/field/#free-imagery":/(?:無料|タダ).*(?:衛星画像|人工衛星写真)|(?:衛星画像|衛星写真).*無料/,
       "/industry/startups/":/宇宙ベンチャー|スタートアップ|jstartup|新興企業/,
       "/industry/sales/":/決算|業績|売上|売上高/,
+      "/industry/#policy":/政府目標|基本計画|市場目標|成長目標|宇宙政策|倍増|兆円|工程表|試算/,
       "/industry/#market":/市場規模|宇宙市場|衛星産業/,
       "/industry/budget/":/宇宙産業予算|宇宙予算|宇宙関係予算|概算要求|政府予算|予算案|宇宙開発予算/,
       "/industry/data/":/衛星(データ|画像|写真)|入手先|リモートセンシング|衛星観測/,
@@ -226,6 +227,10 @@
     if (text.length<5 || text.length>120 || !/[ぁ-ゖ]/.test(text) ||
         !/(?:[?。]|です|ます|たい|とは|には|から|できる|教えて|知りたい|探して|ほしい|の[一-龯ァ-ヶ])/u.test(text)) return none;
     const preserved = /^(?:きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり)$/;
+    // 用言の一部分だけが「受」「調」などの独立した検索語になるのを避ける。
+    const query=text.replace(/沈(?:んで|み|む)/g," 沈下 ")
+      .replace(/大きく(?:する|したい|な[るっ])/g," 拡大 ")
+      .replace(/(?:使え|受け|調べ|始め|出て|就け|少し|終わ|終え|動き|取りたい|探し|知りた|教え|考え|まとめて|思っ)/g," ");
     const useful = w => preserved.test(w) || (/[\p{Script=Han}\p{Script=Katakana}A-Za-z0-9]/u.test(w)
       && !/^(?:何|今|所|時|事|方|者|物|知|知る|教|教え|探|探す|探し|調べ|調べる|見|見る|見つけ|聞|分か|分かる|思|始|始め|始める|取|取る|出来|欲し|必要な)$/u.test(w));
     function attempt(chunks) {
@@ -236,7 +241,7 @@
       return sections.length ? {labels,sections} : none;
     }
     // ひらがなを含む固有名詞と英数字の型番を保ち、まず複合語のまま照合する。
-    const chunks=text.replace(/打ち?上げ|見積も?り/g," $& ").match(/きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり|打ち?上げ|見積も?り|[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*|[\p{Script=Han}\p{Script=Katakana}ー々]+/gu)||[];
+    const chunks=query.replace(/打ち?上げ|見積も?り/g," $& ").match(/きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり|打ち?上げ|見積も?り|[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*|[\p{Script=Han}\p{Script=Katakana}ー々]+/gu)||[];
     const result=attempt(chunks);
     if (result.sections.length || typeof Intl.Segmenter !== "function" || /[A-Za-z0-9][.-][A-Za-z0-9]/.test(text)) return result;
     segmenter ||= new Intl.Segmenter("ja",{granularity:"word"});
