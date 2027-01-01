@@ -237,7 +237,7 @@
     if (lab) return selected.map(lab.record);
     if (!productMode) {
       const showNeeds = selected.some(x => one(".buyer-needs",x.card));
-      const activeProofs=[["projects","基金の代表機関"],["trade_count","JAXA競争入札"],["route_count","企画・技術提案"],["cases","活用事例"],["updates","関連発表"],["sales","通期決算"],["financing","資金調達"],["startup","J-Startup"],["registry","Gビズインフォ"]]
+      const activeProofs=[["projects","基金の代表機関"],["trade_count","JAXA競争入札"],["route_count","企画・技術提案"],["cases","活用事例"],["updates","関連発表"],["sales","通期決算"],["financing","資金調達"],["roles","職種の例"],["startup","J-Startup"],["registry","Gビズインフォ"]]
         .filter(([code])=>selected.some(x=>one('[data-proof-section="'+code+'"]',x.card)));
       return selected.map(x => details(x, showNeeds, activeProofs));
     }

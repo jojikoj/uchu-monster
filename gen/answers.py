@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from . import config, industry, research, statistics_index
 
-GROUPS = ("entry", "sourcing", "research", "local", "business", "field", "mission")
+GROUPS = ("entry", "sourcing", "research", "local", "business", "field", "mission", "careers")
 PREFIX = "industry/"
 
 
@@ -78,7 +78,7 @@ def prepare(articles, testing, now):
             raise ValueError("目的別の記事 " + code)
         path = PREFIX+code+"/"
         page = dict(doc, path=path, group=code, key="answers", description=doc["lead"],
-                    image=articles[doc["image"]]["img"], meta=doc["meta"]+"｜UCHU", file=path+"sources.csv")
+                    image=research.cover(articles, doc["image"]), meta=doc["meta"]+"｜UCHU", file=path+"sources.csv")
         sources = set()
         for row in page["rows"]:
             if (row["id"] in ids or not row["title"].endswith("？")
@@ -145,7 +145,7 @@ def write(page):
 
 
 def index(pages, add):
-    add("仕事の疑問","宇宙産業の仕事を目的別に調べる",PREFIX+"#questions","発注者の条件・大学の制度・自治体の支援・企業の発表",
+    add("仕事の疑問","宇宙産業の仕事を目的別に調べる",PREFIX+"#questions","技術の提案・衛星の開発と利用・地域の支援・企業と職種",
         "Q&A 仕事 質問 宇宙産業への参入 よくある質問 調べ方 事例集")
     for p in pages.values():
         add("仕事の疑問",p["title"],p["path"]," ・ ".join(r["topic"] for r in p["rows"]),

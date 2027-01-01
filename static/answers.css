@@ -1,9 +1,9 @@
 /* 目的で選ぶ案内と、出典を横に並べて読める記事 */
-.purpose-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:18px;border-block:1px solid var(--line-strong)}
+.purpose-links {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px;border-block:1px solid var(--line-strong)}
 .purpose-links a {display:block;padding:16px 15px;line-height:1.55}
 .purpose-links a + a {border-left:1px solid var(--line)}
-.purpose-links a:nth-child(3n+1) {border-left:0}
-.purpose-links a:nth-child(n+4) {border-top:1px solid var(--line)}
+.purpose-links a:nth-child(4n+1) {border-left:0}
+.purpose-links a:nth-child(n+5) {border-top:1px solid var(--line)}
 .purpose-links :is(b,small) {display:block}
 .purpose-links small,.qa-up a {color:var(--accent-ink);font-weight:700}
 .purpose-links small {margin:0 0 6px;font-size:.83rem}
@@ -59,7 +59,9 @@
 .qa-schedule time {color:var(--accent-ink);font-weight:900}
 .qa-schedule span {display:block;font-size:.92rem;color:var(--muted)}
 @media(max-width:1250px) {
- .purpose-links {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .purpose-links {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .purpose-links a:nth-child(2n+1) {border-left:0}
+ .purpose-links a:nth-child(n+3) {border-top:1px solid var(--line)}
 }
 @media(max-width:760px) {
  .purpose-links,.questions-list {grid-template-columns:1fr}

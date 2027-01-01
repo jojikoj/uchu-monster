@@ -41,8 +41,7 @@ def prepare(articles):
                   "hasDefinedTerm":[{"@type":"DefinedTerm","name":r["label"],"url":url+"#"+r["id"],
                                      "alternateName":[s for s in (r["name"],r["english"]) if s and s!=r["label"]],
                                      "description":r["definition"]} for r in rows]}
-    photo = articles["satellite-interface-standard"]["img"].copy()
-    photo["caption"] = photo["caption"].removesuffix("今回の採択事業とは別の機体です。")
+    photo = research.cover(articles, "satellite-interface-standard")
     return dict(key="terms", title=title, path=PATH, rows=rows, groups=groups,
                 meta=title+"｜衛星・測位・試験・調達の略語を実例で調べる｜UCHU", description=desc,
                 image=photo, checked=guide["checked"],

@@ -1,4 +1,5 @@
 """産業、予告、実績を区別し、記事の根拠とページ間の参照を再現する。"""
+import csv
 from collections import Counter
 from copy import deepcopy
 from datetime import date, datetime
@@ -8,7 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from gen import agenda, answers, awards, bids, budget, build, config, earth, financing, fiscal, industry, labs, market, opportunities, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
+from gen import agenda, answers, awards, bids, budget, build, config, earth, financing, fiscal, industry, labs, market, occupations, opportunities, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
 
 
 def fixtures():
@@ -433,6 +434,27 @@ class ResearchTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             answers.timeline({"id":"q","dates":[["時刻","2027-01-03T12:00:00"]]},now)
 
+
+    def test_occupations(self):
+        companies, _, guides = fixtures()
+        now = datetime(2027,1,1,tzinfo=config.JST)
+        sample = occupations.prepare(companies,guides,now)
+        items = sample["rows"]
+        self.assertEqual(len(items),25)
+        self.assertEqual(len({r["url"] for r in items}),25)
+        self.assertEqual(len(sample["employers"]),9)
+        self.assertEqual(sample["transfer"],8)
+        self.assertEqual(sum(bool(c.get("roles")) for c in companies.values()),8)
+        self.assertNotIn("本文の",sample["image"]["caption"])
+        self.assertIn("本文の",guides["space-order-cycle-cashflow"]["img"]["caption"])
+        record = next(x for x in items if x["id"]=="jaxa-graduate")
+        self.assertEqual([d["past"] for d in record["deadlines"]],[False,False])
+        with TemporaryDirectory() as tmp,patch.object(config,"DIST_DIR",Path(tmp)):
+            occupations.write(sample)
+            with (Path(tmp)/sample["file"]).open(encoding="utf-8-sig") as f:
+                content=list(csv.reader(f))
+            self.assertEqual(len(content),26)
+            self.assertTrue(all(len(r)==len(occupations.HEAD) for r in content))
 
     def test_answer_calendars_use_matching_deadlines(self):
         now = datetime(2027, 1, 1, tzinfo=config.JST)

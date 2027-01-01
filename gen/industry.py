@@ -206,6 +206,9 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
                 "アークエッジ・スペースの契約2件と基金の採択", "JAXA 宇宙戦略基金 企画競争 受注 一般競争入札 月測位 月面 探査車 ローバー LNSS LunaNet 月探査")
             for v in start["rows"]:
                 add("スタートアップ",v["name"],start["path"]+"#"+v["id"],v["role"],v["search"])
+        if "jobs" in hub:
+            from . import occupations
+            occupations.index(hub["jobs"],add)
         if "financing" in hub:
             from . import financing
             financing.index(hub["financing"],add)

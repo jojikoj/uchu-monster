@@ -31,7 +31,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import agenda, answers, awards, bids, budget, config, contract_stats, earth, feed, financing, fiscal, flight_board, industry, labs, market, opportunities, regions, research, routes, sales, selection, startups, statistics_index, tender_sources, terms, trade, vendors, visits, work_stats
+from . import agenda, answers, awards, bids, budget, config, contract_stats, earth, feed, financing, fiscal, flight_board, industry, labs, market, occupations, opportunities, regions, research, routes, sales, selection, startups, statistics_index, tender_sources, terms, trade, vendors, visits, work_stats
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -491,6 +491,9 @@ class Site:
         hub["startups"] = startups.prepare(hub, firms, sectors, articles)
         hub["startups"]["lunar"] = startups.lunar_example(hub)
         hub["financing"] = financing.prepare(firms, sectors, articles, hub["startups"], hub["sales"])
+        hub["jobs"] = occupations.prepare(firms, articles, self.now)
+        research.render(self, hub["jobs"])
+        occupations.write(hub["jobs"])
         research.render(self, hub["financing"])
         financing.write(hub["financing"])
         research.render(self, hub["startups"])

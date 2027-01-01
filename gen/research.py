@@ -14,6 +14,16 @@ CASES = "industry/cases/"
 FUND = "industry/fund/"
 
 
+def cover(articles, slug):
+    """記事だけに当てはまる注記を、ほかのページの写真説明に流用しない。"""
+    photo = articles[slug]["img"].copy()
+    suffixes = ("今回の採択事業とは別の機体です。", "記事の比較対象とは別の機器です。",
+                "本文の加工時間は試算例です。", "本文の金額・日程は説明用の例です。")
+    for note in suffixes:
+        photo["caption"] = photo["caption"].removesuffix(note)
+    return photo
+
+
 def validate(rows, checked):
     ids = set()
     for r in rows:
@@ -195,7 +205,7 @@ def connect(players):
     for c in players.values():
         labels = {"projects":"宇宙戦略基金 採択", "trade_count":"JAXA 競争入札 契約実績", "route_count":"企画競争 技術提案方式", "needs":"公開ニーズ",
                   "cases":"活用事例", "updates":"企業発表", "sales":"決算 売上高 事業収益","financing":"資金調達",
-                  "startup":"J-Startup 航空 宇宙スタートアップ 宇宙ベンチャー"}
+                  "roles":"採用情報 求人 職種", "startup":"J-Startup 航空 宇宙スタートアップ 宇宙ベンチャー"}
         c["proof"] = [k for k in labels if c.get(k)]
         c["background"] = " ".join([*(labels[k] for k in c["proof"]),
                                     *(x["title"] for x in c.get("projects", [])),

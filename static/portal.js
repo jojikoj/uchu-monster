@@ -134,6 +134,10 @@
   // 単独の記録よりも横断して比較できる入口が適する検索。
   const primary={
       "/kigyo/":/宇宙関連企業|宇宙企業|企業一覧|人工衛星メーカー/,
+      "/industry/jobs/":/求人|採用情報|職種一覧|求人一覧|転職先|就職先/,
+      "/industry/financing/":/上場|資金調達|エクイティ|ipo/,
+      "/industry/field/#positioning":/^衛星測位$|測位精度|高精度測位|測位ノ仕組ミ/,
+      "/industry/field/#free-imagery":/(?:無料|タダ).*(?:衛星画像|人工衛星写真)|(?:衛星画像|衛星写真).*無料/,
       "/industry/startups/":/宇宙ベンチャー|スタートアップ|jstartup|新興企業/,
       "/industry/sales/":/決算|業績|売上|売上高/,
       "/industry/#market":/市場規模|宇宙市場|衛星産業/,
@@ -154,7 +158,7 @@
     "/industry/updates/": /ニュース|企業発表|プレスリリース/,
     "/industry/#downloads": /csv|ダウンロード|統計データ|データセット/,
     "/industry/cases/#compare": /水道|漏水/,
-    "/industry/#navigation": /gnss|qzss|ミチビキ|衛星測位/,
+    "/industry/#navigation": /gnss|qzss|ミチビキ|衛星測位事業/,
     "/industry/#data": /リモセン|リモートセンシング|地球観測/,
     "/industry/#orbit": /スペースデブリ|宇宙ゴミ/
   };
@@ -335,7 +339,10 @@
         section.append(pair);
         return link;
       };
-      let offset = single ? 30 : 3;
+      // 分野別の一覧と目的別の解説が両方あるときは、別の入口も最初の3件で見せる。
+      const nextTop = sections[1]?.[1][0]?.score;
+      const cross = type===sections[0][0] && nextTop>=26 && nextTop>entries[2]?.score;
+      let offset = single ? 30 : cross ? 2 : 3;
       entries.slice(0,offset).forEach(renderItem);
       if (single && entries.length > offset) {
         const next = el("button","","reset-link");
@@ -352,7 +359,7 @@
           shown[0]?.focus();
         });
         appendNext();
-      } else if (!single && entries.length > 3) {
+      } else if (!single && entries.length > offset) {
         const more = el("button", type + " " + entries.length + "件に絞る →", "reset-link");
         more.addEventListener("click", () => selectGroup(type));
         section.append(more);

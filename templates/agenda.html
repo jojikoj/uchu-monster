@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "research_tools.html" as tool with context %}
 {% block main %}
-{% call tool.header("INDUSTRY CALENDAR", "申込や書類の交付、展示会、研究発表の予定を日付順に。先に必要な手続きと、誰が参加できるかを確認できます。") %}
+{% call tool.header("INDUSTRY CALENDAR", "申込や書類の交付、採用、展示会、研究発表の予定を日付順に。先に必要な手続きと、誰が参加できるかを確認できます。") %}
   <a href="#list">日程を見る ↓</a><a href="#standing">通年の相談先 ↓</a><a href="{{ base }}/nyusatsu/forecast/">JAXAの公告予定 →</a>
 {% endcall %}
 <div class="section hub" data-research="agenda" data-page-size="45" data-checked="{{ hub.checked }}">
@@ -23,7 +23,7 @@
     <article id="{{ x.id }}" class="research-hit calendar-row" tabindex="-1" data-research-item data-group="{{ x.field }}"
       data-expiry="{{ 'past' if x.past else 'future' }}" data-expires="{{ x.expires }}"
       {% if x.more_path %}data-canonical-item="/{{ x.more_path }}"{% endif %}
-      data-type="{{ 'due' if x.deadline_kind else 'day' }}" data-source="{{ 'bid' if x.category in ('bid','call') else 'other' }}" data-words="{{ x.search }}">
+      data-type="{{ 'due' if x.deadline_kind else 'day' }}" data-source="{{ 'bid' if x.category in ('bid','call') and x.field != '採用' else 'other' }}" data-words="{{ x.search }}">
       <div class="agenda-at">
         <time datetime="{{ x.at }}"><small>{{ x.year }}年</small><b>{{ x.month }}/{{ x.day }}</b>（{{ x.weekday }}）</time>
         {% if x.clock %}<b>{{ x.clock }}</b>{% elif x.deadline_kind %}<small>時刻の明記なし</small>{% endif %}

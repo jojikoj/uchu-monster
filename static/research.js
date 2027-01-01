@@ -38,7 +38,7 @@
     // 分類ラベルや操作リンクを含めると「清掃」に輸送契約まで混ざり、金額の集計が変わる。
     const text = historyList
       ? [one("h3 a",card).textContent, one(".party",card).textContent, one("time",card).dateTime].join(" ")
-      : ["fund","forecast","earth","startups","financing","terms","routes"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
+      : ["fund","forecast","earth","startups","financing","jobs","terms","routes"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
     return {card, index, d, key:searchKey(text+" "+(d.words||""))};
   });
   function summary() {

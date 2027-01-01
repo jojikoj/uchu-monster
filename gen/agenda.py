@@ -124,7 +124,7 @@ def call_dates(src, now, escape):
         stamp(r, at, now)
         r.update(deadline_kind=True, category="call", event_label=r.get("period", ""),
                  where=r["organizer"], search=" ".join([r["area"], r["field"], r["organizer"],
-                         r["audience"], r["title"], "公募 申請", r.get("fee", "")]))
+                         r["audience"], r["title"], "求人 就職" if r["field"] == "採用" else "公募 申請", r.get("fee", "")]))
         label = r["label"] if "必着" in r["label"] else r["label"] + "期限"
         r["calendar"] = write_date(r, at, label, now, escape)
     return src
@@ -160,7 +160,7 @@ def prepare(proc, business, now, escape):
     rows.sort(key=lambda r:(r["past"],r["at"][:10],r["clock"],r["title"]))
     return dict(key="agenda", path=PATH, title="宇宙産業の締切とイベント", rows=rows, checked=src["checked"],
                 meta="宇宙産業カレンダー｜入札・補助金・商談会・展示会の締切と日程｜UCHU",
-                description="宇宙関連の入札で先に必要な手続き、企業商談会の申込、展示会出展、研究発表、試験設備の利用募集を日付順に掲載。主催者、参加条件、資料を確認し、予定をカレンダーに保存できます。",
+                description="宇宙関連の入札で先に必要な手続き、企業商談会の申込、展示会出展、研究発表、採用、試験設備の利用募集を日付順に掲載。主催者、参加条件、資料を確認し、予定をカレンダーに保存できます。",
                 image=dict(**business["matching"]["img"], folder="needs", file="matching.webp",
                            source_url=business["matching"]["img"]["url"]), standing=ONGOING,
                 fields=Counter(x["field"] for x in rows), active=[r for r in rows if not r["past"]])
