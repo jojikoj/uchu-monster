@@ -18,7 +18,9 @@
       "role": "小型衛星の開発と量産、月周辺の測位",
       "question": "同じ設計から複数機を作る場合、図面の版と検査成績書をどの単位でひもづけるか。",
       "firm": "arkedge",
-      "number": "1010001193527"
+      "number": "1010001193527",
+      "area": "東京都江東区",
+      "website": "https://arkedgespace.com/"
     },
     {
       "id": "startup-ispace",
@@ -28,7 +30,9 @@
       "sector": "moon",
       "role": "月への輸送と月面での探査",
       "question": "月へ運ぶ装置は、着陸した後の電力・通信・設置を誰が受け持つか。",
-      "firm": "ispace"
+      "firm": "ispace",
+      "area": "東京都中央区",
+      "website": "https://www.ispace-inc.com/ja/home-jp/"
     },
     {
       "id": "startup-axelspace",
@@ -38,7 +42,9 @@
       "sector": "satellite",
       "role": "小型衛星の開発・運用と地球観測画像の提供",
       "question": "機体を新しく作る必要があるか。既存の衛星で撮影する場合、対象地域の更新頻度は足りるか。",
-      "firm": "axelspace"
+      "firm": "axelspace",
+      "area": "東京都中央区",
+      "website": "https://www.axelspace.com/ja/"
     },
     {
       "id": "startup-astroscale",
@@ -47,7 +53,10 @@
       "profile": "https://www.j-startup.go.jp/startups/013-astroscale.html",
       "sector": "orbit",
       "role": "軌道上での接近や宇宙ごみの除去に関わる技術",
-      "question": "相手の姿勢や位置が分からない状態から、どの段階まで接近を試すか。"
+      "question": "相手の姿勢や位置が分からない状態から、どの段階まで接近を試すか。",
+      "corporate": "9010601047471",
+      "area": "東京都墨田区",
+      "website": "https://www.astroscale.com/ja/company-overview"
     },
     {
       "id": "startup-abeja",
@@ -57,7 +66,10 @@
       "sector": "orbit",
       "role": "「きぼう」の船内ロボットに載せる音声認識",
       "question": "機械の音が重なる環境で、通信に頼らず指示を認識できるか。",
-      "number": "5011001091576"
+      "number": "5011001091576",
+      "corporate": "5011001091576",
+      "area": "東京都港区",
+      "website": "https://www.abejainc.com/company"
     },
     {
       "id": "startup-infostellar",
@@ -67,7 +79,9 @@
       "sector": "ground",
       "role": "複数の地上局を衛星の運用に使う仕組み",
       "question": "衛星が地上局の上を通る短い時間に、何分の通信を確保できるか。",
-      "firm": "infostellar"
+      "firm": "infostellar",
+      "area": "東京都中央区",
+      "website": "https://www.infostellar.net/jp"
     },
     {
       "id": "startup-aeronext",
@@ -77,7 +91,10 @@
       "sector": "test",
       "role": "海面の浮遊物回収を補助するドローンの設計・製作",
       "question": "海上での回収を想定した試験には、風や波についてどのような条件が要るか。",
-      "number": "8010401130957"
+      "number": "8010401130957",
+      "corporate": "8010401130957",
+      "area": "東京都渋谷区",
+      "website": "https://aeronext.co.jp/about/company/"
     },
     {
       "id": "startup-ale",
@@ -87,7 +104,9 @@
       "sector": "orbit",
       "role": "人工の流れ星をつくる小型衛星の開発",
       "question": "宇宙での動作と地上からの見え方を、それぞれどんな条件で評価するか。",
-      "firm": "ale"
+      "firm": "ale",
+      "area": "東京都港区",
+      "website": "https://star-ale.com/"
     },
     {
       "id": "startup-enecoat",
@@ -96,7 +115,10 @@
       "profile": "https://www.j-startup.go.jp/startups/040-enecoat.html",
       "sector": "component",
       "role": "軽さと発電量を両立させる太陽電池の開発",
-      "question": "発電効率だけでなく、支持材や配線を含む重さ当たりの出力を比べられるか。"
+      "question": "発電効率だけでなく、支持材や配線を含む重さ当たりの出力を比べられるか。",
+      "corporate": "6130001061337",
+      "area": "京都府久世郡久御山町",
+      "website": "https://www.enecoat.com/company/index.html"
     },
     {
       "id": "startup-exawizards",
@@ -106,7 +128,10 @@
       "sector": "test",
       "role": "機械学習でロボット操作を自律化する検討と試作",
       "question": "試作時の性能を比べるために、失敗例を含めてどんな操作データを集めるか。",
-      "number": "2010001173536"
+      "number": "2010001173536",
+      "corporate": "2010001173536",
+      "area": "東京都港区",
+      "website": "https://exawizards.com/company/"
     },
     {
       "id": "startup-elevationspace",
@@ -116,7 +141,9 @@
       "sector": "orbit",
       "role": "軌道上で実験し、試料を地球に戻す宇宙機の開発",
       "question": "回収後の品質を検証するため、加速度や温度をどの時点から記録するか。",
-      "firm": "elevationspace"
+      "firm": "elevationspace",
+      "area": "宮城県仙台市青葉区",
+      "website": "https://elevation-space.com/"
     },
     {
       "id": "startup-ookumadiamond",
@@ -125,7 +152,10 @@
       "profile": "https://www.j-startup.go.jp/startups/047a-ookumadiamond.html",
       "sector": "component",
       "role": "レーダー衛星の熱対策に関わるダイヤモンド半導体",
-      "question": "電波を出す素子の発熱と、装置を冷ますための重さをどう評価するか。"
+      "question": "電波を出す素子の発熱と、装置を冷ますための重さをどう評価するか。",
+      "corporate": "2430001086118",
+      "area": "北海道札幌市北区",
+      "website": "https://ookuma-dd.com/company/"
     },
     {
       "id": "startup-orbitallasers",
@@ -134,7 +164,10 @@
       "profile": "https://www.j-startup.go.jp/startups/048a-orbitallasers.html",
       "sector": "orbit",
       "role": "小型の宇宙用レーザーと軌道上での利用技術",
-      "question": "衛星に載せられる消費電力と、排熱の条件を同時に満たせるか。"
+      "question": "衛星に載せられる消費電力と、排熱の条件を同時に満たせるか。",
+      "corporate": "9010401179779",
+      "area": "東京都港区",
+      "website": "https://www.orbitallasers.com/about/"
     },
     {
       "id": "startup-gitai",
@@ -144,7 +177,11 @@
       "sector": "moon",
       "role": "宇宙で使うロボットと月面作業用アーム",
       "question": "想定する作業は物を持つ、工具を使う、車体を支えるのどれか。荷重の条件はどう変わるか。",
-      "number": "6011001118808"
+      "number": "6011001118808",
+      "group": true,
+      "corporate": "6011001118808",
+      "area": "東京都大田区",
+      "website": "https://gitai.tech/"
     },
     {
       "id": "startup-qps",
@@ -154,7 +191,9 @@
       "sector": "data",
       "role": "小型レーダー衛星による地表観測",
       "question": "細かく見たい対象の大きさと、1回に観測したい範囲はどれくらいか。",
-      "firm": "qps"
+      "firm": "qps",
+      "area": "福岡県福岡市中央区",
+      "website": "https://i-qps.net/"
     },
     {
       "id": "startup-synspective",
@@ -164,7 +203,9 @@
       "sector": "data",
       "role": "レーダー衛星の開発と観測データの解析",
       "question": "地表の変化を判断するため、同じ地点の何回分のデータを比較するか。",
-      "firm": "synspective"
+      "firm": "synspective",
+      "area": "東京都中央区",
+      "website": "https://www.synspective.com/jp/"
     },
     {
       "id": "startup-innovativespacecarrier",
@@ -174,7 +215,9 @@
       "sector": "launch",
       "role": "繰り返し飛行する輸送機の開発",
       "question": "一度の飛行で交換する部品と、検査して再使用する部品をどう分けるか。",
-      "firm": "innovative-space-carrier"
+      "firm": "innovative-space-carrier",
+      "area": "東京都中央区",
+      "website": "https://innovative-space-carrier.co.jp/"
     },
     {
       "id": "startup-spaceone",
@@ -184,7 +227,9 @@
       "sector": "launch",
       "role": "小型衛星の打ち上げと射場の運営",
       "question": "衛星を射場に搬入してからロケットに搭載するまで、どの試験をどこで行うか。",
-      "firm": "space-one"
+      "firm": "space-one",
+      "area": "東京都港区",
+      "website": "https://www.space-one.co.jp/"
     },
     {
       "id": "startup-spacelink",
@@ -193,7 +238,11 @@
       "profile": "https://www.j-startup.go.jp/startups/112-spacelink.html",
       "sector": "navigation",
       "role": "複数の測位衛星と周波数を使う受信機の開発",
-      "question": "周囲に建物が多い場所で、測位の誤差と復帰までの時間をどう測るか。"
+      "question": "周囲に建物が多い場所で、測位の誤差と復帰までの時間をどう測るか。",
+      "corporate": "5021001004396",
+      "area": "神奈川県藤沢市",
+      "announcement": "https://prtimes.jp/main/html/rd/p/000000001.000038456.html",
+      "announced": "2018-11-01"
     },
     {
       "id": "startup-spacepowertech",
@@ -203,7 +252,10 @@
       "sector": "component",
       "role": "マイクロ波による無線給電。宇宙は想定用途の一つ",
       "question": "地上での試験条件と軌道上で必要な送電距離・効率はどこまで重なるか。",
-      "check": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=9130001064477"
+      "corporate": "9130001064477",
+      "area": "京都府京都市西京区",
+      "announcement": "https://prtimes.jp/main/html/rd/p/000000005.000160833.html",
+      "announced": "2025-11-14"
     },
     {
       "id": "startup-pdas",
@@ -213,7 +265,9 @@
       "sector": "launch",
       "role": "再使用する宇宙機と推進系の研究開発",
       "question": "飛行と次の飛行の間に必要な検査設備や交換部材は何か。",
-      "firm": "pd-aerospace"
+      "firm": "pd-aerospace",
+      "area": "愛知県名古屋市緑区",
+      "website": "https://pdas.co.jp/"
     },
     {
       "id": "startup-preferred",
@@ -222,7 +276,10 @@
       "profile": "https://www.j-startup.go.jp/startups/174-preferred.html",
       "sector": "data",
       "role": "気象衛星の観測データをAIで解析する技術",
-      "question": "予測精度の改善を、台風や線状降水帯のどの現象で測るか。"
+      "question": "予測精度の改善を、台風や線状降水帯のどの現象で測るか。",
+      "corporate": "1010001159494",
+      "area": "東京都千代田区",
+      "website": "https://www.preferred.jp/ja/company"
     },
     {
       "id": "startup-bull",
@@ -232,7 +289,9 @@
       "sector": "orbit",
       "role": "役目を終えた機器を軌道から離脱させる装置",
       "question": "収納時の寸法と、寿命末期に一度だけ確実に展開するための試験条件は何か。",
-      "firm": "bull"
+      "firm": "bull",
+      "area": "栃木県宇都宮市",
+      "website": "https://bull-space.com/ja"
     },
     {
       "id": "startup-polar",
@@ -241,7 +300,10 @@
       "profile": "https://www.j-startup.go.jp/startups/180-polar.html",
       "sector": "data",
       "role": "農地などの分析に用いる分光計測と衛星観測の構想",
-      "question": "衛星、ドローン、地上で測った値の違いを、同じ作物でどう補正するか。"
+      "question": "衛星、ドローン、地上で測った値の違いを、同じ作物でどう補正するか。",
+      "corporate": "9010001183132",
+      "area": "東京都港区",
+      "website": "https://polarstarspace.com/company/"
     },
     {
       "id": "startup-pale",
@@ -252,7 +314,9 @@
       "role": "衛星や探査機の軌道変更に使う水推進技術",
       "question": "衛星側が供給できる電力と、軌道を変えるのに使える時間はどの程度か。",
       "firm": "pale-blue",
-      "number": "6040001113279"
+      "number": "6040001113279",
+      "area": "千葉県柏市",
+      "website": "https://pale-blue.co.jp/jpn/"
     },
     {
       "id": "startup-metroweather",
@@ -263,7 +327,9 @@
       "role": "風の動きを離れた場所から測るドップラーライダー",
       "question": "高さごとに風を測定する場合、必要な距離と更新間隔はどれくらいか。",
       "number": "4130001055266",
-      "check": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=4130001055266"
+      "corporate": "4130001055266",
+      "area": "京都府宇治市",
+      "website": "https://www.metroweather.jp/about/"
     },
     {
       "id": "startup-letara",
@@ -273,7 +339,9 @@
       "sector": "component",
       "role": "プラスチックを燃料に使う推進系の開発",
       "question": "燃料の材料特性を、どの温度条件と燃焼時間で確認するか。",
-      "firm": "letara"
+      "firm": "letara",
+      "area": "北海道札幌市西区",
+      "website": "https://www.letaranext.com/ja-jp"
     }
   ]
 }

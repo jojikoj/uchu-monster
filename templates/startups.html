@@ -13,12 +13,15 @@
     <a href="#trade-only" id="trade-only" data-jump="contract" data-choice="yes"><b>{{ hub.contracts }}社</b>競争入札の契約先 ↓</a>
   </div>
   <p class="hub-fine">基金と競争入札の両方に同じ名義があったのは{{ hub.overlap }}社です。表記を照合できた範囲の数字です。採択の発表は契約や発注の決定を意味しません。</p>
-  {% call tool.controls("企業・技術・仕事","水推進、音声認識、ドローン") %}
+  {% call tool.controls("企業・技術・本店・法人番号","水推進、音声認識、江東区") %}
     <label>J-Startupの分類<select data-facet="origin">
       <option value="">すべて</option><option value="space">航空／宇宙（{{ hub.core }}社）</option><option value="adjacent">他分野から（{{ hub.outside }}社）</option>
     </select></label>
     <label>関連する仕事<select data-facet="sector">
       <option value="">すべての分野</option>{% for key,n in hub.by_field.items() %}<option value="{{ key }}">{{ key }}（{{ n }}社）</option>{% endfor %}
+    </select></label>
+    <label>登記上の本店<select data-facet="pref">
+      <option value="">すべての都道府県</option>{% for key,n in hub.by_pref.items() %}<option value="{{ key }}">{{ key }}（{{ n }}社）</option>{% endfor %}
     </select></label>
   {% endcall %}
   <div class="work-topics js-only" role="group" aria-label="照合できた公表資料で絞り込む">
@@ -31,20 +34,21 @@
   <div class="fund-list">
   {% for r in hub.rows %}
     <article class="research-hit startup-row" id="{{ r.id }}" data-research-item tabindex="-1"
-      data-origin="{{ 'space' if r.space else 'adjacent' }}" data-sector="{{ r.section }}" data-words="{{ r.search }}"
+      data-origin="{{ 'space' if r.space else 'adjacent' }}" data-sector="{{ r.section }}" data-pref="{{ r.pref }}" data-words="{{ r.search }}"
       data-grant="{{ 'yes' if r.grants }}" data-contract="{{ 'yes' if r.contracts }}" data-buyer="{{ 'yes' if r.buyer }}">
       <div>
-        <div class="work-labels"><b data-col="J-Startupの分類">{{ r.field }}</b><span data-col="関連する仕事">{{ r.section }}</span></div>
+        <div class="work-labels"><b data-col="J-Startupの分類">{{ r.field }}</b><span data-col="関連する仕事">{{ r.section }}</span><span>本店　<span data-col="登記上の本店">{{ r.area }}</span></span></div>
         <h3><a href="#{{ r.id }}" data-col="掲載名">{{ r.name }}</a></h3>
         <p data-col="仕事の概要">{{ r.role }}</p>
         <div class="work-links">
-          <a href="{{ r.url }}" data-col="J-Startup" data-href>公式の企業紹介 ↗</a>
+          <a href="{{ r.url }}" data-col="J-Startup" data-href>J-Startupの紹介 ↗</a>
+          <a href="{{ r.site }}" data-col="会社の資料" data-href><span data-col="会社資料の区分">{{ r.site_label }}</span> ↗</a>
           {% for day,item in r.financing %}<a href="{{ base }}/industry/financing/#{{ item }}">資金調達　{{ day|replace('-', '/') }} →</a>{% endfor %}
           {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}" data-col="企業情報" data-href>企業情報 →</a>{% endif %}
           {% if r.firm == 'arkedge' %}<a href="#lans">月の測位に使う受信機の契約を比較 ↓</a>{% endif %}
           {% if r.id == 'startup-abeja' %}<a href="#voice">音声認識の軌道上実証 ↓</a>{% endif %}
           {% if r.buyer %}<a href="{{ base }}/nyusatsu/needs/#buyer-{{ r.firm }}" data-col="商談資料" data-href>公開ニーズ →</a>{% endif %}
-          {% if r.registry or r.check %}<a href="{{ r.registry or r.check }}" data-col="企業の法人情報" data-href>法人情報 ↗</a>{% endif %}
+          <a href="{{ r.registry.url }}" data-col="企業の法人情報" data-href>Gビズインフォ　<span data-col="法人番号">{{ r.registry.number }}</span> ↗</a>
         </div>
       </div>
       <div class="startup-proof">
@@ -108,6 +112,8 @@
     <p class="hub-blurb">国のスタートアップ支援プログラムJ-Startup（<a href="{{ s.source }}">2025年3月の第5次選定</a>）の<a href="{{ s.index }}">全国版の企業一覧</a>に掲載された{{ s.total }}社を基にしました。地域版は含みません。国内の宇宙ベンチャー全社の一覧ではありません。</p>
     <p class="hub-blurb">全国版の「航空／宇宙」分類{{ hub.core }}社に、そのほかの分類から、下記の資料で同じ名義を確認した{{ hub.outside }}社を加えました。企業紹介には選定時の構想や地上での用途もあり、全社が宇宙向けに納入したことを表すものではありません。仕事内容の分類と商談の問いは編集部が整理しました。</p>
     <ul class="startup-method">
+      <li>法人番号と本店の市区町村は経済産業省のGビズインフォで確認しました。登記上の本店は、開発や営業の拠点と異なる場合があります。</li>
+      <li>{{ hub.sites }}社に会社またはグループの公式サイトを掲載。残り{{ hub.rows|length - hub.sites }}社は、自社発表を日付付きで掲載しています。発表当時と現在で事業内容が異なる場合があります。</li>
       <li>このうち<a href="{{ base }}/kigyo/#j-startup">企業データベースにも載っている{{ hub.in_directory }}社</a>は、所在地や取扱製品、相談窓口を調べ、候補を選んで比較できます。</li>
       <li><a href="{{ base }}/industry/fund/">宇宙戦略基金</a>は、第一期から第三期の公表分に載る代表機関が対象です。共同研究先は数えていません。</li>
       <li><a href="{{ base }}/nyusatsu/contracts/#method">JAXAの競争入札</a>は物品・役務の2022〜2025年度と2026年4月1日〜10月30日の集計分です。変更契約などを除いています。地上で使う機材や研究のための契約もあります。</li>

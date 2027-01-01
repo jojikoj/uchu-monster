@@ -130,7 +130,7 @@ def prepare(hub, stats, needs):
         ("市場・企業・予算", [
             ("都道府県別の企業・試験・契約", "地域ごとの取り組みと出典、掲載拠点、契約先の住所を集計。契約は2022〜2025年度の通年と2026年10月30日まで。",hub["regions"]["file"],hub["regions"]["path"]+"#method",len(hub["regions"]["rows"])),
             ("国内の宇宙機器売上", "2015〜2024年度。2023年度は調査なし。金額は百万円。",market.SHEET,market.PATH+"#market",len(hub["facts"]["years"])),
-            ("スタートアップと公表資料", "国のJ-Startupと基金の代表機関、競争入札の契約先を名義で照合。",hub["startups"]["file"],hub["startups"]["path"]+"#method",len(hub["startups"]["rows"])),
+            ("スタートアップと公表資料", "法人番号と本店所在地、基金の代表機関、競争入札の同名の契約先を掲載。",hub["startups"]["file"],hub["startups"]["path"]+"#method",len(hub["startups"]["rows"])),
             ("宇宙企業の通期決算", "連結5社と宇宙事業1社。売上・補助金・営業損益、期末と通期後の受注残を区別。",SALES,sales["path"]+"#compare",len(sales["rows"])),
             ("府省別の概算要求", "2027年度の要求と前年度欄。金額のない事項要求は別記。",budget["file"],budget["path"]+"#ministries",len(src["agencies"])),
             ("当初予算案等の推移", "2022〜2026年度。当初案・補正・基金の集計範囲は注記を参照。",budget["archive"],budget["path"]+"#history",len(src["history"]))]),

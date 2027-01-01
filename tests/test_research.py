@@ -307,6 +307,19 @@ class ResearchTest(unittest.TestCase):
         page=startups.prepare({"fund":fund,"history":history},self.firms,self.sectors,self.guides)
         rows={r["id"]:r for r in page["rows"]}
         self.assertEqual((len(rows),page["core"],page["outside"],page["in_directory"]),(27,21,6,14))
+        self.assertEqual(sum(page["by_pref"].values()),len(rows))
+        self.assertEqual(page["sites"],25)
+        self.assertEqual(len({r["registry"]["number"] for r in rows.values()}),len(rows))
+        self.assertEqual(rows["startup-arkedge"]["registry"]["number"],"1010001193527")
+        for row in rows.values():
+            self.assertTrue(row["area"].startswith(row["pref"]))
+            self.assertIn(row["registry"]["number"],row["search"])
+            self.assertIn(row["area"],row["search"])
+            self.assertEqual(row["registry"]["url"].split("=")[-1],row["registry"]["number"])
+            if row.get("announcement"):
+                self.assertNotIn("公式",row["site_label"])
+            if row["contracts"]:
+                self.assertEqual(row["number"],row["registry"]["number"])
         self.assertEqual((page["grants"],page["contracts"],page["overlap"]),(14,7,2))
         self.assertEqual([r["firm"] for r in rows.values() if r["contracts"] and r["grants"]],["arkedge","pale-blue"])
         self.assertEqual(sum(len(r["grants"]) for r in rows.values()),19)
