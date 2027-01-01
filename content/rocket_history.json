@@ -353,7 +353,11 @@
     "unit": "3号機",
     "date_jst": "2026-03-05",
     "time_jst": "11:10:00",
-    "payload": "アークエッジ・スペース「AETS-1」、Space Cubics「SC-Sat1a」、テラスペースの衛星、広尾学園「HErO」の計4基",
+    "payload": "テラスペース「TATARA-1R」、Space Cubics「SC-Sat1a」、広尾学園「HErO」、アークエッジ・スペース「AETS-1」、台湾国家宇宙センター（TASA）「NutSat-3」の計5基（打ち上げ前の報道による）",
+    "payload_refs": [
+     ["搭載5基の報道：マイナビ 2025年12月", "https://news.mynavi.jp/techplus/article/20251215-3818061/"],
+     ["打ち上げ前会見の報道：わかやま新報 2026年2月", "https://wakayamashimpo.co.jp/2026/02/20260219_136757.html"]
+    ],
     "result": "失敗（飛行中断）",
     "detail": "延期を重ねたあと3月5日に打ち上げましたが、飛行の途中で飛行中断の措置がとられました（スペースワン）。",
     "site": "スペースポート紀伊",

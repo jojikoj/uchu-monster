@@ -44,7 +44,7 @@ def prepare(history, photos):
         raise ValueError("打ち上げ集計の対象期間")
     rows = []
 
-    def add(kind, n, day, mark, link, *, detail="", unit="", more=""):
+    def add(kind, n, day, mark, link, *, detail="", unit="", more="", payload_refs=()):
         if (type(n) is not int or n<1 or not detail or mark not in ("成功","失敗","失敗（飛行中断）")
                 or not start<=date.fromisoformat(day)<=end):
             raise ValueError("打ち上げ結果の日付か分類 " + kind + day)
@@ -69,7 +69,7 @@ def prepare(history, photos):
                       mark,site,owner,AGENCIES[owner],detail,note,"打上げ 打ち上げ"])
         rows.append(dict(id=SLUG[kind]+"-"+str(n),kind=kind,number=n,unit=unit,title=title,date=day,
                          year=day[:4],site=site,owner=owner,note=note,result=result,detail=detail,
-                         url=link,more=more,search=key))
+                         url=link,more=more,payload_refs=list(payload_refs),search=key))
 
     for family in ("H3","イプシロン","カイロス","H-IIA"):
         for x in history["rockets"][family]:
@@ -83,7 +83,8 @@ def prepare(history, photos):
             sources=x["sources"]
             add(family,number,x["date_jst"],x["result"],sources[0],
                 detail=x["payload"],unit=x["unit"].split("（最終")[0],
-                more=sources[1] if len(sources)>1 else "")
+                more=sources[1] if len(sources)>1 else "",
+                payload_refs=x.get("payload_refs",()))
     for kind,n,day,outcome,detail,*extra in d["earlier"]:
         if kind not in ("H-IIA","H-IIB") or len(extra)>1:
             raise ValueError("三菱重工の実績表 " + kind)
@@ -129,7 +130,7 @@ def write(page):
                          "打上げ結果の出典","その他の資料","確認日","UCHU"])
         for r in page["rows"]:
             writer.writerow([r["date"],r["kind"],r["unit"],r["detail"],r["site"],r["owner"],r["result"],r["note"],
-                             r["url"],r["more"],page["checked"],config.SITE_BASE_URL+"/"+PATH+"#"+r["id"]])
+                             r["url"]," ".join(filter(None,[r["more"],*(u for _,u in r["payload_refs"])])),page["checked"],config.SITE_BASE_URL+"/"+PATH+"#"+r["id"]])
 
 
 def index(page,add):

@@ -58,6 +58,7 @@
       <div class="work-links">
         <a href="{{ r.url }}" data-col="打ち上げ結果の出典" data-href>{{ '三菱重工の実績表' if r.url==ref.mhi else '結果発表（PDF）' if '.pdf' in r.url else '打ち上げ結果' }} ↗</a>
         {% if r.more %}<a href="{{ r.more }}" data-col="その他の資料" data-href>関連資料{{ '（PDF）' if '.pdf' in r.more }} ↗</a>{% endif %}
+        {% for x in r.payload_refs %}<a href="{{ x[1] }}" data-col="搭載物の資料" data-href>{{ x[0] }} ↗</a>{% endfor %}
       </div>
     </article>
     {% endfor %}
