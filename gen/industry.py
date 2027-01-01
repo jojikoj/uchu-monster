@@ -157,6 +157,9 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
         rows.append([group, name, "/" + path, detail, words, end])
 
     if hub:
+        if "answers" in hub:
+            from . import answers
+            answers.index(hub["answers"],add)
         add("業界地図", hub["title"], hub["path"], "9分野の仕事・取引先・製品・契約例",
             "宇宙産業とは 宇宙企業 ビジネス 宇宙ビジネス 業界マップ 業界地図 企業一覧 全体像 サプライチェーン 商流 新規参入 事業参入")
         add("業界地図", "宇宙産業の市場規模", hub["path"] + "#market", "国内の売上高と世界の商業衛星産業・CSV",
@@ -203,14 +206,19 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
                 "アークエッジ・スペースの契約2件と基金の採択", "JAXA 宇宙戦略基金 企画競争 受注 一般競争入札 月測位 月面 探査車 ローバー LNSS LunaNet 月探査")
             for v in start["rows"]:
                 add("スタートアップ",v["name"],start["path"]+"#"+v["id"],v["role"],v["search"])
+        if "financing" in hub:
+            from . import financing
+            financing.index(hub["financing"],add)
         if "sales" in hub:
             sales = hub["sales"]
             add("決算",sales["title"],sales["path"],"宇宙企業の通期決算と補助金収入",
                 "宇宙産業 宇宙ビジネス 宇宙企業 上場企業 売上高 決算書 データ 利用 事業収益 業績")
+            add("決算","上場企業の営業損益と受注残",sales["path"]+"#backlog","各社の決算期と通期後の内訳",
+                "宇宙企業 上場宇宙企業 受注残高 営業利益 営業赤字 決算 比較 業績 補助金")
             for r in sales["rows"]:
                 add("決算", r["title"]+"の"+r["label"], sales["path"]+"#"+r["id"],
                     r["term"]+" ・ "+r["scope"]+" ・ "+r["value_oku"]+"億円",
-                    "決算 売上高 宇宙ビジネス "+" ".join([r["name"],r["firm_name"],r["topic"],r["detail"],r.get("sub_label","")]))
+                    "決算 売上高 宇宙ビジネス 受注残高 営業利益 営業損益 補助金 "+("営業赤字 営業損失 " if r["operating"]<0 else "")+" ".join([r["name"],r["firm_name"],r["topic"],r["detail"],r.get("sub_label","")]))
         if "updates" in hub:
             updates = hub["updates"]
             add("発表", updates["title"], updates["path"], "企業発表・政策とその後の進み具合",

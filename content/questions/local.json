@@ -1,0 +1,501 @@
+{
+  "key": "local",
+  "label": "地域の産業を育てる",
+  "title": "地域に宇宙の仕事をつくるには",
+  "meta": "自治体の宇宙産業支援｜射場の経済効果・地元受注・衛星データ活用",
+  "tag": "REGIONAL POLICY",
+  "lead": "射場の経済波及効果は、どんな前提の試算か。自治体の支援は、地元の受注に結び付いたか。構想、実証、実際の利用を区別して比べます。",
+  "image": "space-market-structure",
+  "pick": "射場ができると、地域にどんな仕事が生まれる？",
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "taiki",
+      "topic": "大樹町の経済効果",
+      "title": "大樹町の射場に「年間267億円」の経済波及効果があった？",
+      "lead": "267億円は、2017年に一定の打上げ回数を置いて試算した北海道全体への年間の波及効果です。町が実際の利用状況から推定した滞在費や、設備投資を含めた金額とは、対象地域も計算の方法も違います。",
+      "keywords": "大樹町 北海道スペースポート HOSPO ロケット 射場 経済波及効果 実績 予測 観光 宿泊 地域経済 宇宙港 打ち上げ 誘発 何億",
+      "evidence": [
+        {
+          "item": "2017年の予測　道内で年267億円",
+          "text": "日本政策投資銀行北海道支店と北海道経済連合会が2017年5月に公表。小型ロケットを年10回、観測ロケットを年2回打ち上げ、射場の初期整備費を除く想定です。直接効果155億円と、材料の発注などによる一次効果66億円、所得の増加を通じる二次効果46億円の合計です。",
+          "refs": [
+            [
+              "打上げ回数と前提（p.11）",
+              "https://www.dbj.jp/topics/region/area/files/0000027435_file2.pdf#page=11"
+            ],
+            [
+              "道内に及ぶ効果の内訳（p.12）",
+              "https://www.dbj.jp/topics/region/area/files/0000027435_file2.pdf#page=12"
+            ]
+          ]
+        },
+        {
+          "item": "町の整備計画　年18億8,320万円",
+          "text": "大樹町が作成した第1期の地域再生計画では、見学客が1回6,000人で年2回などの想定を置いて消費額を積み上げました。2022年の計画に掲げた見込みです。",
+          "refs": [
+            [
+              "北海道スペースポートの整備計画（p.9）",
+              "https://www.chisou.go.jp/tiiki/tiikisaisei/dai63nintei/plan/b023.pdf#page=9"
+            ]
+          ]
+        },
+        {
+          "item": "2024年度の利用実績から　約12億1,000万円",
+          "text": "町は22団体が43件の実験などを行い、延べ23,317人が利用したと報告。実験や視察で訪れた人の宿泊、食事、レンタカー、航空運賃などを試算しました。町の税収や射場の売上とは区別します。",
+          "refs": [
+            [
+              "大樹町の2024年度活動報告（p.5）",
+              "https://www.town.taiki.hokkaido.jp/material/files/group/4/R6katudouhoukokusyo.pdf#page=5"
+            ]
+          ]
+        },
+        {
+          "item": "2025年度の設備投資を含む推計　約52億円",
+          "text": "2026年7月31日の国の会議資料は、2025年度の宇宙実験利用39件に触れ、設備投資を加えた推計を掲載しています。前年の滞在費などの推計とは範囲が異なり、差額をそのまま成長分にできません。",
+          "refs": [
+            [
+              "北海道地域の計画（p.8）",
+              "https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai5/sankou8.pdf#page=8"
+            ],
+            [
+              "会議の日付と参考資料8",
+              "https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai5/gijishidai.html"
+            ]
+          ]
+        }
+      ],
+      "check": "ほかの自治体で試算するなら、地元へ支払う額、域外にも支払う交通費、建設時に限って発生する費用を分けます。見学者数と打上げ回数を変えた場合の幅も示します。",
+      "links": [
+        [
+          "北海道の企業・試験・契約先",
+          "industry/regions/#hokkaido"
+        ],
+        [
+          "政府予算と基金の違い",
+          "industry/budget/"
+        ]
+      ]
+    },
+    {
+      "id": "kushimoto",
+      "topic": "串本の地元企業",
+      "title": "串本の打上げに地元企業はどう関わった？",
+      "lead": "和歌山県内の企業が宇宙港の設備工事を担った例があります。ロケットの機体を製造する仕事、射場を整備する仕事、県内で別の宇宙機の仕事を受けることを区別すると、相談先が見えてきます。",
+      "keywords": "串本町 スペースポート紀伊 和歌山県 地元企業 参入 ロケット カイロス 打上げ 射場 地域 発注 受注 県内企業 サプライヤー 商談 打ち上げ",
+      "evidence": [
+        {
+          "item": "射場建設　東和冷機",
+          "text": "和歌山市の東和冷機は、串本町のスペースポート紀伊で、空調、給排水と射点設備の工事を担いました。同社の施工実績には施主がスペースワン、受注先が清水建設、竣工が2021年5月とあります。",
+          "refs": [
+            [
+              "東和冷機の施工記録",
+              "https://www.towa-reiki.co.jp/works/1930"
+            ],
+            [
+              "同社の所在地",
+              "https://www.towa-reiki.co.jp/company"
+            ]
+          ]
+        },
+        {
+          "item": "試作受注　シマファインプレス",
+          "text": "県の参入支援の報告で紹介されたのは、精密加工を生かして宇宙機関連の試作部品を受注した例です。どの機体向けに納めたかは特定できません。金属3D造形のODECはロケットと衛星関連の実績を紹介しています。",
+          "refs": [
+            [
+              "県の2025年度事業報告",
+              "https://kii-space-hub.jp/reports/business-report-r7.html"
+            ],
+            [
+              "県内企業の事例",
+              "https://kii-space-hub.jp/reports/kickoff-2026-vol2.html"
+            ]
+          ]
+        },
+        {
+          "item": "参入の相談　Kii Space HUB",
+          "text": "県が設けた宇宙産業への参入支援の窓口です。自社の技術を紹介するときは、射場の保守や設備、機体部品、衛星のどの仕事を希望するかを伝えて、技術相談や企業交流の機会を聞けます。",
+          "refs": [
+            [
+              "県の担当窓口",
+              "https://www.pref.wakayama.lg.jp/prefg/063100/space/kii_space_hub.html"
+            ],
+            [
+              "Kii Space HUBの事業と連絡先",
+              "https://kii-space-hub.jp/"
+            ]
+          ]
+        },
+        {
+          "item": "企業訪問の機会",
+          "text": "県が主催する和歌山スペースカンファレンス2027は、2月18日に本会議、19日に和歌山市と有田市の県内企業を訪ねる日程を公表しています。各企画の受付と定員は別々に確かめてください。",
+          "refs": [
+            [
+              "主催者のプログラム",
+              "https://wakayama-space-conference.jp/"
+            ]
+          ]
+        }
+      ],
+      "check": "会いたい相手は発注者、建設会社、機体メーカーのどこですか。工事の実績と、部品の品質保証や検査の実績は別々に準備します。",
+      "links": [
+        [
+          "県内企業との交流日程",
+          "nyusatsu/calendar/#wakayama-space-conference-2027"
+        ],
+        [
+          "和歌山の企業と支援",
+          "industry/regions/#wakayama"
+        ],
+        [
+          "スペースポート紀伊の所在地",
+          "kengaku/kii/"
+        ]
+      ]
+    },
+    {
+      "id": "oita-airport",
+      "topic": "大分の宇宙港",
+      "title": "大分空港の宇宙港構想は今どの段階？",
+      "lead": "大分空港を拠点に衛星を打ち上げる当初計画は実現しませんでした。県が検討を続けているのは、宇宙から戻る機体の着陸拠点です。2027年1月1日までの公表資料に、大分への着陸日は示されていません。",
+      "keywords": "大分空港 宇宙港 現状 進捗 国東市 水平型 スペースポート ヴァージンオービット Virgin Orbit シエラスペース Sierra Space ドリームチェイサー 宇宙往還機 帰還 着陸 空中発射 打上げ 中止",
+      "evidence": [
+        {
+          "item": "2020年4月　空中発射を構想",
+          "text": "大分県は米Virgin Orbitとの提携を発表しました。大分空港を飛び立った航空機からロケットを放ち、最速で2022年に衛星を打ち上げるという当初の目標です。",
+          "refs": [
+            [
+              "県が示した当初計画",
+              "https://www.pref.oita.jp/soshiki/14270/spceport00.html"
+            ]
+          ]
+        },
+        {
+          "item": "2022年2月　帰還機の検討が始まる",
+          "text": "県はSierra Space、兼松と、宇宙往還機Dream Chaserの着陸先に大分空港を使う検討で提携しました。後に日本航空が加わり、2024年7月に三菱UFJ銀行と東京海上日動も参画しました。",
+          "refs": [
+            [
+              "大分県の提携発表",
+              "https://www.pref.oita.jp/soshiki/14270/spaceport01.html"
+            ],
+            [
+              "日本航空の参画",
+              "https://www.pref.oita.jp/soshiki/14270/jal-joined-dreamchaser-partnership.html"
+            ],
+            [
+              "2024年の提携拡大",
+              "https://www.pref.oita.jp/soshiki/14270/expanding-dreamchaser-partnership.html"
+            ]
+          ]
+        },
+        {
+          "item": "2023年4月　当初の打上げ計画に影響",
+          "text": "Virgin Orbitは米連邦破産法第11章の適用を申請。県知事は当初計画どおりの実現は難しいとの見解を示しました。帰還機の着陸を検討する取り組みはこれとは別に進んでいます。",
+          "refs": [
+            [
+              "米証券取引委員会への開示（英語）",
+              "https://www.sec.gov/Archives/edgar/data/1843388/000162828023010459/vorb-20230330.htm"
+            ],
+            [
+              "大分県知事の会見",
+              "https://www.pref.oita.jp/site/chiji/kaiken230428.html"
+            ],
+            [
+              "県の議会答弁（p.49）",
+              "https://www.pref.oita.jp/uploaded/life/2361137_4881885_misc.pdf#page=49"
+            ]
+          ]
+        },
+        {
+          "item": "2026年7月　県が国に検討状況を報告",
+          "text": "大分県はDream Chaserの着陸に向けた調査と検討を続けていると報告。資料にある初飛行の予定は米国での計画です。大分では既存の航空輸送との両立も課題に挙げています。",
+          "refs": [
+            [
+              "大分県の報告（p.2）",
+              "https://www8.cao.go.jp/space/comittee/05-yuso/yuso-dai11/siryou2-4.pdf#page=2"
+            ],
+            [
+              "実現までの課題（p.6）",
+              "https://www8.cao.go.jp/space/comittee/05-yuso/yuso-dai11/siryou2-4.pdf#page=6"
+            ]
+          ]
+        },
+        {
+          "item": "2026年11月　米国での初飛行目標を更新",
+          "text": "米連邦航空局は11月9日、カリフォルニア州のバンデンバーグへの再突入・着陸の許可と、Sierra Spaceが2027年春の飛行を目標にしていることを公表しました。大分での許可や飛行予定を示すものではありません。",
+          "refs": [
+            [
+              "FAAの11月9日発表（英語）",
+              "https://www.faa.gov/newsroom/statements/general-statements"
+            ],
+            [
+              "Sierra Spaceの初飛行に関する発表（英語）",
+              "https://www.sierraspace.com/press-releases/sierra-space-secures-national-security-and-commercial-payload-contracts-for-dream-chaser-inaugural-flight/"
+            ]
+          ]
+        }
+      ],
+      "check": "続報を読むときは、機体の初飛行、米国での着陸、大分での受け入れの3つを分けて、どの場所の何が決まったかを確認します。",
+      "links": [
+        [
+          "大分県の宇宙ビジネス支援",
+          "industry/regions/#oita"
+        ],
+        [
+          "大樹町の射場と経済効果",
+          "industry/local/#taiki"
+        ],
+        [
+          "串本での地元企業の仕事",
+          "industry/local/#kushimoto"
+        ]
+      ]
+    },
+    {
+      "id": "grants",
+      "topic": "自治体の補助金",
+      "title": "令和9年度に向けて、宇宙関連の自治体補助金を探すには？",
+      "lead": "2027年1月1日に確認した下記の制度では、令和9年度の新規募集は見当たりません。2027年1月に期限が来る令和8年度の公募、2027年度にも事業を続けられる制度を分けて見ます。",
+      "keywords": "自治体補助金 自治体 宇宙産業 宇宙ビジネス 補助金 助成金 助成 支援事業 公募 募集時期 申請 条件 令和9年度 令和９年度 2027年度 令和8年度 令和9年1月 県内 中小企業",
+      "evidence": [
+        {
+          "item": "愛知県　複数年度にわたる設備投資",
+          "text": "航空宇宙産業高度強靭化補助金は県内での設備投資などが対象。1設備あたり2,000万円以上、限度額は1億5,000万円です。県の案内は随時受付で、2029年度末までに事業を終えることが条件です。次年度の受付状況や予算枠は県に確かめてください。",
+          "refs": [
+            [
+              "愛知県の受付条件",
+              "https://www.pref.aichi.jp/soshiki/jisedai/aerospace-kyoujinkahojokin.html"
+            ],
+            [
+              "県が事務局を務める団体の案内",
+              "https://aichi-nagoya-aerospace.jp/jp/news/2026/04/no266.html"
+            ]
+          ]
+        },
+        {
+          "item": "東京都　採択後の開発は令和9年度にも",
+          "text": "都内の中小企業などに向けた令和8年度の宇宙製品等開発経費助成は2026年8月14日に受付終了。機器の開発は最長2029年11月、衛星データ活用などの開発は最長2028年8月までが対象期間です。この期間が次の募集時期を示すわけではありません。",
+          "refs": [
+            [
+              "東京都中小企業振興公社の受付状況",
+              "https://www.tokyo-kosha.or.jp/support/josei/jigyo/uchu-josei/index.html"
+            ],
+            [
+              "助成対象期間の違い（p.4）",
+              "https://www.tokyo-kosha.or.jp/support/josei/jigyo/uchu-josei/t2misi000000h8qh-att/r8_uchu-josei_guideline.pdf#page=4"
+            ]
+          ]
+        },
+        {
+          "item": "福島県　令和8年度の研究開発・設備導入",
+          "text": "県内拠点などの条件がある航空宇宙関連産業基盤強化事業で、研究開発枠の中小企業は補助率4分の3以内、上限750万円。交付申請は2027年1月29日17時必着です。予算に達し次第終了し、交付決定後に発注して2月末までに支払いを終える必要があります。",
+          "refs": [
+            [
+              "県の募集案内",
+              "https://www.pref.fukushima.lg.jp/sec/32021f/r8aerospacekiban.html"
+            ],
+            [
+              "補助区分と上限（p.3）",
+              "https://www.pref.fukushima.lg.jp/uploaded/attachment/745499.pdf#page=3"
+            ],
+            [
+              "発注と支払の条件（p.4）",
+              "https://www.pref.fukushima.lg.jp/uploaded/attachment/745499.pdf#page=4"
+            ]
+          ]
+        },
+        {
+          "item": "福井県　令和8年度の技術相談",
+          "text": "県内で研究開発を行う企業が、産総研の拠点と相談するための経費を補助。申請時までにFOIPへの会員登録が必要です。補助率は3分の2以内で上限20万円、申請は2027年1月15日17時まで。宇宙専用の制度ではなく、事業の対象期間は2月5日までです。",
+          "refs": [
+            [
+              "福井県の産総研拠点活用枠",
+              "https://www.pref.fukui.lg.jp/doc/chisangi/sangakukan/kachidukuri_r8.html"
+            ],
+            [
+              "要件と締切（p.2）",
+              "https://www.pref.fukui.lg.jp/doc/chisangi/sangakukan/kachidukuri_r8_d/fil/2-2_guidelines_R8aist.pdf#page=2"
+            ]
+          ]
+        }
+      ],
+      "check": "申請期間、経費を発注できる日、支払いを終える日を分けて書き出します。年度が変わった後の採択や発注を前提とする場合は、次年度の公募要領を待って予算を確かめます。",
+      "links": [
+        [
+          "福島の申請先と標準処理期間",
+          "nyusatsu/calendar/#fukushima-aerospace-base-r8"
+        ],
+        [
+          "地域ごとの支援窓口",
+          "industry/regions/#projects"
+        ],
+        [
+          "国の予算案を分けて調べる",
+          "industry/budget/"
+        ]
+      ],
+      "dates": [
+        [
+          "福井県の技術相談枠",
+          "2027-01-15T17:00:00+09:00"
+        ],
+        [
+          "福島県の交付申請",
+          "2027-01-29T17:00:00+09:00"
+        ]
+      ]
+    },
+    {
+      "id": "disaster",
+      "topic": "防災の事例",
+      "title": "衛星データを防災に使う市町村で、実際の業務になった例は？",
+      "lead": "静岡県の熱海市や浜松市は、危険な盛り土などを見つける平時の業務として衛星画像の調査を発注しています。一方、大網白里市と久留米市で公表された浸水把握の取り組みは実証段階です。",
+      "keywords": "衛星データ 防災 市町村 導入事例 市区町村 自治体 災害 大雨 浸水 水害 盛土 監視 SAR衛星 実証 事業者 地方公共団体",
+      "evidence": [
+        {
+          "item": "熱海市　盛り土を見つける委託業務",
+          "text": "2026年度の仕様書では、市内全域を衛星で新たに5回撮影し、不正な盛り土などを判読して、結果を閲覧システムで提供する計画です。市はパスコ静岡支店を選定。これは撮影予定回数で、見つかった盛り土の件数ではありません。",
+          "refs": [
+            [
+              "判読調査の仕様（p.4）",
+              "https://www.city.atami.lg.jp/_res/projects/default_project/_page_/001/018/123/mati10tokkisiyou.pdf#page=4"
+            ],
+            [
+              "熱海市の見積合わせ結果",
+              "https://www.city.atami.lg.jp/_res/projects/default_project/_page_/001/004/442/mati10.pdf"
+            ]
+          ]
+        },
+        {
+          "item": "浜松市　実証を経て業務を発注",
+          "text": "地元のフジヤマとSynspectiveが、SAR衛星とAIを組み合わせて盛り土を検知できるか実証。市は2025年度に不法・危険盛土等の衛星監視を公募型プロポーザルにかけ、フジヤマと960万3,000円で契約しました。",
+          "refs": [
+            [
+              "浜松市が紹介した実証の経緯",
+              "https://www.city.hamamatsu.shizuoka.jp/vs-sangyo/startupshien/interview/fujisynspe.html"
+            ],
+            [
+              "浜松市の契約結果（p.71）",
+              "https://www.city.hamamatsu.shizuoka.jp/documents/18289/701_keiyakukekka_2.pdf#page=71"
+            ]
+          ]
+        },
+        {
+          "item": "千葉県大網白里市　浸水を把握する実験",
+          "text": "市内12か所のセンサーと衛星データを組み合わせ、庁舎から浸水状況を把握する計画。市と三井住友海上、積水樹脂、MS&ADインターリスク総研が協力し、実証期間は2026年12月から2031年11月までを予定しています。",
+          "refs": [
+            [
+              "大網白里市の実証計画",
+              "https://www.city.oamishirasato.lg.jp/0000015826.html"
+            ]
+          ]
+        },
+        {
+          "item": "福岡県久留米市　浸水深と広がりを照合",
+          "text": "2025年9月、久留米市とQPS研究所、積水樹脂、三井住友海上、MS&ADインターリスク総研が協定を発表。QPS-SARの浸水域データと15基のセンサーで測る浸水深を組み合わせる実証です。",
+          "refs": [
+            [
+              "QPS研究所の協定発表",
+              "https://i-qps.net/news/3156/"
+            ]
+          ]
+        }
+      ],
+      "check": "発注前に、画像をいつ受け取り、誰が解析し、どの時点で現地を確認するかを書き出します。日常の監視業務と、発災直後に必要な情報では、求める時間が違います。",
+      "links": [
+        [
+          "地球観測のデータと入手先",
+          "industry/data/"
+        ],
+        [
+          "漏水調査の実証結果を比較",
+          "industry/cases/#compare"
+        ],
+        [
+          "QPS研究所と関連資料",
+          "kigyo/#qps"
+        ]
+      ]
+    },
+    {
+      "id": "support",
+      "topic": "参入支援の成果",
+      "title": "自治体の参入支援で、県内企業の受注や部品の採用につながった例は？",
+      "lead": "茨城県は見積もり依頼の件数と受注を分けて公表しています。福井県では衛星の製造受注、北九州市では望遠鏡の部品の採用まで追えます。自治体ごとに、支援の先のどこまで分かるかを比べます。",
+      "keywords": "自治体 地域 県内企業 宇宙産業 宇宙参入 参入支援 中小企業 支援策 結果 成果 受注 製品化 実績 マッチング 事例 県民衛星 技術相談",
+      "evidence": [
+        {
+          "item": "茨城県　見積もり依頼9件と受注4件",
+          "text": "県産業技術イノベーションセンターは研究会で技術相談や企業紹介を実施。2024年度の成果集に会員への見積もり依頼9件、受注4件を掲載し、山野井精機が山梨大学に衛星の骨組みを納めた事例を紹介しています。両件数の関係は不明で、受注率は算出できません。",
+          "refs": [
+            [
+              "研究会の成果集（誌面p.23）",
+              "https://www.itic.pref.ibaraki.jp/publication/doc/result/r6/R6_p.23.pdf"
+            ],
+            [
+              "県内企業の共同受注窓口",
+              "https://space.pref.ibaraki.jp/aboutus/"
+            ]
+          ]
+        },
+        {
+          "item": "福井県　衛星6機を受注",
+          "text": "セーレンは2015年に県民衛星プロジェクトの製造グループに参加し、衛星事業に進みました。2025年12月には、アークエッジ・スペースから超小型衛星6機の製造を受注した実績を公表。発注側には国の支援を活用した事業もあり、県の施策単独の効果とは言えません。",
+          "refs": [
+            [
+              "セーレンが衛星製造を始めた経緯",
+              "https://www.seiren.com/development/satellite/"
+            ],
+            [
+              "受注した衛星と協力の範囲（p.1）",
+              "https://www.seiren.com/_userdata/pdf/news/pdf2025120901.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "北九州市　地元2社の部品が搭載",
+          "text": "北九州宇宙ビジネスネットワークが企業をつなぎ、黒崎播磨の鏡と戸畑製作所の鏡筒が衛星の望遠鏡に採用されました。2026年3月5日に打ち上げられましたが、衛星の軌道投入には至っていません。",
+          "refs": [
+            [
+              "2社が担当した部品と経緯",
+              "https://www.city.kitakyushu.lg.jp/files/001181779.pdf#page=1"
+            ],
+            [
+              "市が公表した打上げ結果",
+              "https://www.city.kitakyushu.lg.jp/contents/10100128_00001.html"
+            ]
+          ]
+        },
+        {
+          "item": "浜松市　実証後の公募で契約",
+          "text": "市が実証の場を提供し、参加したフジヤマが後に市の衛星監視業務を受託しました。業務の公募には2者が参加しています。実証への参加が契約理由だったかまでは公表資料から判断できません。",
+          "refs": [
+            [
+              "実証した企業への取材",
+              "https://www.city.hamamatsu.shizuoka.jp/vs-sangyo/startupshien/interview/fujisynspe.html"
+            ],
+            [
+              "事業者を選んだ手続き（p.71）",
+              "https://www.city.hamamatsu.shizuoka.jp/documents/18289/701_keiyakukekka_2.pdf#page=71"
+            ]
+          ]
+        }
+      ],
+      "check": "支援事業を設計するときは、相談した企業数、見積もりを求められた件数、受注、納入、軌道上での動作を分けて記録すると、次にどこを支援すべきか検討できます。",
+      "links": [
+        [
+          "各地域の取り組み47件",
+          "industry/regions/#projects"
+        ],
+        [
+          "浜松市などの防災業務",
+          "industry/local/#disaster"
+        ],
+        [
+          "地元企業が射場をつくった例",
+          "industry/local/#kushimoto"
+        ]
+      ]
+    }
+  ]
+}

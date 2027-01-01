@@ -113,9 +113,10 @@ def prepare(hub, stats, needs):
                [r["url"] for r in src["history"]], ["当初予算案等（億円）","前年度補正（億円）","基金関係執行予定額の別掲（億円）"])
     ]
     sales["datasets"] = [
-        schema("宇宙企業の決算 売上・事業収益と別掲項目",sales["description"],sales["path"]+"#compare",
-               [("通期決算と補足指標",SALES)],[r["url"] for r in sales["rows"]],
-               ["会計期間","売上・事業収益（千円または百万円）","別掲項目"])]
+        schema("宇宙企業の決算 売上・営業損益と受注残",sales["description"],sales["path"]+"#compare",
+               [("通期決算と補足指標",SALES)],sorted({v for r in sales["rows"] for v in (r["url"],r["op_url"],r["backlog_url"],
+                   *(x[1] for x in r.get("followup",{}).get("refs",[])))}),
+               ["会計期間","売上・事業収益（千円または百万円）","別掲項目","営業損益","受注残高"])]
     fund["datasets"] = [
         schema("宇宙戦略基金の公募テーマ別・代表機関別の採択件数",
                "JAXAが発表した第一期から第三期の採択を集計。再公募などは別テーマとして数え、結果の公表前と採択なしを区別。配分額や契約件数を表すものではありません。",
@@ -130,7 +131,7 @@ def prepare(hub, stats, needs):
             ("都道府県別の企業・試験・契約", "地域ごとの取り組みと出典、掲載拠点、契約先の住所を集計。契約は2022〜2025年度の通年と2026年10月30日まで。",hub["regions"]["file"],hub["regions"]["path"]+"#method",len(hub["regions"]["rows"])),
             ("国内の宇宙機器売上", "2015〜2024年度。2023年度は調査なし。金額は百万円。",market.SHEET,market.PATH+"#market",len(hub["facts"]["years"])),
             ("スタートアップと公表資料", "国のJ-Startupと基金の代表機関、競争入札の契約先を名義で照合。",hub["startups"]["file"],hub["startups"]["path"]+"#method",len(hub["startups"]["rows"])),
-            ("宇宙企業の通期決算", "連結5社と宇宙事業1社。売上と補助金などの別掲項目を分けて掲載。",SALES,sales["path"]+"#compare",len(sales["rows"])),
+            ("宇宙企業の通期決算", "連結5社と宇宙事業1社。売上・補助金・営業損益、期末と通期後の受注残を区別。",SALES,sales["path"]+"#compare",len(sales["rows"])),
             ("府省別の概算要求", "2027年度の要求と前年度欄。金額のない事項要求は別記。",budget["file"],budget["path"]+"#ministries",len(src["agencies"])),
             ("当初予算案等の推移", "2022〜2026年度。当初案・補正・基金の集計範囲は注記を参照。",budget["archive"],budget["path"]+"#history",len(src["history"]))]),
         ("技術開発・商談", [
@@ -147,3 +148,12 @@ def prepare(hub, stats, needs):
             ("同じ期間の仕事別集計", "2022〜2026年の各4月1日〜10月30日を18区分で比較。",work["common"]["file"],contract_stats.PATH+"#work",work["common"]["length"]),
             *((f["title"]+"（5年比較）","各年4月1日〜10月30日の範囲で、中央値・金額帯・評価方式を集計。",f["url"],contract_stats.PATH+"#download",f["rows"]) for f in stats["files"])])
     ]
+    if "financing" in hub:
+        info = hub["financing"]
+        hub["downloads"].insert(1,("資金調達と上場",[
+            ("国内の資金調達", "同じラウンドや融資枠の重複に注意。引受先・内訳と公表資料。",info["file"],info["path"]+"#list",len(info["rows"])),
+            ("上場時の公表資料", "連結決算を掲載した会社の上場日・証券コードと発表資料。",info["list_file"],info["path"]+"#listings",len(info["listings"]))]))
+    if "answers" in hub:
+        hub["downloads"].append(("仕事の疑問と出典", [
+            (p["label"], p["title"]+"。資料別の要点と参照先。",p["file"],p["path"]+"#sources",
+             sum(r["refs"] for r in p["rows"])) for p in hub["answers"].values()]))

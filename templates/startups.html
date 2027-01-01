@@ -3,6 +3,7 @@
 {% set s=hub.source %}
 {% block main %}
 {% call tool.header("J-STARTUP", "国のJ-Startupに掲載された企業を手がかりに、宇宙で使う技術と実際の仕事を探せます。「航空／宇宙」の" ~ hub.core ~ "社に加え、AIや素材など別分野の" ~ hub.outside ~ "社を収録しました。") %}
+  <a href="{{ base }}/industry/financing/">資金調達の内訳 →</a>
   <a href="#find" class="js-only">企業を探す ↓</a><a href="#lans">月の受信機の契約2件 ↓</a><a href="#voice">音声認識が宇宙で動くまで ↓</a><a href="{{ base }}/kigyo/#j-startup">企業情報がある{{ hub.in_directory }}社を比較 →</a><a href="#method">掲載基準とCSV ↓</a>
 {% endcall %}
 <div class="section hub" data-research="startups" data-page-size="15" data-checked="{{ hub.checked }}">
@@ -38,6 +39,7 @@
         <p data-col="仕事の概要">{{ r.role }}</p>
         <div class="work-links">
           <a href="{{ r.url }}" data-col="J-Startup" data-href>公式の企業紹介 ↗</a>
+          {% for day,item in r.financing %}<a href="{{ base }}/industry/financing/#{{ item }}">資金調達　{{ day|replace('-', '/') }} →</a>{% endfor %}
           {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}" data-col="企業情報" data-href>企業情報 →</a>{% endif %}
           {% if r.firm == 'arkedge' %}<a href="#lans">月の測位に使う受信機の契約を比較 ↓</a>{% endif %}
           {% if r.id == 'startup-abeja' %}<a href="#voice">音声認識の軌道上実証 ↓</a>{% endif %}

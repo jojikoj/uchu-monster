@@ -1,0 +1,469 @@
+{
+  "key": "sourcing",
+  "label": "機器やサービスを探す",
+  "title": "衛星部品と打ち上げの調達先",
+  "meta": "衛星部品の国内代理店・メーカーと打ち上げや地上局の選び方",
+  "tag": "SOURCING",
+  "lead": "海外製品を扱う会社、国産品を開発する会社、衛星を軌道に運ぶ会社。機器の販売やサービスの開始を、開発・実証の発表と分けて確認します。",
+  "image": "satellite-mass-production",
+  "pick": "海外の衛星機器を日本で買うには？",
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "distributors",
+      "topic": "国内代理店",
+      "title": "海外の超小型衛星向け機器は、国内のどこに見積もりを頼める？",
+      "lead": "星や太陽を測るセンサーならコーンズ テクノロジーや理経が取扱品を公開しています。衛星バスや通信システムでは、日本の代理店契約を発表した例があります。品目と、販売権についての根拠を分けて見ます。",
+      "keywords": "CubeSat 超小型衛星 コンポーネント 海外部品 国内代理店 正規代理店 輸入 商社 販売契約 見積もり 日本 窓口",
+      "evidence": [
+        {
+          "item": "星や太陽を測るセンサー",
+          "text": "コーンズ テクノロジーはベルギーのarcsecのスタートラッカー、理経はSolar MEMSの太陽センサーなどを掲載。いずれも取扱品の例です。この掲載だけで、独占販売権や在庫までは分かりません。",
+          "refs": [
+            [
+              "コーンズとarcsec",
+              "https://cornestech.co.jp/manufacturer/arcsec"
+            ],
+            [
+              "理経とSolar MEMS",
+              "https://www.rikei.co.jp/product/734/"
+            ],
+            [
+              "理経への問い合わせ",
+              "https://www.rikei.co.jp/inquiry/"
+            ]
+          ]
+        },
+        {
+          "item": "駆動部・放出機構・通信機",
+          "text": "コーンズの掲載製品には、Revolv Spaceの太陽電池パドルを動かすSARA、NPC SpacemindのCubeSat放出機構SMPOD、Syrlinksの送受信機もあります。",
+          "refs": [
+            [
+              "Revolv Spaceの駆動部",
+              "https://cornestech.co.jp/manufacturer/revolvspace"
+            ],
+            [
+              "NPC Spacemindの放出機構",
+              "https://cornestech.co.jp/manufacturer/npcspacemind"
+            ],
+            [
+              "Syrlinksの通信機",
+              "https://cornestech.co.jp/manufacturer/syrlinks"
+            ],
+            [
+              "コーンズへの問い合わせ",
+              "https://cornestech.co.jp/contact/"
+            ]
+          ]
+        },
+        {
+          "item": "衛星バスと通信システム",
+          "text": "2026年にコーンズはドイツのBerlin Space Technologiesと日本代理店契約を発表。対象は50〜500kg級が中心の衛星バスです。兼松はスペインのFOSSA Systemsと契約し、超小型衛星群と地上設備・運用システムを扱います。どちらも単体部品の小口販売とは範囲が違います。",
+          "refs": [
+            [
+              "コーンズとBerlin Space Technologies",
+              "https://cornestech.co.jp/info/news/20260722_50177"
+            ],
+            [
+              "兼松とFOSSA Systems",
+              "https://www.kanematsu.co.jp/press/info/20260417_release"
+            ],
+            [
+              "兼松の窓口",
+              "https://www.kanematsu.co.jp/inquiry"
+            ]
+          ]
+        },
+        {
+          "item": "過去に発表された部品の販売契約",
+          "text": "Space BDにはオランダのISISPACE、デンマークのSpace Inventorとの契約発表があります。いずれも2018年の契約に関する資料です。現行の取扱機種や契約の継続は、調達支援の窓口で確かめてください。",
+          "refs": [
+            [
+              "ISISPACEとの販売店契約",
+              "https://www.space-bd.com/ja/news/news20181001-001.html"
+            ],
+            [
+              "Space Inventorとの契約（英語）",
+              "https://www.space-bd.com/en/news/news20190124-001.html"
+            ],
+            [
+              "Space BDの調達支援",
+              "https://www.space-bd.com/ja/business/infrastructure.html"
+            ],
+            [
+              "Space BDの窓口",
+              "https://www.space-bd.com/ja/contact.html"
+            ]
+          ]
+        }
+      ],
+      "check": "型番と用途、評価用か飛行用か、希望納期を伝えます。正規の取次ぎか、保証と輸出入の手続きをどこが引き受けるかも書面に残します。",
+      "links": [
+        [
+          "国産のスタートラッカー",
+          "industry/sourcing/#star-trackers"
+        ],
+        [
+          "輸出の該非判定",
+          "industry/sourcing/#export"
+        ],
+        [
+          "部品とメーカーの製品情報",
+          "products/"
+        ]
+      ]
+    },
+    {
+      "id": "star-trackers",
+      "topic": "星のセンサー",
+      "title": "国産のスタートラッカーは、どの会社に相談できる？",
+      "lead": "キヤノン電子は販売する部品として掲載しています。ジェネシアは大学と開発した機器の軌道上での実績を紹介しています。どちらも星の位置から衛星の向きを知るセンサーです。",
+      "keywords": "国産メーカー 国内メーカー 姿勢決定 スターセンサ スタートラッカ スタートラッカー Star tracker STT 衛星部品 超小型衛星 供給元 販売 実証 開発 メーカー 日本",
+      "evidence": [
+        {
+          "item": "販売品に掲載　キヤノン電子",
+          "text": "同社はスタートラッカーを衛星用の販売品として紹介し、自社の超小型衛星CE-SAT-IIBにも搭載しました。この衛星は2026年7月に大気圏へ再突入し、運用を終えています。搭載機と見積もりを取る現行機が同じ仕様かは別に確認します。",
+          "refs": [
+            [
+              "キヤノン電子の販売製品",
+              "https://www.canon-elec.co.jp/space/"
+            ],
+            [
+              "CE-SAT-IIBの運用終了",
+              "https://www.canon-elec.co.jp/news/post-7797/"
+            ]
+          ]
+        },
+        {
+          "item": "軌道上で実証　ジェネシア",
+          "text": "東京科学大学・東北大学と連携して超小型衛星向けのSTTを開発。ジェネシアは、衛星「ひばり」に搭載した機器が2021年から2025年の公表時点まで動作したと説明しています。販売条件は同社への問い合わせが必要です。",
+          "refs": [
+            [
+              "ジェネシアの搭載事例",
+              "https://genesia.com/jp/"
+            ],
+            [
+              "大学と企業の開発体制（p.8）",
+              "https://www.kenkai.jaxa.jp/jaxa-steps/community/data/05_KAKUSHIN_DLAS.pdf#page=8"
+            ],
+            [
+              "ジェネシアへの問い合わせ",
+              "https://genesia.com/jp/contact/"
+            ]
+          ]
+        },
+        {
+          "item": "開発中の機器との区別",
+          "text": "内閣府の2026年2月の宇宙技術戦略にも国産スタートラッカーの開発が出てきます。この記述だけからメーカーや調達可能な型番を対応づけることはできません。",
+          "refs": [
+            [
+              "内閣府の宇宙技術戦略（p.48）",
+              "https://www8.cao.go.jp/space/gijutu/honbun_20260224.pdf#page=48"
+            ]
+          ]
+        }
+      ],
+      "check": "衛星の大きさ、必要な精度と測定条件、過去に搭載された型番、評価機と飛行品の納期を同じ表で比べます。",
+      "links": [
+        [
+          "キヤノン電子の事業",
+          "kigyo/#canon-electronics"
+        ],
+        [
+          "ジェネシアの事業",
+          "kigyo/#genesia"
+        ],
+        [
+          "海外製品を取り扱う商社",
+          "industry/sourcing/#distributors"
+        ]
+      ]
+    },
+    {
+      "id": "export",
+      "topic": "輸出の確認",
+      "title": "衛星部品を輸出する前に、該非判定はどう進める？",
+      "lead": "日本から輸出する場合、外為法上の規制に当たるかを輸出者自身が確かめます。「衛星用」という製品名だけでは判断できません。機器と、海外へ渡すデータの両方を洗い出します。",
+      "keywords": "衛星部品 輸出管理 安全保障貿易管理 仕向地 需要者 許可 規制 判定 外為法 貨物等省令",
+      "evidence": [
+        {
+          "item": "1　何を渡すか",
+          "text": "型番と仕様の版をそろえ、本体、内蔵プログラム、仕様書や図面など、相手に提供するものを区別します。商社ならメーカーから根拠資料を取り寄せ、実際に出荷する仕様と照合します。",
+          "refs": [
+            [
+              "経済産業省の該非判定とマトリクス表",
+              "https://www.meti.go.jp/policy/anpo/matrix_intro.html"
+            ]
+          ]
+        },
+        {
+          "item": "2　現行の法令と照らす",
+          "text": "貨物は輸出令別表第1、技術は外為令別表から該当しそうな項目を拾い、貨物等省令の仕様や用語の解釈までたどります。リスト規制に該当すれば原則として許可が必要です。",
+          "refs": [
+            [
+              "経済産業省の該非判定Q&A",
+              "https://www.meti.go.jp/policy/anpo/qanda31.html"
+            ],
+            [
+              "規制品目と仕様の対応表",
+              "https://www.meti.go.jp/policy/anpo/matrix_intro.html"
+            ]
+          ]
+        },
+        {
+          "item": "3　どこで誰が何に使うか",
+          "text": "リスト規制に該当しなくても、仕向地・用途・最終需要者などによってキャッチオール規制で許可が必要になる場合があります。海外への図面送付や出荷の前に、自社の管理部門で取引全体を審査します。",
+          "refs": [
+            [
+              "関東経済産業局の相談事例（問6・7）",
+              "https://www.kanto.meti.go.jp/seisaku/boeki/faq_boeki.html"
+            ]
+          ]
+        },
+        {
+          "item": "4　不明点を相談する",
+          "text": "該非判定の代行を経済産業省に頼むことはできません。条文の解釈や申請手続きは相談先を確認し、専門家による判定の支援が必要ならCISTECの有料サービスも検討できます。",
+          "refs": [
+            [
+              "経済産業省の安全保障貿易審査課",
+              "https://www.meti.go.jp/policy/anpo/apply-01/inquiry.html"
+            ],
+            [
+              "CISTECの該非判定支援",
+              "https://www.cistec.or.jp/service/gaihishien/index.html"
+            ]
+          ]
+        }
+      ],
+      "check": "これは日本の制度を調べるための入口です。個別製品の輸出の可否は、取引時点の法令・制裁措置と、特定した製品・取引条件に基づいて確認してください。",
+      "links": [
+        [
+          "衛星部品の比較項目",
+          "guide/satellite-parts-comparison/"
+        ],
+        [
+          "宇宙機器のメーカー",
+          "kigyo/component/"
+        ]
+      ]
+    },
+    {
+      "id": "rideshare",
+      "topic": "相乗り打ち上げ",
+      "title": "ライドシェア打上げを日本から手配するには？",
+      "lead": "相乗り打上げなら、Space BDがH3とFalcon 9で支援実績を公表しています。超小型衛星の場合は、ISSの日本実験棟「きぼう」まで運んで放出する方法もあり、相談先が2社あります。",
+      "keywords": "日本 国内 事業者 仲介 仲介会社 ロケット 相乗り ライドシェア打上げ 共同打ち上げ 商業打上 衛星輸送 価格 費用 サイズ 窓口 CubeSat SpaceX",
+      "evidence": [
+        {
+          "item": "H3ロケットで相乗り",
+          "text": "2026年6月のH3ロケット6号機では、Space BDが4機の相乗りを支援しました。6U、8UのCubeSatの実績があり、この便の搭載アダプターは1ポート最大100kg。次の便の空きや、1機に使える量は便ごとに確認します。",
+          "refs": [
+            [
+              "6号機の実績と役割",
+              "https://www.space-bd.com/ja/news/news20260612-001.html"
+            ],
+            [
+              "JAXAのサイズ・搭載方法（p.2）",
+              "https://ssl.tksc.jaxa.jp/space/press/kit/h3f6/uploads/files/jaxa_doc01_20260525.pdf#page=2"
+            ],
+            [
+              "4機の相乗り枠（p.15）",
+              "https://ssl.tksc.jaxa.jp/space/press/kit/h3f6/uploads/files/jaxa_doc01_20260525.pdf#page=15"
+            ]
+          ]
+        },
+        {
+          "item": "Falcon 9など海外便も比較",
+          "text": "Space BDは2025年にSpaceXのFalcon 9を使った支援実績も公表。希望する軌道・時期・予算を伝えて、どの便で選択肢があるか相談できます。輸送、現地での作業や輸出手続きの分担も費用に影響します。",
+          "refs": [
+            [
+              "Falcon 9での支援実績",
+              "https://www.space-bd.com/ja/news/news20251223-001.html"
+            ],
+            [
+              "打上げ支援の内容",
+              "https://www.space-bd.com/ja/business/infrastructure/launch.html"
+            ],
+            [
+              "Space BDの相談窓口",
+              "https://www.space-bd.com/ja/contact.html"
+            ]
+          ]
+        },
+        {
+          "item": "ISSから放出する選択肢",
+          "text": "「きぼう」からの衛星放出は、ロケットへの直接の相乗りとは経路も軌道も異なります。JAXAはCubeSatや50kg級の利用条件を掲載し、民間の窓口としてSpace BDと三井物産エアロスペースを案内しています。",
+          "refs": [
+            [
+              "JAXAの放出条件",
+              "https://humans-in-space.jaxa.jp/kibouser/provide/j-ssod/"
+            ],
+            [
+              "三井物産エアロスペースの選定",
+              "https://aerospace.mitsui.co.jp/topics/20241114/"
+            ],
+            [
+              "三井物産エアロスペースの宇宙事業窓口",
+              "https://aerospace.mitsui.co.jp/contact_space/"
+            ]
+          ]
+        }
+      ],
+      "check": "寸法・質量と電池や推進剤の有無、最低限必要な軌道、希望時期を1枚にまとめます。分離機構、試験、輸送、延期時の保管料は、打上げ代と分けて見積もりを頼みます。",
+      "links": [
+        [
+          "Space BDの会社情報",
+          "kigyo/#space-bd"
+        ],
+        [
+          "ロケットの一覧と予定",
+          "launches/"
+        ],
+        [
+          "機体を海外へ運ぶ前に",
+          "industry/sourcing/#export"
+        ]
+      ]
+    },
+    {
+      "id": "gsaas",
+      "topic": "地上局の利用",
+      "title": "衛星の地上局を借りられる国内事業者は？",
+      "lead": "地上局を共同で使うGSaaSを調べるなら、インフォステラ、スカパーJSAT、パスコに他社向けのサービスがあります。使える局の場所、衛星からデータを受けるのか、地上からも送るのかを分けて確認します。",
+      "keywords": "GSaaS Ground Station as a Service 地上局 国内事業者 衛星運用 通信 レンタル 共同利用 商用 利用料金 日本 送受信 追跡管制 アンテナ 地上局サービス 外販",
+      "evidence": [
+        {
+          "item": "インフォステラ　世界の提携局を使う",
+          "text": "StellarStationは遠く離れた複数の地上局をまとめて利用できるサービスです。北海道大樹町には専用の地上局を設置して運用するための拠点もあります。ネットワーク全体で扱う周波数帯と、個別の局で使える帯域は区別します。",
+          "refs": [
+            [
+              "地上局ネットワーク",
+              "https://www.infostellar.net/jp/service/GS"
+            ],
+            [
+              "同社の発表資料（p.6）",
+              "https://earth.jaxa.jp/conseo/news/20250117-1/document_05.pdf#page=6"
+            ],
+            [
+              "大樹町の拠点",
+              "https://www.infostellar.net/jp/news/taiki-gs-jp"
+            ]
+          ]
+        },
+        {
+          "item": "スカパーJSAT　低軌道衛星の送受信",
+          "text": "低軌道衛星向けサービスでは茨城県常陸大宮市、北海道千歳市、沖縄県糸満市の局と、S帯の送受信、X帯の受信を案内。追跡管制が目的なら、2025年10月に開始を発表したJSAT Space Lineも別に調べられます。",
+          "refs": [
+            [
+              "低軌道向けサービス",
+              "https://jsat.skyperfectjsat.space/service/ground-business/"
+            ],
+            [
+              "局ごとの仕様",
+              "https://jsat.skyperfectjsat.space/service/ground-business/system"
+            ],
+            [
+              "追跡管制サービスの開始発表（英語）",
+              "https://www.skyperfectjsat.space/en/news/oFkJjWfp"
+            ]
+          ]
+        },
+        {
+          "item": "パスコ　沖縄の局と提携ネットワーク",
+          "text": "沖縄県糸満市の自社局を中心にしたサービスで、S帯の送受信とX帯の受信に対応。自社局で扱える内容と、海外などの提携局を使う場合のサービス範囲を分けて問い合わせます。",
+          "refs": [
+            [
+              "パスコのサービスと相談窓口",
+              "https://www.pasco.co.jp/biz/tech/satellite-reception/"
+            ],
+            [
+              "ネットワークの発表資料（p.1）",
+              "https://www.pasco.co.jp/press/2018/download/PPR20190328J.pdf#page=1"
+            ]
+          ]
+        }
+      ],
+      "check": "利用したい時期と地域、希望する通信の頻度、運用を任せる範囲を伝えます。初期費用、予約単位、空き状況、免許申請の支援範囲は個別に見積もりを取って比べます。",
+      "links": [
+        [
+          "インフォステラ",
+          "kigyo/#infostellar"
+        ],
+        [
+          "スカパーJSAT",
+          "kigyo/#skyperfect-jsat"
+        ],
+        [
+          "パスコ",
+          "kigyo/#pasco"
+        ],
+        [
+          "周波数の手続きをいつ始めるか",
+          "industry/research/#frequency"
+        ]
+      ]
+    },
+    {
+      "id": "supplier-registration",
+      "topic": "仕入先登録",
+      "title": "QPS研究所やアストロスケールに仕入先として登録できる？",
+      "lead": "両社の公開サイトを確認した範囲では、日本の取引先が自ら登録を完了できる専用の仕入先ページは見当たりません。提案を始めるなら、QPS研究所は技術紹介、アストロスケールはサプライヤー向けの問い合わせが手掛かりです。",
+      "keywords": "QPS QPS研究所 iQPS アストロスケール 調達 仕入先登録 取引先登録 サプライヤー登録 協力会社 窓口 部品 営業先 技術提案 役務 取引 仕入れ",
+      "evidence": [
+        {
+          "item": "QPS研究所　自社技術を紹介",
+          "text": "事業会社のフォームには「技術についてのお問い合わせ」があり、他社からの技術紹介を含むと明記しています。役務の提案専用の選択肢は見当たりません。採用や衛星データ購入の窓口とは分かれています。",
+          "refs": [
+            [
+              "QPS研究所の問い合わせ区分",
+              "https://i-qps.net/contact/"
+            ]
+          ]
+        },
+        {
+          "item": "QPSホールディングス　持株会社との違い",
+          "text": "持株会社のフォームにも技術の項目がありますが、企画やアイデアなどの提案には回答を控える旨が書かれています。取引したい相手が研究所なら、事業会社の問い合わせ区分を先に確認します。",
+          "refs": [
+            [
+              "持株会社の注意事項",
+              "https://qpshd.com/contact/"
+            ],
+            [
+              "事業会社の概要",
+              "https://i-qps.net/company/"
+            ]
+          ]
+        },
+        {
+          "item": "アストロスケール　供給側の相談",
+          "text": "グループ共通の日本語フォームで「サプライヤー関連」を選べます。日本法人宛てであることと、供給したい品目や業務範囲を明記すると、相談の意図が伝わります。英国法人のJOSCAR認定は、日本で取引先を募集する制度ではありません。",
+          "refs": [
+            [
+              "サプライヤーの問い合わせ",
+              "https://www.astroscale.com/ja/contact"
+            ],
+            [
+              "英国法人の認定の説明（英語）",
+              "https://www.astroscale.com/en/legal/joscar"
+            ]
+          ]
+        }
+      ],
+      "check": "先に登録や審査の手順を尋ねます。問い合わせだけで登録や発注が決まるわけではありません。初回は公開できる仕様と実績に絞り、図面などの共有方法は先方と決めてください。",
+      "links": [
+        [
+          "QPS研究所の事業と契約",
+          "kigyo/#qps"
+        ],
+        [
+          "アストロスケールの実証",
+          "industry/research/#adr"
+        ],
+        [
+          "メーカーが公表した調達条件",
+          "nyusatsu/needs/"
+        ]
+      ]
+    }
+  ]
+}

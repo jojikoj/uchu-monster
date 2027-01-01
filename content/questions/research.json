@@ -1,0 +1,521 @@
+{
+  "key": "research",
+  "label": "実験・研究を始める",
+  "title": "大学と研究室のための宇宙実験案内",
+  "meta": "大学の衛星開発と宇宙実験｜ISS放出・周波数・放射線試験・研究公募",
+  "tag": "RESEARCH",
+  "lead": "衛星を作る前に、いつから周波数の調整が必要か、どこで部品の試験ができるかを確認します。研究公募の期限や衛星データの利用条件も、各機関の資料に沿って整理しました。",
+  "image": "space-startup-approach",
+  "pick": "大学で作った衛星を「きぼう」から放出できる？",
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "cube-release",
+      "topic": "ISSからの放出",
+      "title": "大学のCubeSatをISSから放出したい。次の公募はある？",
+      "lead": "大学などを対象とするJ-CUBEの2026年度公募は、8月13日に締め切られました。要項では2027年度以降は原則として募集しないとしています。次の放出機会を探すときは、民間2社の有償サービスが相談先です。",
+      "keywords": "ISS放出 CubeSat キューブサット 大学 高専 J-CUBE JCUBE 公募 費用 申込み きぼう 超小型衛星 学生衛星 国際協力 J-SSOD 国際宇宙ステーション 募集 終了 締切",
+      "evidence": [
+        {
+          "item": "終了した枠の応募条件",
+          "text": "2026年度は、宇宙工学コンソーシアム（UNISEC）に加盟する国内の大学・高専などと海外機関の共同開発が前提でした。対象は1U〜3U、上限は年度内4機。日本の大学だけで申し込む枠ではありません。",
+          "refs": [
+            [
+              "UNISECの公募日程",
+              "https://unisec.jp/service/j-cube"
+            ],
+            [
+              "募集規模と次年度の注記（p.1）",
+              "https://unisec.jp/site/wp-content/uploads/legacy-unisec-production-root/j-cube/matchmaking_registration2026.pdf#page=1"
+            ],
+            [
+              "国際協力の要件（p.2）",
+              "https://unisec.jp/site/wp-content/uploads/legacy-unisec-production-root/j-cube/matchmaking_registration2026.pdf#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "採択後も必要な費用",
+          "text": "この公募は有償でした。料金額は事務局への問い合わせ事項です。設計や製作、試験、安全審査への対応、国際周波数調整、指定場所への輸送なども応募側の分担に入ります。",
+          "refs": [
+            [
+              "応募側とJAXAの担当範囲（p.5）",
+              "https://unisec.jp/site/wp-content/uploads/legacy-unisec-production-root/j-cube/matchmaking_registration2026.pdf#page=5"
+            ],
+            [
+              "料金の支払い（p.6）",
+              "https://unisec.jp/site/wp-content/uploads/legacy-unisec-production-root/j-cube/matchmaking_registration2026.pdf#page=6"
+            ]
+          ]
+        },
+        {
+          "item": "民間の窓口に照会する",
+          "text": "JAXAが「きぼう」からの超小型衛星放出の事業者として選定したのはSpace BDと三井物産エアロスペースです。依頼できる時期、寸法、試験や輸送を含む料金を各社に照会します。",
+          "refs": [
+            [
+              "JAXAの選定結果",
+              "https://humans-in-space.jaxa.jp/kibouser/provide/j-ssod/74048.html"
+            ],
+            [
+              "放出の条件と相談先",
+              "https://humans-in-space.jaxa.jp/kibouser/provide/j-ssod/"
+            ],
+            [
+              "Space BDの窓口",
+              "https://www.space-bd.com/ja/contact.html"
+            ],
+            [
+              "三井物産エアロスペースの窓口",
+              "https://aerospace.mitsui.co.jp/contact_space/"
+            ]
+          ]
+        }
+      ],
+      "check": "打上げと放出には時間差があります。研究期間、機体の引渡し時期、軌道上で必要な実験期間を分け、遅延時の扱いまで確認します。",
+      "links": [
+        [
+          "相乗り打上げの実績と仲介先",
+          "industry/sourcing/#rideshare"
+        ],
+        [
+          "周波数調整を始める目安",
+          "industry/research/#frequency"
+        ],
+        [
+          "大学が採用したアルミの構体",
+          "industry/entry/#aluminum"
+        ]
+      ]
+    },
+    {
+      "id": "radiation",
+      "topic": "放射線試験",
+      "title": "民生部品（COTS）の耐放射線試験を学外に相談できる？",
+      "lead": "半導体などの照射試験は、学外に窓口を開く大学や研究機関があります。影響の蓄積をみるTIDと、粒子が一度当たったときの影響をみるSEEでは、相談する施設が変わります。",
+      "keywords": "耐放射線 放射線試験 照射試験施設 国内 学外 学生 企業 商用品 COTS 民生部品 半導体 シングルイベント トータルドーズ 宇宙機器 相談 共同利用",
+      "evidence": [
+        {
+          "item": "ガンマ線・TID　東京科学大学",
+          "text": "コバルト照射施設は、人工衛星などの放射線耐性試験を利用例に挙げています。他の研究機関や民間企業にも開かれており、利用申請書の提出と審査が必要です。",
+          "refs": [
+            [
+              "施設と用途",
+              "https://www.zc.iir.isct.ac.jp/Co60/facilities/index.html"
+            ],
+            [
+              "学外からの申請方法",
+              "https://www.zc.iir.isct.ac.jp/Co60/usage/index.html"
+            ],
+            [
+              "利用相談窓口",
+              "https://www.zc.iir.isct.ac.jp/Co60/contact/index.html"
+            ]
+          ]
+        },
+        {
+          "item": "イオン・SEE　東北大学",
+          "text": "先端量子ビーム科学研究センター（RARiS）には陽子や重イオンなどを使う半導体照射試験装置があります。企業や学外機関が中心となる研究は有償利用の窓口に相談し、利用登録や成果の扱いを確かめます。",
+          "refs": [
+            [
+              "半導体照射試験装置",
+              "https://www.raris.tohoku.ac.jp/facility/aobayama/semiconductor/"
+            ],
+            [
+              "初回の相談窓口",
+              "https://www.raris.tohoku.ac.jp/guide/first_time/"
+            ],
+            [
+              "青葉山事業所の手続き",
+              "https://www.raris.tohoku.ac.jp/guide/aobayama/kyodo/"
+            ]
+          ]
+        },
+        {
+          "item": "イオン・SEE　筑波大学",
+          "text": "静電加速器施設（UTTAC）は、国内の企業、他大学や公的研究機関の研究者が対象です。事前の相談、課題申請、審査を経て利用者自身が実験するのが原則。試験を丸ごと委託したい場合は、利用形態が合うか確認します。",
+          "refs": [
+            [
+              "施設共用の対象と相談先",
+              "https://www.tac.tsukuba.ac.jp/tac/kyoyo/"
+            ],
+            [
+              "宇宙用半導体の料金区分（p.1）",
+              "https://www.tac.tsukuba.ac.jp/kyoyo/riyouryou20250401.pdf#page=1"
+            ]
+          ]
+        },
+        {
+          "item": "ガンマ線やイオン　量研高崎",
+          "text": "量子科学技術研究開発機構（QST）高崎は、利用する施設や成果公開の有無で募集が分かれます。コバルト60は成果非公開の枠です。2027年度の第1回定期募集は2026年11月24日で終了。非公開の随時利用は別に空き状況を確認します。",
+          "refs": [
+            [
+              "量研の利用区分",
+              "https://www.qst.go.jp/site/shisetsu-kyoyo/1956.html"
+            ],
+            [
+              "高崎の施設供用窓口",
+              "https://www.qst.go.jp/site/shisetsukyoyo-takasaki/24104.html"
+            ],
+            [
+              "定期募集の対象外と日程",
+              "https://www.qst.go.jp/uploaded/life/108902_195184_misc.pdf#page=1"
+            ]
+          ]
+        }
+      ],
+      "check": "大学院生が単独で課題責任者になれるとは限りません。指導教員と成果公開の可否、大学の契約名義、実験の担当者を先に決め、各施設に相談してください。",
+      "links": [
+        [
+          "照射試験の窓口をまとめる開発計画",
+          "industry/fund/#fund-70"
+        ],
+        [
+          "熱真空や振動などの試験設備",
+          "kigyo/test/"
+        ]
+      ]
+    },
+    {
+      "id": "adr",
+      "topic": "デブリの実証",
+      "title": "非協力物体への接近はどこまで実証された？",
+      "lead": "アストロスケールのADRAS-Jは、接近を助ける機器のないロケット上段を約50mから観察し、最も近いときには約15mまで接近しました。2026年12月に大気圏へ戻ったのは観測した衛星の方で、対象物は捕獲していません。",
+      "keywords": "ADR 非協力物体 非協力ターゲット スペースデブリ 宇宙ごみ 接近運用 実証 アストロスケール ADRAS-J2 CRD2 研究 論文 撮影 軌道上サービス 除去 回収",
+      "evidence": [
+        {
+          "item": "観察したのはロケットの上段",
+          "text": "JAXAの商業デブリ除去実証（CRD2）の第1段階は、接近、近くでの制御、映像の取得が目的です。2024年、ADRAS-Jは対象物の周りを移動して、約50mの距離から複数の方向で観測しました。",
+          "refs": [
+            [
+              "JAXAの実証計画",
+              "https://www.ard.jaxa.jp/crd2/project/"
+            ],
+            [
+              "姿勢変化の分析論文（英語・p.2）",
+              "https://conference.sdo.esoc.esa.int/proceedings/sdc9/paper/171/SDC9-paper171.pdf#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "最接近は約15m",
+          "text": "2024年11月30日、同社が独自に実施した接近で約15mの位置に到達。相対姿勢の異常を検知し、自律的に接近を中止しました。実証の到達点と中止した条件は、企業発表と欧州スペースデブリ会議の論文の両方で確認できます。",
+          "refs": [
+            [
+              "アストロスケールの発表",
+              "https://www.astroscale.com/ja/news/astroscales-adras-j-achieves-historic-15-meter-approach-to-space-debris"
+            ],
+            [
+              "JAXA研究者らの報告（英語・p.8）",
+              "https://conference.sdo.esoc.esa.int/proceedings/sdc9/paper/121/SDC9-paper121.pdf#page=8"
+            ]
+          ]
+        },
+        {
+          "item": "運用終了と次の実証",
+          "text": "2026年12月8日、ADRAS-J自身が大気圏に再突入しました。同じロケット上段を捕まえて軌道から離脱させるのは後継のADRAS-J2の目標で、2027年度の打上げが計画されています。",
+          "refs": [
+            [
+              "再突入の報告",
+              "https://www.astroscale.com/ja/news/astroscales-adras-j-reenters-earths-atmosphere-completing-historic-debris-inspection-mission"
+            ],
+            [
+              "後継機の打上げ計画",
+              "https://www.astroscale.com/ja/news/astroscale-japan-selects-isar-aerospace-to-launch-adras-j2"
+            ],
+            [
+              "JAXAの進捗一覧",
+              "https://www.kenkai.jaxa.jp/crd2/"
+            ]
+          ]
+        }
+      ],
+      "check": "接近、撮影、捕獲、軌道離脱のどの段階を示す実績かを確認します。距離を比べるときは、対象物のどの位置まで測った値かも論文の図でそろえます。",
+      "links": [
+        [
+          "計画と実証の経緯",
+          "industry/updates/#astroscale-adras-j-reentry"
+        ],
+        [
+          "アストロスケールの事業",
+          "kigyo/#astroscale"
+        ],
+        [
+          "デブリを扱う仕事の全体像",
+          "guide/orbital-services-debris/"
+        ]
+      ]
+    },
+    {
+      "id": "lunar-water",
+      "topic": "月の水の研究",
+      "title": "月面の水資源探査を研究したい。応募できる公募は？",
+      "lead": "宇宙戦略基金で月面の水を探す技術を対象とした再公募は終了しています。研究費が必要ならJSTの分野横断の公募、実験設備が必要ならJAXA宇宙科学研究所の共同利用が検討先です。いずれも月の水に限定した募集ではありません。",
+      "keywords": "月面 水資源探査 水氷 月探査 大学 研究者 大学院 研究公募 助成 研究費 センシング 募集中 真空 共同利用 チャンバー 終了 応募資格 創発 研究提案",
+      "evidence": [
+        {
+          "item": "月面の水を探す技術　採択済み",
+          "text": "JAXAの再公募は2025年3月21日正午に締切。4月25日に東京科学大学が代表を務める課題が採択されました。テラヘルツ波を使う月周回衛星の研究です。研究内容を調べる資料として読めます。",
+          "refs": [
+            [
+              "再公募の日程と採択",
+              "https://fund.jaxa.jp/techlist/theme4-2/"
+            ],
+            [
+              "JAXAの公募一覧",
+              "https://fund.jaxa.jp/kobo/"
+            ]
+          ]
+        },
+        {
+          "item": "宇宙資源の別テーマ　受付終了",
+          "text": "基金の第三期には、月や小惑星の資源を活用する技術の公募もありました。大学を含む日本法人に国内の研究拠点やe-Rad登録などを求め、2026年8月6日正午に締め切りました。水の探査に特化した再募集ではありません。",
+          "refs": [
+            [
+              "第三期の募集内容",
+              "https://fund.jaxa.jp/techlist/theme3_12/"
+            ],
+            [
+              "応募要件（p.23）",
+              "https://fund.jaxa.jp/content/uploads/koboyoryo_3_12.pdf#page=23"
+            ]
+          ]
+        },
+        {
+          "item": "研究資金　JSTの創発的研究支援事業",
+          "text": "2027年度分の締切は1月28日正午。原則として2027年4月1日時点で博士号を取得してから15年以内で、公募で獲得した研究費の受給歴なども問われます。育児や介護などに伴う例外を含め、全要件を照合してください。",
+          "refs": [
+            [
+              "JSTの公募案内",
+              "https://www.jst.go.jp/souhatsu/call/"
+            ],
+            [
+              "応募要件（p.19）",
+              "https://www.jst.go.jp/souhatsu/document/call2027.pdf#page=19"
+            ],
+            [
+              "研究費に関する条件（p.20）",
+              "https://www.jst.go.jp/souhatsu/document/call2027.pdf#page=20"
+            ]
+          ]
+        },
+        {
+          "item": "実験場所　宇宙研のスペースチェンバー",
+          "text": "2027年度の施設共同利用の締切は2月1日17時。固体惑星や宇宙工学の基礎研究を対象に含みます。研究内容が設備に合うか、誰が申請できるかを大学共同利用の窓口で確認します。",
+          "refs": [
+            [
+              "宇宙研の提出手順",
+              "https://www.isas.jaxa.jp/researchers/application/chamber/index.html"
+            ],
+            [
+              "設備と対象テーマ（p.1）",
+              "https://www.isas.jaxa.jp/researchers/application/chamber/files/chamber_2027.pdf#page=1"
+            ]
+          ]
+        }
+      ],
+      "check": "研究費に応募する場合は学内の手続き期限を先に確認します。施設を希望する場合は実験目的と使う装置、希望時期をまとめて、申込書と体制表を準備します。",
+      "links": [
+        [
+          "東京科学大学が採択された課題",
+          "industry/fund/#fund-21"
+        ],
+        [
+          "宇宙研の申込期限と手続き",
+          "nyusatsu/calendar/#isas-chamber-2027"
+        ],
+        [
+          "熱真空試験を依頼できる施設",
+          "kigyo/test/thermal-vacuum/"
+        ]
+      ],
+      "dates": [
+        [
+          "JSTの研究提案",
+          "2027-01-28T12:00:00+09:00"
+        ],
+        [
+          "宇宙研の施設申込",
+          "2027-02-01T17:00:00+09:00"
+        ]
+      ]
+    },
+    {
+      "id": "sar-data",
+      "topic": "SAR画像",
+      "title": "研究利用できる無償のSARデータは、どこから取得する？",
+      "lead": "広い範囲を繰り返し観測したデータなら欧州のSentinel-1、LバンドならNISAR、登録せずに商用衛星の公開例を見たいならUmbraがあります。論文で画像を示す場合と、元データを配る場合の条件を確認してください。",
+      "keywords": "SARデータ 研究利用 無償 衛星画像 合成開口レーダー SAR画像 無料 配布 再配布 商用 加工 ライセンス 出所表示 利用規約 大学 研究者 登録 ダウンロード",
+      "evidence": [
+        {
+          "item": "Sentinel-1　利用登録をして取得",
+          "text": "Copernicus Data Space Ecosystemでは、利用者登録をするとSentinel-1の観測データを無料で取得できます。対象の地点や期間で観測があるかを画面で確認し、元データの製品名や取得日を記録します。",
+          "refs": [
+            [
+              "Sentinel-1の概要（英語）",
+              "https://sentiwiki.copernicus.eu/web/s1-mission"
+            ],
+            [
+              "アカウント登録の手順（英語）",
+              "https://documentation.dataspace.copernicus.eu/Registration.html"
+            ],
+            [
+              "利用条件と例外（英語）",
+              "https://dataspace.copernicus.eu/terms-and-conditions"
+            ]
+          ]
+        },
+        {
+          "item": "論文の図に使うときの表示",
+          "text": "Sentinelの法的通知では、元データは「Copernicus Sentinel data [Year]」、加工した場合は「Contains modified Copernicus Sentinel data [Year]」と表示します。[Year]は該当年に置き換えます。同じサイトに載る他社のデータには別の条件があります。",
+          "refs": [
+            [
+              "原データの表示（英語・p.1）",
+              "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice#page=1"
+            ],
+            [
+              "加工時の表示（英語・p.2）",
+              "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice#page=2"
+            ]
+          ]
+        },
+        {
+          "item": "NISAR　Lバンドの観測",
+          "text": "米国とインドが共同で進めるNISARのLバンドの観測データは、2026年7月に一般公開が始まりました。アラスカ衛星施設（ASF）で取得するには無料のEarthdata Loginが必要です。再配布するときはデータごとの利用条件を参照してください。",
+          "refs": [
+            [
+              "ASFの公開案内（英語）",
+              "https://asf.alaska.edu/notices/nisar-l-band-data-now-publicly-available/"
+            ],
+            [
+              "取得に使うアカウント（英語）",
+              "https://docs.asf.alaska.edu/api/basics/"
+            ],
+            [
+              "NASAのデータ利用案内（英語）",
+              "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance"
+            ]
+          ]
+        },
+        {
+          "item": "Umbra　登録せずに取得",
+          "text": "商用SAR衛星のデータのうち、Umbraが公開している地点の画像を利用できます。ライセンスはCC BY 4.0で出典の表示が必要です。任意の場所の新しい撮影を無料で頼める制度ではありません。",
+          "refs": [
+            [
+              "Umbraの公開範囲（英語）",
+              "https://umbra.space/open-data/"
+            ],
+            [
+              "公開データの配布先と条件（英語）",
+              "https://registry.opendata.aws/umbra-open-data/"
+            ]
+          ]
+        },
+        {
+          "item": "JAXAの配布先を使う場合",
+          "text": "2027年1月1日に確認した案内では、EORCのALOSサイトは停止対象です。G-Portalにも12月28日から1月4日までの一部機能の計画停止が案内されています。再開状況はJAXAの一覧で確認してください。",
+          "refs": [
+            [
+              "JAXAの地球観測サービスの稼働状況",
+              "https://earth.jaxa.jp/service-status/ja.html"
+            ]
+          ]
+        }
+      ],
+      "check": "対象範囲・観測日・製品の版を控え、解析結果の図だけを公表するか、加工前のファイルも配布するかを決めます。引用文とライセンスへのリンクをデータと一緒に保管してください。",
+      "links": [
+        [
+          "Sentinel-1の閲覧と取得先",
+          "industry/data/#sentinel-1"
+        ],
+        [
+          "干渉SARで地面の変化を見る",
+          "industry/data/#gsi-insar"
+        ],
+        [
+          "市の業務や実証での利用例",
+          "industry/local/#disaster"
+        ]
+      ]
+    },
+    {
+      "id": "frequency",
+      "topic": "周波数の調整",
+      "title": "学生衛星の周波数は、いつから調整を始める？",
+      "lead": "通信の仕様を検討する段階で総務省に相談します。総務省が示す「打上げの2年前」は、国際電気通信連合（ITU）に資料を出す目安です。大学での準備と総務省への相談はその前に始めます。",
+      "keywords": "学生衛星 大学 人工衛星 CubeSat 周波数調整 国際周波数調整 いつ 何年前 国内免許 無線局免許 手順 相談先 電波法 申請 総務省 超小型衛星",
+      "evidence": [
+        {
+          "item": "機体の仕様を決める前",
+          "text": "衛星の目的と運用期間、通信の計画をまとめ、総務省の「小型衛星等の無線局相談窓口」で必要な手続きを聞きます。大学のプロジェクトでも、アマチュア衛星として扱えるかは目的などで変わります。",
+          "refs": [
+            [
+              "総務省の相談窓口（p.16）",
+              "https://unisec.jp/site/wp-content/uploads/2025/12/251213_frequency.pdf#page=16"
+            ],
+            [
+              "アマチュア衛星の調整窓口 IARU（英語）",
+              "https://www.iaru.org/reference/satellites/"
+            ]
+          ]
+        },
+        {
+          "item": "国際調整の準備",
+          "text": "利用する周波数などによって事前公表資料（API）か調整資料（CR）を準備し、総務省を通じてITUに提出します。国際規則に沿った日程では衛星通信網の使用開始日が基準になります。2年は一律の法定期限や完了保証ではありません。",
+          "refs": [
+            [
+              "総務省の提出時期の目安（p.10）",
+              "https://unisec.jp/site/wp-content/uploads/2025/12/251213_frequency.pdf#page=10"
+            ],
+            [
+              "国際調整の流れ（p.18）",
+              "https://unisec.jp/site/wp-content/uploads/2025/12/251213_frequency.pdf#page=18"
+            ],
+            [
+              "宇宙政策委員会の資料（p.17）",
+              "https://www8.cao.go.jp/space/comittee/dai116/siryou4.pdf#page=17"
+            ]
+          ]
+        },
+        {
+          "item": "公表後の調整と通告",
+          "text": "公表後に他国から意見が出れば調整を行います。通告や運用開始の通知など、資料を出した後の手続きもあります。担当学生が卒業する場合は総務省との連絡記録や提出資料を研究室で引き継ぎます。",
+          "refs": [
+            [
+              "ITUの小型衛星向け案内（英語）",
+              "https://www.itu.int/en/ITU-R/space/support/smallsat/Pages/default.aspx"
+            ],
+            [
+              "総務省による流れの説明（p.18）",
+              "https://unisec.jp/site/wp-content/uploads/2025/12/251213_frequency.pdf#page=18"
+            ]
+          ]
+        },
+        {
+          "item": "国内の無線局免許",
+          "text": "国際調整に加えて、衛星側の人工衛星局と地上側の地球局について、管轄の総合通信局などに相談します。一般的な手順は申請、審査、予備免許、落成後の検査、免許です。既存の地球局を利用する場合も、誰がどの手続きを担うか確認します。",
+          "refs": [
+            [
+              "電波法 第6〜12条",
+              "https://laws.e-gov.go.jp/law/325AC0000000131"
+            ],
+            [
+              "国際周波数調整と国内免許（p.4）",
+              "https://www8.cao.go.jp/space/comittee/dai116/siryou4.pdf#page=4"
+            ]
+          ]
+        }
+      ],
+      "check": "打上げの予定月と通信を始めたい時期を別々に記入し、国際調整・国内免許・放出事業者への引渡しを一つの工程表に置きます。適用手続きと最新の様式は担当窓口で確認してください。",
+      "links": [
+        [
+          "ISSから放出する場合の分担",
+          "industry/research/#cube-release"
+        ],
+        [
+          "地上局や運用を担う企業",
+          "kigyo/ground/"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header(hub.tag, hub.lead) %}
+  <a href="#contents">質問を選ぶ ↓</a><a href="#sources">出典一覧とCSV ↓</a>
+  <a href="{{ base }}/industry/#questions">ほかの目的から探す →</a>
+{% endcall %}
+<div class="section hub practical">
+  <nav id="contents" aria-label="質問を選ぶ" class="qa-topics">
+    {% for r in hub.rows %}<a href="#{{ r.id }}"><span>{{ '%02d'|format(loop.index) }}</span> {{ r.topic }} ↓</a>{% endfor %}
+  </nav>
+  <p class="hub-fine">資料の確認　{{ hub.checked|replace('-', '/') }}　／　条件や日程は変更になることがあります。</p>
+  {% for r in hub.rows %}
+  <article id="{{ r.id }}" class="qa-case" data-report-item tabindex="-1">
+    <header><span class="kicker">{{ '%02d'|format(loop.index) }}　／　{{ r.topic }}</span><div data-pin-target></div></header>
+    <h2><a href="#{{ r.id }}">{{ r.title }}</a></h2>
+    <p class="qa-conclusion">{{ r.lead }}</p>
+    {% if r.deadlines %}<ul class="qa-cutoff">{% for d in r.deadlines %}<li>
+      <b>{{ d.label }}</b><time data-close-time="{{ d.expires }}" datetime="{{ d.date }}">{{ d.day }}</time>
+      <strong {% if not d.past %}hidden{% endif %}>記載期限を経過</strong>
+    </li>{% endfor %}</ul>{% endif %}
+    {% if r.lab %}{% set fee=r.lab %}
+    <form class="lab-quote js-only" data-price-model='{{ fee|tojson }}' aria-label="熱真空と振動試験の費用を試算" autocomplete="off">
+      <h3>九工大で2種類の試験を行う場合</h3>
+      <p>一般企業向けの公表料金で計算します。一方だけの試算は、もう一方を0日にしてください。</p>
+      <div class="qa-inputs">
+        <label>熱真空の予約<select name="heat">{% for i in range(32) %}<option value="{{ i }}"{{ ' selected' if i==1 }}>{{ i }}日</option>{% endfor %}</select></label>
+        <label>振動の予約<select name="shake">{% for i in range(32) %}<option value="{{ i }}"{{ ' selected' if i==1 }}>{{ i }}日</option>{% endfor %}</select></label>
+        <label>操作の分担<select name="staff"><option value="assist">各日1名に依頼</option><option value="self">自社で操作</option></select></label>
+      </div>
+      <label class="qa-option"><input type="checkbox" name="prep">振動試験で複雑な準備を依頼（2万円）</label>
+      <div class="qa-sum">
+        <output><span>掲載項目の小計</span><b>{{ '{:,}'.format(fee.total) }}円</b></output>
+        <p data-steps></p>
+      </div>
+      <p>各試験の準備は各1回、成果譲渡料を含みます。操作を頼む日は1日8時間を基本とします。消耗品などは別途。設備予約や見積依頼は送信されません。</p>
+    </form>{% endif %}
+    <div class="qa-facts">
+      {% for ex in r.evidence %}
+      <section>
+        <h3>{{ ex.item }}</h3>
+        <div><p>{{ ex.text }}</p>
+          <div class="work-links">{% for name,link in ex.refs %}<a href="{{ link }}">{{ name }}{{ '（PDF）' if '.pdf' in link|lower and 'PDF' not in name and 'p.' not in name }} ↗</a>{% endfor %}</div>
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+    <div class="qa-check"><b>次に確かめること</b><p>{{ r.check }}</p></div>
+    <div class="directory-jumps">{% for name,link in r.links %}<a href="{{ base }}/{{ link }}">{{ name }} →</a>{% endfor %}</div>
+    <div class="qa-up"><a href="#contents">質問を選び直す ↑</a>{% if not loop.last %}<a href="#{{ hub.rows[loop.index].id }}">次の質問　{{ hub.rows[loop.index].topic }} ↓</a>{% endif %}</div>
+  </article>
+  {% endfor %}
+  <section class="hub-block" id="sources">
+    <h2>出典をまとめて確認する</h2>
+    <p class="hub-blurb">掲載した{{ hub.rows|length }}件の質問について、本文の要点と参照先を一覧にしました。1つの項目に複数の出典があれば、資料ごとに行を分けています。</p>
+    <div class="directory-jumps"><a class="action-link" href="{{ base }}/{{ hub.file }}" download>資料と要点をCSVで保存 ↓</a><a href="{{ base }}/industry/#downloads">統計と資料の一覧 →</a></div>
+    <h3>別の目的から調べる</h3>
+    <div class="directory-jumps">{% for dest,label in hub.menu if dest!=hub.path %}<a href="{{ base }}/{{ dest }}">{{ label }} →</a>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

@@ -645,3 +645,27 @@ a.sales-plot:hover {background:var(--surface-2)}
  .route-stats caption {font-size:.95rem}
  .route-stats {font-size:clamp(.72rem,3.35vw,.9rem)}
 }
+
+/* 調達時点、調達方法と金額の範囲を一緒に読む。 */
+.financing-row,.listing-row {padding:24px 4px;border-bottom:1px solid var(--line)}
+.funding-amount {display:flex;gap:16px;align-items:center;justify-content:space-between;margin:8px 0 12px}
+.funding-amount h3,.listing-row h3 {margin:0;font-size:1.12rem}
+.funding-amount h3 a,.listing-row h3 a {color:var(--accent-ink);font-weight:800}
+.funding-amount h3 a:hover,.listing-row h3 a:hover {text-decoration:underline}
+.funding-amount div {text-align:right;flex:none}
+.funding-amount small {display:block;color:var(--muted);font-weight:600;font-size:.86rem}
+.funding-amount strong {font-size:1.4rem;font-weight:800;font-variant-numeric:tabular-nums}
+.financing-row p,.listing-row p {margin:8px 0 12px;line-height:1.85}
+.financing-row dl {display:grid;grid-template-columns:10.5em minmax(0,1fr);font-size:.9rem;gap:5px 8px;line-height:1.75;margin:0 0 12px}
+.financing-row dd {margin:0}
+.financing-row dt {font-weight:650;color:var(--muted)}
+.listing-row h3 {margin-top:8px}
+.sales-after strong {display:block;color:var(--accent-ink);margin-top:12px}
+.sales-story h4:not(:first-child) {margin-top:18px}
+@media(max-width:600px) {
+  .financing-row dl {display:block}
+  .financing-row dt {margin-top:9px;font-size:.83rem}
+  .funding-amount {flex-direction:column;align-items:flex-start;gap:6px}
+  .funding-amount div {display:flex;align-items:baseline;text-align:left;gap:0 12px;flex-wrap:wrap}
+  .funding-amount strong {font-size:1.24rem}
+}

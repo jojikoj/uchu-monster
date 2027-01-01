@@ -218,6 +218,9 @@
   {% if x.startup %}<div class="related-products" data-proof-section="startup"><b>国のJ-Startup</b>
     <a href="{{ base }}/industry/startups/#{{ x.startup }}">掲載事業と公表資料を調べる →</a>
   </div>{% endif %}
+  {% if x.financing %}<div class="related-products" data-proof-section="financing"><b>資金調達の発表</b>
+    {% for day,stage,key in x.financing %}<a href="{{ base }}/industry/financing/#{{ key }}">{{ day|replace('-', '/') }}　{{ stage }} →</a>{% endfor %}
+  </div>{% endif %}
   {% if x.sales %}<div class="related-products" data-proof-section="sales"><b>通期決算</b>
     <a href="{{ base }}/industry/sales/#{{ x.sales }}">{{ x.sales_label }} →</a>
   </div>{% endif %}

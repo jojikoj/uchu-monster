@@ -93,7 +93,7 @@
     if (card.classList.contains("bid-card")) item="/nyusatsu/#"+card.id;
     addButton(place,item,title);
   }
-  all("main article.company-card[id], main article.need[id], main article.record[id], .match-panel[id], article.bid-card[id]:not(.compact-bid), [data-research-item]:not(.deal)").forEach(attach);
+  all("main article[data-report-item], main article.company-card[id], main article.need[id], main article.record[id], .match-panel[id], article.bid-card[id]:not(.compact-bid), [data-research-item]:not(.deal)").forEach(attach);
   const feed=one("[data-research=contracts]");
   if (feed) {
     const draw=()=>all(".deal:not([hidden])",feed).forEach(attach);

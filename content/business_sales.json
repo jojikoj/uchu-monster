@@ -42,6 +42,21 @@
         "value": 5890,
         "unit": "百万円",
         "url": "https://www.ispace-inc.com/wp-content/uploads/2026/06/2026%E5%B9%B4%EF%BC%93%E6%9C%88%E6%9C%9F-%E6%B1%BA%E7%AE%97%E7%9F%AD%E4%BF%A1%E3%80%94%E6%97%A5%E6%9C%AC%E5%9F%BA%E6%BA%96%E3%80%95%EF%BC%88%E9%80%A3%E7%B5%90%EF%BC%89.pdf#page=1"
+      },
+      "operating": -11580063,
+      "op_url": "https://www.ispace-inc.com/wp-content/uploads/2026/06/2026%E5%B9%B4%EF%BC%93%E6%9C%88%E6%9C%9F-%E6%B1%BA%E7%AE%97%E7%9F%AD%E4%BF%A1%E3%80%94%E6%97%A5%E6%9C%AC%E5%9F%BA%E6%BA%96%E3%80%95%EF%BC%88%E9%80%A3%E7%B5%90%EF%BC%89.pdf#page=11",
+      "backlog": 15025098,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YL5W.pdf#page=50",
+      "basis": "パートナーシップサービスは含めていません。",
+      "followup": {
+        "published": "2026-11-13",
+        "note": "11月13日発表の約507億円は補助金なども含めた5年間の計上見込みです。3月末と同じ条件での残高はこの資料にありません。",
+        "refs": [
+          [
+            "11月の見込み（p.23）",
+            "https://www2.jpx.co.jp/disc/93480/140120261111574197.pdf#page=23"
+          ]
+        ]
       }
     },
     {
@@ -81,6 +96,28 @@
         "value": 11506710,
         "unit": "千円",
         "url": "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=6"
+      },
+      "operating": -9975386,
+      "op_url": "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=12",
+      "backlog": 27435451,
+      "backlog_url": "https://www2.jpx.co.jp/disc/186A0/140120260703587871.pdf#page=23",
+      "basis": "契約を結んだ案件の未計上額です。交付決定済みの補助金案件も入ります。内定済みの想定額は除いています。",
+      "followup": {
+        "published": "2026-12-11",
+        "note": "内定分を含む414.76億円とは別に、締結済みの受注残総額を採用しました。",
+        "refs": [
+          [
+            "10月末の総額（p.19）",
+            "https://www2.jpx.co.jp/disc/186A0/140120261211595486.pdf#page=19"
+          ],
+          [
+            "内定込みの金額（p.22）",
+            "https://www2.jpx.co.jp/disc/186A0/140120261211595467.pdf#page=22"
+          ]
+        ],
+        "day": "2026-10-31",
+        "amount": 28643765,
+        "unit": "千円"
       }
     },
     {
@@ -123,6 +160,21 @@
         "value": 6312,
         "unit": "百万円",
         "url": "https://ssl4.eir-parts.net/doc/464A/tdnet/2851803/00.pdf#page=7"
+      },
+      "operating": -833,
+      "op_url": "https://www2.jpx.co.jp/disc/464A0/140120260713591990.pdf#page=8",
+      "backlog": 75155,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYOW.pdf#page=21",
+      "basis": "有価証券報告書の受注残高を採用しました。表に補助金の扱いを示す注記はありません。",
+      "followup": {
+        "published": "2026-10-14",
+        "note": "10月14日の資料にある987.6億円は、補助金を含む主な官公庁案件の予定額です。8月末の残高としては扱っていません。",
+        "refs": [
+          [
+            "官公庁案件の範囲（p.7）",
+            "https://www2.jpx.co.jp/disc/464A0/140120261014550627.pdf#page=7"
+          ]
+        ]
       }
     },
     {
@@ -162,6 +214,28 @@
         "value": 6140883,
         "unit": "千円",
         "url": "https://www2.jpx.co.jp/disc/290A0/140120260212558699.pdf#page=4"
+      },
+      "operating": -4137638,
+      "op_url": "https://www2.jpx.co.jp/disc/290A0/140120260212558699.pdf#page=10",
+      "backlog": 24960649,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUO9.pdf#page=36",
+      "basis": "将来の補助金収入を含みます。防衛省の衛星網の契約を結ぶ前の数字です。",
+      "followup": {
+        "published": "2026-11-13",
+        "note": "主な内訳のうち、防衛省の事業が約939.7億円です。",
+        "refs": [
+          [
+            "9月末の残高（p.4）",
+            "https://www2.jpx.co.jp/disc/290A0/140120261113578890.pdf#page=4"
+          ],
+          [
+            "案件内訳（p.8）",
+            "https://www2.jpx.co.jp/disc/290A0/140120261113579609.pdf#page=8"
+          ]
+        ],
+        "day": "2026-09-30",
+        "amount": 120565449,
+        "unit": "千円"
       }
     },
     {
@@ -201,6 +275,32 @@
         "value": 2995,
         "unit": "百万円",
         "url": "https://www2.jpx.co.jp/disc/402A0/140120260714593101.pdf#page=1"
+      },
+      "operating": -3822923,
+      "op_url": "https://www2.jpx.co.jp/disc/402A0/140120260714593101.pdf#page=11",
+      "backlog": 53375213,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYV1.pdf#page=50",
+      "basis": "売上に計上していない受注分のほか、補助金の未計上分約12.97億円を含みます。",
+      "followup": {
+        "published": "2026-10-15",
+        "note": "Pale Blueとの契約分を除いた金額です。同社とは12月18日に合意解約を発表しました。",
+        "refs": [
+          [
+            "8月末の合計（p.8）",
+            "https://ssl4.eir-parts.net/doc/402A/tdnet/2895820/00.pdf#page=8"
+          ],
+          [
+            "除外の注記（p.20）",
+            "https://ssl4.eir-parts.net/doc/402A/tdnet/2895820/00.pdf#page=20"
+          ],
+          [
+            "12月18日の発表",
+            "https://www2.jpx.co.jp/disc/402A0/140120261218599598.pdf#page=1"
+          ]
+        ],
+        "day": "2026-08-31",
+        "amount": 51759,
+        "unit": "百万円"
       }
     },
     {
@@ -236,7 +336,12 @@
           "https://www.skyperfectjsat.space/jp/news/20260401"
         ]
       ],
-      "prior": 60601
+      "prior": 60601,
+      "operating": 24144,
+      "op_url": "https://www2.jpx.co.jp/disc/94120/140120260427512455.pdf#page=19",
+      "backlog": null,
+      "backlog_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBNS.pdf#page=38",
+      "basis": "会社は受注生産を行っていないため、受注実績を記載していません。"
     }
   ]
 }

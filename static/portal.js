@@ -160,7 +160,12 @@
   };
   function priority(row, query) {
     if (primary[row.path]?.test(query)) return 26;
-    if (row.type==="仕事の疑問" && row.path.includes("#") && query.length>=6) return 8;
+    if (row.type==="打ち上げ" && /予定|日付|日程|スケジュール|イツ|何時/.test(query)) return 19;
+    if (row.type==="見学" && /ロケット|打チ上ゲ|打上ゲ/.test(query) && !/企業|経済|産業|事例/.test(query)) return 9;
+    if (row.type==="試験設備" && !row.path.includes("#") && /料金|費用|価格|設備|施設|試験場/.test(query)) return 18;
+    if (row.type==="日程" && /商談会|マッチング|申込|締切/.test(query)) return 17;
+    if (row.type==="決算" && /補助金|受注残|営業損益|決算|利益|赤字/.test(query)) return 13;
+    if (row.type==="仕事の疑問" && row.path.includes("#")) return query.length>=6 ? 5 : 0;
     if (row.type==="用語") {
       if (row.path.includes("#compare-")) return /違イ|比較/.test(query) ? 40 : -4;
       if (row.path.includes("#") && /トハ|ッテ何|何ノ略|ノ意味|ノ略|違イ/.test(query)) return 38;

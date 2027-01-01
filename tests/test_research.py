@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from gen import agenda, awards, bids, budget, build, config, earth, fiscal, industry, labs, market, opportunities, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
+from gen import agenda, answers, awards, bids, budget, build, config, earth, financing, fiscal, industry, labs, market, opportunities, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
 
 
 def fixtures():
@@ -373,6 +373,24 @@ class ResearchTest(unittest.TestCase):
                 self.assertIn(r["related"][0].split("#")[1],
                               {x["id"] for x in self.firms[r["company"]]["projects"]})
 
+    def test_funding_is_an_announcement_list(self):
+        history=trade.history(self.firms,awards.load(list(self.firms.values())),self.guides)
+        grant=research.fund(self.firms,self.sectors,self.guides)
+        companies=startups.prepare({"fund":grant,"history":history},self.firms,self.sectors,self.guides)
+        annual=sales.prepare(self.firms,self.sectors,self.guides)
+        page=financing.prepare(self.firms,self.sectors,self.guides,companies,annual)
+        self.assertEqual((len(page["rows"]),page["firms"],page["previous"],page["undisclosed"]),(19,17,3,3))
+        self.assertEqual(sum("financing" in c for c in self.firms.values()),11)
+        self.assertEqual(sum("financing" in c for c in companies["rows"]),5)
+        self.assertEqual(sum("financing" in c and "startup" in c for c in self.firms.values()),4)
+        articles={r["id"]:r for r in page["rows"]}
+        june=articles["space-bd-20260617"]
+        self.assertEqual((june["aggregate"],june["amount"]),("prior","35億円超"))
+        self.assertEqual(june["related"][0][0],"space-bd-20260123")
+        self.assertEqual(articles["mjolnir-20260529"]["aggregate"],"ceiling")
+        self.assertEqual([x["code"] for x in page["listings"]],["9348","186A","290A","402A","464A"])
+        self.assertEqual(page["listings"][-1]["sales"],"sales-qps")
+
     def test_business_sales(self):
         data=sales.prepare(self.firms,self.sectors,self.guides)
         self.assertEqual(len(data["rows"]),6)
@@ -381,6 +399,34 @@ class ResearchTest(unittest.TestCase):
         self.assertEqual((syn["value_oku"],syn["subsidy_oku"],syn["metric"]["oku"]),("23.77","37.64","61.41"))
         self.assertTrue(next(r for r in data["rows"] if r["firm"]=="qps")["group"])
         self.assertEqual(sales.display(549500,"千円"),"5.50")
+        self.assertEqual([x["op_oku"] for x in data["rows"]],
+                         ["-115.80","-99.75","-8.33","-41.38","-38.23","241.44"])
+        self.assertEqual([x.get("backlog_oku") for x in data["rows"]],
+                         ["150.25","274.35","751.55","249.61","533.75",None])
+        self.assertEqual([x.get("followup",{}).get("oku") for x in data["rows"]],
+                         [None,"286.44",None,"1,205.65","517.59",None])
+        self.assertEqual(data["rows"][4]["unit"],"千円")
+        self.assertEqual(data["rows"][4]["followup"]["unit"],"百万円")
+        self.assertNotIn("backlog_oku",data["rows"][-1])
+
+    def test_questions_sources_and_expiration(self):
+        firms, _, guides = fixtures()
+        testing = labs.prepare(list(firms.values()),[dict(slug=k) for k in guides])
+        now = datetime(2027,1,1,tzinfo=config.JST)
+        pages = answers.prepare(guides,testing,now)
+        rows = [r for p in pages.values() for r in p["rows"]]
+        self.assertEqual(len({r["id"] for r in rows}), len(rows))
+        self.assertTrue(all(len(p["rows"])>=6 for p in pages.values()))
+        self.assertTrue(all(r["refs"]>=2 for r in rows))
+        self.assertEqual(next(r for r in rows if r["id"]=="test-cost")["lab"]["total"],240000)
+        for u in ("http://example.org","https://a@b.jp/","https://uchu.monster/"):
+            with self.assertRaises(ValueError):
+                answers.validate_source("資料",u)
+        record = {"id":"q","dates":[["1日","2027-01-03"],["時刻指定","2027-01-03T16:00:00+09:00"]]}
+        answers.timeline(record,datetime(2027,1,3,16,tzinfo=config.JST))
+        self.assertEqual([x["past"] for x in record["deadlines"]],[False,True])
+        with self.assertRaises(ValueError):
+            answers.timeline({"id":"q","dates":[["時刻","2027-01-03T12:00:00"]]},now)
 
 
     def test_budgets_keep_different_scopes_apart(self):

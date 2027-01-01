@@ -194,7 +194,7 @@ def connect(players):
     attach_registry(players, industry.read("company_registry"))
     for c in players.values():
         labels = {"projects":"宇宙戦略基金 採択", "trade_count":"JAXA 競争入札 契約実績", "route_count":"企画競争 技術提案方式", "needs":"公開ニーズ",
-                  "cases":"活用事例", "updates":"企業発表", "sales":"決算 売上高 事業収益",
+                  "cases":"活用事例", "updates":"企業発表", "sales":"決算 売上高 事業収益","financing":"資金調達",
                   "startup":"J-Startup 航空 宇宙スタートアップ 宇宙ベンチャー"}
         c["proof"] = [k for k in labels if c.get(k)]
         c["background"] = " ".join([*(labels[k] for k in c["proof"]),

@@ -96,6 +96,15 @@
 </section>
 <script type="application/json" id="day-counts">{{ schedule.data|tojson }}</script>
 
+<section class="block" id="questions">
+  {{ m.sec_head('PRACTICAL QUESTIONS','仕事の疑問から探す',base ~ '/industry/#questions','質問の一覧') }}
+  <div class="purpose-links">
+    {% for page in portal.answers.values() %}
+    <a href="{{ base }}/{{ page.path }}"><small>{{ page.label }} →</small><b>{{ page.pick }}</b></a>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="block">
   {{ m.sec_head('TENDERS', '締切が近い入札・公募', base ~ '/nyusatsu/', '入札・公募をすべて見る') }}
   {{ m.source_notice(proc.feeds, true) }}
@@ -139,6 +148,7 @@
   </div>
   <div class="action-row">
     <a class="action-link" href="{{ base }}/kigyo/">地域・技術で企業を探す →</a>
+    <a class="sub-link" href="{{ base }}/industry/financing/">資金調達と上場 →</a>
     <a class="sub-link" href="{{ base }}/industry/startups/">スタートアップと仕事の例 →</a>
     <a class="sub-link" href="{{ base }}/products/">製品・加工{{ catalog.total }}件を比較する →</a>
     <a class="sub-link" href="{{ base }}/guide/space-supplier-contacts/">技術提案を受け付ける窓口は？</a>

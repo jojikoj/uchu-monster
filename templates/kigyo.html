@@ -63,7 +63,7 @@
     {% endif %}
     <fieldset class="proof-filters"{% if not cat %} id="j-startup"{% endif %}>
       <legend>関連資料で絞る<span>（複数選ぶと全条件に一致）</span></legend>
-      {% for code,label in [('projects','基金採択'), ('trade_count','JAXA競争入札'), ('route_count','企画・技術提案'), ('needs','公開ニーズ'), ('updates','企業発表'), ('cases','活用事例'), ('sales','通期決算'), ('startup','J-Startup')] %}
+      {% for code,label in [('projects','基金採択'), ('trade_count','JAXA競争入札'), ('route_count','企画・技術提案'), ('needs','公開ニーズ'), ('updates','企業発表'), ('cases','活用事例'), ('sales','通期決算'), ('financing','資金調達'), ('startup','J-Startup')] %}
       {% set n = comps|selectattr(code,'defined')|selectattr(code)|list|length %}
       {% if n %}<label><input type="checkbox" data-has="{{ code }}">{{ label }} <b>{{ n }}社</b></label>{% endif %}
       {% endfor %}

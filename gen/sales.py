@@ -30,25 +30,46 @@ def prepare(firms, sectors, articles):
         r["firm_name"] = company["name"]
         r["projects"] = company.get("projects", [])
         company["sales"] = r["id"]
-        company["sales_label"] = ("持株会社" if r["group"] else "宇宙事業" if r["segment"] else "連結") + "の売上と内訳"
+        company["sales_label"] = ("持株会社" if r["group"] else "宇宙事業" if r["segment"] else "連結") + "の売上・損益と受注"
         sectors[r["sector"]].setdefault("sales", []).append(r)
         for prop in ("value","prior","subsidy"):
             if prop in r:
                 if type(r[prop]) != int or r[prop] < 0:
                     raise ValueError("公表額の数値 " + r["id"])
                 r[prop+"_oku"] = display(r[prop], r["unit"])
-        urls = [r["url"], *(x[1] for x in r["refs"])]
+        urls = [r["url"],r["op_url"],r["backlog_url"],*(x[1] for x in r["refs"])]
+        if type(r["operating"])!=int or not r["basis"]:
+            raise ValueError("営業損益と受注の集計範囲 " + r["id"])
+        r["op_oku"] = display(r["operating"],r["unit"])
+        if r["backlog"] is not None:
+            if type(r["backlog"])!=int or r["backlog"] < 0:
+                raise ValueError("期末受注残 " + r["id"])
+            r["backlog_oku"] = display(r["backlog"],r["unit"])
+        elif "followup" in r or not r["segment"]:
+            raise ValueError("受注残の未開示 " + r["id"])
+        if "followup" in r:
+            u = r["followup"]
+            published = date.fromisoformat(u["published"])
+            if not pub<=published<=checked or not u["note"] or not u["refs"]:
+                raise ValueError("通期後の補足資料 " + r["id"])
+            urls.extend(x[1] for x in u["refs"])
+            has_fields = [k in u for k in ("day","unit","amount")]
+            if any(has_fields):
+                if not all(has_fields) or type(u["amount"])!=int or u["amount"]<0 or not (
+                        end<date.fromisoformat(u["day"])<=published):
+                    raise ValueError("通期後の受注残・基準日 " + r["id"])
+                u["oku"] = display(u["amount"],u["unit"])
         if "metric" in r:
             m = r["metric"]
             m["oku"] = display(m["value"], m["unit"])
             urls.append(m["url"])
         if any(urlparse(u).scheme != "https" or not urlparse(u).netloc for u in urls):
             raise ValueError("決算資料の出典 " + r["id"])
-    return dict(key="sales",path=PATH,title="宇宙企業は何を売っている？",rows=rows,
+    return dict(key="sales",path=PATH,title="宇宙企業の売上・営業損益・受注残",rows=rows,
                 checked=doc["checked"], image=articles["space-market-structure"]["img"],
-                meta="宇宙企業6社の売上と事業の内訳｜決算書で見る宇宙ビジネス｜UCHU",
-                description="ispace、アストロスケール、QPS、Synspective、アクセルスペースの連結売上と補助金を区別し、"
-                            "スカパーJSATの宇宙事業も紹介。2025年12月期から2026年5月期までの通期決算と内訳を原資料へリンク。")
+                meta="宇宙企業6社の売上・営業損益と受注残｜決算書で見る宇宙ビジネス｜UCHU",
+                description="ispace、アストロスケール、QPS、Synspective、アクセルスペースの連結売上・補助金・営業損益・期末受注残を比較。"
+                            "スカパーJSATの宇宙事業も紹介。2025年12月期から2026年5月期の通期決算とその後の発表から、受注残の定義と内訳を解説。")
 
 
 def write(sales):
@@ -56,10 +77,17 @@ def write(sales):
         writer = csv.writer(fh)
         writer.writerow(["企業", "集計範囲", "会計基準", "期首", "期末", "売上の名称", "表示単位", "当期", "前期",
                          "別掲項目", "別掲項目の額（売上外）", "会社の指標", "指標の単位", "指標の額", "決算資料",
-                         "指標の出典", "事業内訳の出典", "補足", "資料確認", "UCHU"])
+                         "指標の出典", "事業内訳の出典", "補足",
+                         "通期営業損益（表示単位、損失は負）", "期末受注残（表示単位）", "受注残の範囲",
+                         "営業損益の出典", "期末受注残の出典", "通期後の公表日", "通期後の受注残基準日",
+                         "通期後の受注残", "通期後の単位", "通期後の注意点", "通期後の資料", "資料確認", "UCHU"])
         for r in sales["rows"]:
             m = r.get("metric", {})
+            u = r.get("followup", {})
             writer.writerow([r["title"], r["scope"], r["standard"], r["start"], r["end"], r["label"], r["unit"],
                              r["value"], r.get("prior"), r.get("sub_label"), r.get("subsidy"), m.get("label"),
                              m.get("unit"), m.get("value"), r["url"], m.get("url"), r["refs"][0][1], r["note"],
+                             r["operating"], r["backlog"], r["basis"], r["op_url"], r["backlog_url"],
+                             u.get("published"), u.get("day"), u.get("amount"), u.get("unit"), u.get("note"),
+                             " ".join(x[1] for x in u.get("refs", [])),
                              sales["checked"], config.SITE_BASE_URL + "/" + PATH + "#" + r["id"]])

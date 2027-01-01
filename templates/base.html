@@ -63,6 +63,7 @@
 {% if path.startswith(('launches/', 'kengaku/')) %}<link rel="stylesheet" href="{{ base }}/static/travel.css?v={{ asset_v }}">{% endif %}
 {% if lab is defined %}<link rel="stylesheet" href="{{ base }}/static/labs.css?v={{ asset_v }}">{% endif %}
 {% if op is defined %}<link rel="stylesheet" href="{{ base }}/static/opportunities.css?v={{ asset_v }}">{% endif %}
+{% if not path or path == 'industry/' or (hub is defined and hub.key == 'answers') %}<link rel="stylesheet" href="{{ base }}/static/answers.css?v={{ asset_v }}">{% endif %}
 {% if path == 'industry/regions/' %}<link rel="stylesheet" href="{{ base }}/static/regions.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/statistics/' %}<link rel="stylesheet" href="{{ base }}/static/contract-stats.css?v={{ asset_v }}">{% endif %}
 {% if path == 'nyusatsu/results/' %}<link rel="stylesheet" href="{{ base }}/static/results.css?v={{ asset_v }}">{% endif %}
@@ -101,10 +102,12 @@ gtag('config','{{ ga_id }}');
     <nav class="side-nav" aria-label="サイト内の主な場所">
       <a href="{{ base }}/" class="{{ 'on' if path == '' }}">ホーム</a>
       <a href="{{ base }}/industry/" class="{{ 'on' if path in ('industry/','industry/terms/') }}">産業マップ・市場規模</a>
+      <a href="{{ base }}/industry/#questions" class="{{ 'on' if hub is defined and hub.key == 'answers' }}">仕事の疑問から探す</a>
       <a href="{{ base }}/industry/regions/" class="{{ 'on' if path == 'industry/regions/' }}">都道府県別の宇宙産業</a>
       <a href="{{ base }}/industry/updates/" class="{{ 'on' if path == 'industry/updates/' }}">企業発表・政策の動き</a>
       <a href="{{ base }}/industry/budget/" class="{{ 'on' if path == 'industry/budget/' }}">日本の宇宙関係予算</a>
-      <a href="{{ base }}/industry/sales/" class="{{ 'on' if path == 'industry/sales/' }}">宇宙企業の売上</a>
+      <a href="{{ base }}/industry/financing/" class="{{ 'on' if path == 'industry/financing/' }}">資金調達と上場</a>
+      <a href="{{ base }}/industry/sales/" class="{{ 'on' if path == 'industry/sales/' }}">売上・損益と受注残</a>
       <a href="{{ base }}/industry/fund/" class="{{ 'on' if path == 'industry/fund/' }}">宇宙戦略基金の採択</a>
       <a href="{{ base }}/industry/cases/" class="{{ 'on' if path == 'industry/cases/' }}">宇宙技術の活用事例</a>
       <a href="{{ base }}/industry/data/" class="{{ 'on' if path == 'industry/data/' }}">衛星データの入手先</a>
@@ -151,10 +154,12 @@ gtag('config','{{ ga_id }}');
         <div class="footer-col">
           <h2>業界を調べる</h2>
           <a href="{{ base }}/industry/">宇宙産業マップ・市場規模</a>
+          <a href="{{ base }}/industry/#questions">仕事の疑問と出典</a>
           <a href="{{ base }}/industry/terms/">宇宙産業の用語集</a>
           <a href="{{ base }}/industry/updates/">企業発表・政策の動き</a>
           <a href="{{ base }}/industry/budget/">日本の宇宙関係予算</a>
-          <a href="{{ base }}/industry/sales/">企業の売上と事業の内訳</a>
+          <a href="{{ base }}/industry/financing/">資金調達と上場</a>
+          <a href="{{ base }}/industry/sales/">企業の売上・営業損益と受注残</a>
           <a href="{{ base }}/industry/fund/">宇宙戦略基金の採択課題</a>
           <a href="{{ base }}/industry/cases/">宇宙技術の活用事例</a>
           <a href="{{ base }}/industry/data/">衛星データの入手先</a>
@@ -217,6 +222,7 @@ gtag('config','{{ ga_id }}');
 <script src="{{ base }}/static/portal.js?v={{ asset_v }}" defer></script>
 {% if path == 'industry/regions/' %}<script src="{{ base }}/static/regions.js?v={{ asset_v }}" defer></script>
 {% elif path == 'nyusatsu/vendors/' %}<script src="{{ base }}/static/vendors.js?v={{ asset_v }}" defer></script>
+{% elif hub is defined and hub.key == 'answers' %}<script src="{{ base }}/static/answers.js?v={{ asset_v }}" defer></script>
 {% elif hub is defined and hub.key %}<script src="{{ base }}/static/research.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'industry/data/' %}<script src="{{ base }}/static/footprint.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if path == 'industry/' %}<script src="{{ base }}/static/industry.js?v={{ asset_v }}" defer></script>{% endif %}
