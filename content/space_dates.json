@@ -570,6 +570,43 @@
       "more": "https://www.ifs.tohoku.ac.jp/jpn/koubo/data/ifs_multi_guidelines2027-j.pdf",
       "more_label": "国際連携の公募要項（PDF）",
       "related": "industry/mission/#research-fy2027"
+    },
+    {
+      "id": "kyushu-satellite-2027",
+      "title": "九州4市町の課題に衛星データを活用する提案募集",
+      "organizer": "九州経済産業局・九州航空宇宙開発推進協議会・九州オープンイノベーションセンター",
+      "field": "事業提案",
+      "area": "福岡県・鹿児島県",
+      "url": "https://kyukoukyo.jp/information/jichitai-solution/",
+      "label": "提案書の提出",
+      "deadline": "2027-01-15",
+      "audience": "衛星データや地理空間情報で、自治体の業務を改善する事業者。アイデアや実証実験の提案も対象です。",
+      "action": "古賀市、飯塚市、志布志市、屋久島町の8件から選び、参加登録と提案書の提出を別々に行います。2月25日に福岡市内で開かれる予定の公開マッチングへの参加が条件です。",
+      "caveat": "選考を経て自治体と事業者が話し合う機会です。補助金や委託費の支給は明記されていません。自治体に直接連絡せず、質問は事務局へ。",
+      "fee": "参加無料",
+      "more": "https://www.kyushu.meti.go.jp/support/2612/261215_1.html",
+      "more_label": "九州経済産業局の募集案内",
+      "related": "industry/local/#municipal-data",
+      "related_label": "4市町の8課題を見る"
+    },
+    {
+      "id": "taiki-donation-2029",
+      "title": "北海道スペースポートの整備などに使う企業版ふるさと納税",
+      "organizer": "北海道大樹町 宇宙航空課",
+      "field": "寄附",
+      "area": "北海道",
+      "url": "https://www.town.taiki.hokkaido.jp/shigoto-sangyo/sangyoshinko/1/1591.html",
+      "label": "寄附の募集",
+      "deadline": "2029-03-31",
+      "audience": "大樹町外に本社を置く企業。寄附の下限は10万円です。",
+      "action": "町の申込書を記入して、宇宙航空課へメール、FAX、郵送のいずれかで提出します。町の案内に沿って払い込み、届いた受領書を保管します。",
+      "caveat": "ここに表示したのは町が示す募集期間の末日です。寄附企業の事業年度内の払込みが必要です。必要書類と送金の期日は余裕を持って町に相談してください。",
+      "period": "2025年4月1日〜2029年3月31日",
+      "period_label": "募集期間",
+      "more": "https://www.town.taiki.hokkaido.jp/material/files/group/23/kihunoubosyuuyoukou.pdf",
+      "more_label": "対象事業と手続き（PDF）",
+      "related": "industry/local/#taiki-donation",
+      "related_label": "寄附の使途と実績"
     }
   ]
 }

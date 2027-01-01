@@ -1,0 +1,310 @@
+{
+  "checked": "2027-01-01",
+  "overview": "https://www.mext.go.jp/mext_02308.html",
+  "companies": [
+    {
+      "id": "interstellar",
+      "name": "インターステラテクノロジズ",
+      "field": "民間ロケット",
+      "plan": "小型衛星向けロケット「ZERO」の技術開発と飛行実証"
+    },
+    {
+      "id": "space-one",
+      "name": "スペースワン",
+      "field": "民間ロケット",
+      "plan": "増強型ロケットの開発・打ち上げ実証と事業化"
+    },
+    {
+      "id": "innovative-space-carrier",
+      "name": "将来宇宙輸送システム",
+      "field": "民間ロケット",
+      "plan": "小型衛星を打ち上げる再使用型の宇宙輸送システム"
+    },
+    {
+      "id": "space-walker",
+      "name": "SPACE WALKER",
+      "field": "民間ロケット",
+      "plan": "サブオービタルスペースプレーンによる小型衛星の商業打ち上げ",
+      "profile": false
+    },
+    {
+      "id": "astroscale",
+      "name": "アストロスケール",
+      "field": "スペースデブリ低減",
+      "plan": "大型衛星を対象とするデブリの撮像と診断"
+    },
+    {
+      "id": "pale-blue",
+      "name": "Pale Blue",
+      "field": "スペースデブリ低減",
+      "plan": "衛星の軌道離脱と衝突回避に使う水イオンスラスタと水ホールスラスタ"
+    },
+    {
+      "id": "bull",
+      "name": "BULL",
+      "field": "スペースデブリ低減",
+      "plan": "衛星などがデブリになるのを防ぐ軌道離脱促進装置"
+    }
+  ],
+  "gates": [
+    {
+      "date": "2023-09-29",
+      "label": "宇宙分野で7社を採択",
+      "url": "https://www.mext.go.jp/content/20230929-mxt_uchukai02-000028970_08.pdf#page=2",
+      "events": [
+        {
+          "id": "interstellar",
+          "phase": 1,
+          "kind": "上限",
+          "million": 2000,
+          "note": "採択。第1段階は2024年9月末まで。"
+        },
+        {
+          "id": "space-one",
+          "phase": 1,
+          "kind": "上限",
+          "million": 320,
+          "note": "採択。第1段階は2024年9月末まで。"
+        },
+        {
+          "id": "innovative-space-carrier",
+          "phase": 1,
+          "kind": "上限",
+          "million": 2000,
+          "note": "採択。第1段階は2024年9月末まで。"
+        },
+        {
+          "id": "space-walker",
+          "phase": 1,
+          "kind": "上限",
+          "million": 2000,
+          "note": "採択。第1段階は2024年9月末まで。"
+        },
+        {
+          "id": "astroscale",
+          "phase": 1,
+          "kind": "上限",
+          "million": 2690,
+          "note": "採択。第1段階は2025年1月末までの予定。"
+        },
+        {
+          "id": "pale-blue",
+          "phase": 1,
+          "kind": "上限",
+          "million": 1580,
+          "note": "採択。第1段階は2025年9月末までの予定。"
+        },
+        {
+          "id": "bull",
+          "phase": 1,
+          "kind": "上限",
+          "million": 1470,
+          "note": "採択。第1段階は2025年3月末までの予定。"
+        }
+      ]
+    },
+    {
+      "date": "2024-09-19",
+      "label": "民間ロケット3社が第2段階へ",
+      "url": "https://www.mext.go.jp/content/20240919-mxt_uchukai02-000038080-1.pdf#page=1",
+      "events": [
+        {
+          "id": "interstellar",
+          "phase": 2,
+          "kind": "上限",
+          "million": 4630,
+          "note": "第2段階へ移行。期間は2026年3月末まで。"
+        },
+        {
+          "id": "space-one",
+          "phase": 2,
+          "kind": "上限",
+          "million": 1230,
+          "note": "第2段階へ移行。期間は2026年3月末まで。"
+        },
+        {
+          "id": "innovative-space-carrier",
+          "phase": 2,
+          "kind": "上限",
+          "million": 5000,
+          "note": "第2段階へ移行。期間は2026年3月末まで。"
+        },
+        {
+          "id": "space-walker",
+          "phase": 1,
+          "kind": "審査",
+          "note": "第2段階へ移行した3社に含まれず。"
+        }
+      ],
+      "more": "https://www.mext.go.jp/b_menu/houdou/mext_01431.html"
+    },
+    {
+      "date": "2024-12-18",
+      "label": "アストロスケールが第2段階へ",
+      "url": "https://www.mext.go.jp/content/20241218-mxt_uchukai02-000039206_1.pdf#page=1",
+      "events": [
+        {
+          "id": "astroscale",
+          "phase": 2,
+          "kind": "上限",
+          "million": 6310,
+          "note": "第1段階の期間は2024年12月末まで。第2段階へ移行し、2026年12月末までの予定。"
+        }
+      ]
+    },
+    {
+      "date": "2025-02-21",
+      "label": "民間ロケット3社に追加配分",
+      "url": "https://www.mext.go.jp/content/20250221-mxt_uchukai01-000040507_1.pdf#page=1",
+      "events": [
+        {
+          "id": "interstellar",
+          "phase": 2,
+          "kind": "追加",
+          "million": 1440,
+          "note": "第2段階の開発を加速するため追加配分。"
+        },
+        {
+          "id": "space-one",
+          "phase": 2,
+          "kind": "追加",
+          "million": 410,
+          "note": "第2段階の開発を加速するため追加配分。"
+        },
+        {
+          "id": "innovative-space-carrier",
+          "phase": 2,
+          "kind": "追加",
+          "million": 85,
+          "note": "第2段階の開発を加速するため追加配分。"
+        }
+      ]
+    },
+    {
+      "date": "2025-06-24",
+      "label": "BULLが第2段階へ",
+      "url": "https://www.mext.go.jp/content/20250624-mxt_uchukai02_000043182_1rr.pdf#page=1",
+      "events": [
+        {
+          "id": "bull",
+          "phase": 2,
+          "kind": "上限",
+          "million": 1310,
+          "note": "第1段階の期間は2025年6月末まで。第2段階へ移行し、2027年3月末までの予定。"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-17",
+      "label": "Pale Blueの開発目標を変更",
+      "url": "https://www.mext.go.jp/content/20250917-mxt_uchukai02-000044541_01.pdf#page=1",
+      "events": [
+        {
+          "id": "pale-blue",
+          "phase": 2,
+          "kind": "上限",
+          "million": 1170,
+          "note": "条件付きで第2段階へ。計画名の「水ホールスラスタ」を「ホールスラスタ」に変更し、追加の審査を行う。期間は2026年12月末までの予定。"
+        }
+      ],
+      "more": "https://www.mext.go.jp/b_menu/houdou/mext_01561.html"
+    },
+    {
+      "date": "2026-03-31",
+      "label": "民間ロケット2社が第3段階へ",
+      "url": "https://www.mext.go.jp/content/20260331-mxt_uchukai01-000048564_01.pdf#page=1",
+      "events": [
+        {
+          "id": "interstellar",
+          "phase": 3,
+          "kind": "上限",
+          "million": 7370,
+          "note": "第3段階へ移行。期間は2028年3月末まで。"
+        },
+        {
+          "id": "space-one",
+          "phase": 3,
+          "kind": "上限",
+          "million": 4460,
+          "note": "第3段階へ移行。期間は2028年3月末まで。"
+        },
+        {
+          "id": "innovative-space-carrier",
+          "phase": 2,
+          "kind": "審査",
+          "note": "第3段階への移行は認められず、第2段階を延長。期間中の計画や追加配分の必要性は別途審査。"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-05",
+      "label": "将来宇宙輸送システムに追加配分",
+      "url": "https://www.mext.go.jp/content/20260605-mxt_uchukai02-000050270_1.pdf#page=1",
+      "events": [
+        {
+          "id": "innovative-space-carrier",
+          "phase": 2,
+          "kind": "追加",
+          "million": 1000,
+          "note": "延長した第2段階に追加配分。期間は2027年5月末まで。"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "label": "Pale Blueの上限を改定",
+      "url": "https://www.mext.go.jp/content/20260630-mxt_uchukai02-000050636_1.pdf#page=1",
+      "events": [
+        {
+          "id": "pale-blue",
+          "phase": 2,
+          "kind": "改定",
+          "million": 1960,
+          "note": "文科省は、前年9月にホールスラスタの推進剤を水からキセノンに変えることを認めたと説明。追加審査で開発・実証の継続を決め、上限を7.9億円引き上げた。"
+        }
+      ],
+      "more": "https://www.mext.go.jp/b_menu/houdou/mext_01647.html"
+    },
+    {
+      "date": "2026-10-02",
+      "label": "デブリ低減3社の追加配分を決定",
+      "url": "https://www.mext.go.jp/content/20261002-mxt_uchukai02-000052170_1.pdf#page=1",
+      "events": [
+        {
+          "id": "astroscale",
+          "phase": 2,
+          "kind": "追加",
+          "million": 250,
+          "note": "第2段階に追加。2026年12月末までの予定。第3段階の追加配分額は、移行審査の結果と併せて公表予定。"
+        },
+        {
+          "id": "pale-blue",
+          "phase": 2,
+          "kind": "審査",
+          "note": "追加配分の決定対象。第2段階は2026年12月末までの予定で、上限は19.6億円のまま。第3段階の追加配分額は、移行審査の結果と併せて公表予定。"
+        },
+        {
+          "id": "bull",
+          "phase": 2,
+          "kind": "追加",
+          "million": 260,
+          "note": "第2段階に追加。2027年3月末までの予定。第3段階の追加配分額は、移行審査の結果と併せて公表予定。"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "label": "インターステラテクノロジズに追加配分",
+      "url": "https://www.mext.go.jp/content/20261007-mxt_uchukai02-000052049_1.pdf#page=1",
+      "events": [
+        {
+          "id": "interstellar",
+          "phase": 3,
+          "kind": "追加",
+          "million": 3930,
+          "note": "第3段階に追加配分。期間は2028年3月末まで。"
+        }
+      ]
+    }
+  ]
+}

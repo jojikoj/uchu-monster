@@ -163,6 +163,9 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
         if "timeline" in hub:
             from . import timeline
             timeline.index(hub["timeline"], add)
+        if "sbir" in hub:
+            from . import sbir
+            sbir.index(hub["sbir"], add)
         if "deals" in hub:
             from . import deals
             deals.index(hub["deals"],add)
@@ -289,6 +292,9 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
             f = hub["fund"]
             add("採択課題", f["title"], f["path"], f'{len(f["rows"])}件 ・ 企業／大学／技術で検索',
                 "JAXA 研究開発 助成 採択企業 採択事業 採択先 採択一覧 公募 宇宙戦略基金 第一期 第二期 第三期 テーマ 代表機関")
+            add("公募", "宇宙戦略基金で公募中のテーマ", f["path"]+"#applications",
+                f'{f["applications"]["checked"]}確認 ・ 受付中の技術開発テーマは{f["applications"]["count"]}件',
+                "JAXA 募集 いま いつから 現在 応募 受付状況 公募中のテーマ 技術開発 最新 締切")
             add("採択課題", "宇宙戦略基金の採択課題と実施予定期間", f["path"]+"#periods",
                 f'実施予定{f["schedule"]["count"]}件 ・ 終了予定年とPRシート集',
                 "宇宙戦略基金 JAXA 採択期間 開始時期 いつまで 研究期間 終了年度 開発 スケジュール PRシート")
