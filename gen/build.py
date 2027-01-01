@@ -31,7 +31,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import agenda, awards, bids, budget, config, contract_stats, earth, feed, fiscal, flight_board, industry, labs, market, opportunities, research, sales, selection, startups, statistics_index, tender_sources, terms, trade, vendors, visits, work_stats
+from . import agenda, awards, bids, budget, config, contract_stats, earth, feed, fiscal, flight_board, industry, labs, market, opportunities, regions, research, routes, sales, selection, startups, statistics_index, tender_sources, terms, trade, vendors, visits, work_stats
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -462,6 +462,9 @@ class Site:
         research.render(self, hub["earth"])
         hub["history"] = trade.history(firms, contracts, articles)
         hub["history"]["work"] = work_stats.prepare(hub["history"])
+        hub["routes"] = routes.prepare(firms, articles)
+        research.render(self, hub["routes"], research.BUY)
+        routes.write(hub["routes"])
         hub["vendors"] = vendors.prepare(hub["history"], firms)
         hub["history"]["vendors"] = hub["vendors"]
         vendors.write(hub["vendors"])
@@ -474,6 +477,9 @@ class Site:
         hub["updates"] = research.updates(firms, sectors, articles)
         hub["sales"] = sales.prepare(firms, sectors, articles)
         hub["budget"] = budget.prepare(articles, sectors)
+        hub["regions"] = regions.prepare(comps, testing, hub)
+        research.render(self, hub["regions"])
+        regions.write(hub["regions"])
         stats = contract_stats.load(contracts)
         contract_stats.write(stats)
         stats["fiscal"] = hub["history"]["fiscal"]
@@ -483,6 +489,7 @@ class Site:
         hub["terms"] = terms.prepare(articles)
         research.render(self, hub["terms"])
         hub["startups"] = startups.prepare(hub, firms, sectors, articles)
+        hub["startups"]["lunar"] = startups.lunar_example(hub)
         research.render(self, hub["startups"])
         startups.write(hub["startups"])
         research.render(self, hub["history"], research.BUY)
@@ -516,8 +523,8 @@ class Site:
                     jsonld=[self.ld_website(), self.ld_org()], **common)
 
         # 世界の打ち上げ予定
-        regions = sorted({x["region"] for x in dated + undated + results}, key=lambda s: (s != "日本", s))
-        self.render("launches.html", "launches/", regions=regions,
+        launch_regions = sorted({x["region"] for x in dated + undated + results}, key=lambda s: (s != "日本", s))
+        self.render("launches.html", "launches/", regions=launch_regions,
                     title="ロケット打ち上げ予定（日本時間）｜今日・今週の打ち上げと中継",
                     description=self.launches_desc(dated),
                     h1="ロケット打ち上げ予定（日本時間）",

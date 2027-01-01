@@ -4,7 +4,7 @@
   <p class="hub-blurb">社内資料や調査に使う表を選べます。ファイルには元の資料を確認できるURLが入っています。数字を引用するときは、集計の範囲と原資料の利用条件を確認してください。</p>
   {% for group,sheets in hub.downloads %}
     <h3>{{ group }}</h3>
-    {% if loop.last %}<p class="hub-fine">通年と5年比較の表には重複する契約があります。件数は合算できません。2026年分は速報値です。</p>{% endif %}
+    {% if group == "JAXAの物品・役務の競争入札" %}<p class="hub-fine">通年と5年比較の表には重複する契約があります。件数は合算できません。2026年分は速報値です。</p>{% endif %}
     <dl class="data-files">
     {% for title,note,file,link,n in sheets %}
       <div>

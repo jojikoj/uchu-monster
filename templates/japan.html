@@ -29,7 +29,7 @@
     <thead><tr><th scope="col">ロケット・搭載物</th><th scope="col">公式に出ていること</th></tr></thead>
     <tbody>
     {% for u in jundated %}
-    <tr{% if u.anchor %} id="{{ u.anchor }}"{% endif %}><td data-label="名称"><strong>{{ u.name }}</strong></td><td data-label="公式の発表">{{ u.official }}{% for s in u.sources %} <a href="{{ s.url }}" rel="noopener">（{{ s.title }}）</a>{% endfor %}</td></tr>
+    <tr{% if u.anchor %} id="{{ u.anchor }}"{% endif %}><td data-label="名称"><strong>{{ u.name }}</strong></td><td data-label="公式の発表">{{ u.official }}{% for s in u.sources %} <a href="{{ s.url }}" rel="noopener">（{{ s.title }}）</a>{% endfor %}{% if u.anchor == 'planned-htv-x2' %} <a href="{{ base }}/nyusatsu/routes/#proposal-695">中継番組の制作費と契約先 →</a>{% endif %}</td></tr>
     {% endfor %}
     </tbody>
   </table>

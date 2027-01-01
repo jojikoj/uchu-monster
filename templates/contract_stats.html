@@ -101,7 +101,7 @@
   </section>
   <section id="method" class="stats-findings">
     <h2>4月1日〜10月30日の5,803行をどう集計したか</h2>
-    <p><a href="{{ contracts.index }}">JAXAが公表した契約情報</a>のうち、物品・役務等の競争入札を掲載する様式3-3を使いました。各年4月1日から10月30日までに締結された、確認時点の公表分です。年度の最初から最後までを含む統計ではありません。</p>
+    <p><a href="{{ contracts.index }}">JAXAが公表した契約情報</a>のうち、物品・役務等の競争入札を掲載する様式3-3を使いました。各年4月1日から10月30日までに締結された、確認時点の公表分です。年度の最初から最後までを含む統計ではありません。<a href="{{ base }}/nyusatsu/routes/#years">随意契約表に載る企画競争・技術提案方式の5年比較</a>は別に集計しています。</p>
     <p>変更・単価契約の両方に当たる行は、先に変更契約として除きます。残った単価契約を除き、備考が「－」で契約金額が正の行を残すと{{ "{:,}".format(stats.stats.count) }}行です。同じ調達の機器と保守が別行に載った場合も1行ずつ数えています。</p>
     <table class="stats-bands method-table" aria-label="確認した原表と集計対象外にした行数">
       <thead><tr><th scope="col">年度別PDF</th><th scope="col">原表</th><th scope="col">変更</th><th scope="col">単価</th><th scope="col">0円以下</th><th scope="col">対象</th></tr></thead>

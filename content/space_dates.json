@@ -346,6 +346,23 @@
       "more_label": "緊急実験の要件（PDF）"
     },
     {
+      "id": "isas-chamber-2027",
+      "title": "宇宙科学研究所のスペースチェンバーを共同利用する",
+      "organizer": "JAXA 宇宙科学研究所",
+      "field": "設備利用",
+      "area": "宇宙科学研究所",
+      "url": "https://www.isas.jaxa.jp/researchers/application/chamber/index.html",
+      "label": "共同利用の申請",
+      "deadline": "2027-02-01T17:00:00+09:00",
+      "audience": "観測機器の開発や飛翔前の試験、固体惑星、宇宙工学などの基礎研究。申請者の条件は大学共同利用の窓口に相談できます。",
+      "action": "共同利用の案内から申込書と体制表を入手し、公募システムで提出。申込書はPDFにし、体制表はExcel形式で提出します。",
+      "caveat": "実験設備の共同利用です。複数年の計画でも申請書は毎年提出します。旅費の支援には条件と予算枠があります。",
+      "period": "2027年4月〜2028年3月",
+      "period_label": "研究期間",
+      "more": "https://www.isas.jaxa.jp/researchers/application/chamber/files/chamber_2027.pdf",
+      "more_label": "共同利用の公募要項（PDF）"
+    },
+    {
       "id": "kddi-mugenlabo-universe-fy2026",
       "title": "KDDIの宇宙共創プログラム MUGENLABO UNIVERSE",
       "organizer": "KDDI",

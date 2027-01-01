@@ -168,6 +168,20 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
         for s in hub["sectors"]:
             add("業界地図", s["name"], hub["path"] + "#" + s["id"], s["label"] + " ・ 事業の仕組みと契約例",
                 "宇宙産業 " + s["keywords"] + " " + " ".join(c["name"] for c in s["players"]))
+        if "regions" in hub:
+            region_page = hub["regions"]
+            add("地域別", region_page["title"], region_page["path"], "掲載企業・試験設備・受注先・自治体の例を比較",
+                "宇宙産業 地図 47都道府県 全国 都道府県別 宇宙企業 地域別 所在地 支援 S-NET 産業集積")
+            add("地域別", "全国の宇宙産業の支援や開発事例", region_page["path"]+"#projects",
+                "相談先・採択・実証・ものづくりを地域別に探す","地元 宇宙 産業振興 参入支援 相談窓口 地域 自治体 地場企業")
+            for r in region_page["rows"]:
+                evidence = []
+                for n,unit in [(r["counts"]["firms"],"社"),(r["counts"]["orders"],"行の契約"),(r["counts"]["labs"],"件の試験")]:
+                    if n:
+                        evidence.append(f"{n:,}"+unit)
+                add("地域別", r["title"], region_page["path"]+"#"+r["id"],
+                    " ・ ".join(evidence+([r["story"]["title"]] if r["story"] else [])) or r.get("municipality",r["name"])+"の取組",
+                    "宇宙企業 宇宙産業 宇宙ビジネス 地域 支援 JAXA 契約先 受注 " + r["search"])
         if "terms" in hub:
             glossary = hub["terms"]
             add("用語", glossary["title"], glossary["path"], "略語と商談での質問、契約・機器の例",
@@ -185,6 +199,8 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
                 f"企業データベースの{start['in_directory']}社から選ぶ", "宇宙ベンチャー 一覧 宇宙スタートアップ 企業一覧")
             add("スタートアップ", "ABEJAの音声認識が軌道上で動くまで", start["path"]+"#voice",
                 "「きぼう」船内ロボットと440万円の契約","JAXA 宇宙 ISS AI 参入事例 Int-Ball2 きぼう 音声認識")
+            add("スタートアップ", "月の測位に使うLANS受信機、開発と概念設計の違い", start["path"]+"#lans",
+                "アークエッジ・スペースの契約2件と基金の採択", "JAXA 宇宙戦略基金 企画競争 受注 一般競争入札 月測位 月面 探査車 ローバー LNSS LunaNet 月探査")
             for v in start["rows"]:
                 add("スタートアップ",v["name"],start["path"]+"#"+v["id"],v["role"],v["search"])
         if "sales" in hub:
@@ -229,6 +245,16 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
             for r in forecast["rows"]:
                 add("公告予定", r["title"], forecast["path"]+"#"+r["id"], r["when"]+"予定 ・ "+r["method"],
                     "JAXA 公告予定 " + r["search"])
+        if "routes" in hub:
+            route = hub["routes"]
+            add("提案の実績", route["title"], route["path"], "随意契約表から選定理由を調べる ・ 5年比較",
+                "JAXA 企画競争 企画提案 技術提案方式 RFP 随意契約 プロポーザル 契約先 金額 過去の契約")
+            add("提案の実績", "打ち上げの中継番組を作る仕事", route["path"]+"#video", "金額と記録撮影の有無 ・ 2件を比較",
+                "JAXA 放送 番組制作 広報 映像 イプシロン 7号機 HTV-X 中継費 打上げ ライブ配信")
+            for r in route["rows"]:
+                add("提案の実績", r["title"], route["path"]+"#"+r["id"],
+                    f'{r["label"]} ・ {r["name"]} ・ {r["price"]:,}円',
+                    "JAXA 受注 契約 随意契約 " + r["search"])
         if "vendors" in hub:
             vendors = hub["vendors"]
             add("契約先", vendors["title"], vendors["path"], f'{vendors["count"]:,}名義 ・ 仕事内容と契約年度で比較',

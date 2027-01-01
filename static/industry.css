@@ -267,7 +267,7 @@ a.sales-plot:hover {background:var(--surface-2)}
  .deal {grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:16px 2px}
  .deal h3 {grid-row:1;grid-column:1/-1;font-size:1.02rem}
  .deal h3 small {margin-top:4px}
- .deal .party {grid-row:2;grid-column:1}
+ .deal .deal-firm {grid-row:2;grid-column:1}
  .deal .payment {grid-row:2;grid-column:2;min-width:7.4em}
  .deal .original {grid-column:2}
  .deal .original small {display:inline-block;margin:0 0 0 7px}
@@ -618,4 +618,30 @@ a.sales-plot:hover {background:var(--surface-2)}
 }
 @media print {
   .vocab-item,.vocab-questions section {break-inside:avoid}
+}
+
+/* 企画競争と技術提案方式。金額の比較条件は数字の直前に置く。 */
+.route-contrast {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.route-contrast a {padding:15px 0 12px;display:grid;gap:4px;align-content:start;border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
+.route-contrast a:hover strong {text-decoration:underline;text-underline-offset:4px}
+.route-contrast span {font-size:.93rem;font-weight:700}
+.route-contrast strong {font-size:clamp(1.1rem,1.65vw,1.46rem);line-height:1.45;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.route-contrast small {color:var(--muted)}
+.route-contrast small span {font-size:.85rem;color:var(--accent-ink)}
+.route-price {display:grid;gap:3px}
+.route-price time {font-size:.85rem;color:var(--muted)}
+.route-price strong {font-size:1.3rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.route-price a {width:fit-content}
+[data-research="routes"] .hub-section {margin-top:44px;padding-top:25px;border-top:1px solid var(--line-strong)}
+.route-stats {margin:22px 0 16px;line-height:1.45}
+.route-stats a {color:var(--accent-ink);text-decoration:underline}
+.route-stats caption {color:var(--ink);font-weight:700;font-size:1.05rem}
+.route-stats tr:last-child td {font-weight:700}
+@media(max-width:640px) {
+ .route-contrast {grid-template-columns:1fr;gap:0}
+ .route-contrast a+a {border-top:none}
+ .route-contrast a {padding:12px 0}
+ .route-contrast strong {font-size:1.23rem}
+ .route-stats caption {font-size:.95rem}
+ .route-stats {font-size:clamp(.72rem,3.35vw,.9rem)}
 }

@@ -8,12 +8,12 @@
 {% endcall %}
 <div class="section hub" data-research="budget" data-page-size="9" data-checked="{{ hub.checked }}">
   <section id="plans" aria-labelledby="budget-title">
-    <h2 id="budget-title">打ち上げの130億円と650億円は、何が違うか</h2>
+    <h2 id="budget-title">政府衛星の打ち上げ、初年度と5年間でいくら？</h2>
     <div class="budget-case">
-      <a href="#plan-launch-purchase"><small>2027年度の政府案</small><strong>130<span>億円</span></strong><span>政府衛星などの打ち上げをまとめて調達 ↓</span></a>
+      <a href="#plan-launch-purchase"><small>2027年度の政府案</small><strong>{{ hub.rows[0].value }}<span>億円</span></strong><span>政府衛星などの打ち上げをまとめて調達 ↓</span></a>
       <a href="{{ s.plan }}#page=71"><small>2027〜2031年度の支出見込み</small><strong>650<span>億円</span></strong><span>同じ事業の5年分。成長戦略の実行計画（PDF）↗</span></a>
     </div>
-    <p class="hub-blurb">5年分の見込みに初年度が含まれるので、2つの金額は足しません。2031年度までに5件の打ち上げを目指していますが、1件ずつの契約額はこの資料からは分かりません。</p>
+    <p class="hub-blurb">実行計画では初年度を億円単位に丸めて130億円と記載しています。5年間の見込み額に初年度分が含まれるため、2つの金額は足しません。2031年度までに5件の打ち上げを目指していますが、1件ずつの契約額はこの資料からは分かりません。</p>
   </section>
   <div class="hub-line"><h2>2027年度の政府案から、関心のある事業を選ぶ</h2></div>
   {% call tool.controls("事業・技術・府省名", "打ち上げ、ひまわり、SAR") %}
@@ -24,7 +24,7 @@
       {% for key,n in hub.offices.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
     </select></label>
   {% endcall %}
-  <p class="hub-fine">2026年12月の<a href="{{ s.bill }}">政府案 ↗</a>から編集部が選びました。「特別会計案」は危機管理投資・成長投資特別会計（仮称）の計上分。事業の一部や他分野を含む項目もあり、合計しても国全体の宇宙予算にはなりません。募集の有無は<a href="{{ base }}/nyusatsu/">入札・公募</a>でご確認ください。</p>
+  <p class="hub-fine">2026年12月の<a href="{{ s.bill }}">政府案 ↗</a>から編集部が選びました。「特別会計案」は危機管理投資・成長投資特別会計（仮称）に計上する案です。事業の一部や他分野を含む項目もあり、合計しても国全体の宇宙予算にはなりません。募集の有無は<a href="{{ base }}/nyusatsu/">入札・公募</a>でご確認ください。</p>
   {{ tool.count() }}
   <div class="bulletin">
     {% for x in hub.rows %}
@@ -37,12 +37,14 @@
         <div class="work-links">
           <a href="{{ x.url }}" data-col="予算案の原表" data-href>予算の資料（PDF p.{{ x.page }}）↗</a>
           {% if x.goal %}<a href="{{ x.goal_url }}" data-col="目標の出典" data-href>実行計画（PDF p.{{ x.plan_page }}）↗</a>{% endif %}
+          {% if x.id == 'plan-launch-test' %}<a href="{{ s.plan }}#page=72" data-col="衛星試験施設" data-href>実行計画の衛星試験施設（PDF p.72）↗</a>{% endif %}
           {% if x.more %}<a href="{{ x.more }}" data-col="関連資料" data-href>{{ x.extra }}（PDF）↗</a>{% endif %}
           <a href="{{ base }}/industry/#{{ x.sector }}">この分野の企業 →</a>
         </div>
       </div>
       <aside><b>2027年度 {{ x.stage }}</b>
         <strong class="budget-cost" data-col="2027年度政府案（百万円）" data-raw="{{ x.million }}">{{ x.value }}億円</strong>
+        <small data-col="資料の単位">原資料は{{ x.precision }}単位</small>
         <p data-col="金額の読み方">{{ x.note }}</p>
         <a href="{{ base }}/{{ x.link[0] }}" class="sub-link" data-col="関連ページ" data-href>{{ x.link[1] }} →</a>
       </aside>
@@ -54,7 +56,7 @@
     <span class="kicker">BY MINISTRY</span>
     <h2>府省別に、予算と概算要求を読み分ける</h2>
     <p class="hub-blurb">2026年度の公表合計は1兆446億円。内訳は当初予算4,967億円、2025年度の補正5,043億円、2026年度に基金から支出する予定の436億円です。2027年度の1兆791億円は予算を編成する前の要求段階で、別途、金額の入っていない事項要求もあります。</p>
-    <p class="hub-fine">下表は内閣府の全府省集計。上の事業別の政府案は要求後に公表されました。2つの表は段階と対象期間が違うため、増減率を計算していません。</p>
+    <p class="hub-fine">下表は内閣府の全府省集計。上の事業別の政府案は要求後に公表されました。2つの表は段階と対象期間が違うため、増減率を計算していません。宇宙戦略基金は、要求では総務省・文部科学省・経済産業省に分かれ、政府案では内閣府にまとめて計上されています。防衛省の金額はその年度の歳出予定額で、複数年にわたる契約の総額ではありません。</p>
     <div class="budget-switch js-only" role="group" aria-label="集計段階の切り替え">
       <button type="button" data-budget-show="base" aria-pressed="true">2026年度分</button>
       <button type="button" data-budget-show="request" aria-pressed="false">2027年度の要求</button>
@@ -76,13 +78,13 @@
     </div>
     {% endfor %}
     <p class="hub-fine">棒は2表とも3,949億円を基準にした長さです。横線は原表の「－」、0は億円に丸めた表示です。例えばデジタル庁は2027年度の要求項目に衛星通信設備0.02億円を記載しています。各列は丸めのため、内訳と合計が合わない箇所があります。</p>
-    <p class="hub-blurb">「基金予定」はKプログラムとSBIRフェーズ3基金のうち、宇宙関係テーマの執行予定額です。<a href="{{ base }}/industry/fund/">宇宙戦略基金の採択課題</a>と区別してください。</p>
+    <p class="hub-blurb">「基金予定」はKプログラムとSBIRフェーズ3基金のうち、宇宙関係テーマの執行予定額です。宇宙戦略基金はこの列に入らず、2026年度分では前年度補正に2,000億円、2027年度の要求では投資枠に1,286億円が含まれます。<a href="{{ base }}/industry/fund/">宇宙戦略基金の採択課題</a>と区別してください。</p>
     <div class="directory-jumps"><a href="{{ s.request }}#page=1">内閣府・府省別の原表（PDF p.1）↗</a><a href="{{ s.request }}#page=2">主な要求項目（PDF p.2）↗</a><a href="{{ base }}/{{ hub.file }}" download>13府省のCSVを保存 ↓</a></div>
   </section>
   <section class="hub-block" id="history">
     <span class="kicker">BUDGET HISTORY</span>
     <h2>当初予算案が出たときの公表額を5年分見る</h2>
-    <p class="hub-blurb">2022〜2026年度の各資料にある、当初案と前年度の補正などを合わせた数字です。2024年度以降は基金関係の取り扱いが変わっています。年度を選ぶとその時の資料が開きます。</p>
+    <p class="hub-blurb">2022〜2026年度の各資料にある、当初案と前年度の補正などを合わせた数字です。2024年度以降は基金関係の取り扱いが変わっています。前年度補正には宇宙戦略基金が2024・2025年度に各3,000億円、2026年度に2,000億円含まれます。複数年で使うお金なので、1年間に支出した額とは異なります。年度を選ぶとその時の資料が開きます。</p>
     <table class="budget-grid">
       <caption>宇宙関係予算の推移<span>単位は億円</span></caption>
       <thead><tr><th scope="col">年度</th><th scope="col">公表合計</th><th scope="col">当初案等</th><th scope="col">前年度<wbr>補正</th><th scope="col">基金別掲</th></tr></thead>
@@ -92,7 +94,7 @@
           <td>{{ amount(y.initial) }}</td><td>{{ amount(y.sup) }}</td><td>{{ amount(y.fund) }}</td></tr>
       {% endfor %}</tbody>
     </table>
-    <p class="hub-fine">基金別掲の横線は、独立した欄がない年です。2024年度の当初案等4,336億円には基金からの執行予定307億円が含まれます。2025年度は内訳の表示額の和が9,366億円、原表合計は9,365億円です。いずれも各資料の公表値を優先しました。</p>
+    <p class="hub-fine">基金別掲の横線は、独立した欄がない年です。2023年度の資料は、Kプログラムの事業を金額に含めず「この他」と注記しています。2024年度の当初案等4,336億円には基金からの執行予定307億円が含まれます。2025年度は内訳の表示額の和が9,366億円、原表合計は9,365億円です。いずれも各資料の公表値を優先しました。</p>
     <div class="directory-jumps"><a href="{{ base }}/{{ hub.archive }}" download>5年分のCSVを保存 ↓</a><a href="{{ s.index }}">内閣府・宇宙関係予算の資料一覧 ↗</a><a href="{{ base }}/industry/sales/">企業別の売上と補助金収入 →</a></div>
     <p class="hub-fine">資料確認 {{ hub.checked|replace('-', '/') }}　／　集計と解説　UCHU編集部。予算の成立・執行と個別契約の有無は、各府省の公表資料でお確かめください。</p>
   </section>

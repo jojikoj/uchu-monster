@@ -94,6 +94,7 @@
     <button type="button" class="sub-link js-only" data-example="lab-{{ lab.example|join(' lab-') }}">{{ lab.exname }}を比較 →</button>
   </div>
   <p class="lab-warning"><strong>仕様の範囲内でも、実施の可否は個別相談です。</strong>{% if thermal %} 装置の温度・到達圧力は試験品を入れた時の保証値とは異なります。{% else %} 試験機単体の周波数や搭載上限を使います。取付台別の記載がある機種では、入力した周波数と質量を台ごとに照合します。{% endif %} <a href="#how-to">詳しく読む ↓</a></p>
+  {% if not thermal %}<p class="lab-warning">設備一覧のほかに、<a class="sub-link" href="{{ base }}/industry/regions/#kanagawa">相模原のKSV振動試験センター（2027年2月開設予定）の料金と条件 →</a></p>{% endif %}
   <div class="empty-panel" data-cf-empty hidden>
     <strong>条件に合う設備がありません。</strong>
     <p>絞り込みを減らすと、寸法や仕様を個別に相談できる窓口も表示されます。</p>
@@ -145,6 +146,7 @@
       <div class="lab-foot">
         <div class="lab-sources">
           {% for r in x.refs %}<a data-ref href="{{ r.url }}">{{ r.label }} ↗</a>{% endfor %}
+          {% if x.pref_path %}<a class="lab-firm" href="{{ base }}/{{ x.pref_path }}">{{ x.pref }}の企業・契約 →</a>{% endif %}
           {% if x.company %}<a class="lab-firm" href="{{ base }}/kigyo/#{{ x.company }}">企業情報 →</a>{% endif %}
         </div>
         <div class="lab-actions"><a class="action-link" href="{{ x.contact }}" data-contact>{{ '試験の相談先' if x.org == 'JAXA筑波宇宙センター' else '公式の利用案内' }} ↗</a>

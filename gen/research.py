@@ -20,7 +20,7 @@ def validate(rows, checked):
         if not re.fullmatch(r"[a-z0-9-]+", r["id"]) or r["id"] in ids:
             raise ValueError("資料IDの形式・重複 " + r["id"])
         ids.add(r["id"])
-        for field in ("url", "more", "pdf", "theme_url", "sheet", "rule"):
+        for field in ("url", "more", "schedule", "pdf", "theme_url", "sheet", "rule"):
             if r.get(field):
                 parsed = urlparse(r[field])
                 if parsed.scheme != "https" or not parsed.hostname:
@@ -193,7 +193,7 @@ def connect(players):
     """会社に結び付けられた資料の種類と検索語。募集・実績・採択は別々に扱う。"""
     attach_registry(players, industry.read("company_registry"))
     for c in players.values():
-        labels = {"projects":"宇宙戦略基金 採択", "trade_count":"JAXA 契約実績", "needs":"公開ニーズ",
+        labels = {"projects":"宇宙戦略基金 採択", "trade_count":"JAXA 競争入札 契約実績", "route_count":"企画競争 技術提案方式", "needs":"公開ニーズ",
                   "cases":"活用事例", "updates":"企業発表", "sales":"決算 売上高 事業収益",
                   "startup":"J-Startup 航空 宇宙スタートアップ 宇宙ベンチャー"}
         c["proof"] = [k for k in labels if c.get(k)]

@@ -85,10 +85,11 @@ def write(page):
         for r in src["agencies"]:
             a,b = r["request"],r["base"]
             w.writerow([r["name"],a["total"],a["regular"],a["growth"],a["fund"],"あり" if r["pending"] else "",
-                        b["total"],b["initial"],b["sup"],b["fund"],"原表の横線は空欄。四捨五入、合計差あり。",src["request"]+"#page=1"])
+                        b["total"],b["initial"],b["sup"],b["fund"],"原表の横線は空欄。四捨五入、合計差あり。"+("金額は歳出予定額。契約額とは異なる。" if r["name"]=="防衛省" else ""),src["request"]+"#page=1"])
     with (config.DIST_DIR / HISTORY).open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["年度","当初予算案等（億円）","前年度補正（億円）","基金関係執行予定の別掲（億円）","原表合計（億円）","注記","出典"])
         for r in src["history"]:
-            note = {2024:"当初予算案等に基金の執行予定307億円を含む",2025:"四捨五入の関係で合計は内訳の和より1億円少ない"}
+            note = {2023:"経済安全保障重要技術育成プログラムは金額に含まれない",
+                    2024:"当初予算案等に基金の執行予定307億円を含む",2025:"四捨五入の関係で合計は内訳の和より1億円少ない"}
             w.writerow([r["year"],r["initial"],r["sup"],r["fund"],r["total"],note.get(r["year"],""),r["url"]+"#page=1"])

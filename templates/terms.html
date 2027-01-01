@@ -38,6 +38,7 @@
       <div><b>商談で聞くこと</b>
         <p data-col="商談で聞くこと">{{ r.question }}</p>
         <a href="{{ base }}/{{ r.link }}" data-col="仕事と活用例" data-href>{{ r.caption }} →</a>
+        {% if r.id in ('plan','rfp') %}<a href="{{ base }}/nyusatsu/routes/#{{ 'planning' if r.id=='plan' else 'technical' }}" data-col="選定方法別の契約" data-href>この方式の契約先と金額 →</a>{% endif %}
       </div>
       <div class="vocab-related"><span>関連する言葉</span>{% for key,word in r.related %}<a href="#{{ key }}">{{ word }}</a>{% endfor %}</div>
     </div>

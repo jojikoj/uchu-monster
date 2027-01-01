@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% macro number(v) -%}{{ '{:,}'.format(v|int if v==v|int else v) }}{%- endmacro %}
+{% block main %}
+{% call tool.header("SPACE INDUSTRY IN JAPAN", "地元の企業や、試験を頼める場所を探す。JAXAの仕事を受けた会社を調べる。都道府県を選ぶと、契約金額や地域での取り組みまでたどれます。") %}
+  <a href="#areas">地域を選ぶ ↓</a><a href="#projects">取り組みから探す ↓</a><a href="#compare">都道府県を比べる ↓</a><a href="#method">CSVと集計条件 ↓</a>
+{% endcall %}
+<div class="section hub" data-regions>
+  <section class="pref-scope" id="areas" aria-labelledby="area-title">
+    <div class="hub-line">
+      <h2 id="area-title">どの地域で探しますか？</h2>
+      <label class="js-only">都道府県を選ぶ
+        <select data-pick-area><option value="">選択してください</option>{% for r in hub.rows %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select>
+      </label>
+    </div>
+    <div class="pref-switch js-only" role="group" aria-label="地図の数字を切り替える">
+      {% for key,mode in hub.modes.items() %}
+      <button type="button" data-measure="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ mode[0] }}</button>
+      {% endfor %}
+    </div>
+    <div class="pref-space">
+      <div class="pref-read" aria-live="polite">
+      {% for key,mode in hub.modes.items() %}
+        <div data-reading="{{ key }}"{% if not loop.first %} hidden{% endif %}>
+          <p class="pref-total"><strong>{{ '延べ' if key=='firms' }}{{ number(hub.totals[key]) }}{{ mode[1] }}</strong><span>{{ hub.mode_counts[key] }}都道府県</span></p>
+          <p>{{ mode[2] }}{% if key=='orders' %}2022〜2025年度と2026年4月1日〜10月30日。{% if hub.parties %}計{{ number(hub.parties) }}名義です。{% endif %}{% elif key=='firms' %}掲載は計{{ hub.firms }}社です。{% endif %}</p>
+          <div class="pref-key">
+            <span data-tone="0">0</span>
+            {% for cut in hub.distribution[key] %}<span data-tone="{{ loop.index }}">{{ cut }}〜</span>{% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+      {% for r in hub.rows %}
+      <a class="pref-tile" href="#{{ r.id }}" style="--col:{{ r.x }};--row:{{ r.y }}" data-open-pref="{{ r.id }}"
+         data-tone="{{ r.tones.orders }}" data-title="{{ r.name }}">
+        <strong>{{ r.short }}</strong>
+        {% for key,mode in hub.modes.items() %}<span data-stat="{{ key }}" data-tone="{{ r.tones[key] }}"{% if not loop.first %} hidden{% endif %}>{{ number(r.counts[key]) }}{{ mode[1] }}</span>{% endfor %}<span class="visually-hidden" data-area-hint>（{{ r.name }}のJAXA契約）</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="hub-fine">都道府県の並びは画面の幅によって変わります。0は当サイトの集計に該当がないことを表します。現地の産業や活動全体の規模は示しません。</p>
+  </section>
+  <section id="projects" class="pref-projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">地域の取り組みから探す</h2>
+    <p class="hub-fine">47都道府県から1件ずつ選びました。地域名を選ぶと、取り組みの内容、相談前の質問と発表元が分かります。計画段階の事業や、すでに終わった公募も含みます。</p>
+    {% for kind,items in hub.projects.items() if items %}
+    <details class="project-group">
+      <summary>{{ kind }}<span>{{ items|length }}件</span></summary>
+      <div class="pref-links">{% for r in items %}
+        <a href="#{{ r.id }}"><small>{{ r.name }}　／　{{ r.story.org }}</small><b>{{ r.story.title }} →</b></a>
+      {% endfor %}</div>
+    </details>
+    {% endfor %}
+  </section>
+  {% for r in hub.rows %}
+  <section class="pref-panel" id="{{ r.id }}" data-pref tabindex="-1" aria-labelledby="area-{{ r.id }}">
+    <header class="hub-line">
+      <h2 id="area-{{ r.id }}">{{ r.title }}</h2>
+      <div class="pref-actions">
+        <button type="button" class="soft-btn js-only" data-compare-pref="{{ r.id }}">比較する</button>
+        <a href="#areas">地域を選び直す ↑</a>
+        <span data-pin-target></span>
+      </div>
+    </header>
+    {% if r.story %}
+    <div class="pref-story">
+      <div>
+        <div class="work-labels"><b>{{ r.story.type }}</b><span>{{ r.story.org }}</span>{% if r.story.date %}<time datetime="{{ r.story.date }}">{{ r.story.date|replace('-', '/') }}</time>{% endif %}</div>
+        <h3>{{ r.story.title }}</h3>
+        <p>{{ r.story.fact }}</p>
+        <a href="{{ r.story.url }}" class="sub-link">{{ r.story.org }}の一次資料{{ '（PDF）' if '.pdf' in r.story.url }} ↗</a>
+        {% if r.id == 'hokkaido' %}<div class="directory-jumps"><a href="{{ base }}/nyusatsu/matching/#hokkaido">交流会の参加条件 →</a><a href="{{ base }}/nyusatsu/needs/#need-h5-5">衛星構体の切削条件 →</a></div>
+        {% elif r.id == 'nagano' %}<div class="directory-jumps"><a href="{{ base }}/nyusatsu/matching/#nagano">商談会の申込期限と手順 →</a></div>
+        {% elif r.id == 'kanagawa' %}<div class="directory-jumps"><a href="{{ base }}/industry/updates/#imv-kanagawa-test-site">川崎市で別に計画する試験所 →</a></div>
+        {% elif r.id in ('saitama','kumamoto','ehime') %}<div class="directory-jumps"><a href="{{ base }}/industry/cases/#compare">ほかの自治体の漏水調査と比べる →</a></div>
+        {% endif %}
+      </div>
+      <div class="pref-question"><b>相談前に考えること</b><p>{{ r.story.question }}</p></div>
+    </div>
+    {% endif %}
+    {% if r.selected %}<p class="hub-fine">{{ r.selected }}年度に国が<a href="{{ hub.snet }}">宇宙ビジネス創出推進自治体（S-NET推進自治体）↗</a>に選定したのは、<b>{{ r.municipality }}</b>です。</p>{% endif %}
+    <section class="pref-orders">
+      <div class="hub-line">
+        <h3>JAXAの契約先に{{ r.name }}の住所がある仕事</h3>
+        {% if r.all.n %}<a class="sub-link" href="{{ base }}/nyusatsu/contracts/#{{ r.jump }}">全{{ number(r.all.n) }}行を調べる →</a>{% endif %}
+      </div>
+      {% if r.all.n %}
+      <table class="work-table">
+        <caption>物品・役務の競争入札。契約先の名義は、表記が違っても同じ法人番号ならまとめて数えます。</caption>
+        <thead><tr><th scope="col">契約した時期</th><th scope="col">契約先</th><th scope="col">行数</th><th scope="col">中央値（円）</th></tr></thead>
+        <tbody>{% for label,v in [('2022〜25年度',r.full),('2026年4/1〜10/30',r.recent)] %}
+          <tr><th scope="row">{{ label }}</th><td>{{ v.names }}</td><td>{{ number(v.n) }}</td><td>{{ number(v.median) if v.n else '—' }}</td></tr>
+        {% endfor %}</tbody>
+      </table>
+      <div class="pref-order-note">
+        <div><h4>行数の多い仕事</h4>
+          {% for label,n in r.work %}<div class="pref-work"><span>{{ label }}</span><b>{{ number(n) }}行</b></div>{% endfor %}
+          <small>対象期間全体。上位3区分まで。同数のときは一部を表示します。</small>
+        </div>
+        <a href="{{ base }}/nyusatsu/contracts/#{{ r.sample.id }}"><small>最も行数の多い区分の直近の例　／　{{ r.sample.date|replace('-', '/') }}</small>
+          <strong>{{ r.sample.title }} →</strong><span>{{ r.sample.party }}　{{ number(r.sample.price) }}円</span>
+        </a>
+      </div>
+      {% else %}<p class="hub-blurb">今回の表には、この地域の住所を確認できた契約がありません。発注先の開拓には<a href="{{ base }}/nyusatsu/needs/">企業が探している技術や加工</a>も参考になります。</p>{% endif %}
+    </section>
+    {% if r.firms %}
+    <section class="pref-detail">
+      <h3>掲載企業の本社・拠点　{{ r.firms|length }}社</h3>
+      <p class="hub-fine">上の契約先と同じ会社とは限りません。企業名から製品・事業内容や窓口を確認できます。</p>
+      <div class="pref-links">{% for c in r.firms %}<a href="{{ base }}/kigyo/#{{ c.id }}"><b>{{ c.name }} →</b><small>{{ c.label }}　{{ c.area }}</small></a>{% endfor %}</div>
+    </section>
+    {% endif %}
+    {% if r.labs %}
+    <section class="pref-detail">
+      <h3>試験設備・サービス　{{ r.labs|length }}件</h3>
+      <p class="hub-fine">振動・熱真空の試験場所。{% if r.rated %}うち{{ r.rated }}件は掲載単価から料金を試算できます。{% endif %}供試体の質量、治具、希望する試験条件を伝え、利用の可否を確かめてください。</p>
+      <div class="pref-links">{% for x in r.labs %}<a href="{{ base }}/{{ x.url }}"><small>{{ x.area }}　{{ x.kind }}{% if x.rate %}　料金試算あり{% endif %}</small><b>{{ x.title }} →</b><small>{{ x.name }}</small></a>{% endfor %}</div>
+    </section>
+    {% endif %}
+    {% if r.examples %}
+    <section class="pref-detail">
+      <h3>この地域での利用・実証</h3>
+      <div class="pref-links">{% for x in r.examples %}<a href="{{ base }}/industry/cases/#{{ x.id }}"><small>{{ x.mode }}　／　{{ x.field }}</small><b>{{ x.title }} →</b></a>{% endfor %}</div>
+    </section>
+    {% endif %}
+    {% if r.themes %}<div class="directory-jumps">{% for x in r.themes %}<a href="{{ base }}/industry/fund/#{{ x.id }}">{{ x.org }}の基金採択課題　{{ x.title }} →</a>{% endfor %}</div>{% endif %}
+    <div class="directory-jumps"><a href="#areas">地域を選び直す ↑</a><a href="#projects">取り組みから探す ↑</a><a href="#compare">ほかの地域と比べる ↓</a><a href="{{ base }}/nyusatsu/calendar/">商談や公募の期日を調べる →</a></div>
+  </section>
+  {% endfor %}
+  <section id="compare" class="hub-block pref-compare">
+    <div class="hub-line"><h2>都道府県を比べる</h2><a href="{{ base }}/{{ hub.file }}" class="sub-link" download>47都道府県のCSV ↓</a></div>
+    <p class="hub-blurb">企業は掲載拠点のある会社数、試験は設備とサービスの件数、衛星活用は活用事例集で取り上げた事例の数です。契約は2022〜2025年度と2026年4月1日〜10月30日の合計。金額の内訳は都道府県名から開けます。</p>
+    <div class="pref-sort js-only">
+      <label>並び順<select data-sort-area><option value="initial">都道府県順</option><option value="orders">契約が多い順</option><option value="firms">掲載企業が多い順</option><option value="labs">試験が多い順</option><option value="case">事例が多い順</option></select></label>
+      <label><input type="checkbox" data-only-picks disabled> 選んだ地域だけ</label>
+      <button class="reset-link" data-empty-picks type="button" disabled>選択を解除</button>
+    </div>
+    <p class="hub-fine js-only" data-compare-status role="status">比較したい地域を選ぶと絞り込めます。</p>
+    <div class="pref-links pref-picked" hidden>
+      {% for r in hub.rows %}{% if r.story %}
+      <a href="#{{ r.id }}" data-show-pref="{{ r.id }}" hidden><small>{{ r.name }}　／　{{ r.story.type }}</small><b>{{ r.story.title }} →</b></a>
+      {% endif %}{% endfor %}
+    </div>
+    <table class="work-table region-table">
+      <caption class="visually-hidden">地域別の企業、試験設備、衛星の活用事例、JAXAとの契約の行数</caption>
+      <thead><tr><th scope="col" class="js-only">選択</th><th scope="col">地域</th><th scope="col">企業</th><th scope="col">試験</th><th scope="col">衛星活用</th><th scope="col">契約</th></tr></thead>
+      <tbody>{% for r in hub.rows %}
+        <tr data-row-pref="{{ r.id }}" data-firms="{{ r.firms|length }}" data-orders="{{ r.all.n }}" data-labs="{{ r.labs|length }}" data-case="{{ r.examples|length }}">
+          <td class="js-only"><label><input type="checkbox" data-choose-pref="{{ r.id }}" aria-label="{{ r.name }}を比較表で選択"></label></td>
+          <th scope="row"><a href="#{{ r.id }}">{{ r.name }}</a></th>
+          <td>{{ r.firms|length }}社</td><td>{{ r.labs|length }}件</td><td>{{ r.examples|length }}件</td>
+          <td>{% if r.all.n %}<a href="{{ base }}/nyusatsu/contracts/#{{ r.jump }}" aria-label="{{ r.name }}の契約{{ number(r.all.n) }}行">{{ number(r.all.n) }}行</a>{% else %}0行{% endif %}</td>
+        </tr>
+      {% endfor %}</tbody>
+    </table>
+  </section>
+  <section id="method" class="hub-block">
+    <h2>地域別の集計に使った資料</h2>
+    <p class="hub-blurb">JAXAが公表した<a href="https://stage.tksc.jaxa.jp/compe/zui/index_zui.html">物品・役務の競争入札（様式3-3）↗</a>を<a href="{{ base }}/nyusatsu/contracts/#method">契約金額の検索と同じ基準</a>で選びました。{{ number(hub.count) }}行のうち、相手方の住所に都道府県名や大阪市の記載があり、一つの都道府県に絞れた{{ number(hub.mapped) }}行が対象です。</p>
+    <p class="hub-blurb"><a href="{{ base }}/nyusatsu/contracts/#area-unassigned">集計から外した{{ hub.unknown }}行</a>の内訳は、{% for label,n in hub.excluded %}{{ label }}が{{ n }}行{{ '、' if not loop.last else 'です。' }}{% endfor %}企業一覧の現在地で過去の契約の住所を補うことはしていません。</p>
+    <p class="hub-blurb">契約先は<a href="{{ base }}/nyusatsu/vendors/#method">契約先別集計の名義</a>で数えました。同じ名義でも、住所が年度などで変わる場合は各地域で数えるので、都道府県別の名義数の合計は都道府県に割り当てた契約全体の{{ hub.parties }}名義より{{ hub.multi }}多くなります。</p>
+    <p class="hub-blurb">拠点は<a href="{{ base }}/kigyo/">掲載企業{{ hub.firms }}社</a>のうち、各社の案内で確かめた所在地です。試験は<a href="{{ base }}/kigyo/test/thermal-vacuum/">熱真空</a>と<a href="{{ base }}/kigyo/test/vibration/">振動</a>を別々に集計し、同じ機関でも機種が違えば別に数えます。事例は<a href="{{ base }}/industry/cases/">利用・実証の現場</a>が分かる記事から選んでいます。</p>
+    <p class="hub-fine">地域資料の確認 {{ hub.checked|replace('-', '/') }}。<a href="{{ hub.snet }}">内閣府のS-NET推進自治体一覧 ↗</a>から{{ hub.selected }}自治体を掲載しました。過去の採択や支援の実績は現在の募集状況を示しません。</p>
+    <div class="directory-jumps"><a href="#areas">地域を選ぶ ↑</a><a href="{{ base }}/{{ hub.file }}" download>地域別集計をCSVで保存 ↓</a><a href="{{ base }}/industry/#downloads">統計と資料を探す →</a></div>
+  </section>
+</div>
+{% endblock %}

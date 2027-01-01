@@ -6,6 +6,8 @@
   "source": "https://www.meti.go.jp/press/2024/03/20250313001/20250313001.html",
   "first": "https://www.abejainc.com/news/20250520/1",
   "result": "https://www.abejainc.com/news/20260716/1",
+  "receiver": "https://arkedgespace.com/news/2026-10-15_lans_1",
+  "rover": "https://arkedgespace.com/news/2026-10-15_lans_2",
   "rows": [
     {
       "id": "startup-arkedge",

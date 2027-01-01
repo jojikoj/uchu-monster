@@ -13,7 +13,7 @@
     </div>
     {% else %}
     <div class="directory-jumps">
-      <a href="{{ base }}/industry/">産業マップと市場規模 →</a>
+      <a href="{{ base }}/industry/">産業マップと市場規模 →</a><a href="{{ base }}/industry/regions/">地域の企業・試験・契約 →</a>
       {% if not cat %}<a href="{{ base }}/industry/startups/">宇宙スタートアップを調べる →</a><a href="{{ base }}/nyusatsu/vendors/">JAXAの契約先を探す →</a>{% endif %}
       <a href="{{ base }}/nyusatsu/needs/">企業が探す技術を見る →</a>
       {% if cat and cat.id == 'service' %}<a href="{{ base }}/industry/cases/">利用者の導入例を調べる →</a>{% endif %}
@@ -63,7 +63,7 @@
     {% endif %}
     <fieldset class="proof-filters"{% if not cat %} id="j-startup"{% endif %}>
       <legend>関連資料で絞る<span>（複数選ぶと全条件に一致）</span></legend>
-      {% for code,label in [('projects','基金採択'), ('trade_count','JAXA契約'), ('needs','公開ニーズ'), ('updates','企業発表'), ('cases','活用事例'), ('sales','通期決算'), ('startup','J-Startup')] %}
+      {% for code,label in [('projects','基金採択'), ('trade_count','JAXA競争入札'), ('route_count','企画・技術提案'), ('needs','公開ニーズ'), ('updates','企業発表'), ('cases','活用事例'), ('sales','通期決算'), ('startup','J-Startup')] %}
       {% set n = comps|selectattr(code,'defined')|selectattr(code)|list|length %}
       {% if n %}<label><input type="checkbox" data-has="{{ code }}">{{ label }} <b>{{ n }}社</b></label>{% endif %}
       {% endfor %}

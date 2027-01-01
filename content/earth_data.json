@@ -148,7 +148,7 @@
       },
       "url": "https://maps.gsi.go.jp/#8/36.2/140.0/&base=std&base_grayscale=1&ls=std%7Cmerge_sbas_regular_japan_20260331_qu_u16&blend=0&disp=11&lcd=merge_sbas_regular_japan_20260331_qu_u16&vs=c0g1j0h0k0l0u0t0z0r0s0m0f1&d=m",
       "steps": [
-        "リンクを開く（関東周辺の準上下方向の変位速度）",
+        "リンクを開き、色の付いた変位速度の図が表示されるまで待つ（関東周辺。表示に数十秒かかる場合があります）",
         "「変位速度（準上下方向）」の横の i を押して色の意味を読む",
         "能登の例は「近年の災害」→「地震」→「令和6年(2024年)能登半島地震」→「SAR解析結果(ALOS-2)」→「2.5次元解析結果」の順に開く"
       ],

@@ -10,12 +10,17 @@
   const more = one("[data-local-more]", root), showAll = one("[data-local-all]", root);
   const csv = one("[data-local-csv]", root), active = new Map();
   const order = one("[data-order]", root), historyList = one(".history-list", root);
+  const routeList=one("[data-route-list]",root);
   const prices = historyList ? all("[data-band-bar]",root) : [];
   const numbers = all("[data-band-number]",root);
   const selection=one("[data-active-summary]",root);
   const vendors=new Map(), selectedVendor=one(".vendor-picked",root);
   const cards = all("[data-research-item]",root).map((card,index) => {
     const d = {...card.dataset};
+    if (routeList) {
+      d.price=Number(d.price);
+      d.size=d.price<10000000 ? "small" : "large";
+    }
     if (historyList) {
       d.price = Number(d.price);
       d.size = d.price < 10000000 ? "small" : "large";
@@ -28,12 +33,12 @@
         record.count++;
       }
       d.no=card.id.split("-")[2];
-      d.words=[d.words||"","No."+d.no,"原表"+d.no,d.year+"-"+d.no].join(" ");
+      d.words=[d.words||"",d.area==="unassigned"?"":d.area,"No."+d.no,"原表"+d.no,d.year+"-"+d.no].join(" ");
     }
     // 分類ラベルや操作リンクを含めると「清掃」に輸送契約まで混ざり、金額の集計が変わる。
     const text = historyList
       ? [one("h3 a",card).textContent, one(".party",card).textContent, one("time",card).dateTime].join(" ")
-      : ["fund","forecast","earth","startups","terms"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
+      : ["fund","forecast","earth","startups","terms","routes"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
     return {card, index, d, key:searchKey(text+" "+(d.words||""))};
   });
   function summary() {
@@ -43,7 +48,7 @@
     one("[data-summary=median]").textContent=n?mid.toLocaleString("ja-JP")+"円":"該当なし";
     one("[data-summary=low]").textContent=byPrice.filter(p=>p<10000000).length.toLocaleString("ja-JP")+"行";
     const freq=prices.map(()=>0);
-    hits.forEach(x=>freq[Number(x.d.band)]++);
+    if (prices.length) hits.forEach(x=>freq[Number(x.d.band)]++);
     const max=Math.max(1,...freq);
     freq.forEach((v,i)=>{
       numbers[i].textContent=v.toLocaleString("ja-JP")+"行";
@@ -61,6 +66,7 @@
       ["件名の対象期間",one("[data-scope]",card)?.textContent || ""],
       ["複数年度の対象と判定",card.dataset.period==="multi"?"該当":"—"],
       ["方式",card.dataset.method],["原表番号",card.id.split("-")[2]],["出典",one(".original",card).href]]);
+    row.set("契約先の都道府県（作業場所とは別）",card.dataset.area==="unassigned" ? "" : card.dataset.area);
     const plan=one(".deal-links a[href*='/forecast/']",card);
     if (plan) row.set("関連する公告予定",plan.href);
     return row;
@@ -83,7 +89,7 @@
   }
   function refresh(nextLimit=size, reveal=null) {
     const ref=historyList && q.value.match(/^(\d{4}-\d\d-\d\d) No\.(\d+)$/);
-    const number=historyList && q.value.normalize("NFKC").trim().match(/^(?:原表|no\.?|番号|#)\s*(\d+)$/i);
+    const number=(historyList || routeList) && q.value.normalize("NFKC").trim().match(/^(?:原表|no\.?|番号|#)\s*(\d+)$/i);
     const words = ref || number ? [] : terms(root.dataset.research==="terms" ? q.value.replace(/(?:とは何の略|は何の略|とは|の意味|って何|の略)[？?。]?\s*$/,"") : q.value);
     const selected=Array.from(active);
     hits = cards.filter(({d,key,card}) =>
@@ -99,13 +105,18 @@
       one("[data-active-description]",selection).textContent=parts.join(" ／ ");
       selection.hidden=parts.length===0;
     }
-    if (historyList) summary();
+    if (historyList || routeList) summary();
     limit = Math.max(nextLimit, reveal ? hits.findIndex(x=>x.card===reveal)+1 : 0);
     const visible = new Set(hits.slice(0, limit));
     cards.forEach(x=>{
       const hide = !visible.has(x);
       if (x.card.hidden!==hide) x.card.hidden=hide;
     });
+    if (routeList) {
+      const frag=document.createDocumentFragment();
+      visible.forEach(({card})=>frag.append(card));
+      routeList.prepend(frag);
+    }
     if (historyList) {
       const frag=document.createDocumentFragment();
       const vendor=vendors.get(active.get("party"));
@@ -178,7 +189,7 @@
         const item=all("[data-job]",root).find(o=>o.dataset.job===params.get("job"));
         if (item) set("kind",item.value);
       }
-      for (const name of ["year","month","span","period","maker"]) {
+      for (const name of ["year","month","span","period","maker","owner"]) {
         const choice=dst.dataset["jump"+name[0].toUpperCase()+name.slice(1)];
         if (choice) set(name,choice);
       }

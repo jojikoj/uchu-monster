@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from gen import agenda, awards, bids, budget, build, config, earth, fiscal, industry, market, opportunities, research, sales, startups, statistics_index, terms, trade, vendors, work_stats
+from gen import agenda, awards, bids, budget, build, config, earth, fiscal, industry, labs, market, opportunities, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
 
 
 def fixtures():
@@ -30,6 +30,104 @@ class ContractTest(unittest.TestCase):
         cls.full = cls.work["rows"]
         cls.rows = [r for r in cls.full if r["window"]]
         cls.plan = trade.forecast(cls.work, cls.guides, date(2027, 1, 1))
+
+    def test_proposal_routes(self):
+        page = routes.prepare(self.firms, self.guides)
+        p = page["latest"]
+        self.assertEqual((p["raw"],p["change"],p["unit"],p["zero"],p["negative"],p["n"]),
+                         (1944,636,186,163,0,959))
+        self.assertEqual(p["plan"],dict(n=193,median=4188999,first=112,low=150))
+        self.assertEqual(p["tech"],dict(n=10,median=333791700,first=8,low=0))
+        self.assertEqual(p["other"]["n"],756)
+        self.assertEqual(sum(y["raw"] for y in page["periods"]),10969)
+        self.assertEqual([y["plan"]["n"] for y in page["periods"]],[216,171,186,163,193])
+        self.assertEqual([y["tech"]["n"] for y in page["periods"]],[6,10,7,11,10])
+        self.assertEqual([page["companies"][k] for k in ("n","median","low")],[39,10199998,16])
+        self.assertEqual(len(page["index"]),203)
+        self.assertEqual({v["category"] for v in page["rows"]},routes.TOPICS)
+        self.assertTrue(all(v["keywords"].strip() for v in page["rows"]))
+        for a,row in page["index"].items():
+            for b in row.get("related", []):
+                self.assertIn(a, page["index"][b]["related"])
+        self.assertEqual(page["prior_count"],7)
+        self.assertEqual(sum(len(r["previous"]) for r in page["rows"]),19)
+        self.assertEqual(p["comparisons"]["plan"]["excluded"],[115,134,110,0])
+        self.assertEqual(p["comparisons"]["other"]["under_two"],24)
+        self.assertEqual(p["comparisons"]["plan"]["sep_median"],3770000)
+
+        self.assertEqual([v["price"] for v in page["video"]],[8499700,11966900])
+        self.assertEqual(page["index"][325]["related"],[1927])
+        self.assertTrue(page["index"][1132]["company"])
+        self.assertFalse(page["index"][103]["firm"])
+        self.assertEqual(page["index"][1878]["firm"],"arkedge")
+        self.assertEqual(sum(n for k,name,n in page["firms"]),12)
+        self.assertEqual(len(page["firms"]),8)
+        # 2つの公表表に同じ番号がある場合も、別の契約として扱う。
+        self.assertEqual(page["index"][695]["id"],"proposal-695")
+        self.assertNotEqual(page["index"][695]["price"],self.work["by_id"]["2026-695"]["price"])
+        self.assertFalse({r["id"] for r in self.full} & {r["id"] for r in page["rows"]})
+        with TemporaryDirectory() as folder, patch.object(config,"DIST_DIR",Path(folder)):
+            (Path(folder)/routes.PATH).mkdir(parents=True)
+            routes.write(page)
+            lines = (Path(folder)/routes.FILE).read_text(encoding="utf-8-sig").splitlines()
+            self.assertEqual(len(lines),16)
+            self.assertTrue(all("jaxa.jp" in x and "/nyusatsu/routes/#method" in x for x in lines[1:]))
+
+    def test_proposals_keep_separate_from_bids(self):
+        doc = industry.read("contract_routes")
+        doc["periods"][-1]["tech"]["n"]+=1
+        with self.assertRaises(ValueError):
+            routes.check_years(doc["periods"])
+        changed = industry.read("contract_routes")
+        changed["rows"][0]["no"]=changed["rows"][1]["no"]
+        original = industry.read
+        with patch.object(industry,"read",side_effect=lambda k: changed if k=="contract_routes" else original(k)):
+            with self.assertRaises(ValueError):
+                routes.prepare(self.firms,self.guides)
+
+    def test_location_dimensions(self):
+        firms, sectors, articles = fixtures()
+        companies = list(firms.values())
+        testing = labs.prepare(companies,[dict(slug=k) for k in articles])
+        hub = dict(history=self.work,cases=research.cases(firms,sectors,articles),fund=research.fund(firms,sectors,articles))
+        page = regions.prepare(companies,testing,hub)
+        areas = {r["name"]:r for r in page["rows"]}
+        self.assertEqual(list(areas),industry.PREFS)
+        self.assertEqual(sum(len(group) for group in page["projects"].values()),47)
+        self.assertTrue(all(page["projects"].values()))
+        self.assertEqual(len({r["story"]["url"] for r in page["rows"]}),47)
+        self.assertTrue(all(r["story"]["url"] in page["datasets"][0]["isBasedOn"] for r in page["rows"]))
+        self.assertIn("早稲田大学",areas["佐賀県"]["story"]["fact"])
+        self.assertIn("振動試験",areas["神奈川県"]["story"]["fact"])
+        self.assertEqual(page["totals"],dict(orders=3598,firms=152,labs=87,case=15))
+        self.assertEqual((page["selected"],page["parties"],page["multi"]),(13,998,4))
+        self.assertEqual([n for label,n in page["excluded"]],[27,7,2,11])
+        self.assertEqual(page["mode_counts"]["orders"],40)
+        self.assertEqual(areas["長野県"]["municipality"],"長野市")
+        self.assertEqual(page["mode_counts"]["case"],11)
+        self.assertEqual(areas["愛知県"]["counts"]["case"],2)
+        self.assertEqual(areas["静岡県"]["counts"]["case"],1)
+        self.assertEqual(areas["愛知県"]["municipality"],"豊橋市")
+        self.assertEqual(areas["佐賀県"]["all"]["n"],0)
+        self.assertEqual(areas["佐賀県"]["themes"][0]["id"],"fund-63")
+        self.assertEqual((areas["福岡県"]["all"]["n"],areas["福岡県"]["all"]["median"]),(37,8339760))
+        self.assertEqual(areas["長崎県"]["all"]["median"],16727415.5)
+        self.assertFalse(self.work["by_id"]["2024-2249"]["area"])
+        self.assertTrue(all("窓口" not in x["area"] for area in areas.values() for x in area["labs"]))
+        self.assertEqual(sum(area["recent"]["n"] for area in areas.values()),303)
+        with TemporaryDirectory() as folder, patch.object(config,"DIST_DIR",Path(folder)):
+            (Path(folder)/regions.PATH).mkdir(parents=True)
+            regions.write(page)
+            lines = (Path(folder)/regions.FILE).read_text(encoding="utf-8-sig").splitlines()
+            self.assertEqual(len(lines),48)
+            self.assertTrue(all("/industry/regions/#" in line for line in lines[1:]))
+
+    def test_reject_duplicated_prefecture(self):
+        by_pref = industry.read("contract_regions")
+        by_pref["北海道"]["2025"].append(by_pref["東京都"]["2025"][0])
+        with patch.object(industry,"read",return_value=by_pref):
+            with self.assertRaises(ValueError):
+                regions.addresses(deepcopy(self.work))
 
     def test_work_comparison(self):
         compare = work_stats.prepare(self.work)
@@ -213,6 +311,12 @@ class ResearchTest(unittest.TestCase):
         self.assertEqual(sum(len(r["grants"]) for r in rows.values()),19)
         self.assertEqual(sum(len(r["contracts"]) for r in rows.values()),7)
         self.assertEqual(rows["startup-abeja"]["contracts"][0]["price"],4400000)
+        inputs = dict(startups=page, fund=fund, history=history, routes=routes.prepare(self.firms,self.guides))
+        story = startups.lunar_example(inputs)
+        self.assertEqual((story["grant"]["id"],story["receiver"]["no"],story["rover"]["no"]), ("fund-16",807,1878))
+        story["rover"]["number"] = "0000000000000"
+        with self.assertRaises(ValueError):
+            startups.lunar_example(inputs)
         self.assertFalse(rows["startup-astroscale"].get("firm"))
         self.assertFalse(self.firms["astroscale"].get("startup"))
         for field,source in [("grants",fund),("contracts",history)]:
@@ -298,7 +402,10 @@ class ResearchTest(unittest.TestCase):
         self.assertEqual(len(programs),9)
         self.assertEqual(len({x["id"] for s in self.sectors.values() for x in s.get("budget",[])}),9)
         self.assertEqual([(x["million"],x["estimate"]) for x in data["rows"] if x.get("estimate")],
-                         [(13000,650),(500,20)])
+                         [(12995,650),(500,20)])
+        self.assertEqual([programs[k]["value"] for k in ("plan-launch-purchase","plan-michibiki-dev","plan-fund-share")],
+                         ["129.95","328.23","84.82"])
+        self.assertTrue(all("precision" in r and r["precision"] in ("億円","百万円") for r in data["rows"]))
         self.assertEqual((programs["plan-weather"]["value"],programs["plan-radar-services"]["value"]),("69.94","2.6"))
         self.assertEqual(sum("goal_url" in x for x in data["rows"]),5)
         for x in data["rows"]:

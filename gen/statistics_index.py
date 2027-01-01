@@ -127,6 +127,7 @@ def prepare(hub, stats, needs):
     # 一覧に掲載する数値は、CSV生成時の集計から取る。単位と重複の有無を読者が選べるようにする。
     hub["downloads"] = [
         ("市場・企業・予算", [
+            ("都道府県別の企業・試験・契約", "地域ごとの取り組みと出典、掲載拠点、契約先の住所を集計。契約は2022〜2025年度の通年と2026年10月30日まで。",hub["regions"]["file"],hub["regions"]["path"]+"#method",len(hub["regions"]["rows"])),
             ("国内の宇宙機器売上", "2015〜2024年度。2023年度は調査なし。金額は百万円。",market.SHEET,market.PATH+"#market",len(hub["facts"]["years"])),
             ("スタートアップと公表資料", "国のJ-Startupと基金の代表機関、競争入札の契約先を名義で照合。",hub["startups"]["file"],hub["startups"]["path"]+"#method",len(hub["startups"]["rows"])),
             ("宇宙企業の通期決算", "連結5社と宇宙事業1社。売上と補助金などの別掲項目を分けて掲載。",SALES,sales["path"]+"#compare",len(sales["rows"])),
@@ -137,6 +138,8 @@ def prepare(hub, stats, needs):
             ("基金の代表機関", "期別・分野別の採択課題数と、各機関の課題を開くリンク。",HOLDERS,fund["path"]+"#distribution",len(fund["holders"])),
             ("公開ニーズの工程と条件", "16工程を全6分野と宇宙関連4分野に分けて集計。複数の条件に重複あり。",needs["cross_csv"],needs["path"]+"#requirements",len(needs["cross"])*len(needs["tags"])),
             ("企業の公開ニーズ", "北海道と長野の商談資料。技術ごとの条件と相談経路。",opportunities.CSV_FILE,needs["path"]+"#method",len(needs["rows"]))]),
+        ("JAXAの物品・役務の随意契約表", [
+            ("企画競争・技術提案方式など", "各年4月1日〜10月30日。3区分の件数・中央値と除外条件。原表行数と除外数は同じ年で共通。",hub["routes"]["file"],hub["routes"]["path"]+"#method",hub["routes"]["counted"])]),
         ("JAXAの物品・役務の競争入札", [
             ("契約先別の年度集計", "表記を照合した契約先の行数と中央値。2026年度は10月30日まで。",hub["vendors"]["file"],hub["vendors"]["path"]+"#method",hub["vendors"]["count"]),
             ("通年の月別集計", "2022〜2025年度の4月〜翌3月。1〜3月は翌年。",fiscal.FILE,contract_stats.PATH+"#full-years",48),

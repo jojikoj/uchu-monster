@@ -72,7 +72,7 @@ def prepare(hub, firms, sectors, articles):
     if len(story["contracts"])!=1 or (story["contracts"][0]["id"],story["contracts"][0]["price"])!=("contract-2025-1050",4400000):
         raise ValueError("音声認識の契約と記事の突合")
     desc=(f"国のJ-Startupの航空・宇宙分類{core}社と、別分野で宇宙戦略基金やJAXAの契約に同名のある{len(rows)-core}社。"
-          "事業の内容、採択課題、契約日・金額と原資料を調べられます。音声認識が宇宙での実証に進んだ過程も紹介。")
+          "事業の内容、採択課題、契約日・金額と原資料を調べられます。船内での音声認識と月の測位に関わる仕事も紹介。")
     ld = statistics_index.schema("J-Startupと宇宙戦略基金・JAXAの契約の照合",desc,PATH+"#method",
             [("公表名義と照合資料",FILE)],[data["index"],"https://fund.jaxa.jp/jigyou/","https://stage.tksc.jaxa.jp/compe/zui/index_zui.html"],
             ["掲載名義","公式の分類","採択課題の件数","競争入札の契約行数"])
@@ -82,6 +82,22 @@ def prepare(hub, firms, sectors, articles):
                 by_field=Counter(x["section"] for x in rows), core=core, outside=len(rows)-core, overlap=overlap,
                 in_directory=sum(bool(r.get("firm")) for r in rows),
                 grants=with_grants, contracts=with_deals, story=story["contracts"][0], file=FILE, datasets=[ld])
+
+
+def lunar_example(hub):
+    """同日に発表された二つの仕事。表の違う企画競争を一般競争の集計に混ぜない。"""
+    firm = next(r for r in hub["startups"]["rows"] if r["id"] == "startup-arkedge")
+    grant = next(r for r in hub["fund"]["rows"] if r["id"] == "fund-16")
+    receiver = hub["history"]["by_id"]["2026-807"]
+    rover = hub["routes"]["index"][1878]
+    if (grant["org"] != firm["name"] or receiver["party"] != firm["name"]
+            or rover["name"] != firm["name"] or rover["number"] != firm["number"]
+            or grant["date"] != "2024-11-22" or "月" not in grant["title"]
+            or any("LANS" not in r["title"] for r in (receiver, rover))
+            or (receiver["date"], receiver["method"], receiver["price"]) != ("2026-09-04", "価格評価", 386540000)
+            or (rover["date"], rover["method"], rover["price"]) != ("2026-10-26", "plan", 9999000)):
+        raise ValueError("月測位の実証衛星・受信機・ローバー用の概念設計を再照合")
+    return dict(grant=grant, receiver=receiver, rover=rover)
 
 
 def write(page):

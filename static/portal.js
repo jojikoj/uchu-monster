@@ -139,6 +139,8 @@
       "/industry/#market":/市場規模|宇宙市場|衛星産業/,
       "/industry/budget/":/宇宙産業予算|宇宙予算|宇宙関係予算|概算要求|政府予算|予算案|宇宙開発予算/,
       "/industry/data/":/衛星(データ|画像|写真)|入手先|リモートセンシング|衛星観測/,
+      "/industry/regions/":/都道府県|地域別|産業集積|地域ノ宇宙産業|全国ノ宇宙企業/,
+      "/nyusatsu/routes/":/企画競争|技術提案方式|随意契約(?!以外)/,
       "/industry/fund/":/宇宙戦略基金|採択課題|採択一覧/,
       "/industry/":/宇宙ビジネス|宇宙産業マップ|宇宙産業参入|事業参入|業界地図|業界マップ|宇宙産業トハ/,
       "/industry/cases/":/活用|事例|自治体|漏水/,
@@ -158,6 +160,7 @@
   };
   function priority(row, query) {
     if (primary[row.path]?.test(query)) return 26;
+    if (row.type==="仕事の疑問" && row.path.includes("#") && query.length>=6) return 8;
     if (row.type==="用語") {
       if (row.path.includes("#compare-")) return /違イ|比較/.test(query) ? 40 : -4;
       if (row.path.includes("#") && /トハ|ッテ何|何ノ略|ノ意味|ノ略|違イ/.test(query)) return 38;
@@ -205,6 +208,32 @@
     for (const arr of types.values()) arr.sort((a, b) => b.score - a.score);
     return Array.from(types).sort((a, b) => b[1][0].score - a[1][0].score);
   }
+  // 文章がそのままでは一致しないときだけ、文中の語をすべて含む関連候補を探す。
+  // 入力を置き換えたり、型番の数字を落としたり、保存検索の条件を緩めたりしない。
+  let segmenter;
+  function relatedFor(rows,raw) {
+    const none = {labels:[],sections:[]};
+    const text = raw.normalize("NFKC").trim();
+    if (text.length<5 || text.length>120 || !/[ぁ-ゖ]/.test(text) ||
+        !/(?:[?。]|です|ます|たい|とは|には|から|できる|教えて|知りたい|探して|ほしい|の[一-龯ァ-ヶ])/u.test(text)) return none;
+    const preserved = /^(?:きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり)$/;
+    const useful = w => preserved.test(w) || (/[\p{Script=Han}\p{Script=Katakana}A-Za-z0-9]/u.test(w)
+      && !/^(?:何|今|所|時|事|方|者|物|知|知る|教|教え|探|探す|探し|調べ|調べる|見|見る|見つけ|聞|分か|分かる|思|始|始め|始める|取|取る|出来|欲し|必要な)$/u.test(w));
+    function attempt(chunks) {
+      const labels=[...new Set(chunks.filter(useful))];
+      const keys=[...new Set(labels.flatMap(terms))];
+      if (keys.length<2 || keys.length>12 || keys.join("").length<3) return none;
+      const sections=groupLinks(rows,keys,true);
+      return sections.length ? {labels,sections} : none;
+    }
+    // ひらがなを含む固有名詞と英数字の型番を保ち、まず複合語のまま照合する。
+    const chunks=text.replace(/打ち?上げ|見積も?り/g," $& ").match(/きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり|打ち?上げ|見積も?り|[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*|[\p{Script=Han}\p{Script=Katakana}ー々]+/gu)||[];
+    const result=attempt(chunks);
+    if (result.sections.length || typeof Intl.Segmenter !== "function" || /[A-Za-z0-9][.-][A-Za-z0-9]/.test(text)) return result;
+    segmenter ||= new Intl.Segmenter("ja",{granularity:"word"});
+    const split=chunks.flatMap(t=>preserved.test(t) ? [t] : Array.from(segmenter.segment(t),x=>x.segment));
+    return split.length===chunks.length ? none : attempt(split);
+  }
   async function search() {
     const now = ++generation, words = terms(input.value);
     results.hidden = false;
@@ -231,12 +260,29 @@
     }
     if (now !== generation) return;
     const allSections = groupLinks(rows, words);
-    const selection = window.UchuWatch?.controls(list,input.value.trim(),expand,allSections,additions);
-    const sections = selection || allSections;
+    const related=!allSections.length && expand && !additions ? relatedFor(rows,input.value) : null;
+    const fallback=!!related?.sections.length;
+    const selection = fallback ? null : window.UchuWatch?.controls(list,input.value.trim(),expand,allSections,additions);
+    const sections = fallback ? related.sections : selection || allSections;
     const count = sections.reduce((n, [, entries]) => n + entries.length, 0);
-    report.textContent = count ? count + "件見つかりました" : "該当する情報がありません";
+    report.textContent = fallback ? "関連候補 "+count+"件" :
+      count ? count + "件見つかりました" : "該当する情報がありません";
+    if (fallback) {
+      const phrase=related.labels.join(" ");
+      const note=el("div","","search-related");
+      note.append(el("p","入力文のままでは0件です。次の語をすべて含む候補を表示しています。別表記も含みます。"));
+      const use=el("button",phrase+" で検索","reset-link");
+      use.type="button";
+      use.dataset.refine="";
+      use.addEventListener("click",()=>showSearch(phrase));
+      const exact=el("button","入力文だけで探す","reset-link");
+      exact.type="button";
+      exact.addEventListener("click",()=>showSearch(input.value,false));
+      note.append(use,exact);
+      list.append(note);
+    }
     const alternatives = [...new Set(words.flatMap(w => variants.get(w) || []))];
-    if (alternatives.length) {
+    if (!fallback && alternatives.length) {
       const line = el("div", "", "search-variants");
       const change = el("button", expand ? "入力語だけで探す" : "別表記も含める", "reset-link");
       change.type = "button";

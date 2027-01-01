@@ -7,7 +7,7 @@
     <span class="kicker">SPACE INDUSTRY</span>
     <h1>{{ h1 }}</h1>
     <p class="hub-lead">衛星を組む会社、打ち上げる会社、画像を使う会社。{{ hub.sectors|length }}つの分野を選ぶと、お金の流れと実際の仕事が分かります。</p>
-    <div class="directory-jumps"><a href="#sectors">分野を選ぶ ↓</a><a href="#market">市場規模と推移 ↓</a><a href="{{ base }}/industry/sales/">企業別の売上 →</a><a href="{{ base }}/industry/startups/">宇宙スタートアップ →</a><a href="{{ base }}/industry/budget/">宇宙予算 →</a><a href="{{ base }}/industry/terms/">宇宙産業の用語集 →</a><a href="#policy">国の計画を読む ↓</a><a href="#downloads">統計とCSV ↓</a></div>
+    <div class="directory-jumps"><a href="#sectors">分野を選ぶ ↓</a><a href="{{ base }}/industry/regions/">都道府県から探す →</a><a href="#market">市場規模と推移 ↓</a><a href="{{ base }}/industry/sales/">企業別の売上 →</a><a href="{{ base }}/industry/startups/">宇宙スタートアップ →</a><a href="{{ base }}/industry/budget/">宇宙予算 →</a><a href="{{ base }}/industry/terms/">宇宙産業の用語集 →</a><a href="#policy">国の計画を読む ↓</a><a href="#downloads">統計とCSV ↓</a></div>
   </div>
   {% set photo=hub.image %}{% include "hub_photo.html" %}
 </header>
@@ -34,6 +34,8 @@
         </div>
         <div>
           <h3>JAXAの契約例 <span>2026年度の公表分から</span></h3>
+          {% if s.id == 'moon' %}<a class="sector-row" href="{{ base }}/industry/startups/#lans"><small>月の測位　／　受信機</small>開発と概念設計、2件の契約を比べる →</a>{% endif %}
+          {% if s.id == 'launch' %}<a class="sector-row" href="{{ base }}/nyusatsu/routes/#video"><small>企画競争　／　打ち上げ中継</small>番組制作と記録撮影の契約額・業務範囲を見る →</a>{% endif %}
           {% for a in s.awards %}<a class="sector-row amount" href="{{ base }}/nyusatsu/results/#record-{{ a.id }}"><small>{{ a.date|replace('-', '/') }}　{{ a.party }}</small>{{ a.work }}<b>{{ '{:,}'.format(a.price) }}円</b></a>{% endfor %}
           {% if s.needs %}<h3>企業が公表したニーズ</h3>
           {% for n in s.needs %}<a class="sector-row" href="{{ base }}/nyusatsu/needs/#need-{{ n.id }}"><small>{{ n.buyer }}　／　{{ n.label }}</small>{{ n.title }}</a>{% endfor %}{% endif %}

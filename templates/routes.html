@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% set p=hub.latest %}
+{% call tool.header("CONTRACT PROPOSALS", "JAXAは企画競争と技術提案方式を、競争性のある選び方に分類しています。公表先は随意契約の表です。2026年4月1日〜10月30日に契約した物品・役務から、2方式の" ~ hub.rows|length ~ "件を調べられます。") %}
+  <a class="js-only" href="#find">実績を絞る ↓</a><a href="#video">打ち上げ中継の費用 ↓</a><a href="#years">5年分を比較 ↓</a><a href="#method">集計方法と原表 ↓</a>
+{% endcall %}
+<div class="section hub" data-research="routes" data-checked="{{ hub.checked }}" data-page-size="15">
+  <section class="selection-story">
+    <h2>企画競争の契約額を、契約先の名義で分ける</h2>
+    <div class="route-contrast">
+      <a href="#planning" id="planning" data-jump="method" data-choice="plan">
+        <span>全{{ p.plan.n }}件　うち{{ p.plan.n - hub.companies.n }}件は大学など「株式会社」を含まない名義</span>
+        <strong>中央値　{{ '{:,}'.format(p.plan.median) }}円</strong>
+        <small>{{ p.plan.low }}件が1,000万円未満 <span class="js-only">／ 全件を見る ↓</span></small>
+      </a>
+      <a href="#corporate" id="corporate" data-jump="method" data-choice="plan" data-jump-owner="company">
+        <span>うち名義に「株式会社」を含む {{ hub.companies.n }}件</span>
+        <strong>中央値　{{ '{:,}'.format(hub.companies.median|int) }}円</strong>
+        <small>{{ hub.companies.low }}件が1,000万円未満 <span class="js-only">／ この条件で見る ↓</span></small>
+      </a>
+    </div>
+    <p class="hub-fine">{{ hub.updated|replace('-','/') }}更新の原表による速報です。変更契約・単価契約・0円以下を除きました。大学との共同研究もあり、仕事内容や規模が異なります。株式会社以外の民間企業や共同企業体は「株式会社」の集計に含みません。</p>
+    <p class="hub-blurb"><a href="{{ base }}/industry/terms/#plan">企画競争</a>は技術提案で、<a href="#technical" id="technical" data-jump="method" data-choice="tech">技術提案方式（RFP）の{{ p.tech.n }}件</a>は価格と技術提案で相手を選びます。どちらも公募が原則で、指名する場合もあります。共同研究の一部には別の手続きがあります。</p>
+    <p class="hub-fine">技術提案方式のうち{{ hub.prior_count }}件は、過年度にも同じ契約先名で似た件名の契約があります。該当する行から過去の原表を開けます。毎年新たに募集があったか、誰が応募できたかは原表だけでは分かりません。</p>
+  </section>
+  <div class="directory-jumps"><a href="{{ base }}/nyusatsu/">募集中の仕事を調べる →</a><a href="{{ base }}/nyusatsu/contracts/">別表の競争入札を調べる →</a></div>
+  {% call tool.controls("仕事・相手・原表番号", "広報、雲、ローバー、No.695") %}
+    <label>選定方法<select data-facet="method">
+      <option value="">2方式すべて</option><option value="plan">企画競争（{{ p.plan.n }}）</option><option value="tech">技術提案方式（{{ p.tech.n }}）</option>
+    </select></label>
+    <label>相手の名義<select data-facet="owner">
+      <option value="">すべて</option><option value="company">株式会社を含む</option><option value="rest">株式会社を含まない</option>
+    </select></label>
+    <label>主な仕事<select data-facet="category">
+      <option value="">全分野</option>{% for key,n in hub.categories %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>契約金額<select data-facet="size">
+      <option value="">全金額</option><option value="small">1,000万円未満</option><option value="large">1,000万円以上</option>
+    </select></label>
+    <label>企業一覧との照合<select data-facet="firm">
+      <option value="">全契約先</option>{% for key,name,n in hub.firms %}<option value="{{ key }}">{{ name }}（{{ n }}）</option>{% endfor %}
+    </select></label>
+    <label>並び順<select data-order><option value="date">契約が新しい順</option><option value="older">契約が古い順</option><option value="large">金額が高い順</option><option value="small">金額が低い順</option></select></label>
+  {% endcall %}
+  <div class="period-links">{% for key,name,n in hub.firms %}<span id="by-{{ key }}" data-jump="firm" data-choice="{{ key }}"></span>{% endfor %}</div>
+  {{ tool.filter_summary() }}
+  <div class="history-summary">
+    <div><small>条件に合う契約</small><strong data-summary="count">{{ hub.rows|length }}行</strong></div>
+    <div><small>表示中の契約の中央値</small><strong data-summary="median">{{ '{:,}'.format(hub.all_stats.median) }}円</strong></div>
+    <div><small>1,000万円未満</small><strong data-summary="low">{{ hub.all_stats.low }}行</strong></div>
+  </div>
+  {{ tool.count() }}
+  <div class="fund-list" data-route-list>
+    {% for r in hub.rows %}
+    <article id="{{ r.id }}" class="research-hit fund-item" tabindex="-1" data-research-item
+      data-method="{{ r.method }}" data-category="{{ r.category }}" data-owner="{{ 'company' if r.company else 'rest' }}"
+      data-no="{{ r.no }}" data-firm="{{ r.firm }}" data-price="{{ r.price }}" data-words="{{ r.search }}">
+      <div class="work-labels"><b data-col="選定方法">{{ r.label }}</b><span data-col="仕事の分類">{{ r.category }}</span></div>
+      <h3><a data-col="発注内容（要約）" href="#{{ r.id }}">{{ r.title }}</a></h3>
+      <p class="fund-name" data-col="原表の契約先">{{ r.name }}</p>
+      <div class="work-links">
+        {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}" data-col="企業情報" data-href>企業情報 →</a>{% endif %}
+        {% if r.no == 1878 %}<a href="{{ base }}/industry/startups/#lans">実証受信機の開発契約と比べる →</a>{% endif %}
+        {% for n in r.related %}<a href="#proposal-{{ n }}" data-col="関連する例{{ loop.index if not loop.first else '' }}" data-href>{{ 'もう一つの中継' if r.no in (695,1840) else '同じ件名の別の契約' }}　No.{{ n }} →</a>{% endfor %}
+        {% if r.no == 103 %}<a href="{{ hub.advisory }}" data-col="社名変更" data-href>合併の発表 ↗</a>{% endif %}
+      </div>
+      <div class="fund-cite route-price">
+        <time datetime="{{ r.date }}" data-col="契約日" data-raw="{{ r.date }}">{{ r.date|replace('-', '/') }} 契約</time>
+        <strong data-col="契約金額（円）" data-raw="{{ r.price }}">{{ '{:,}'.format(r.price) }}円</strong>
+        <a class="sub-link" href="{{ r.url }}" data-col="JAXAの原表" data-href>原表PDF　<span data-col="原表番号" data-raw="{{ r.no }}">No.{{ r.no }}</span>（p.{{ r.page }}）↗</a>
+      </div>
+      {% if r.previous %}<details class="fund-note">
+        <summary>過年度の似た契約　{{ r.previous|length }}件</summary>
+        <p>年度などを除いた件名と契約先の表記が近い技術提案方式の例です。契約の継続や仕様の一致は未確定です。</p>
+        <div class="work-links">{% for x in r.previous %}<a href="{{ x.url }}" data-col="過年度の例{{ loop.index }}" data-href>{{ x.year }}年度 No.{{ x.no }}　{{ '{:,}'.format(x.amount) }}円 ↗</a>{% endfor %}</div>
+      </details>{% endif %}
+      {% if r.note %}<p class="fund-note" data-col="補足">{{ r.note }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section class="hub-section" id="video">
+    <h2>打ち上げ中継の番組制作、どこまでが契約に入る？</h2>
+    <p class="hub-blurb">金額は当初の契約額です。2件とも番組の制作と運営が仕事です。イプシロン7号機には業務の記録撮影も明記されています。金額の差をそのまま中継の値上がりとは読めません。</p>
+    <div class="work-pending">
+      {% for v in hub.video %}<a href="#{{ v.id }}"><small>{{ v.name }}　／　{{ v.date|replace('-', '/') }}</small>{{ v.title }}<br>{{ '{:,}'.format(v.price) }}円　契約を開く ↑</a>{% endfor %}
+    </div>
+    <p class="sector-ask"><b>見積もりで分けること</b>中継する番組の本数と時間、記録映像の納品形式、打ち上げが延期された場合の人員・機材の再手配を、別々に確認しましょう。</p>
+    <div class="directory-jumps"><a href="{{ base }}/launches/japan/">日本の打ち上げ予定 →</a><a href="{{ base }}/launches/epsilon-f7/">イプシロン7号機の公式情報と日程 →</a></div>
+  </section>
+  <section class="hub-section" id="years">
+    <h2>各年の4月1日から10月30日までを比較</h2>
+    <p class="hub-blurb">契約額を小さい順に並べ、中央の値をとります。偶数件の年は中央2件の平均です。例えば2026年の技術提案方式は{{ p.tech.n }}件中{{ p.tech.first }}件が4月1日付です。契約日から公募や提案を始めた時期は分かりません。</p>
+    <p class="hub-fine">2026年は{{ hub.updated|replace('-','/') }}更新分までの速報で、今後の公表で増える可能性があります。参考に、4月1日から9月末までに限ると、企画競争は{{ p.comparisons.plan.through_sep }}件で中央値は{{ '{:,}'.format(p.comparisons.plan.sep_median) }}円です。</p>
+    {% for key,label in hub.labels.items() %}
+    <table class="work-table route-stats">
+      <caption>{{ label }}{% if key=="other" %}（上の2方式以外）{% endif %}</caption>
+      <thead><tr><th scope="col">年</th><th scope="col">契約</th><th scope="col">中央値（円）</th><th scope="col">1,000万円<br>未満</th><th scope="col">4月1日<br>付</th></tr></thead>
+      <tbody>
+        {% for y in hub.periods %}{% set v=y[key] %}
+        <tr><th scope="row">{{ y.year }}</th><td>{{ '{:,}'.format(v.n) }}</td><td>{{ '{:,}'.format(v.median) }}</td><td>{{ v.low }}</td><td>{{ v.first }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if key=='tech' %}
+    <p class="hub-fine">技術提案方式は各年6〜11件で、1件の違いで中央値が動きます。契約内容が異なるため、同じ仕事の価格の推移は読み取れません。</p>
+    {% elif key=='other' %}
+    {% set base_year = hub.periods[-2].comparisons.other %}{% set this_year = p.comparisons.other %}
+    <p class="hub-blurb">「ほかの理由」のうち200万円未満は、2025年の{{ base_year.under_two }}件から2026年の{{ this_year.under_two }}件に減りました。この間に<a href="https://stage.tksc.jaxa.jp/compe/file/kiteikaisei2.pdf#page=1">少額随意契約の基準が上がっています</a>。両年とも300万円以上に限ると、中央値は{{ '{:,}'.format(base_year.floor_median) }}円から{{ '{:,}'.format(this_year.floor_median) }}円です。</p>
+    {% endif %}
+    {% endfor %}
+    <p class="hub-fine">金額以外の欄は件数です。「ほかの理由」は随意契約の理由欄に上の2方式の記載がない行です。選定時に競争がなかったことを意味しません。</p>
+    <div class="directory-jumps"><a href="{{ base }}/{{ hub.file }}" download>3区分×5年の集計をCSVで保存 ↓</a><a href="{{ base }}/industry/#downloads">ほかの統計とCSV →</a></div>
+  </section>
+  <section class="hub-section" id="method">
+    <h2>原表と集計方法</h2>
+    <p class="hub-blurb">JAXAが公表した物品・役務等の随意契約表（様式3-4）から、契約日を基準に抽出しました。各行を1件として、備考が変更契約の行、次に単価契約の行、さらに0円、負額の順に除いています。変更と単価の両方の記載がある場合は変更だけで数えます。</p>
+    <table class="work-table route-stats">
+      <caption>原表から除いた件数と集計対象。年を選ぶと該当のPDFが開きます。</caption>
+      <thead><tr><th scope="col">原表</th><th scope="col">全行</th><th scope="col">変更</th><th scope="col">単価</th><th scope="col">0円</th><th scope="col">負額</th><th scope="col">対象</th></tr></thead>
+      <tbody>{% for y in hub.periods %}
+        <tr><th scope="row"><a href="{{ y.url }}#page={{ y.from_page }}">{{ y.year }}↗</a></th><td>{{ '{:,}'.format(y.raw) }}</td><td>{{ y.change }}</td><td>{{ y.unit }}</td><td>{{ y.zero }}</td><td>{{ y.negative }}</td><td>{{ '{:,}'.format(y.n) }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <p class="hub-fine">単価契約は利用量などで支払総額が変わるため、総額の比較から外しています。複数年度にわたる契約は1年分に換算していません。原表に税込・税抜の明記はありません。</p>
+    {% for method in ['plan','tech'] %}{% set ex=p.comparisons[method].excluded %}
+    <p class="hub-fine">{{ p.year }}年の{{ hub.labels[method] }}　原表{{ p[method].n + ex|sum }}件から変更{{ ex[0] }}件、単価{{ ex[1] }}件、0円{{ ex[2] }}件を除き、掲載は{{ p[method].n }}件です。</p>{% endfor %}
+    <p class="hub-blurb">{{ p.year }}年は対象{{ p.n }}件のうち、根拠規定・理由の欄に「企画競争」「技術提案方式」とある{{ hub.rows|length }}件を検索できます。職種の区分と件名の要約は編集部が作成しました。法人格の区分は原表の名義を使い、「株式会社」の有無を判定しました。企業情報は照合済みの法人番号と一致したものに付けています。</p>
+    <p class="hub-blurb">宇宙以外の航空分野や共同研究も含みます。JAXAの調達の金額基準は<a href="https://stage.tksc.jaxa.jp/compe/file/kiteikaisei2.pdf#page=1">2025年11月に変更</a>されています。金額は変更を反映した最終支払額とは限りません。</p>
+    <p class="hub-fine">資料確認　{{ hub.checked|replace('-', '/') }}　／　<a href="https://stage.tksc.jaxa.jp/compe/zui/index_zui.html">JAXAの契約情報 ↗</a>　<a href="{{ hub.policy }}">選定基準の比較（2017年、p.3）↗</a>　<a href="{{ hub.rule }}">企画競争（第68条の2）↗</a>　<a href="https://stage.tksc.jaxa.jp/compe/file/policy3.pdf#page=5">技術提案方式（第62条）↗</a></p>
+    <div class="directory-jumps"><a href="#find" class="js-only">実績を調べる ↑</a><a href="{{ base }}/nyusatsu/statistics/">競争入札の金額を比較 →</a><a href="{{ base }}/nyusatsu/forecast/">公告予定を探す →</a></div>
+  </section>
+</div>
+{% endblock %}

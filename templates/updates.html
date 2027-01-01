@@ -25,6 +25,7 @@
         <div class="work-links">
           <a data-col="一次資料" data-href href="{{ x.url }}">発表を読む{{ '（PDF）' if '.pdf' in x.url else '' }} ↗</a>
           {% if x.more %}<a data-col="関連資料" data-href href="{{ x.more }}">{{ x.extra }} ↗</a>{% endif %}
+          {% if x.schedule %}<a data-col="開業時期" data-href href="{{ x.schedule }}">開業予定（決算説明資料 p.27）↗</a>{% endif %}
           {% if x.company %}<a href="{{ base }}/kigyo/#{{ x.company }}">{{ 'グループ企業' if x.group else x.name }}の情報 →</a>{% endif %}
           {% if x.sector %}<a href="{{ base }}/industry/#{{ x.sector }}" data-col="産業分野">{{ x.field }} →</a>{% endif %}
         </div>

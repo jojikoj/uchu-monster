@@ -277,12 +277,12 @@
       "title": "政府衛星の打ち上げをまとめて調達",
       "org": "内閣府",
       "sector": "launch",
-      "million": 13000,
+      "million": 12995,
       "stage": "特別会計案",
-      "url": "https://www.cao.go.jp/yosan/cascao/r09/kikiseityou04_r09.pdf#page=5",
-      "page": 5,
+      "url": "https://www.cao.go.jp/yosan/gaiyou/r09/kaikei_r09.pdf#page=17",
+      "page": 17,
       "summary": "2031年度までに打ち上げる複数の政府衛星などをまとめて調達し、事業者が打ち上げの回数を見通せるようにする計画です。",
-      "note": "同じ事業名で概算要求の資料には178億円、政府案の特別会計分は130億円。いずれも打ち上げ1回の単価や発注日を示す数字ではありません。",
+      "note": "概算要求の資料には178億円、政府案の詳細表には12,995百万円とあります。打ち上げをまとめて手配するための基盤の構築・運用も含みます。1回あたりの単価や発注日は別途確認が必要です。",
       "link": [
         "nyusatsu/forecast/",
         "JAXAが公表した公告予定"
@@ -292,7 +292,8 @@
       "goal": "2031年度までに政府衛星などの打ち上げ5件を目指す。2027〜2031年度の支出見込みは650億円。",
       "plan_page": 71,
       "target_year": 2031,
-      "estimate": 650
+      "estimate": 650,
+      "precision": "百万円"
     },
     {
       "id": "plan-optical-stations",
@@ -304,17 +305,18 @@
       "url": "https://www.cao.go.jp/yosan/soumu/r09/kikiseityou05_r09.pdf#page=7",
       "page": 7,
       "summary": "衛星と光でデータをやり取りする地上局、複数の局をつなぐ回線や制御設備の整備を支援する計画です。",
-      "note": "総務省が示す総額20億円には2027年度の5億円が含まれます。工事や機器調達の個別の金額は発注資料で確かめます。",
+      "note": "2027〜2031年度の支出見込み20億円には、2027年度の5億円が含まれます。整備する民間事業者などへの補助で、補助率は2分の1。工事や機器調達の個別の金額は発注資料で確かめます。",
       "link": [
         "industry/fund/",
         "通信に関わる採択課題を探す"
       ],
       "more": "https://www.soumu.go.jp/main_content/001109424.pdf#page=3",
-      "extra": "総務省の年度額と総額",
+      "extra": "総務省の年度額と国庫債務負担行為の総額",
       "goal": "2029年度までの光地上局ネットワークのサービス開始が目標。2027〜2031年度の支出見込みは20億円。",
       "plan_page": 54,
       "target_year": 2029,
-      "estimate": 20
+      "estimate": 20,
+      "precision": "億円"
     },
     {
       "id": "plan-radar-services",
@@ -326,7 +328,7 @@
       "url": "https://www.cao.go.jp/yosan/cascao/r09/kikiseityou04_r09.pdf#page=6",
       "page": 6,
       "summary": "複数の小型SAR衛星で捉えたデータを使い、インフラ点検や防災などの課題に応じて干渉解析を利用する計画です。",
-      "note": "画像を買う費用と、変位の推定や精度検証まで委託する費用では対象が異なります。成果物に何が含まれるかを確かめます。",
+      "note": "2027年度分の金額です。国内の衛星事業者に3年間程度委託する計画で、3年分の総額は資料にありません。画像を買う費用と、変位の推定や精度検証まで委託する費用では対象が異なります。",
       "link": [
         "industry/cases/#nilim-dam-sar",
         "ダムの観測例と誤差"
@@ -336,7 +338,8 @@
       "goal": "2029年までに、平時のインフラ管理にも小型SAR衛星を使うことを目指す。",
       "plan_page": 72,
       "target_year": 2029,
-      "estimate": null
+      "estimate": null,
+      "precision": "億円"
     },
     {
       "id": "plan-launch-test",
@@ -348,25 +351,26 @@
       "url": "https://www.cao.go.jp/yosan/keisann/r09/kikiseityou11_r09.pdf#page=22",
       "page": 22,
       "summary": "民間のロケット打ち上げに使う射場の整備と、衛星・ロケットを開発する際に必要な大型の試験施設をJAXAに整備する計画です。",
-      "note": "射場向けと試験向けを合わせた事業規模です。試験会社に発注する金額、個々の施設の利用料金とは区別します。",
+      "note": "射場は2032年度、試験施設は2035年度までの計画です。別の実行計画には初年度の投資枠として射場60億円、燃焼試験1億円、衛星試験20億円とあります。合計は一致しますが、経産省の81億円との対応表は公表資料にありません。",
       "link": [
         "kigyo/test/",
         "現在使える試験設備と料金"
       ],
-      "more": "",
-      "extra": ""
+      "more": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/pdf/jgs_plan2026.pdf#page=71",
+      "extra": "実行計画の射場・燃焼試験施設",
+      "precision": "億円"
     },
     {
       "id": "plan-michibiki-dev",
       "title": "みちびきの後続機と地上システムを開発",
       "org": "内閣府",
       "sector": "navigation",
-      "million": 32800,
+      "million": 32823,
       "stage": "特別会計案",
-      "url": "https://www.cao.go.jp/yosan/cascao/r09/kikiseityou04_r09.pdf#page=4",
-      "page": 4,
+      "url": "https://www.cao.go.jp/yosan/gaiyou/r09/kaikei_r09.pdf#page=18",
+      "page": 18,
       "summary": "準天頂衛星システムの7機、11機での運用を見据えて、後続の衛星と地上システムの開発・整備を進める計画です。",
-      "note": "ここでの328億円は特別会計案の開発・整備の項目です。既存衛星の運用まで含む事業全体の金額とは区別してください。",
+      "note": "開発・整備のうち、特別会計案に入る32,823百万円です。運用を含む「みちびき」全体の2027年度予算案485.25億円に含まれます。",
       "link": [
         "industry/cases/#nexco-snowplow",
         "除雪車の高精度測位の事例"
@@ -376,7 +380,8 @@
       "goal": "2031年度の7機体制を目指し、11機体制に向けた開発も進める。",
       "plan_page": 72,
       "target_year": 2031,
-      "estimate": null
+      "estimate": null,
+      "precision": "百万円"
     },
     {
       "id": "plan-weather",
@@ -398,43 +403,46 @@
       "goal": "次期静止気象衛星は2030年度の運用開始を目指す。",
       "plan_page": 72,
       "target_year": 2030,
-      "estimate": null
+      "estimate": null,
+      "precision": "百万円"
     },
     {
       "id": "plan-fund-share",
       "title": "宇宙戦略基金の研究開発を支援",
       "org": "内閣府",
       "sector": "satellite",
-      "million": 8500,
+      "million": 8482,
       "stage": "特別会計案",
-      "url": "https://www.cao.go.jp/yosan/cascao/r09/kikiseityou04_r09.pdf#page=2",
-      "page": 2,
+      "url": "https://www.cao.go.jp/yosan/gaiyou/r09/kaikei_r09.pdf#page=16",
+      "page": 16,
       "summary": "企業や大学などが複数年で研究開発に取り組むための基金への計上分です。JAXAが公表するテーマごとに支援の対象が異なります。",
-      "note": "原表は億円単位に丸めています。宇宙戦略基金の積み上げ総額や1件の交付額とは区別します。各省の資料に同じ一括計上分が出てくる場合は重ねて足せません。",
+      "note": "初年度に支出を見込む8,482百万円です。2031年度までの5年間の枠1,000億円に含まれます。採択1件の交付額はこの表から分かりません。総務省や文部科学省の資料に載る同じ金額も重ねて足せません。",
       "link": [
         "industry/fund/",
         "採択課題と代表機関"
       ],
-      "more": "https://www.mext.go.jp/content/20261215-ope_dev02-000051778_1.pdf#page=96",
-      "extra": "文部科学省の一括計上の注記"
+      "more": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/05.pdf#page=20",
+      "extra": "5年間の枠と累計の支援規模",
+      "precision": "百万円"
     },
     {
       "id": "plan-flight-research",
       "title": "航空・宇宙の研究開発を進める",
       "org": "文部科学省",
-      "sector": "launch",
+      "sector": "moon",
       "million": 77400,
       "stage": "特別会計案",
       "url": "https://www.cao.go.jp/yosan/monnka/r09/kikiseityou08_r09.pdf#page=3",
       "page": 3,
-      "summary": "基幹ロケットの高度化や打ち上げ回数の増加に向けた取り組みなどを含む、航空・宇宙分野の研究開発費です。",
-      "note": "航空分も含むため、宇宙分野だけの金額としては使えません。文部科学省の資料で特別会計の額がどう含まれているかも確認できます。",
+      "summary": "JAXAの研究開発などの費用です。月面・低軌道の活動に466億円、人工衛星の技術開発に172億円、基幹ロケットの高度化と打ち上げ回数の増加に131億円、風洞などの基盤に5億円を充てる案です。",
+      "note": "文部科学省の宇宙・航空分野の予算案2,830億円のうち、特別会計に計上する分です。774億円を2,830億円に足すと重複します。航空分も含むため、宇宙分野だけの金額としては使えません。",
       "link": [
-        "industry/#launch",
-        "打ち上げを支える仕事"
+        "industry/#moon",
+        "月・深宇宙探査の仕事"
       ],
       "more": "https://www.mext.go.jp/content/20261215-ope_dev02-000051778_1.pdf#page=96",
-      "extra": "一般会計と特別会計の関係"
+      "extra": "一般会計と特別会計の関係",
+      "precision": "億円"
     },
     {
       "id": "plan-atmosphere",
@@ -446,13 +454,14 @@
       "url": "https://www.env.go.jp/content/000454774.pdf#page=1",
       "page": 1,
       "summary": "GOSATシリーズによる観測を続け、観測データの品質や、温室効果ガスの排出量を推計する手法の精度を高める計画です。",
-      "note": "衛星で濃度を観測する仕事と、その観測値を使って排出量を推計する仕事に分けて、評価方法を確認します。",
+      "note": "GOSATの運用と排出量推計などの事業です。概算要求の資料では、観測データの処理などの約20億円が別の項目でした。GOSATに関わる予算の全額としては使えません。",
       "link": [
         "industry/data/",
         "地球観測データを試す"
       ],
-      "more": "",
-      "extra": ""
+      "more": "https://www8.cao.go.jp/space/comittee/dai124/siryou1-10.pdf#page=2",
+      "extra": "概算要求の別項目",
+      "precision": "百万円"
     }
   ],
   "plan": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/pdf/jgs_plan2026.pdf"
