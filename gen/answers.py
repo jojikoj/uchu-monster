@@ -29,6 +29,41 @@ def lab_example(testing):
                 total=sum(t[0])+sum(v[0]))
 
 
+def response_times(sample):
+    """資料記載の現地時刻から計算。相対時間欄の丸め値には依存しない。"""
+    def elapsed(start, finish):
+        minutes = int((finish - start).total_seconds() // 60)
+        h, m = divmod(minutes, 60)
+        return dict(minutes=minutes, label=(f"{h}時間" if h else "")+(f"{m}分" if m or not h else ""))
+
+    def local(raw):
+        return datetime.strptime(raw, "%Y-%m-%dT%H:%M")
+
+    def stamp(t):
+        return f"{t.month}月{t.day}日 {t:%H:%M}"
+
+    report = local(sample["report"])
+    views = []
+    for i, label in enumerate(["撮影時刻から", "撮影依頼の登録から"]):
+        rows = []
+        for times in sample["passes"]:
+            ordered, taken, generated = map(local, times)
+            if not ordered <= taken <= generated <= report:
+                raise ValueError("撮影・生成・報告の順序")
+            origin = taken if i == 0 else ordered
+            rows.append(dict(start=stamp(origin), generated=stamp(generated),
+                             data=elapsed(origin, generated), report=elapsed(origin, report)))
+        views.append(dict(label=label, rows=rows))
+    scale = max(row["report"]["minutes"] for v in views for row in v["rows"])
+    if not scale:
+        raise ValueError("報告までの所要時間")
+    for v in views:
+        for row in v["rows"]:
+            for key in ("data", "report"):
+                row[key]["width"] = round(100 * row[key]["minutes"] / scale, 3)
+    return dict(title=sample["title"], report=stamp(report), source=sample["source"], year=report.year, views=views)
+
+
 def timeline(row, now):
     for label, raw in row.get("dates", []):
         moment = datetime.fromisoformat(raw)
@@ -126,6 +161,11 @@ def prepare(articles, testing, now):
                     terms.append(name)
                     refs += 1
                     sources.add(url)
+            if "response_times" in row:
+                sample = row["response_times"]
+                if not any(sample["source"] == url for ex in row["evidence"] for _, url in ex["refs"]):
+                    raise ValueError("観測時刻の出典 " + row["id"])
+                row["observations"] = response_times(sample)
             if "comparison" in row:
                 validate_comparison(row)
                 sample = row["comparison"]

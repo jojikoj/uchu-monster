@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("SBIR · SPACE",hub.description) %}
+  <a href="#compare">企業別の上限 ↓</a>
+  <a href="#history">審査の履歴 ↓</a>
+  <a href="#method">集計方法と全件CSV ↓</a>
+  <a href="{{ base }}/industry/fund/">宇宙戦略基金の採択 →</a>
+{% endcall %}
+<div class="section hub sbir" data-ceiling="{{ hub.scale }}" data-checked="{{ hub.checked }}" data-fields='{{ hub.headers|tojson }}'>
+  <section id="compare" aria-labelledby="sbir-title">
+    <div class="hub-line">
+      <h2 id="sbir-title">公表済みの交付上限を比べる</h2>
+      <span class="sbir-stamp">文科省の資料を{{ hub.checked|replace('-', '/') }}に確認</span>
+    </div>
+    <p class="sbir-lead">交付上限と追加配分の単純合計です。実際の交付額や企業の売上とは異なります。金額を確認できない段階は「—」としています。</p>
+    <noscript><p>全期間の履歴と最新の比較表を表示します。公表日の切り替えにはJavaScriptが必要です。</p></noscript>
+    <div class="sbir-controls js-only">
+      <div class="sbir-picker">
+        <label for="gate-date">公表日を選ぶ</label>
+        <select id="gate-date">
+        {% for g in hub.gates %}<option value="{{ g.date }}" data-label="{{ g.label }}" data-pdf="{{ g.url }}"{{ ' selected' if loop.last }}>{{ g.date|replace('-', '/') }}　{{ g.label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="sbir-jump">
+        <button type="button" data-move="-1">← 前の発表</button>
+        <button type="button" data-move="1" disabled>次の発表 →</button>
+        <button type="button" data-today disabled>最新に戻す</button>
+      </div>
+    </div>
+    <div class="sbir-news">
+      <div role="status" aria-atomic="true"><time id="as-of" datetime="{{ hub.latest.date }}">{{ hub.latest.date|replace('-', '/') }}</time><b id="sbir-action">{{ hub.latest.label }}</b></div>
+      <a id="sbir-source" href="{{ hub.latest.url }}">審査資料を開く（PDF）↗</a>
+    </div>
+    <div class="sbir-key"><span>単位　億円</span>{% for n in range(1,4) %}<span><i class="step-{{ n }}"></i>第{{ n }}段階</span>{% endfor %}</div>
+    <ul class="sbir-bars">
+    {% for r in hub.rows %}
+      <li data-compare="{{ r.id }}">
+        <a class="sbir-name" href="#{{ r.id }}">{{ r.name }} <span aria-hidden="true">↓</span></a>
+        <div class="sbir-track" aria-hidden="true">{% for p in r.parts %}<i class="step-{{ loop.index }}" style="width:{{ p.width }}%"></i>{% endfor %}</div>
+        <b class="sbir-number">{{ r.overall }}<small>億円</small></b>
+        <small class="sbir-delta"{{ ' hidden' if r.history[-1].date!=hub.latest.date }}>{% if r.history[-1].date==hub.latest.date %}今回 {{ '＋' ~ r.history[-1].increase ~ '億円' if r.history[-1].delta else '金額据え置き' }}{% endif %}</small>
+        <div class="sbir-breakdown">{% for p in r.parts %}<span>第{{ loop.index }}段階 <b>{{ p.value }}</b></span>{% endfor %}</div>
+      </li>
+    {% endfor %}
+    </ul>
+    <div class="sbir-actions js-only">
+      <button type="button" data-save>この時点の比較表をCSVで保存</button>
+      <button type="button" data-copy>この時点のURLをコピー</button>
+      <span role="status" data-feedback></span>
+    </div>
+    <p class="hub-fine">各段階にその段階の追加配分を含めます。会社名を選ぶと金額の根拠に移動します。CSVの単位は百万円です。</p>
+  </section>
+  <section id="history" aria-labelledby="record-title">
+    <h2 id="record-title">採択からの審査履歴</h2>
+    <p class="sbir-lead"><time data-cutoff>{{ hub.latest.date|replace('-', '/') }}</time>の公表分まで。<b>上限</b>はその段階の最初の金額、<b>追加</b>は上乗せ、<b>改定</b>は上限の置き換えです。</p>
+    {% for r in hub.rows %}
+    <article id="{{ r.id }}" class="sbir-project" data-code="{{ r.id }}" data-name="{{ r.name }}" data-field="{{ r.field }}">
+      <div class="hub-line">
+        <h3>{{ r.name }}</h3>
+        <span>{{ r.field }}</span>
+      </div>
+      <p>採択時の計画　{{ r.plan }}</p>
+      <ol>
+      {% for h in r.history %}
+        <li data-event="{{ h.date }}" data-phase="{{ h.phase }}" data-current="{{ h.current }}" data-total="{{ h.total }}" data-change="{{ h.delta if h.delta!=none else '' }}">
+          <a href="{{ h.url }}" aria-label="{{ r.name }} {{ h.date }}の文科省発表 PDF"><time datetime="{{ h.date }}">{{ h.date|replace('-', '/') }}</time> ↗</a>
+          <div class="sbir-kind">
+            <span>第{{ h.phase }}段階・{{ h.kind }}</span>
+            {% if h.kind=='改定' %}<b>{{ h.previous }} → {{ h.amount }}億円</b>
+            {% elif h.kind=='追加' %}<b>＋{{ h.amount }}億円</b>
+            {% elif h.kind=='上限' %}<b>{{ h.amount }}億円</b>{% else %}<b>新たな金額の記載なし</b>{% endif %}
+          </div>
+          <div class="sbir-note"><span>{{ h.note }}</span>{% if h.more %} <a href="{{ h.more }}">審査の説明 ↗</a>{% endif %}
+            {% if h.kind in ('追加','改定') %}<small>第{{ h.phase }}段階の計 {{ h.subtotal }}億円　／　全段階の計 {{ h.overall }}億円</small>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+      </ol>
+      <div class="work-links">
+        <a href="#compare">比較表に戻る ↑</a>
+        {% if r.company %}<a href="{{ base }}/kigyo/#{{ r.id }}">{{ r.company }}の企業情報 →</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  <section id="method">
+    <h2>集計方法と全期間のデータ</h2>
+    <p>対象は文部科学省「中小企業イノベーション創出推進事業」の宇宙分野です。<a href="{{ hub.gates[0].url|replace('#page=2','#page=1') }}">2023年9月の発表（PDF）</a>で、13件の応募から民間ロケット4社、スペースデブリ低減3社が採択されました。</p>
+    <p>制度名の「SBIRフェーズ3」と、採択後の開発の進み具合を区別するため、文科省資料の「事業フェーズ1〜3」を「第1〜3段階」と表記しました。次の段階に進むかは審査で決まります。予定期間を過ぎても、自動的に次の段階には進みません。</p>
+    <p>後の資料に再掲された上限は一度だけ数えます。資料に「追加配分額」として別記された場合に限って加算します。第3段階の追加配分額が後日公表とされた分は、金額の確認まで計上しません。合計はUCHUによる計算です。</p>
+    <div class="work-links">
+      <a href="{{ base }}/{{ hub.file }}" download>全期間の履歴 {{ hub.events|length }}件を保存（CSV・百万円）</a>
+      <a href="{{ hub.overview }}">文部科学省の制度概要と審査結果 ↗</a>
+      <a href="{{ base }}/industry/business/#sbir">ロケット4社の審査を詳しく読む →</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

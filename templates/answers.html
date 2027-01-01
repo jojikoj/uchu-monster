@@ -15,6 +15,7 @@
     <header><span class="kicker">{{ '%02d'|format(loop.index) }}　／　{{ r.topic }}</span><div data-pin-target></div></header>
     <h2><a href="#{{ r.id }}">{{ r.title }}</a></h2>
     <p class="qa-conclusion">{{ r.lead }}</p>
+    {% if r.observations %}{% with sample=r.observations %}{% include "response_times.html" %}{% endwith %}{% endif %}
     {% if r.comparison %}{% with sample=r.comparison %}{% include "materials_compare.html" %}{% endwith %}{% endif %}
     {% if r.deadlines %}<ul class="qa-cutoff">{% for d in r.deadlines %}<li>
       <b>{{ d.label }}</b><time data-close-time="{{ d.expires }}" datetime="{{ d.date }}">{{ d.day }}</time>

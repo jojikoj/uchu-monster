@@ -1,5 +1,10 @@
 {
  "checked": "2027-01-01",
+ "applications": {
+  "checked": "2027-01-01",
+  "count": 0,
+  "url": "https://fund.jaxa.jp/kobo/"
+ },
  "calls": {
   "theme1": {
    "period": 1,

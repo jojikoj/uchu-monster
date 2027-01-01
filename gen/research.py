@@ -90,6 +90,10 @@ READING = {
 def fund(players, sectors, articles):
     data = industry.read("fund_projects")
     calls, rows = data["calls"], data["rows"]
+    status = data["applications"]
+    date.fromisoformat(status["checked"])
+    if type(status["count"]) is not int or status["count"] < 0 or status["url"] != "https://fund.jaxa.jp/kobo/":
+        raise ValueError("宇宙戦略基金の公募確認日・件数")
     validate(rows, data["checked"])
     fields = ("衛星等", "宇宙輸送", "探査等", "分野共通")
     periods = {1: "第一期", 2: "第二期", 3: "第三期"}
@@ -146,7 +150,7 @@ def fund(players, sectors, articles):
     for period in periods.values():
         counts = Counter(r["field"] for r in rows if r["period"] == period)
         table.append(dict(period=period, counts=[counts[f] for f in fields], total=sum(counts.values())))
-    return dict(key="fund", title="宇宙戦略基金の採択課題", rows=rows, path=FUND, checked=data["checked"], schedule=schedule,
+    return dict(key="fund", title="宇宙戦略基金の採択課題", applications=status, rows=rows, path=FUND, checked=data["checked"], schedule=schedule,
                 meta="宇宙戦略基金の採択一覧｜企業・大学・開発分野から検索｜UCHU",
                 description=f"JAXAが公表した宇宙戦略基金の採択課題{len(rows)}件を、第一期から第三期まで、代表機関・分野・技術で検索。"
                             f'実施予定のある{schedule["count"]}件は終了予定の年で絞り込み、JAXAのPRシート集の該当ページを開けます。',

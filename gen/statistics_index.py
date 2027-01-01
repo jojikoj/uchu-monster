@@ -163,6 +163,11 @@ def prepare(hub, stats, needs):
             ("資金調達企業の年表", "企業ごとの調達発表、基金の採択課題、競争入札の契約日と原資料。",
              info["compare"]["file"],info["path"]+"#compare",len(info["compare"]["events"])),
             ("上場時の公表資料", "連結決算を掲載した会社の上場日・証券コードと発表資料。",info["list_file"],info["path"]+"#listings",len(info["listings"]))]))
+    if "sbir" in hub:
+        grants = hub["sbir"]
+        hub["downloads"].insert(1,("実証補助金", [
+            ("宇宙分野のSBIR採択・審査履歴", "企業別の上限、追加配分と改定額。実際の交付額とは異なります。",
+             grants["file"],grants["path"]+"#method",len(grants["events"]))]))
     if "deals" in hub:
         deals = hub["deals"]
         hub["downloads"].insert(1,("企業間の取引と協業", [

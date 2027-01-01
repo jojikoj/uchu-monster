@@ -1,0 +1,27 @@
+<figure class="response-time">
+  <figcaption>{{ sample.title }}<small>{{ sample.year }}年・日本時間</small></figcaption>
+  <p>撮影依頼の登録から数えると、衛星が撮影するまでの待ち時間も含みます。報告書の提供は4回とも{{ sample.report }}でした。</p>
+  <fieldset>
+    <legend>時間の数え始めを選ぶ</legend>
+    {% for v in sample.views %}
+    <input type="radio" name="from-{{ r.id }}" id="{{ r.id }}-start-{{ loop.index }}" value="{{ loop.index }}"{{ ' checked' if loop.first }}>
+    <label for="{{ r.id }}-start-{{ loop.index }}">{{ v.label }}</label>
+    {% endfor %}
+    {% for v in sample.views %}
+    <ol class="duration-{{ loop.index }}" aria-label="{{ v.label }}の所要時間">
+      {% for row in v.rows %}
+      <li>
+        <div><b>{{ loop.index }}回目</b>　{{ row.start }}<small>データ生成　{{ row.generated }}</small></div>
+        <dl>
+          {% for title,part in [('データ生成',row.data),('報告書提供',row.report)] %}
+          <dt>{{ title }}</dt>
+          <dd><span aria-hidden="true"><i style="width:{{ part.width }}%"></i></span><b>{{ part.label }}</b></dd>
+          {% endfor %}
+        </dl>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endfor %}
+  </fieldset>
+  <p class="hub-fine"><a href="{{ sample.source }}">Synspectiveの公表時刻（PDF p.25）↗</a> からUCHUが計算。登録は被災の時刻とは異なります。生成したデータが相手に届くまでには、さらに配信の時間がかかります。</p>
+</figure>
