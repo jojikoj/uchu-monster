@@ -31,7 +31,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import agenda, answers, awards, bids, budget, config, contract_stats, earth, feed, financing, fiscal, flight_board, industry, japan_results, labs, market, occupations, opportunities, regions, research, routes, sales, selection, startups, statistics_index, tender_sources, terms, trade, vendors, visits, work_stats
+from . import agenda, answers, awards, bids, budget, config, contract_stats, deals, earth, feed, financing, fiscal, flight_board, industry, japan_results, labs, market, occupations, opportunities, regions, research, routes, sales, selection, startups, statistics_index, tender_sources, terms, timeline, trade, vendors, visits, work_stats
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -479,6 +479,9 @@ class Site:
         hub["fund"] = research.fund(firms, sectors, articles)
         hub["updates"] = research.updates(firms, sectors, articles)
         hub["sales"] = sales.prepare(firms, sectors, articles)
+        hub["deals"] = deals.prepare(firms, sectors, catalog["rows"], articles)
+        research.render(self, hub["deals"])
+        deals.write(hub["deals"])
         hub["budget"] = budget.prepare(articles, sectors)
         hub["regions"] = regions.prepare(comps, testing, hub)
         research.render(self, hub["regions"])
@@ -504,14 +507,18 @@ class Site:
         research.render(self, hub["history"], research.BUY)
         statistics_index.aggregate(hub["fund"], hub["fund"]["source_calls"])
         hub["answers"] = answers.prepare(articles, testing, self.now)
+        answers.check_awards(hub["answers"], hub)
         answers.attach_calendars(hub["answers"], hub["agenda"], business["matching"])
         for group in hub["answers"].values():
             research.render(self, group)
             answers.write(group)
+        research.connect(firms)
+        hub["timeline"] = timeline.prepare(hub, firms, articles)
+        research.render(self, hub["timeline"])
+        timeline.write(hub["timeline"])
         statistics_index.prepare(hub, stats, business["needs"])
         research.render(self, hub["budget"])
         budget.write(hub["budget"])
-        research.connect(firms)
         research.render(self, hub["sales"])
         sales.write(hub["sales"])
         research.render(self, hub["updates"])

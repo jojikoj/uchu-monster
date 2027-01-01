@@ -1,0 +1,661 @@
+{
+  "checked": "2027-01-01",
+  "others": {
+    "astroscale-jp": "アストロスケール",
+    "bridgestone": "ブリヂストン",
+    "thales-alenia": "Thales Alenia Space",
+    "planet-labs": "Planet Labs PBC",
+    "swissto12": "SWISSto12",
+    "ssc-space": "SSC Space",
+    "exolaunch": "Exolaunch",
+    "d-orbit": "D-Orbit",
+    "rocket-lab": "Rocket Lab",
+    "spacex": "SpaceX",
+    "argo-space": "Argo Space",
+    "ispace-us": "ispace-U.S.",
+    "uel": "Unmanned Exploration Laboratory（UEL）",
+    "jalux": "JALUX",
+    "zenrin": "ゼンリン",
+    "airbus-ds": "Airbus Defence and Space",
+    "asia-air-survey": "アジア航測"
+  },
+  "affiliates": {
+    "ispace-us": "ispace"
+  },
+  "rows": [
+    {
+      "id": "penguin",
+      "sector": "satellite",
+      "left": "planet-labs",
+      "right": "skyperfect-jsat",
+      "relation": "衛星調達",
+      "stage": "開発・製造",
+      "title": "地球観測衛星JSAT Penguinの1号機が出荷準備へ",
+      "note": "Planet Labsから調達する衛星です。保有はスカパーJSATグループのJSAT Beyond Innovation。1号機は製造を終えて出荷前検査を完了しました。観測データの提供開始とは別の段階です。",
+      "refs": [
+        {
+          "date": "2025-02-05",
+          "org": "スカパーJSAT",
+          "action": "衛星の調達計画を公表（英語）",
+          "url": "https://www.skyperfectjsat.space/en/news/planetlabspelican"
+        },
+        {
+          "date": "2026-12-21",
+          "org": "スカパーJSAT",
+          "action": "1号機の出荷前検査が完了",
+          "url": "https://www.skyperfectjsat.space/jp/news/20261221?lang=ja"
+        }
+      ]
+    },
+    {
+      "id": "al-lab-pbh",
+      "sector": "test",
+      "left": "axelspace",
+      "right": "pale-blue",
+      "relation": "実証サービス",
+      "stage": "合意解約",
+      "title": "PBH-100を衛星で試す実証サービス",
+      "note": "2025年12月16日に結んだ契約を、翌年12月18日に合意解約。Pale Blueは、実証用の衛星に固有の技術課題で期間内の完了が難しくなり、自社の推進機が原因ではないと説明しました。",
+      "refs": [
+        {
+          "date": "2025-12-17",
+          "org": "アクセルスペース",
+          "action": "契約を発表。実証は2027年の計画",
+          "url": "https://www.axelspace.com/ja/news/paleblue/"
+        },
+        {
+          "date": "2026-10-06",
+          "org": "Pale Blue",
+          "action": "契約解除に関する協議を開始",
+          "url": "https://pale-blue.co.jp/jpn_news/1463/"
+        },
+        {
+          "date": "2026-12-18",
+          "org": "Pale Blue",
+          "action": "両社が合意して解約",
+          "url": "https://pale-blue.co.jp/jpn_news/1536/"
+        }
+      ]
+    },
+    {
+      "id": "ultra-tire",
+      "sector": "component",
+      "left": "bridgestone",
+      "right": "ispace",
+      "relation": "技術協力",
+      "stage": "試験・搭載",
+      "title": "ミッション3の探査車向けにタイヤを地上で試験",
+      "note": "ispaceとブリヂストンが性能評価で合意。地上試験用の探査車にタイヤを取り付け、月面を模した試験場で評価を始めました。2027年中に採用を判断する予定です。",
+      "refs": [
+        {
+          "date": "2026-12-15",
+          "org": "ispace・ブリヂストン",
+          "action": "月面を模した地上実証",
+          "url": "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/12/20261215_ispace-Bridgestone-M3-Rover-Ground-Test_JP-1.pdf#page=2"
+        }
+      ],
+      "further": [
+        "月面着陸の計画を確認",
+        "industry/business/#lunar-landing"
+      ]
+    },
+    {
+      "id": "alpine-transport",
+      "sector": "moon",
+      "left": "argo-space",
+      "right": "ispace-us",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "月周回衛星アルパインの輸送",
+      "note": "ispaceの米国法人が、Argo Spaceの輸送機で衛星を月周回軌道に運ぶ契約を結びました。ミッション2.5の打ち上げは最速で2027年。月面着陸を目指すミッション3とは別の計画です。",
+      "refs": [
+        {
+          "date": "2026-09-17",
+          "org": "ispace",
+          "action": "米国法人の契約と輸送手段",
+          "url": "https://www.ispace-inc.com/ja/2026/09/17/ispace-u-s-%E3%80%81%E3%80%8C%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B32-5%E3%80%8D%E3%81%AB%E5%90%91%E3%81%91%E3%81%9F%E6%9C%88%E5%91%A8%E5%9B%9E%E8%A1%9B%E6%98%9F%E3%81%AE%E8%BC%B8%E9%80%81/"
+        },
+        {
+          "date": "2026-11-13",
+          "org": "ispace",
+          "action": "月周回衛星の計画（15ページ）",
+          "url": "https://www2.jpx.co.jp/disc/93480/140120261111574197.pdf#page=15"
+        }
+      ],
+      "further": [
+        "次の打ち上げと月面着陸",
+        "industry/business/#lunar-landing"
+      ]
+    },
+    {
+      "id": "ssc-go",
+      "sector": "ground",
+      "left": "ssc-space",
+      "right": "arkedge",
+      "relation": "地上局利用",
+      "stage": "契約・受注",
+      "title": "SSC Space Goの地上局ネットワークを利用する契約",
+      "note": "アークエッジ・スペースが衛星への指令やデータ受信のために契約。10月14日に同時に署名した包括的な協力覚書は、もう1件の受注には数えていません。",
+      "refs": [
+        {
+          "date": "2026-10-20",
+          "org": "アークエッジ・スペース",
+          "action": "地上局の利用契約と協力覚書",
+          "url": "https://arkedgespace.com/news/2026-10-20_ssc"
+        }
+      ]
+    },
+    {
+      "id": "grus-wheel",
+      "sector": "component",
+      "left": "aspina",
+      "right": "axelspace",
+      "relation": "共同開発",
+      "stage": "試験・搭載",
+      "title": "GRUS-3の1機に姿勢制御用のリアクションホイールを搭載",
+      "note": "両社が2020年から共同開発した機器を、2026年7月に打ち上げた衛星に搭載しました。この衛星に不具合がありましたが、10月の発表では機器の実証は可能としています。実証結果はこの発表に含まれません。",
+      "refs": [
+        {
+          "date": "2026-10-15",
+          "org": "アクセルスペース",
+          "action": "搭載と軌道上での試験計画",
+          "url": "https://www.axelspace.com/ja/news/aspina1015/"
+        }
+      ]
+    },
+    {
+      "id": "electron-strix",
+      "sector": "launch",
+      "left": "rocket-lab",
+      "right": "synspective",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "ElectronでStriXを20機打ち上げる契約",
+      "note": "2028～2031年に小型SAR衛星を専用便で打ち上げる計画です。今回の20機を含め、発表時点の契約は累計47機。うち34機が今後の打ち上げ予定です。",
+      "refs": [
+        {
+          "date": "2026-10-01",
+          "org": "Synspective",
+          "action": "新規の20機と累計の内訳",
+          "url": "https://www.synspective.com/jp/news/rocketlab_20_mla/"
+        }
+      ]
+    },
+    {
+      "id": "h3-strix",
+      "sector": "launch",
+      "left": "mhi",
+      "right": "synspective",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "H3でStriXを2機打ち上げる契約",
+      "note": "地表をレーダーで観測する小型衛星2機を、2027年にH3で軌道に投入する計画。2機は衛星の数です。打ち上げ回数とは区別します。",
+      "refs": [
+        {
+          "date": "2026-09-18",
+          "org": "Synspective",
+          "action": "三菱重工業との契約内容",
+          "url": "https://www.synspective.com/jp/news/mhi_lsa/"
+        }
+      ]
+    },
+    {
+      "id": "grus-airbus",
+      "sector": "data",
+      "left": "axelspace",
+      "right": "airbus-ds",
+      "relation": "販売提携",
+      "stage": "契約・受注",
+      "title": "GRUSの光学衛星画像を販売する契約",
+      "note": "アクセルスペースが運用する地球観測衛星で撮影した画像の販売提携です。Airbus Defence and Spaceが衛星本体を調達する契約ではありません。",
+      "refs": [
+        {
+          "date": "2026-09-02",
+          "org": "アクセルスペース",
+          "action": "画像販売の提携契約",
+          "url": "https://www.axelspace.com/ja/news/partnership_airbus/"
+        }
+      ]
+    },
+    {
+      "id": "electron-qps",
+      "sector": "launch",
+      "left": "rocket-lab",
+      "right": "qps",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "QPS-SARの3機分を追加で契約",
+      "note": "2026年に2度目となる契約で、Electronに衛星を1機ずつ載せる計画。発表にある今後の11機は、この3機と以前の契約を合わせた数字です。",
+      "refs": [
+        {
+          "date": "2026-07-30",
+          "org": "QPS研究所",
+          "action": "3機分の追加発注と既存契約",
+          "url": "https://i-qps.net/news/3883/"
+        }
+      ]
+    },
+    {
+      "id": "ultra-launch",
+      "sector": "launch",
+      "left": "mhi",
+      "right": "ispace",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "月着陸船ULTRAの打ち上げをH3に発注",
+      "note": "月面着陸ミッション3で使う着陸船を、三菱重工業のH3で打ち上げる契約です。発表時の目標は2028年。打ち上げ日や着陸日はまだ示されていません。",
+      "refs": [
+        {
+          "date": "2026-07-29",
+          "org": "ispace・三菱重工業",
+          "action": "打ち上げ輸送サービスの契約",
+          "url": "https://d2xlcgjnpyakn4.cloudfront.net/wp-content/uploads/2026/07/20260729_MHI-LSA_JP_final.pdf#page=1"
+        }
+      ],
+      "further": [
+        "月周回と月面着陸の計画",
+        "industry/business/#lunar-landing"
+      ]
+    },
+    {
+      "id": "ion-arkedge",
+      "sector": "launch",
+      "left": "d-orbit",
+      "right": "arkedge",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "軌道間輸送機IONを使った複数の衛星の軌道投入",
+      "note": "イタリアのD-Orbitと、2027年以降の打ち上げ・軌道投入を契約。ロケットで宇宙に運んだ後、衛星を必要な軌道へ送り出す輸送機も使います。",
+      "refs": [
+        {
+          "date": "2026-07-08",
+          "org": "アークエッジ・スペース",
+          "action": "打ち上げと軌道投入の契約",
+          "url": "https://arkedgespace.com/news/2026-07-08_d-orbit"
+        }
+      ]
+    },
+    {
+      "id": "jalux-cargo",
+      "sector": "moon",
+      "left": "ispace",
+      "right": "jalux",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "JALUXが月面への荷物の輸送枠を契約",
+      "note": "JALUXがispaceのミッション3で輸送枠を契約。JALとJALUXは2026年5月27日から企業・自治体向けに枠を販売すると発表しました。現在の空き状況は個別確認が必要です。",
+      "refs": [
+        {
+          "date": "2026-05-26",
+          "org": "JALUX・ispace",
+          "action": "輸送枠の契約",
+          "url": "https://www.ispace-inc.com/ja/2026/05/26/jal%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E3%80%81%E8%88%AA%E7%A9%BA%E4%BC%9A%E7%A4%BE%E3%81%A8%E3%81%97%E3%81%A6%E4%B8%96%E7%95%8C%E5%88%9D%E3%81%AE%E6%9C%88%E9%9D%A2%E8%BC%B8%E9%80%81%E3%82%B5/"
+        }
+      ]
+    },
+    {
+      "id": "uel-rover",
+      "sector": "moon",
+      "left": "ispace",
+      "right": "uel",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "韓国UELの二輪探査車を月面へ輸送",
+      "note": "ミッション3で、韓国企業UELの探査車を月面へ運ぶ契約。次の探査車以降の輸送は検討段階とされ、今回の件数には含めていません。",
+      "refs": [
+        {
+          "date": "2026-03-31",
+          "org": "ispace",
+          "action": "輸送対象と次の検討範囲",
+          "url": "https://www.ispace-inc.com/ja/2026/03/31/ispace%E3%81%A8%E9%9F%93uel%E7%A4%BE%E3%80%812028%E5%B9%B4%E3%81%AE%E6%9C%88%E9%9D%A2%E7%9D%80%E9%99%B8%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7%E4%BA%8C%E8%BC%AA%E6%9C%88%E9%9D%A2-2/"
+        }
+      ]
+    },
+    {
+      "id": "geo-relay",
+      "sector": "satellite",
+      "left": "swissto12",
+      "right": "space-compass",
+      "relation": "衛星調達",
+      "stage": "契約・受注",
+      "title": "静止軌道で光通信を中継する衛星の調達",
+      "note": "Space Compassの光データ中継サービス向けに、スイスのSWISSto12から1号機を調達する契約。衛星を造る会社と、中継サービスを提供する会社が分かります。",
+      "refs": [
+        {
+          "date": "2026-03-23",
+          "org": "Space Compass",
+          "action": "1号機の調達契約",
+          "url": "https://space-compass.com/news/000083.html"
+        }
+      ]
+    },
+    {
+      "id": "exolaunch-axel",
+      "sector": "launch",
+      "left": "exolaunch",
+      "right": "axelspace",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "軌道上実証に使う衛星の打ち上げ枠を手配",
+      "note": "Exolaunchが新たに打ち上げ機会を確保するのは、実証サービス用の衛星1機です。発表の合計8機には以前の契約7機分も含まれます。実証する装置は機体ごとに確認が必要です。",
+      "refs": [
+        {
+          "date": "2025-12-19",
+          "org": "アクセルスペース",
+          "action": "打ち上げ機会の確保",
+          "url": "https://www.axelspace.com/ja/news/multi_launch_agreement_with_exolaunch/"
+        }
+      ]
+    },
+    {
+      "id": "pbr-10-bus",
+      "sector": "component",
+      "left": "pale-blue",
+      "right": "arkedge",
+      "relation": "搭載実績",
+      "stage": "運用・実証結果",
+      "title": "6U衛星で水蒸気式推進機PBR-10が作動",
+      "note": "アークエッジ・スペース製の小型衛星に搭載。Pale Blueは軌道上で推進機を作動させ、複数の作動周期で見た平均推力が仕様値の1mN以上だったと発表しました。",
+      "refs": [
+        {
+          "date": "2025-05-29",
+          "org": "Pale Blue",
+          "action": "推進機の軌道上作動を確認",
+          "url": "https://pale-blue.co.jp/jpn_news/642/"
+        }
+      ],
+      "product": "pbr-10"
+    },
+    {
+      "id": "water-skyperfect-jsat",
+      "sector": "data",
+      "left": "tenchijin",
+      "right": "skyperfect-jsat",
+      "relation": "販売代理",
+      "stage": "契約・受注",
+      "title": "漏水リスクを調べる「宇宙水道局」の国内代理店契約",
+      "note": "スカパーJSATは国内の販売窓口の一つです。水道事業者が調査に使った事例は、自治体別の記録で確認できます。",
+      "refs": [
+        {
+          "date": "2025-04-25",
+          "org": "天地人",
+          "action": "日本国内の代理店契約",
+          "url": "https://tenchijin.co.jp/ja/pressrelease/7017/"
+        }
+      ],
+      "further": [
+        "漏水調査を行った5市の比較",
+        "industry/cases/#compare"
+      ]
+    },
+    {
+      "id": "water-jalux",
+      "sector": "data",
+      "left": "tenchijin",
+      "right": "jalux",
+      "relation": "販売代理",
+      "stage": "契約・受注",
+      "title": "漏水リスクを調べる「宇宙水道局」の国内代理店契約",
+      "note": "JALUXが日本国内で扱うのは、衛星データなどを使った水道管の漏水リスクの評価サービスです。月面輸送での同社の役割とは異なります。",
+      "refs": [
+        {
+          "date": "2025-04-25",
+          "org": "天地人",
+          "action": "日本国内の代理店契約",
+          "url": "https://tenchijin.co.jp/ja/pressrelease/7021/"
+        }
+      ],
+      "further": [
+        "漏水調査を行った5市の比較",
+        "industry/cases/#compare"
+      ]
+    },
+    {
+      "id": "water-zenrin",
+      "sector": "data",
+      "left": "tenchijin",
+      "right": "zenrin",
+      "relation": "販売代理",
+      "stage": "契約・受注",
+      "title": "漏水リスクを調べる「宇宙水道局」の国内代理店契約",
+      "note": "天地人がゼンリンと国内の販売代理店契約を結びました。天地人は30を超える自治体に導入されたと公表しています。ゼンリン経由での導入数は示していません。",
+      "refs": [
+        {
+          "date": "2025-04-25",
+          "org": "天地人",
+          "action": "日本国内の代理店契約",
+          "url": "https://tenchijin.co.jp/ja/pressrelease/7023/"
+        }
+      ],
+      "further": [
+        "漏水調査を行った5市の比較",
+        "industry/cases/#compare"
+      ]
+    },
+    {
+      "id": "falcon-strix",
+      "sector": "launch",
+      "left": "spacex",
+      "right": "synspective",
+      "relation": "輸送契約",
+      "stage": "契約・受注",
+      "title": "Falcon 9の相乗り便でStriXを2機輸送",
+      "note": "他社の衛星と同じロケットで打ち上げる方式です。Synspectiveは2027年の打ち上げ時期と軌道が合ったため契約したと説明しています。",
+      "refs": [
+        {
+          "date": "2025-03-24",
+          "org": "Synspective",
+          "action": "相乗りを選んだ条件",
+          "url": "https://www.synspective.com/jp/news/spacex_rideshare_contract/"
+        }
+      ],
+      "further": [
+        "相乗り便の料金と条件",
+        "industry/sourcing/#rideshare"
+      ]
+    },
+    {
+      "id": "yaoki-parts",
+      "sector": "component",
+      "left": "uchida",
+      "right": "dymon",
+      "relation": "技術協力",
+      "stage": "開発・製造",
+      "title": "YAOKI本体と放出装置のカーボン部品",
+      "note": "2021年に提携し、月面探査車の部品製作を技術支援。2025年3月の着陸後に放出装置の中から月面を撮影しましたが、探査車の放出と月面走行には至りませんでした。",
+      "refs": [
+        {
+          "date": "2025-03-14",
+          "org": "UCHIDA",
+          "action": "製作支援と探査車の結果",
+          "url": "https://uchida-k.co.jp/uchidanews/cfrp/%e6%9c%88%e9%9d%a2%e6%8e%a2%e6%9f%bb%e8%bb%8a%e3%80%8cyaoki%e3%80%8d%e6%97%a5%e6%9c%ac%e3%81%ae%e6%b0%91%e9%96%93%e4%bc%81%e6%a5%ad%e3%81%a8%e3%81%97%e3%81%a6%e5%88%9d%e3%82%81%e3%81%a6%e6%9c%88/"
+        }
+      ],
+      "product": "yaoki-cfrp"
+    },
+    {
+      "id": "jsat32",
+      "sector": "satellite",
+      "left": "thales-alenia",
+      "right": "skyperfect-jsat",
+      "relation": "衛星調達",
+      "stage": "契約・受注",
+      "title": "通信衛星JSAT-32の調達",
+      "note": "日本と周辺海域に通信・配信サービスを届ける後継衛星の調達契約です。日付はスカパーJSATのウェブ掲載日を使用しています。",
+      "refs": [
+        {
+          "date": "2025-03-09",
+          "org": "スカパーJSAT",
+          "action": "調達先と通信衛星の用途",
+          "url": "https://www.skyperfectjsat.space/jp/news/_jsat-32"
+        }
+      ]
+    },
+    {
+      "id": "hakuto-machining",
+      "sector": "component",
+      "left": "hilltop",
+      "right": "ispace",
+      "relation": "技術協力",
+      "stage": "開発・製造",
+      "title": "月着陸機と探査車の金属部品を加工",
+      "note": "HAKUTO-Rの支援企業として、実際に飛ばす部品と試作品の両方を加工。個別の製品名や有償取引かどうかは、この発表からは分かりません。",
+      "refs": [
+        {
+          "date": "2025-01-09",
+          "org": "HILLTOP",
+          "action": "部品加工の支援内容",
+          "url": "https://hilltop21.co.jp/news/hilltop%e3%81%afhakuto-r%e3%81%ab%e9%83%a8%e5%93%81%e3%82%92%e3%82%b5%e3%83%9d%e3%83%bc%e3%83%88%e3%81%97%e3%81%a6%e3%81%84%e3%81%be%e3%81%99/"
+        }
+      ],
+      "product": "hakuto-parts"
+    },
+    {
+      "id": "hatsushima",
+      "sector": "ground",
+      "left": "spacex",
+      "right": "kddi",
+      "relation": "回線利用",
+      "stage": "運用・実証結果",
+      "title": "初島のau基地局をStarlinkで通信網に接続",
+      "note": "静岡県熱海市の初島で運用を開始。地上の基地局と通信網を結ぶ区間に衛星回線を使います。スマートフォンから衛星に直接つなぐサービスとは通信経路が異なります。",
+      "refs": [
+        {
+          "date": "2021-09-13",
+          "org": "KDDI",
+          "action": "au通信網への採用で合意",
+          "url": "https://news.kddi.com/kddi/corporate/newsrelease/2021/09/13/5392.html"
+        },
+        {
+          "date": "2022-12-01",
+          "org": "KDDI",
+          "action": "初島の基地局で運用開始",
+          "url": "https://news.kddi.com/kddi/corporate/newsrelease/2022/12/01/6414.html"
+        }
+      ]
+    },
+    {
+      "id": "axelglobe-asia",
+      "sector": "data",
+      "left": "axelspace",
+      "right": "asia-air-survey",
+      "relation": "販売提携",
+      "stage": "契約・受注",
+      "title": "AxelGlobeの画像とアジア航測の解析技術を組み合わせる販売提携",
+      "note": "衛星データの活用を広げ、画像と解析技術を組み合わせたサービスの開発に取り組む契約。個別の導入先や利用件数までは分かりません。",
+      "refs": [
+        {
+          "date": "2022-01-31",
+          "org": "アクセルスペース",
+          "action": "販売提携の範囲",
+          "url": "https://www.axelspace.com/ja/news/20220131/"
+        }
+      ]
+    },
+    {
+      "id": "iss-plate",
+      "sector": "component",
+      "left": "core-machinery",
+      "right": "space-bd",
+      "relation": "製作協力",
+      "stage": "開発・製造",
+      "title": "宇宙ステーションに運ぶアルミプレート",
+      "note": "Space BDのプロジェクトに参加し、切削・レーザー加工・アルマイト処理を組み合わせて製作した例です。掲載資料から追えるのは製作までです。",
+      "refs": [
+        {
+          "date": "2021-08-26",
+          "org": "コアマシナリー",
+          "action": "プレート製作の記録",
+          "url": "https://www.coremachinery.co.jp/news/2021/08/68/"
+        }
+      ],
+      "product": "space-plate"
+    },
+    {
+      "id": "warp01",
+      "sector": "launch",
+      "left": "space-bd",
+      "right": "warpspace",
+      "relation": "放出サービス",
+      "stage": "運用・実証結果",
+      "title": "WARP-01を宇宙ステーションから放出",
+      "note": "衛星の開発はワープスペース。Space BDが打ち上げ機会の確保、試験結果の評価、審査への対応を担いました。2021年3月14日、JAXAが「きぼう」から衛星を放出しました。",
+      "refs": [
+        {
+          "date": "2018-08-24",
+          "org": "Space BD",
+          "action": "ワープスペースから受注",
+          "url": "https://www.space-bd.com/ja/news/news20180824-001.html"
+        },
+        {
+          "date": "2020-12-25",
+          "org": "Space BD",
+          "action": "JAXAへの引き渡しを完了",
+          "url": "https://www.space-bd.com/ja/news/news20201225-001.html"
+        },
+        {
+          "date": "2021-03-15",
+          "org": "JAXA",
+          "action": "衛星の放出を確認",
+          "url": "https://humans-in-space.jaxa.jp/kibouser/pickout/72642.html"
+        }
+      ]
+    },
+    {
+      "id": "wnisat",
+      "sector": "navigation",
+      "left": "axelspace",
+      "right": "weathernews",
+      "relation": "共同開発",
+      "stage": "運用・実証結果",
+      "title": "気象・海象観測衛星WNISAT-1Rが反射波のデータを取得",
+      "note": "両社が共同開発した衛星で、測位衛星の電波が地表などで反射する現象を利用して観測するGNSS-Rのデータを取得。衛星の位置を測る用途とは異なります。",
+      "refs": [
+        {
+          "date": "2017-12-26",
+          "org": "ウェザーニューズ",
+          "action": "共同開発とデータ取得を公表",
+          "url": "https://jp.weathernews.com/news/20598"
+        }
+      ]
+    },
+    {
+      "id": "h3-springs",
+      "sector": "component",
+      "left": "tokaibane",
+      "right": "mhi",
+      "relation": "製作依頼",
+      "stage": "開発・製造",
+      "title": "H3のエンジンと機体分離に使うばね",
+      "note": "三菱重工業からの依頼で、エンジンの弁に使うばねや、機体の第1段と第2段を分離するばねの開発・製造に参加。特定の号機への納入時期は明記されていません。",
+      "refs": [
+        {
+          "date": "",
+          "org": "東海バネ工業",
+          "action": "開発・製造の担当範囲",
+          "url": "https://www.tokaibane.com/case/h3-rocket"
+        }
+      ],
+      "product": "h3-valve-spring"
+    },
+    {
+      "id": "elsa-capture",
+      "sector": "orbit",
+      "left": "yukiseimitsu",
+      "right": "astroscale-jp",
+      "relation": "製作依頼",
+      "stage": "開発・製造",
+      "title": "ELSA-dの捕獲機構を設計・製造",
+      "note": "由紀精密は2017～2020年の担当範囲に試験支援も挙げています。依頼主として記載されているのは事業会社のアストロスケールです。",
+      "refs": [
+        {
+          "date": "",
+          "org": "由紀精密",
+          "action": "顧客名と受託範囲",
+          "url": "https://www.yukiseimitsu.co.jp/business/rd/case/elsa-d/"
+        }
+      ],
+      "product": "elsa-d"
+    }
+  ]
+}

@@ -153,10 +153,19 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
     """静的な公開情報だけを格納。検索語や比較対象をサーバーに送らない。"""
     rows = []
 
-    def add(group, name, path, detail, words="", end=""):
-        rows.append([group, name, "/" + path, detail, words, end])
+    def add(group, name, path, detail, words="", end="", *, name_en=""):
+        record = [group, name, "/" + path, detail, words, end]
+        if name_en:
+            record.append(name_en)
+        rows.append(record)
 
     if hub:
+        if "timeline" in hub:
+            from . import timeline
+            timeline.index(hub["timeline"], add)
+        if "deals" in hub:
+            from . import deals
+            deals.index(hub["deals"],add)
         if "answers" in hub:
             from . import answers
             answers.index(hub["answers"],add)
@@ -271,7 +280,7 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
         if "vendors" in hub:
             vendors = hub["vendors"]
             add("契約先", vendors["title"], vendors["path"], f'{vendors["count"]:,}名義 ・ 仕事内容と契約年度で比較',
-                "JAXAとの取引 契約先一覧 契約企業 受注企業一覧 取引先 受注実績 契約実績 仕入先 業者 落札企業 受注先 年度別")
+                "JAXAとの取引 契約先一覧 契約企業 受注企業一覧 取引先 取引企業 受注実績 契約実績 仕入先 業者 落札企業 受注先 年度別")
             for v in vendors["rows"]:
                 if v["count"]>1:
                     add("契約先", v["title"], vendors["path"]+"#"+v["id"], "JAXAの契約 "+str(v["count"])+"行 ・ 年度別",
@@ -280,6 +289,12 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
             f = hub["fund"]
             add("採択課題", f["title"], f["path"], f'{len(f["rows"])}件 ・ 企業／大学／技術で検索',
                 "JAXA 研究開発 助成 採択企業 採択事業 採択先 採択一覧 公募 宇宙戦略基金 第一期 第二期 第三期 テーマ 代表機関")
+            add("採択課題", "宇宙戦略基金の採択課題と実施予定期間", f["path"]+"#periods",
+                f'実施予定{f["schedule"]["count"]}件 ・ 終了予定年とPRシート集',
+                "宇宙戦略基金 JAXA 採択期間 開始時期 いつまで 研究期間 終了年度 開発 スケジュール PRシート")
+            for year,n in f["schedule"]["years"]:
+                add("採択課題", "宇宙戦略基金で"+year+"年に終了予定の採択課題",f["path"]+"#end-"+year,
+                    f"{n}件 ・ 実施機関がPRシートで示した予定", "実施期間 開発終了 JAXA 終了時期")
             add("採択課題", "宇宙戦略基金の結果公表を待つテーマ", f["path"]+"#pending", "締切済み ・ 結果の公表予定",
                 "JAXA 採択予定 再公募 追加公募 " + " ".join(t["name"] for t in f["pending"]))
             add("採択課題", "宇宙戦略基金の代表機関別・公募テーマ別の集計", f["path"]+"#distribution",
@@ -316,14 +331,29 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
                     case["user"] + " ・ " + case["mode"], case["search"] + " 活用事例")
     add("企業", "宇宙企業の一覧と比較", "kigyo/", f"{len(companies)}社 ・ 事業・製品・地域・公開資料",
         "宇宙企業一覧 国内 日本 人工衛星 宇宙産業 宇宙関連企業 宇宙ビジネス 企業データベース 会社 メーカー サプライヤー 所在地 取引先")
+    category_words = {
+        "launch": "ロケットメーカー ロケット企業 ロケット会社 打ち上げ事業者 宇宙輸送",
+        "satellite": "人工衛星メーカー 衛星メーカー 衛星製造会社 衛星開発 衛星バス 小型衛星",
+        "component": "部品メーカー 加工会社 素材メーカー 宇宙部品 製造業",
+        "ground": "地上局 地上設備メーカー 地上システム アンテナ 衛星通信会社",
+        "service": "人工衛星データ 観測データ 衛星画像 解析会社",
+        "exploration": "月面探査 月探査 月輸送 デブリ除去 軌道上サービス",
+    }
+    for cat in read("kigyo_categories")["categories"]:
+        slug = cat["id"]
+        if slug == "test":  # 試験企業と利用できる設備は下でまとめる
+            continue
+        size = sum(slug in c["categories"] for c in companies)
+        add("企業一覧", cat["name"] + "の企業", "kigyo/"+slug+"/", f"{size}社 ・ 事業・製品・窓口を比較",
+            "日本 国内 会社 企業一覧 " + category_words[slug])
     add("製品・加工","衛星の製品・加工事例","products/","仕様・メーカー・見積依頼先を比較",
-        "人工衛星 部品 宇宙部品 製品一覧 価格調査 加工会社")
+        "人工衛星 部品 宇宙部品 製品一覧 価格調査 加工会社 宇宙製造業")
     add("試験設備","衛星の試験設備と利用料金","kigyo/test/","熱真空試験・振動試験を比較",
-        "試験所 依頼先 試験機関 機器 地域 費用 価格")
+        "試験会社 企業一覧 試験所 依頼先 試験機関 機器 地域 費用 価格")
     add("ガイド","宇宙産業への参入ガイド","guide/","仕事の流れと参入前に調べること",
         "宇宙ビジネス 中小企業 新規参入 初めて ものづくり 参入方法")
     add("公募","入札・公募の一覧","nyusatsu/","受付中の案件と手続きの期限",
-        "JAXA 官公需 競争入札 調達 募集中 締切 入札情報")
+        "JAXA 官公需 競争入札 調達 募集中 締切 入札情報 公告 入札公告 調達公告 調達情報 公募情報 入札一覧")
     for g in guides:
         add("ガイド", g["short"], f"guide/{g['slug']}/", g["kind"], g["h1"] + " " + g["search_text"])
     for r in proc["open"] + proc["check"]:
@@ -338,7 +368,9 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
     for c in companies:
         hint = c["office"]["area"] + " ・ " if c["office"] else ""
         detail = "、".join(c["products"][:2])
-        add("企業", c["name"], "kigyo/#" + c["id"], hint + detail, "宇宙企業 " + region(c["prefectures"]) + " " + c["keywords"]+" "+c.get("background",""))
+        add("企業", c["name"], "kigyo/#" + c["id"], hint + detail,
+            "宇宙企業 " + region(c["prefectures"]) + " " + c["keywords"] + " " + c.get("background",""),
+            name_en=c.get("name_en"))
     needs, events = business["needs"], business["matching"]
     add("ニーズ", needs["h1"], needs["path"], "北海道・長野の公開資料から、技術と条件で探す",
         "宇宙産業 商談会 ものづくり 共同開発 取引先 調達 加工 参入 技術提案")
@@ -374,10 +406,12 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
         alt = hub["history"]["by_id"]["2026-"+str(x["id"])]["title"] if hub and "history" in hub else ""
         add("契約実績", x["work"], "nyusatsu/results/#record-" + str(x["id"]),
             " ・ ".join([x["date"], x["party"], x["amount"]]), x["label"] + " JAXA 契約金額 契約実績 調達結果 受注 " + str(x["price"]) + " " + alt)
-    add("打ち上げ", "ロケット打ち上げ予定", "launches/", "世界の予定・中継と打ち上げ結果", "日付 日本時間 打ち上げスケジュール 日程 今日の打ち上げ 今週の打ち上げ")
+    add("見学", "日本のロケット打ち上げを見学する", "kengaku/",
+        "3射場の場所・見学条件・交通費を比較", "国内 日本の射場 発射場 ロケット打ち上げ場所 どこ 見学場所 ツアー 交通 料金")
+    add("打ち上げ", "ロケット打ち上げ予定", "launches/", "世界の予定・中継と最近の打ち上げ結果", "日付 日本時間 打ち上げスケジュール 日程 今日の打ち上げ 今週の打ち上げ 発射 時刻 時間 情報 予定時間 速報")
     add("打ち上げ", "今日の打ち上げ", "launches/#today", "本日の予定と結果", "今日 ロケット 打ち上げ予定 日本時間")
     add("打ち上げ", "今後7日間の打ち上げ", "launches/#week", "今日から7日間の予定", "今週の打ち上げ ロケット 打ち上げ予定 一週間")
-    add("打ち上げ", "日本のロケット打ち上げ予定", "launches/japan/", "日本の射場別・機体別の予定と実績", "H3 予定 日付 種子島 内之浦 串本")
+    add("打ち上げ", "日本のロケット打ち上げ予定", "launches/japan/", "日本の射場別・機体別の予定と実績", "H3 予定 予定日 日付 日程 種子島 内之浦 串本 JAXA 国内射場 発射場")
     if hub and "japan_results" in hub:
         from . import japan_results
         japan_results.index(hub["japan_results"],add)
@@ -392,16 +426,16 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
         next_rockets.add(rocket)
         add("打ち上げ", p["name"], "launches/" + p["slug"] + "/", p["when"],
             " ".join([p["name_short"], p["name_short"].replace(" ", ""), upcoming, p["slug"].replace("-", " "), p["slug"], p["site_detail"], p["provider"], p["when"], p["date"],
-                      p.get("viewing", {}).get("summary", ""), "ロケット打ち上げ予定 打上げ 日程 いつ 中継 ライブ配信 見学 見学場",
+                      p.get("viewing", {}).get("summary", ""), "ロケット打ち上げ予定 打上げ 予定日 日程 いつ 中継 ライブ配信 見学 見学場",
                       *(x["name"] for x in p["payload"])]))
     for s in sites.values():
         add("見学", s["h1"], "kengaku/" + s["slug"] + "/", s["town"], " ".join(
-            [s["rockets"], s["lead"], s.get("keywords", ""), "駐車場 見学場所 見学場 ツアー 予約 日程", *(x["name"] for x in s["spots"]),
+            [s["rockets"], s["lead"], s.get("keywords", ""), "ロケット打ち上げ 駐車場 見学場所 ロケット発射場 見える場所 見学場 ツアー 予約 日程", *(x["name"] for x in s["spots"]),
              *(x.get("old") or "" for x in s["spots"]), *(p["when"] + p["name"] for p in jnext if p["site"] == s["slug"])]))
     for x in launches:
         if x.get("page") or not x.get("id"):
             continue
         add("打ち上げ", x["rocket_name"] + "｜" + x["mission_ja"], "launches/#launch-" + x["id"],
-            x["when"], " ".join(filter(None, ["打ち上げ予定 打上げ日程 いつ", x.get("site_ja"), x.get("provider_ja"), x.get("provider"), x.get("region"), x.get("name")])))
+            x["when"], " ".join(filter(None, ["ロケット 打ち上げ予定 打上げ日程 いつ", x.get("site_ja"), x.get("provider_ja"), x.get("provider"), x.get("region"), x.get("name")])))
     (config.DIST_DIR / "static" / "search.json").write_text(
         json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

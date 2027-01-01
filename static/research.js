@@ -38,7 +38,7 @@
     // 分類ラベルや操作リンクを含めると「清掃」に輸送契約まで混ざり、金額の集計が変わる。
     const text = historyList
       ? [one("h3 a",card).textContent, one(".party",card).textContent, one("time",card).dateTime].join(" ")
-      : ["fund","forecast","earth","startups","financing","jobs","flights","terms","routes"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
+      : ["fund","forecast","earth","startups","financing","jobs","flights","terms","routes","deals"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
     return {card, index, d, key:searchKey(text+" "+(d.words||""))};
   });
   function summary() {
@@ -268,7 +268,7 @@
       row.set("UCHU",location.origin + location.pathname + "#" + card.id);
       return row;
     });
-    const headers=Array.from(new Set(rows.flatMap(r=>Array.from(r.keys()))));
+    const headers=root.dataset.csvFields ? JSON.parse(root.dataset.csvFields) : Array.from(new Set(rows.flatMap(r=>Array.from(r.keys()))));
     if (root.dataset.research==="forecast") {
       const rank=s=>s==="UCHU"?100:s==="資料確認日"?99:s==="原表の注記"?90:
         s.startsWith("参考契約")?10+Number(s.match(/\d+/)?.[0]):0;

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("BUSINESS RELATIONSHIPS",hub.description) %}
+  <a href="#find" class="js-only">会社や仕事で絞る ↓</a>
+  <a href="#companies">企業別に見る ↓</a>
+  <a href="#method">収録条件とCSV ↓</a>
+  <a href="{{ base }}/nyusatsu/needs/">発注側の公開ニーズ →</a>
+{% endcall %}
+<div class="section hub business-pairs" data-research="deals" data-csv-fields='{{ hub.headers|tojson }}' data-page-size="10" data-checked="{{ hub.checked }}">
+  <section class="pair-example">
+    <div class="hub-line">
+      <h2>H3をめぐる二つの仕事</h2>
+      <a class="sub-link" href="#by-mhi">三菱重工業の事例へ ↓</a>
+    </div>
+    <div class="pair-sample">
+      <a href="#h3-springs"><span>三菱重工業が依頼する側</span>
+        <b>東海バネ工業に機体を分離するばねを依頼</b><small>どの部品を頼んだか ↓</small></a>
+      <a href="#ultra-launch"><span>三菱重工業が引き受ける側</span>
+        <b>ispaceの月着陸船をH3で打ち上げる契約</b><small>どこまで契約したか ↓</small></a>
+    </div>
+    <p class="hub-fine">別々の事例です。この着陸船を運ぶ号機に上記のばねが使われるかは、資料からは分かりません。</p>
+  </section>
+  {% call tool.controls("会社名・製品名・仕事の内容","H3、衛星画像、ばね") %}
+    <label>関係する企業<select data-facet="firm"><option value="">すべての企業</option>
+      {% for p in hub.firms %}<option value="{{ p.id }}">{{ p.name }}（{{ p.records|length }}件）</option>{% endfor %}
+    </select></label>
+    <label>分野<select data-facet="sector"><option value="">すべての分野</option>
+      {% for name,n in hub.fields %}<option value="{{ name }}">{{ name }}（{{ n }}件）</option>{% endfor %}
+    </select></label>
+    <label>両社の関係<select data-facet="kind"><option value="">すべての関係</option>
+      {% for name,n in hub.kinds %}<option value="{{ name }}">{{ name }}（{{ n }}件）</option>{% endfor %}
+    </select></label>
+    <label>公表された段階<select data-facet="stage"><option value="">すべての段階</option>
+      {% for name,n in hub.stages %}<option value="{{ name }}">{{ name }}（{{ n }}件）</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="資料の種類">
+    <button class="chip" type="button" data-filter="history" data-value="yes" aria-pressed="false">経緯を追える案件</button>
+    <button class="chip" type="button" data-filter="product" data-value="yes" aria-pressed="false">製品・加工の詳細あり</button>
+    <button class="chip" type="button" data-filter="open" data-value="yes" aria-pressed="false">合意解約を除く</button>
+  </div>
+  {{ tool.filter_summary() }}
+  {{ tool.count() }}
+  <p class="hub-fine">案件ごとに確認した発表のうち、新しいものから表示。現在の募集状況は各社でご確認ください。</p>
+  <div class="pairs">
+  {% for r in hub.rows %}
+    <article class="research-hit pair-row" id="{{ r.id }}" data-research-item data-report-item tabindex="-1"
+      data-firm="{{ r.left }}|{{ r.right }}" data-sector="{{ r.section }}" data-stage="{{ r.stage }}" data-kind="{{ r.relation }}"
+      data-history="{{ 'yes' if r.refs|length>1 }}" data-product="{{ 'yes' if r.product }}" data-open="{{ 'yes' if r.stage!='合意解約' }}"
+      data-words="{{ r.search }}">
+      <div class="work-labels">
+        <b data-col="分野">{{ r.section }}</b>
+        <span data-col="関係">{{ r.relation }}</span>
+        <strong class="pair-stage{% if r.stage=='合意解約' %} pair-ended{% endif %}" data-col="公表された段階">{{ r.stage }}</strong>
+        <div data-pin-target></div>
+      </div>
+      <h3><a href="#{{ r.id }}" data-col="案件">{{ r.title }}</a></h3>
+      <div class="pair-roles">
+      {% for p in r.parties %}
+        <div>
+          <small data-col="役割{{ loop.index }}">{{ p.role }}</small>
+          <a class="pair-name" href="#by-{{ p.id }}" data-col="企業{{ loop.index }}" aria-label="{{ p.name }}の取引と協業を見る">{{ p.name }}</a>
+          {% if p.profile %}<a class="pair-profile" href="{{ base }}/kigyo/#{{ p.id }}">{{ p.name }}の企業情報 →</a>{% endif %}
+        </div>
+      {% endfor %}
+      </div>
+      <p data-col="内容・注意点">{{ r.note }}</p>
+      <ol class="pair-timeline" aria-label="{{ r.title }}の発表と出典">
+        {% for x in r.refs %}
+        <li>
+          {% if x.date %}<time datetime="{{ x.date }}" data-col="公表日{{ loop.index }}" data-raw="{{ x.date }}">{{ x.date|replace('-', '/') }}</time>
+          {% else %}<span>公表日不明</span><span data-col="公表日{{ loop.index }}" hidden></span>{% endif %}
+          <span data-col="発表内容{{ loop.index }}">{{ x.action }}</span>
+          <a href="{{ x.url }}" data-col="出典{{ loop.index }}" data-href><span data-col="発表元{{ loop.index }}">{{ x.org }}</span>{{ '（PDF）' if '.pdf' in x.url|lower }} ↗</a>
+        </li>
+        {% endfor %}
+      </ol>
+      {% if r.product or r.further %}
+        <div class="work-links">
+          {% if r.product %}<a href="{{ base }}/products/#p-{{ r.product }}">製品・加工例　{{ r.product_name }} →</a>{% endif %}
+          {% if r.further %}<a href="{{ base }}/{{ r.further[1] }}">{{ r.further[0] }} →</a>{% endif %}
+        </div>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section id="companies" class="hub-block">
+    <h2>企業別に相手と仕事を調べる</h2>
+    <p class="hub-blurb">同じ会社でも案件によって役割が違います。企業名を選ぶと、ここで紹介した仕事をまとめて見られます。</p>
+    <div class="pair-companies">
+      {% for p in hub.firms %}
+        <div id="by-{{ p.id }}" data-jump="firm" data-choice="{{ p.id }}">
+          <a class="js-only" href="#by-{{ p.id }}"><b>{{ p.name }}</b><span>{{ p.records|length }}件 ↑</span></a>
+          <noscript><strong>{{ p.name }}</strong>{% for v in p.records %}<a href="#{{ v.id }}">{{ v.partner }}・{{ v.title }} ↑</a>{% endfor %}</noscript>
+        </div>
+      {% endfor %}
+    </div>
+    <h3>分野別に見る</h3>
+    <div class="directory-jumps">
+    {% for sector,name in hub.sector_ids %}
+      <span id="field-{{ sector }}" data-jump="sector" data-choice="{{ name }}">
+        <a class="js-only" href="#field-{{ sector }}">{{ name }} ↑</a>
+        <noscript><b>{{ name }}</b>{% for r in hub.rows if r.sector == sector %}<a href="#{{ r.id }}">{{ r.title }} ↑</a>{% endfor %}</noscript>
+      </span>
+    {% endfor %}
+    </div>
+  </section>
+  <section id="method" class="hub-block">
+    <h2>資料の読み方と収録条件</h2>
+    <p class="hub-blurb">確認日 {{ hub.checked|replace('-', '/') }}。<a href="{{ base }}/kigyo/">企業一覧</a>の会社またはその海外法人が関わり、発表元が両社の役割と仕事を明記した例を選びました。提携の検討だけを伝える覚書や、写真提供とだけ記された会社は含めていません。</p>
+    <p class="hub-blurb">全{{ hub.references }}資料。契約から結果まで続報がある場合も1案件で数えています。段階は掲載した資料で最後に確認できた内容です。支援・共同開発・搭載例では、対価や実際の発注先が公表されていない場合があります。代理店は製品の利用者とは限りません。</p>
+    <p class="hub-blurb">企業一覧にない会社も当事者名を表示しています。親会社と子会社は別に扱い、住所・名前が似ているだけの企業には結び付けていません。公表日が分からない資料は末尾に置き、CSVの日付を空欄にしています。</p>
+    <div class="directory-jumps"><a href="{{ base }}/{{ hub.file }}" download>全{{ hub.rows|length }}件をCSVで保存 ↓</a>
+      <a href="{{ base }}/nyusatsu/contracts/">JAXAの契約金額を調べる →</a>
+      <a href="{{ base }}/industry/financing/#compare">資金調達・採択と見比べる →</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

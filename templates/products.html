@@ -13,6 +13,7 @@
       <a href="{{ base }}/kigyo/">企業から探す →</a>
       <a href="{{ base }}/guide/satellite-parts-comparison/">仕様表の読み方 →</a>
       <a href="{{ base }}/guide/jaxa-certified-parts/">JAXAの認定を調べる →</a>
+      <a href="{{ base }}/industry/materials/">材料と試験の条件を比べる →</a>
     </div>
   </div>
 </header>
@@ -99,6 +100,7 @@
       <div class="product-ask"><b>見積り前に確認</b><span data-ask>{{ p.ask }}</span></div>
       <div class="quick-request" id="request-p-{{ p.id }}"><button class="js-only" type="button" data-ask-product>問い合わせ文を作る</button></div>
       <div class="company-links">
+        {% for record in p.deals %}<a href="{{ base }}/industry/deals/#{{ record.id }}">仕事の相手と経緯 →</a>{% endfor %}
         <a class="card-link" data-evidence href="{{ p.url }}">{{ p.url_label or "公式資料" }} ↗</a>
         {% if p.reference %}<a data-alt href="{{ p.reference }}">{{ p.reference_label or "関連資料" }} ↗</a>{% endif %}
         {% if p.contact %}<a data-contact href="{{ p.contact }}">企業窓口 ↗</a>{% endif %}

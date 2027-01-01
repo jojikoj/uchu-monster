@@ -1,0 +1,52 @@
+<section class="material-table" id="table-{{ r.id }}" data-material="{{ r.id }}" data-checked="{{ r.checked }}" aria-labelledby="caption-{{ r.id }}">
+  <p class="material-brand">UCHU　宇宙産業ポータル　／　衛星の材料と試験</p>
+  <div class="material-bar">
+    <h3 id="caption-{{ r.id }}" data-sample="{{ sample.title }}" data-memo="自分で記入した比較表（{{ r.topic }}）">{{ sample.title }}</h3>
+    <div role="group" aria-label="{{ r.topic }}の比較方法" class="js-only">
+      <button type="button" aria-pressed="true" data-mode="sample">公表例</button>
+      <button type="button" aria-pressed="false" data-mode="memo">自分で記入</button>
+    </div>
+  </div>
+  <p class="material-notice" hidden>入力した内容はこの画面でのみ使います。ページを離れる前にCSVで保存してください。</p>
+  <table aria-labelledby="caption-{{ r.id }}">
+    <thead><tr>
+      <th scope="col">確認項目</th>
+      {% for label in sample.entries %}
+        <th scope="col" data-name="{{ label }}" data-letter="{{ 'AB'[loop.index0] }}">{{ label }}</th>
+      {% endfor %}
+    </tr></thead>
+    <tbody>
+      {% for key,left,right in sample.rows %}
+      <tr data-row="{{ key }}"{% if left!=right %} class="varies"{% endif %}>
+        <th scope="row">{{ key }}<span>{{ '差あり' if left!=right else '同じ' }}</span></th>
+        {% for value in [left,right] %}
+        <td><span>{{ value }}</span>
+          <textarea rows="2" maxlength="240" autocomplete="off" spellcheck="false" aria-label="{{ r.topic }}の{{ 'AB'[loop.index0] }}・{{ key }}" hidden></textarea>
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+      <tr data-row="参照元・管理番号" data-memo-only hidden>
+        <th scope="row">参照元・管理番号<span>未記入</span></th>
+        {% for id in ["A", "B"] %}
+        <td><textarea rows="2" maxlength="240" autocomplete="off" spellcheck="false" aria-label="{{ r.topic }}の{{ id }}・参照元・管理番号" hidden></textarea></td>
+        {% endfor %}
+      </tr>
+    </tbody>
+    <tfoot><tr>
+      <th scope="row">出典</th>
+      {% for href in sample.sources %}
+      <td><a href="{{ href }}" aria-label="原資料を開く（{{ sample.entries[loop.index0] }}）" target="_blank" rel="noopener noreferrer">原資料<span aria-hidden="true"> ↗</span></a></td>
+      {% endfor %}
+    </tr></tfoot>
+  </table>
+  <div class="material-summary js-only">
+    <p class="js-only" role="status"></p>
+    <div class="material-buttons">
+      <button type="button" data-out>公表例をCSVで保存 ↓</button>
+      <button type="button" data-material-print>この表だけ印刷</button>
+    </div>
+  </div>
+  <p class="material-help">表記を比べた結果です。単位の換算や材料の採否の判定は行いません。</p>
+  <p class="material-origin">比較項目の説明　<a href="{{ canonical }}#{{ r.id }}">{{ canonical }}#{{ r.id }}</a></p>
+</section>

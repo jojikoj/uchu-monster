@@ -7,7 +7,7 @@
     <span class="kicker">SPACE INDUSTRY</span>
     <h1>{{ h1 }}</h1>
     <p class="hub-lead">衛星を組む会社、打ち上げる会社、画像を使う会社。{{ hub.sectors|length }}つの分野を選ぶと、お金の流れと実際の仕事が分かります。</p>
-    <div class="directory-jumps"><a href="#questions">仕事の疑問から探す ↓</a><a href="#sectors">分野を選ぶ ↓</a><a href="{{ base }}/industry/regions/">都道府県から探す →</a><a href="#market">市場規模と推移 ↓</a><a href="{{ base }}/industry/sales/">売上と受注残 →</a><a href="{{ base }}/industry/financing/">資金調達と上場 →</a><a href="{{ base }}/industry/startups/">宇宙スタートアップ →</a><a href="{{ base }}/industry/budget/">宇宙予算 →</a><a href="{{ base }}/industry/jobs/">求人・職種の比較 →</a><a href="{{ base }}/industry/terms/">宇宙産業の用語集 →</a><a href="#policy">国の計画を読む ↓</a><a href="#downloads">統計とCSV ↓</a></div>
+    <div class="directory-jumps"><a href="#questions">仕事の疑問から探す ↓</a><a href="#sectors">分野を選ぶ ↓</a><a href="{{ base }}/industry/timeline/">企業年表 {{ hub.timeline.rows|length }}社 →</a><a href="{{ base }}/industry/deals/">企業間の取引と協業 {{ hub.deals.rows|length }}件 →</a><a href="{{ base }}/industry/regions/">都道府県から探す →</a><a href="#market">市場規模と推移 ↓</a><a href="{{ base }}/industry/sales/">売上と受注残 →</a><a href="{{ base }}/industry/financing/">資金調達と上場 →</a><a href="{{ base }}/industry/startups/">宇宙スタートアップ →</a><a href="{{ base }}/industry/budget/">宇宙予算 →</a><a href="{{ base }}/industry/jobs/">求人・職種の比較 →</a><a href="{{ base }}/industry/terms/">宇宙産業の用語集 →</a><a href="#policy">国の計画を読む ↓</a><a href="#downloads">統計とCSV ↓</a></div>
   </div>
   {% set photo=hub.image %}{% include "hub_photo.html" %}
 </header>
@@ -51,6 +51,10 @@
       {% if s.budget %}<section class="sector-projects">
         <div class="hub-line"><h3>2027年度の政府案</h3><a class="sub-link" href="{{ base }}/industry/budget/">府省別の内訳と事業の目標 →</a></div>
         {% for x in s.budget %}<a class="sector-row" href="{{ base }}/industry/budget/#{{ x.id }}"><small>{{ x.org }}　／　{{ x.stage }}　{{ x.value }}億円</small>{{ x.title }} →</a>{% endfor %}
+      </section>{% endif %}
+      {% if s.deals %}<section class="sector-projects">
+        <div class="hub-line"><h3>企業間の取引と協業</h3><a class="sub-link" href="{{ base }}/industry/deals/#field-{{ s.id }}">この分野の{{ s.deals|length }}件を見る →</a></div>
+        {% for x in s.deals[:2] %}<a class="sector-row" href="{{ base }}/industry/deals/#{{ x.id }}"><small>{{ x.stage }}</small><b>{{ x.title }}</b><span>{{ x.parties[0].name }}・{{ x.parties[1].name }} →</span></a>{% endfor %}
       </section>{% endif %}
       {% if s.updates %}<section class="sector-projects">
         <div class="hub-line"><h3>この分野の動き</h3><a class="sub-link" href="{{ base }}/industry/updates/">発表と続報を見る →</a></div>

@@ -7,7 +7,7 @@
 {% endcall %}
 <div class="section hub practical">
   <nav id="contents" aria-label="質問を選ぶ" class="qa-topics">
-    {% for r in hub.rows %}<a href="#{{ r.id }}"><span>{{ '%02d'|format(loop.index) }}</span> {{ r.topic }} ↓</a>{% endfor %}
+    {% for r in hub.rows %}<a href="#{{ r.id }}"><span>{{ '%02d'|format(loop.index) }}</span> {{ r.topic }} <i aria-hidden="true">↓</i></a>{% endfor %}
   </nav>
   <p class="hub-fine">資料の確認　{{ hub.checked|replace('-', '/') }}　／　条件や日程は変更になることがあります。</p>
   {% for r in hub.rows %}
@@ -15,6 +15,7 @@
     <header><span class="kicker">{{ '%02d'|format(loop.index) }}　／　{{ r.topic }}</span><div data-pin-target></div></header>
     <h2><a href="#{{ r.id }}">{{ r.title }}</a></h2>
     <p class="qa-conclusion">{{ r.lead }}</p>
+    {% if r.comparison %}{% with sample=r.comparison %}{% include "materials_compare.html" %}{% endwith %}{% endif %}
     {% if r.deadlines %}<ul class="qa-cutoff">{% for d in r.deadlines %}<li>
       <b>{{ d.label }}</b><time data-close-time="{{ d.expires }}" datetime="{{ d.date }}">{{ d.day }}</time>
       <strong {% if not d.past %}hidden{% endif %}>記載期限を経過</strong>
@@ -72,7 +73,7 @@
       <section>
         <h3>{{ ex.item }}</h3>
         <div><p>{{ ex.text }}</p>
-          <div class="work-links">{% for name,link in ex.refs %}<a href="{{ link }}">{{ name }}{{ '（PDF）' if '.pdf' in link|lower and 'PDF' not in name and 'p.' not in name }} ↗</a>{% endfor %}</div>
+          <div class="work-links">{% if ex.record %}<a href="{{ base }}/{{ ex.record }}">契約一覧の該当行 →</a>{% endif %}{% for name,link in ex.refs %}<a href="{{ link }}">{{ name }}{{ '（PDF）' if '.pdf' in link|lower and 'PDF' not in name and 'p.' not in name }} ↗</a>{% endfor %}</div>
         </div>
       </section>
       {% endfor %}

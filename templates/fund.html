@@ -2,7 +2,7 @@
 {% import "research_tools.html" as tool with context %}
 {% block main %}
 {% call tool.header("SPACE STRATEGY FUND", "第一期から第三期の公表分まで、代表機関と技術から開発テーマを探せます。採択結果と公募の受付状況は別々にご確認ください。") %}
-  <a href="#find" class="js-only">条件を選ぶ ↓</a><a href="#list">採択 {{ hub.rows|length }}件 ↓</a><a href="#distribution">期別・機関別の内訳 ↓</a><a href="#pending">結果公表前のテーマ ↓</a>
+  <a href="#find" class="js-only">条件を選ぶ ↓</a><a href="#list">採択 {{ hub.rows|length }}件 ↓</a><a href="#periods">開発の終了予定年 ↓</a><a href="#distribution">期別・機関別の内訳 ↓</a><a href="#pending">結果公表前のテーマ ↓</a>
 {% endcall %}
 <div class="section hub" data-research="fund" data-page-size="16" data-checked="{{ hub.checked }}">
   <div class="research-notice">
@@ -15,6 +15,13 @@
     <label>基金の分野<select data-facet="field"><option value="">全分野</option>{% for k in hub.fields %}<option value="{{ k }}">{{ k }}（{{ hub.counts[k] }}）</option>{% endfor %}</select></label>
     <label>代表機関<select data-facet="org"><option value="">すべての機関</option>{% for v in hub.holders %}<option value="{{ v.key }}">{{ v.name }}（{{ v.count }}）</option>{% endfor %}</select></label>
     <label>産業マップでの分類<select data-facet="areas"><option value="">全分類</option>{% for key,n in hub.sectors %}<option value="{{ key }}">{{ n }}</option>{% endfor %}</select></label>
+    <label>実施終了の予定<select data-facet="finish">
+      <option value="">全課題</option>
+      <option value="known">予定を掲載（{{ hub.schedule.count }}件）</option>
+      {% for year,n in hub.schedule.years %}<option value="{{ year }}">{{ year }}年（{{ n }}件）</option>{% endfor %}
+      <option value="waiting">冊子で未掲載（{{ hub.schedule.waiting }}件）</option>
+      <option value="outside">第三期・冊子の対象外（{{ hub.schedule.other }}件）</option>
+    </select></label>
     <label class="topic-field">公募テーマ（採択あり）<select data-facet="topic">
       <option value="">すべてのテーマ</option>
       {% for v in hub.topics if v.target %}<option value="{{ v.key }}">{{ v.label }}　{{ v.name }}（{{ v.count }}件）</option>{% endfor %}
@@ -35,17 +42,31 @@
   <div class="fund-list">
   {% for x in hub.rows %}
     <article id="{{ x.id }}" tabindex="-1" class="research-hit fund-item" data-research-item
-      data-period="{{ x.period }}" data-topic="{{ x.call }}" data-field="{{ x.field }}" data-areas="{{ x.sectors|join('|') }}" data-org="{{ x.who }}"
+      data-period="{{ x.period }}" data-finish="{{ x.finish }}" data-topic="{{ x.call }}" data-field="{{ x.field }}" data-areas="{{ x.sectors|join('|') }}" data-org="{{ x.who }}"
       data-words="{{ x.search }}" data-proof="{{ 'firm' if x.company }}" data-needs="{{ 'yes' if x.buyer }}" data-review="{{ 'yes' if x.reviews }}">
       {% if x.anchor %}<span id="{{ x.anchor }}" data-jump="org" data-choice="{{ x.who }}"></span>{% endif %}
       <div class="work-labels">
         <b data-col="分野">{{ x.field }}</b><span data-col="期">{{ x.period }}</span>
         {% if x.method != '初回公募' %}<span>{{ x.method }}</span>{% endif %}
-        <span>結果公表 <time data-col="結果公表日" datetime="{{ x.date }}">{{ x.date|replace('-', '/') }}</time></span>
+        <span>結果公表 <time data-col="結果公表日" data-raw="{{ x.date }}" datetime="{{ x.date }}">{{ x.date|replace('-', '/') }}</time></span>
         {% if not x.overview %}<span data-col="概要の状況">概要公表前</span>{% endif %}
       </div>
       <h3><a href="#{{ x.id }}" data-col="開発目標の要約">{{ x.title }}</a></h3>
       <p class="fund-name">代表機関　<strong data-col="代表機関">{{ x.org }}</strong></p>
+      {% if x.rename %}<p class="fund-plan">現在の社名　<span data-col="現在の社名">{{ x.rename.name }}</span> <a href="{{ x.rename.source }}" data-col="社名変更の案内" data-href>変更のお知らせ ↗</a></p>{% endif %}
+      {% set plan = x.plan %}
+      {% if plan.stop %}
+        <p class="fund-plan"><b>実施予定</b> <span data-col="開始予定">{{ plan.start }}</span>〜<span data-col="終了予定">{{ plan.stop }}</span>
+          <a href="{{ plan.url }}" data-col="PRシート" data-href>PRシート集 p.{{ plan.page }} ↗</a>
+          <small data-col="資料の版">{{ plan.version }}</small>
+          {% if plan.annotated %}<small data-col="期間の注記">{{ plan.status }}</small>{% endif %}
+        </p>
+      {% elif plan.url %}
+        <p class="fund-plan"><span data-col="PR資料の状態">{{ plan.status }}</span>
+          <a href="{{ plan.url }}" data-col="冊子の目次" data-href>目次 p.{{ plan.page }} ↗</a>
+          <small data-col="資料の版">{{ plan.version }}</small>
+        </p>
+      {% endif %}
       <div class="work-links">
         {% if x.company %}<a href="{{ base }}/kigyo/#{{ x.company }}">{{ x.firm }}の企業情報 →</a>{% endif %}
         {% if x.id == 'fund-64' %}<a href="{{ base }}/industry/updates/#imv-kanagawa-test-site">川崎の試験所の開業予定 →</a>{% endif %}
@@ -72,6 +93,7 @@
   {% endfor %}
   </div>
   {{ tool.more() }}
+  {% with schedule=hub.schedule %}{% include "fund_periods.html" %}{% endwith %}
   <section class="hub-block" id="distribution">
     <span class="kicker">BY ROUND</span>
     <h2>採択結果が出た課題の内訳</h2>
@@ -111,7 +133,7 @@
     <p class="hub-fine">このほか採択者のいなかった公募が{{ hub.none|length }}件あります。{% for t in hub.none %}<a href="{{ t.url }}">{{ t.label }}・{{ t.name }} ↗</a>{{ '、' if not loop.last else '。' }}{% endfor %}再公募の結果は別に数えます。</p>
     <h3>採択先の説明を読む</h3>
     <p class="hub-blurb">JAXAのPRシート集には、各機関が目指す成果や開発の進め方を図入りで説明した資料があります。メディア向けの連絡先が載ったものもあります。取引や技術提案の相談には、<a href="{{ base }}/kigyo/">企業一覧</a>で各社の受付条件を確認してください。</p>
-    <div class="directory-jumps"><a href="https://fund.jaxa.jp/content/uploads/20251020_1st_term_PR_sheets.pdf">第一期のPRシート集（PDF）↗</a><a href="https://fund.jaxa.jp/content/uploads/2nd_term_PR_sheets.pdf">第二期のPRシート集（PDF）↗</a></div>
+    <div class="directory-jumps"><a href="#periods">開発の終了予定と紹介シート集を見る ↑</a></div>
     <h3>集計方法と出典</h3>
     <p class="hub-blurb">JAXAの公募テーマのページ{{ hub.calls }}件（再公募・追加公募を含む）と採択結果PDFを突き合わせ、採択があった{{ hub.adopted }}ページの課題を収録しました。複数ページにわたるIMVの課題は1件、三菱電機の同名の補助と委託は別の2件です。評価や追加支援は新しい採択に加えていません。</p>
     <p class="hub-blurb">公表日はテーマページとお知らせに基づきます。個別の開発概要が未公表の{{ hub.overview_pending }}件は、公表済みの課題名とテーマを基に整理しました。評価の結論や条件はリンク先で指摘事項も確認してください。機関名検索では文字の幅と空白の違いを吸収し、社名などから同じ企業と確認した{{ hub.seen_companies }}社には企業情報を付けています。</p>

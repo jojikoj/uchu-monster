@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from . import config, industry, qualified, research, statistics_index
 
-GROUPS = ("entry", "parts", "sourcing", "research", "local", "business", "field", "mission", "careers")
+GROUPS = ("entry", "parts", "materials", "sourcing", "research", "local", "business", "field", "mission", "careers")
 PREFIX = "industry/"
 
 
@@ -69,6 +69,17 @@ def validate_source(label, url):
         raise ValueError("資料へのリンク " + url)
 
 
+def validate_comparison(row):
+    """比較する2件を、本文で挙げた一次資料に結び付ける。"""
+    sample = row["comparison"]
+    cited = {url for item in row["evidence"] for _, url in item["refs"]}
+    if (not sample["title"] or len(sample["entries"]) != 2 or not all(sample["entries"])
+            or len(sample["sources"]) != 2 or not set(sample["sources"]) <= cited
+            or not sample["rows"] or any(len(x) != 3 or not all(x) for x in sample["rows"])
+            or len({x[0] for x in sample["rows"]}) != len(sample["rows"])):
+        raise ValueError("比較表の2例と一次資料 " + row["id"])
+
+
 def prepare(articles, testing, now):
     pages, ids = {}, set()
     for code in GROUPS:
@@ -115,6 +126,11 @@ def prepare(articles, testing, now):
                     terms.append(name)
                     refs += 1
                     sources.add(url)
+            if "comparison" in row:
+                validate_comparison(row)
+                sample = row["comparison"]
+                terms += [sample["title"], *sample["entries"], "比較表 記入用 CSV"]
+                terms.extend(v for cells in sample["rows"] for v in cells)
             row["search"] = " ".join(terms)
             row["refs"] = refs
             row["url"] = row["evidence"][0]["refs"][0][1]
@@ -131,6 +147,28 @@ def prepare(articles, testing, now):
     for page in pages.values():
         page["menu"] = menu
     return pages
+
+
+def check_awards(pages, hub):
+    """契約例の金額、日付、契約先と一次資料のページを契約一覧の各行と突き合わせる。"""
+    lookup = {
+        hub[kind]["path"] + "#" + row["id"]: row
+        for kind in ("history", "routes") for row in hub[kind]["rows"]
+    }
+    for page in pages.values():
+        for question in page["rows"]:
+            for example in question["evidence"]:
+                if "record" not in example:
+                    continue
+                contract = lookup.get(example["record"])
+                if not contract:
+                    raise ValueError("契約例の参照先 " + example["record"])
+                name = contract.get("party") or contract["name"]
+                stamp = contract["date"].replace("-", "/")
+                prefix = f'{stamp}　{name}と{contract["price"]:,}円で契約。'
+                if (not example["text"].startswith(prefix)
+                        or contract["url"] not in {url for _, url in example["refs"]}):
+                    raise ValueError("契約例の記述と原表を照合 " + example["record"])
 
 
 def write(page):

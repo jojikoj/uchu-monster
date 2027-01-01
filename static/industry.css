@@ -705,3 +705,23 @@ a.sales-plot:hover {background:var(--surface-2)}
   .finance-chain summary span {font-size:.74rem}
   .finance-chain li {font-size:.82rem}
 }
+
+.fund-item .fund-plan { margin:3px 0; font-size:.92rem; line-height:1.8; }
+.fund-plan a,.period-chart a { color:var(--accent-ink); font-weight:700; }
+.fund-plan a { display:inline-block; min-height:29px; padding:2px 0; margin-right:6px; }
+.fund-plan small { color:var(--text-2); font-size:.83rem; }
+.period-chart { display:grid; gap:1px; max-width:820px; list-style:none; margin:16px 0 20px; padding:0; font-variant-numeric:tabular-nums; }
+.period-chart a { display:grid; align-items:center; grid-template-columns:4.8em minmax(0,1fr) 5em; gap:10px; min-height:44px; padding:5px 6px; }
+.period-chart a:hover { background:var(--surface-2); }
+.period-chart span,.period-chart i { display:block; height:14px; background:var(--surface-3); border-radius:2px; }
+.period-chart i { background:var(--accent); }
+.period-chart strong { text-align:right; }
+@media(max-width:760px) {
+  .period-chart a { font-size:.91rem; padding-inline:0; gap:4px; }
+  .fund-item .fund-plan { margin-top:6px; }
+}
+@media print {
+  .period-chart a.js-only { display:grid!important; }
+  .period-chart span,.period-chart i { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .period-chart { break-inside:avoid; }
+}

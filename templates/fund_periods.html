@@ -1,0 +1,21 @@
+<section class="hub-block" id="periods">
+  <span class="kicker">DEVELOPMENT SCHEDULE</span>
+  <h2>実施機関が示した開発の終了予定</h2>
+  <p class="hub-blurb">第一期と第二期で実施予定を確認できた{{ schedule.count }}件のうち、最多は{{ schedule.peak }}年の{{ schedule.max }}件です。評価などで期間が変わることがあります。終了予定を過ぎても、完了や実用化を確認したわけではありません。</p>
+  <p class="hub-fine">終了予定の暦年ごとの件数です。<span class="js-only">年を選ぶと、ほかの条件を解除してその年の課題を表示します。</span></p>
+  <ol class="period-chart" role="list">
+    {% for year,n in schedule.years %}
+    <li id="end-{{ year }}" data-jump="finish" data-choice="{{ year }}">
+      <a class="js-only" href="#end-{{ year }}"><b>{{ year }}年</b><span><i style="width:{{ (100*n/schedule.max)|round(2) }}%"></i></span><strong>{{ n }}件 ↑</strong></a>
+      <noscript><b>{{ year }}年</b>　{{ n }}件</noscript>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="hub-blurb">JAXAのPRシート集の{{ schedule.sheets }}ページを採択結果と照合しました。第一期の三菱電機は補助と委託の2課題を<a class="sub-link" href="{{ schedule.books[0].url }}#page=35">1枚で紹介</a>しています。ここでは採択課題ごとに数えました。</p>
+  <p class="hub-blurb"><a href="#fund-59">東京海洋大学の課題</a>は紹介資料の年数と年月の表記が異なるため、終了欄の2033年3月を使いました。</p>
+  <p class="hub-blurb">第二期で紹介ページがない{{ schedule.waiting }}件と、冊子の対象外の第三期{{ schedule.other }}件は集計から外しました。下のCSVには、期間を空欄にして掲載状況を記しています。</p>
+  <div class="directory-jumps">
+    <a class="action-link" href="{{ base }}/{{ schedule.file }}" download>全{{ hub.rows|length }}課題と実施予定をCSVで保存 ↓</a>
+    {% for book in schedule.books %}<a href="{{ book.url }}">{{ book.period }} PRシート集（{{ book.version }}・PDF）↗</a>{% endfor %}
+  </div>
+</section>

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% block main %}
+{% call tool.header("COMPANY TIMELINES", hub.description) %}
+  <a href="#companies">収録{{ hub.rows|length }}社と資料の種類 ↓</a>
+  <a href="#method">対象期間と全社のCSV ↓</a>
+  <a href="{{ base }}/kigyo/">企業を比較 →</a>
+{% endcall %}
+<div class="section hub timeline" data-log-book data-columns='{{ hub.columns|tojson }}'>
+  <nav class="timeline-examples" aria-label="年表の見どころ">
+  {% for key,name,example in hub.examples %}
+    <a href="#{{ hub.focus[key][0] if key in hub.focus else 'firm-' ~ key }}"><b>{{ name }}</b><span>{{ example }} <i aria-hidden="true">↓</i></span></a>
+  {% endfor %}
+  </nav>
+  <div class="timeline-picker js-only" id="pick">
+    <label>企業を選ぶ
+      <select data-choose-log autocomplete="off">
+        {% for row in hub.rows %}
+          <option value="{{ row.id }}"{% if row.firm == hub.examples[0][0] %} selected{% endif %}>{{ row.name }}（{{ row.events|length }}行）</option>
+        {% endfor %}
+      </select>
+    </label>
+    <a href="#companies">企業の一覧から選ぶ ↓</a>
+  </div>
+  <noscript><p>このページには{{ hub.rows|length }}社分の年表があります。<a href="#companies">会社を選んで該当の年表に移動できます。</a></p></noscript>
+  {% for row in hub.rows %}
+  <article id="{{ row.id }}" class="timeline-doc" data-log="{{ row.name }}" data-report-item tabindex="-1">
+    <header>
+      <div class="timeline-byline">
+        <b>{{ row.counts|length }}種類の資料　／　{{ row.events|length }}行</b>
+        <a href="#pick" class="js-only">企業を替える ↑</a>
+        <div data-pin-target></div>
+      </div>
+      <h2{% if row.firm in hub.focus %} id="{{ hub.focus[row.firm][0] }}" data-log-sample="{{ hub.focus[row.firm][1] }}"{% endif %}><a href="#{{ row.id }}">{{ row.title }}</a></h2>
+      <details class="log-about">
+        <summary>事業内容と関連資料{% if row.needs %}・公表した技術ニーズ{{ row.needs.count }}件{% endif %}</summary>
+        <p>{{ row.what }}</p>
+        <div class="directory-jumps">
+        <a href="{{ base }}/kigyo/#{{ row.firm }}">事業と窓口 →</a>
+        {% if row.needs %}<a href="{{ base }}/nyusatsu/needs/#buyer-{{ row.firm }}">公表した技術ニーズ {{ row.needs.count }}件 →</a>{% endif %}
+        {% if row.counts.deals %}<a href="{{ base }}/industry/deals/#by-{{ row.firm }}">取引と協業の相手 →</a>{% endif %}
+        {% if row.registry %}<a href="{{ row.registry.url }}">法人番号 {{ row.registry.number }}を確認 ↗</a>{% endif %}
+      </div>
+      {% if row.needs and row.needs.organizer %}<p class="timeline-caution">長野の商談会の提案は事務局が窓口です。提出先と期限を公開ニーズのページで確認してください。</p>{% endif %}
+      </details>
+      {% if row.firm=="skyperfect-jsat" %}<p class="timeline-caution">2026年4月1日、持株会社が子会社を吸収合併してスカパーJSATに社名を変更しました。<a href="{{ hub.merger }}">合併前後の法人について ↗</a></p>
+      {% elif row.firm in ("qps","axelspace") %}<p class="timeline-caution">決算は持株会社の連結数値です。事業会社単体の金額とは分けて読んでください。</p>
+      {% elif row.firm=="astroscale" %}<p class="timeline-caution">決算はグループの連結数値、ADRAS-Jの運用に関する発表は国内事業会社のものです。</p>{% endif %}
+    </header>
+    <details class="log-options js-only">
+      <summary>資料・年・仕事で絞る、並べ替える</summary>
+    <div class="timeline-controls js-only" role="search" aria-label="{{ row.name }}の年表を絞り込む">
+      <label>資料
+        <select data-log-kind autocomplete="off">
+          <option value="">全{{ row.counts|length }}種類</option>
+          {% for key,(label,when) in hub.kinds.items() if key in row.counts %}
+            <option value="{{ key }}">{{ label }}（{{ row.counts[key] }}）</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>暦年
+        <select data-log-year autocomplete="off">
+          <option value="">すべて</option>
+          {% for y in row.years %}<option value="{{ y }}">{{ y }}年</option>{% endfor %}
+          {% if row.unknown %}<option value="unknown">日付不明</option>{% endif %}
+        </select>
+      </label>
+      <label class="log-query">仕事や相手先
+        <input type="search" data-log-text maxlength="90" autocomplete="off" placeholder="年表の中を検索">
+      </label>
+      <label>日付の順序
+        <select data-log-order autocomplete="off"><option value="desc">新しい順</option><option value="asc">古い順</option></select>
+      </label>
+    </div>
+    </details>
+    <p class="log-applied" data-log-applied hidden></p>
+    <div class="timeline-tools">
+      <div class="log-results">
+        <strong role="status" aria-live="polite" data-log-result>全{{ row.events|length }}行</strong>
+        <button type="button" class="reset-link js-only" data-log-clear>条件をクリア</button>
+      </div>
+      <div class="log-actions js-only">
+        <button type="button" class="soft-btn" data-log-save>表示分をCSVで保存 ↓</button>
+        <button type="button" class="soft-btn" data-log-print>この年表を印刷</button>
+      </div>
+    </div>
+    <p class="timeline-fine">日付は公表日または契約日です。融資枠・契約額・売上高などは意味や対象期間が違うため、合算しません。</p>
+    <p class="timeline-empty" data-log-empty hidden>この条件の記録はありません。別の年や資料を選ぶか、条件をクリアしてください。</p>
+    <ol class="log-events" role="list">
+      {% for e in row.events %}
+      <li id="{{ e.id }}" tabindex="-1" data-event="{{ e.kind }}" data-checked="{{ e.checked }}">
+        <div class="log-day">
+          {% if e.day %}<time datetime="{{ e.day }}">{{ e.day|replace('-', '/') }}</time>{% endif %}
+          <span data-when>{{ e.meaning }}</span>
+        </div>
+        <div class="log-story">
+          <div class="log-heading"><span data-kind-label>{{ e.label }}</span><span data-name>{{ e.name }}</span></div>
+          <h3><a href="#{{ e.id }}">{{ e.title }}</a></h3>
+          {% if e.amount %}<p class="log-amount"><b>{{ e.metric }}</b> <strong>{{ e.amount }}</strong></p>{% endif %}
+          {% if e.detail %}<p class="log-detail">{{ e.detail }}</p>{% endif %}
+          <div class="log-links">
+            <a data-link href="{{ base }}/{{ e.link }}" aria-label="詳しく見る　{{ e.title }}">詳しく見る →</a>
+            {% if e.extra_link %}<a data-other href="{{ base }}/{{ e.extra_link }}">ニュースでも読む →</a>{% endif %}
+            <a data-source href="{{ e.url }}" aria-label="一次資料　{{ e.title }}　{{ e.day }}">一次資料 ↗</a>
+            {% if e.extra_url %}<a data-extra href="{{ e.extra_url }}">{{ '合併のお知らせ' if e.extra_url == hub.merger else '実施予定の資料' if e.kind == 'fund' else '関連資料' }} ↗</a>{% endif %}
+            <small>確認 {{ e.checked|replace('-', '/') }}</small>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="timeline-paper">UCHU　{{ canonical }}#{{ row.id }}　／　各行の詳細から対象範囲と出典を確認できます。</p>
+    <div class="directory-jumps"><a class="js-only" href="#pick">企業を替える ↑</a><a href="#companies">収録企業の一覧 ↓</a><a href="#method">収録範囲と全件CSV ↓</a></div>
+  </article>
+  {% endfor %}
+  <section class="hub-block" id="companies">
+    <h2>会社と資料の種類から選ぶ</h2>
+    <p class="hub-blurb">会社名を選ぶと、その企業の年表を開きます。数字は資料の種類ごとの掲載行数です。</p>
+    <div class="timeline-filter js-only" role="search" aria-label="企業を探す">
+      <label>企業名や事業
+        <input type="search" data-log-company maxlength="100" autocomplete="off" placeholder="例　衛星、輸送、QPS">
+      </label>
+      <label>資料がある会社
+        <select data-log-proof autocomplete="off"><option value="">すべて</option>
+        {% for key,(label,when) in hub.kinds.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select>
+      </label>
+      <strong role="status" data-log-count></strong>
+      <button type="button" class="reset-link" data-lookup-clear>条件をクリア</button>
+    </div>
+    <ul class="log-companies" role="list">
+      {% for row in hub.rows %}
+      <li data-index="{{ row.name }} {{ row.english }} {{ row.areas }} {{ row.what }}" data-kinds="{{ row.counts|join(' ') }}">
+        <a href="#{{ row.id }}"><b>{{ row.name }}</b>
+          <span>{% for key,(label,when) in hub.kinds.items() if key in row.counts %}<small>{{ label }} {{ row.counts[key] }}</small>{% endfor %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p hidden data-no-firms>該当する会社がありません。年表の対象外の企業も企業データベースから調べられます。</p>
+    <div class="directory-jumps"><a href="{{ base }}/kigyo/">ほかの企業も調べる →</a><a href="{{ base }}/nyusatsu/vendors/">JAXAの契約先から探す →</a></div>
+  </section>
+  <section class="hub-block" id="method">
+    <h2>どの記録を載せたか</h2>
+    <p class="hub-blurb">{{ hub.checked|replace('-', '/') }}確認。UCHUが扱う{{ hub.kinds|length }}種類のうち2種類以上に記録がある{{ hub.rows|length }}社を掲載しています。企業の全活動を網羅するものではありません。</p>
+    <p class="hub-blurb">1社につき契約や公表のたびに1行を使います。同じ取引を両社から引ける場合はそれぞれの年表に載ります。取引とニュースで同じ発表を扱った{{ hub.merged }}件は1行にまとめ、日付が分からない{{ hub.undated }}行は各年表の末尾に載せました。全{{ hub.total }}行を案件数には換算できません。</p>
+    <div class="log-guide">
+      <p><b>採択と公的契約</b><a href="{{ base }}/industry/fund/">宇宙戦略基金</a>は代表機関と結果公表日を記載。JAXAの物品・役務は、<a href="{{ base }}/nyusatsu/contracts/">競争入札</a>が2022年4月から2026年10月30日、<a href="{{ base }}/nyusatsu/routes/">企画競争と技術提案方式</a>が2026年4月から10月30日までです。変更・単価契約と0円以下の行は除きました。</p>
+      <p><b>資金と事業の規模</b><a href="{{ base }}/industry/financing/">資金調達</a>は2026年に企業が発表した事例です。融資枠や過去の調達を含む場合があります。<a href="{{ base }}/industry/sales/">通期決算</a>は発表日で並べ、対象期間と連結・事業別の範囲を各行で示します。</p>
+      <p><b>企業間の仕事と進み具合</b><a href="{{ base }}/industry/deals/">取引・協業</a>は初回の発表と続報を分けました。<a href="{{ base }}/industry/updates/">企業の動き</a>は公式発表からの抜粋です。採択、契約、製造、実証で相手が同じでも、別々の案件が含まれます。</p>
+    </div>
+    <div class="directory-jumps">
+      <a class="action-link" href="{{ base }}/{{ hub.file }}" download>全社の年表 {{ hub.total }}行をCSVで保存 ↓</a>
+      <a href="{{ base }}/industry/#downloads">ほかの資料と集計 →</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

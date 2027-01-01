@@ -39,8 +39,13 @@
   // アルファベットの略称は、社名の途中や空白を消した語の境界には当てない。
   // 「NPM High-Tech」の一部が「MHI」になってしまうため、元の語も保持する。
   function searchKey(raw) {
-    const tokens = raw.normalize("NFKC").toLowerCase().match(/[a-z0-9]+/g);
-    return {flat:norm(raw), latin:new Set(tokens)};
+    const literal = raw.normalize("NFKC").toLowerCase().replace(/[‐‑‒–—－]/g, "-");
+    const latin = new Set(literal.match(/[a-z0-9]+/g));
+    // D-Orbit のように社名の中にハイフンがある場合に限り、つないだ綴りも認識する。
+    if (literal.includes("-")) {
+      for (const token of literal.match(/[a-z]+(?:-[a-z]+)+/g) || []) latin.add(token.replaceAll("-", ""));
+    }
+    return {flat:norm(raw), latin};
   }
   const variants = new Map(), normalizedVariants = new Map();
   for (const group of [
@@ -61,6 +66,7 @@
     ["宇宙ニュース","宇宙産業ニュース","業界ニュース"], ["衛星コンステ","衛星コンステレーション"],
     ["リモセン","リモートセンシング"], ["デブリ除去","宇宙ごみの除去","スペースデブリ除去"],
     ["スターリンク","Starlink"], ["契約金額","受注金額"], ["調達予定","発注予定","公告予定","入札予定"],
+    ["HTV-X","新型宇宙ステーション補給機"], ["ファルコン9","Falcon 9"], ["SpaceX","スペースX","スペースエックス"], ["Rocket Lab","ロケットラボ"],
     ["JAXA","宇宙航空研究開発機構"], ["宇宙戦略基金","JAXA基金"], ["ロケット打上予定","ロケットの打ち上げ予定"], ["衛星データ","衛星のデータ"]
   ]) {
     for (const name of group) variants.set(norm(name),
@@ -126,15 +132,58 @@
     if (!index) index = fetch(root.dataset.index, {credentials: "omit"}).then(r => {
       if (!r.ok) throw Error("検索データを取得できません");
       return r.json();
-    }).then(rows => rows.map(([type, name, path, detail, extra, end]) => ({
+    }).then(rows => rows.map(([type, name, path, detail, extra, end, english]) => ({
+      english: english && terms(english).join(""),
       type, name, path, detail, end, expires: end && Date.parse(end), title: searchKey(name), key: searchKey([name, detail, extra].join(" "))
     }))).catch(err => { index = null; throw err; });
     return index;
   }
+  // 日付を絞るリンクに渡すのは、公開データで使う固定の機体名・射場名だけ。
+  const flightScopes = new Map([
+    ["world", ""], ["jp", "日本"], ["tanegashima", "種子島"], ["kii", "スペースポート紀伊"],
+    ["uchinoura", "内之浦"], ["h3", "H3"], ["epsilon", "イプシロン"], ["kairos", "カイロス"],
+    ["falcon9", "ファルコン9"], ["spacex", "SpaceX"], ["nasa", "NASA"], ["jaxa", "JAXA"],
+    ["rocketlab", "Rocket Lab"], ["electron", "エレクトロン"]
+  ]);
+  const subjects = new Map([["世界","world"],["日本国内","jp"],["国内","jp"],["日本ノ射場","jp"],
+    ["種子島宇宙センター","tanegashima"],["串本","kii"],["内之浦宇宙空間観測所","uchinoura"],
+    ["スペースx","spacex"],["スペースエックス","spacex"],["ロケットラボ","rocketlab"]]);
+  for (const [scope,name] of flightScopes) {
+    subjects.set(norm(name),scope);
+    if (scope!=="world" && scope!=="jp") subjects.set(scope,scope);
+  }
+  function flightLink(words) {
+    const q = words.join("");
+    const when = q.match(/昨日|本日|今日|明日|明後日/);
+    if (!when) {
+      const request = q.match(/^(?:次回ノ?|次ノ)?(.*?)ノ?(?:ロケット)?(?:打上|発射)(?:ハ)?(?:予定|時間|日程|情報|イツ|予定日|スケジュール)?[?。]?$/);
+      if (!request) return null;
+      const key = subjects.get(request[1]);
+      if (key === "world" && /次回|次ノ|イツ/.test(q))
+        return {path:"/launches/", name:"次の打ち上げを調べる", detail:"日付が発表された世界の予定を日本時間で表示"};
+      if (!["spacex","nasa","rocketlab"].includes(key)) return null;
+      return {path:"/launches/#scope="+key, name:flightScopes.get(key)+"に関連する打ち上げ",
+        detail:"予定と最近の結果から、事業者や搭載物などに名前のある便を抽出"};
+    }
+    const rest = q.replace(when[0],"").replace(/ロケット(?!ラボ)|打上|発射|予定|日程|時刻|時間|速報|何時|情報|結果/g,"")
+      .replace(/^[ノハ]+|[ノハ]+$/g,"");
+    const satellite = rest==="人工衛星";
+    const key = satellite ? "world" : subjects.get(rest);
+    if (!key || !/ロケット|打上|発射/.test(q) && !["falcon9","h3","kairos","epsilon","electron"].includes(key)) return null;
+    const offset = {昨日:-1,本日:0,今日:0,明日:1,明後日:2}[when[0]];
+    const day = new Date(Date.now() + (9 + 24*offset)*3600000).toISOString().slice(0,10);
+    const name = key==="jp" ? "日本の射場" : flightScopes.get(key);
+    return {path: key==="world" && !offset ? "/launches/" : "/launches/#day="+day+"&scope="+key,
+      name:satellite ? "打ち上げ一覧で搭載物を確認" : (name ? name+"の" : "")+"打ち上げを調べる",
+      detail:day.replaceAll("-","/")+"（日本時間）・"+(satellite ? "衛星以外の便も含みます" : "掲載中の予定と結果を確認")};
+  }
   // 単独の記録よりも横断して比較できる入口が適する検索。
   const primary={
-      "/kigyo/":/宇宙関連企業|宇宙企業|企業一覧|人工衛星メーカー/,
+      "/kigyo/":/宇宙関連企業|宇宙企業|宇宙産業企業|企業一覧|^宇宙会社$/,
       "/industry/jobs/":/求人|採用情報|職種一覧|求人一覧|転職先|就職先/,
+      "/industry/materials/":/宇宙機器材料|衛星材料|宇宙用材料|材料選定|材料データベース/,
+      "/industry/timeline/":/企業年表|企業別ノ|事業年表|企業研究|年表|時系列/,
+      "/industry/deals/":/企業間取引|取引関係|取引事例|取引ト協業|サプライチェーン|供給先|納入先|販売代理店/,
       "/industry/financing/":/上場|資金調達|エクイティ|ipo/,
       "/industry/field/#positioning":/^衛星測位$|測位精度|高精度測位|測位ノ仕組ミ/,
       "/industry/field/#free-imagery":/(?:無料|タダ).*(?:衛星画像|人工衛星写真)|(?:衛星画像|衛星写真).*無料/,
@@ -146,13 +195,15 @@
       "/industry/budget/":/宇宙産業予算|宇宙予算|宇宙関係予算|概算要求|政府予算|予算案|宇宙開発予算/,
       "/industry/data/":/衛星(データ|画像|写真)|入手先|リモートセンシング|衛星観測/,
       "/industry/regions/":/都道府県|地域別|産業集積|地域ノ宇宙産業|全国ノ宇宙企業/,
+      "/nyusatsu/":/^(?:jaxa|宇宙)?(?:ノ)?(?:入札|公募|公告|調達|調達情報|入札情報|調達公告|入札公告|公募情報|入札一覧)$/,
+      "/launches/":/^(?:世界ノ?)?(?:ロケット)?(?:打上|発射)(?:情報|時刻|時間|予定時間|日程|速報|予定)?$/,
       "/nyusatsu/routes/":/企画競争|技術提案方式|随意契約(?!以外)/,
       "/industry/fund/":/宇宙戦略基金|採択課題|採択一覧/,
       "/industry/":/宇宙ビジネス|宇宙産業マップ|宇宙産業参入|事業参入|業界地図|業界マップ|宇宙産業トハ/,
       "/industry/cases/":/活用|事例|自治体|漏水/,
       "/nyusatsu/calendar/":/イベント|カレンダー|展示会|セミナー/,
       "/nyusatsu/contracts/":/契約金額|契約先|落札|契約実績|受注|入札結果|過去ノ入札|随意契約以外/,
-      "/nyusatsu/vendors/":/取引先|受注企業|契約先一覧|契約先別|仕入先|受注先/,
+      "/nyusatsu/vendors/":/取引先|取引企業|受注企業|契約先一覧|契約先別|仕入先|受注先/,
       "/nyusatsu/forecast/":/公告予定|入札予定|発注予定|調達予定|発注見通シ/,
       "/kigyo/test/thermal-vacuum/":/tvac|熱真空/,
       "/guide/uchu-shien/":/補助金|支援制度|助成金/,
@@ -165,8 +216,20 @@
     "/industry/#orbit": /スペースデブリ|宇宙ゴミ/
   };
   function priority(row, query) {
+    const schedule = /予定|日程|日付|日取リ|次回|イツ|スケジュール|何時|時刻|中継/.test(query);
+    const visiting = /見学|チケット|抽選|展望|ツアー|見エル場所|駐車場/.test(query);
+    if (row.path==="/kigyo/" && /^(?:(?:日本|国内)ノ?)?宇宙(?:関連|産業)?ノ?(?:企業|会社)(?:一覧)?(?:日本|国内)?$/.test(query)) return 66;
+    if (row.path==="/launches/japan/" && /^(?:ロケット)?(?:打上|発射)(?:予定|日程|予定日|情報)?(?:日本|国内|jaxa)$/.test(query)) return 50;
+    if (row.path==="/launches/" && primary[row.path].test(query)) return 55;
+    if (row.path==="/kengaku/" && /^(?:(?:日本|国内)ノ?)?(?:ロケット)?(?:打上|発射)(?:ノ)?(?:見学|場所|場所ハドコ|見学場所|場|ツアー)$/.test(query)) return 64;
+    if (row.path==="/kengaku/kii/" && /^(?:串本|スペースポート紀伊|和歌山)(?:ノ)?(?:ロケット)?(?:打上|発射)$/.test(query)) return 44;
+    if (row.type==="企業一覧" && (/企業|メーカー|会社|事業者/.test(query) || /^(?:地上設備|人工衛星)$/.test(query))) return 45;
+    if (row.type==="見学" && visiting) return 39;
+    if (schedule && !visiting && /^\/launches\/[a-z0-9-]+-f\d+\/$/.test(row.path)) return 40;
+    if (row.path==="/launches/japan/" && /^(?:日本|国内|jaxa)ノ?(?:ロケット)?(?:打上|発射)(?:予定|日程|予定日|情報)?$/.test(query)) return 50;
+    if (row.path.startsWith("/launches/japan/results/#year-") && /20\d\d/.test(query)) return 37;
     if (primary[row.path]?.test(query)) return 26;
-    if (row.type==="打ち上げ" && /予定|日付|日程|スケジュール|イツ|何時/.test(query)) return 19;
+    if (row.type==="打ち上げ" && schedule) return 19;
     if (row.type==="見学" && /ロケット|打チ上ゲ|打上ゲ/.test(query) && !/企業|経済|産業|事例/.test(query)) return 9;
     if (row.type==="試験設備" && !row.path.includes("#") && /料金|費用|価格|設備|施設|試験場/.test(query)) return 18;
     if (row.type==="日程" && /商談会|マッチング|申込|締切/.test(query)) return 17;
@@ -177,9 +240,9 @@
       if (row.path.includes("#") && /トハ|ッテ何|何ノ略|ノ意味|ノ略|違イ/.test(query)) return 38;
       return row.title.flat.startsWith(query) ? 6 : -4;
     }
-    if (row.type==="見学" && /展望公園|見学場所|見学場|ツアー/.test(query)) return 18;
     if (row.type==="観測データ" && /海面水温|夜間光|地盤沈下|植生指数|降水量/.test(query)) return 18;
     if (row.type==="採択課題" && /採択/.test(query)) return 12;
+    if (row.type==="取引と協業" && row.path.includes("#by-") && /取引先|納入先|発注先|顧客|協力会社|仕入先/.test(query)) return 34;
     if (row.type==="企業" && /企業|会社/.test(query)) return 6;
     if (row.type==="製品" && /製品|部品/.test(query)) return 5;
     if (row.type==="過去の契約") return /受注|落札|契約/.test(query) ? 11 : -5;
@@ -190,7 +253,12 @@
   }
   // 複合語は、意味を変えずに区切れるものだけを対象にする。型番や社名内の「ノ」は維持。
   function compound(word) {
-    const parts = word.match(/^(世界|国内|日本|国|宇宙企業|宇宙産業|宇宙開発|宇宙政策|宇宙戦略基金|jaxa)ノ?(宇宙市場|宇宙企業|宇宙予算|市場規模|売上高|決算|ニュース|予算|入札結果|調達予定|採択一覧|採択企業|契約金額|公募|採択|補助金)(推移)?$/);
+    // 「H3ロケット打ち上げ予定」と「H3 ロケット 打ち上げ 予定」は同じ条件。
+    const place = word.match(/^(.+?)(?:ロケット)?発射場$/);
+    if (place) return [place[1],"発射場"];
+    const launch = word.match(/^(.*?)(ロケット)?(?:打上|発射)(予定日|予定時間|予定|日程|時間|時刻|情報|場所|見学場所|見学|中継|実績|結果|速報|スケジュール|今日|明日)?$/);
+    if (launch) return [launch[1].replace(/^(日本|国内)ノ$/, "$1"),launch[2],"打上",launch[3]].filter(Boolean);
+    const parts = word.match(/^(世界|国内|日本|国|宇宙企業|宇宙産業|宇宙開発|宇宙政策|宇宙戦略基金|jaxa)ノ?(宇宙市場|宇宙企業|宇宙予算|市場規模|売上高|決算|ニュース|予算|入札結果|調達予定|採択一覧|採択企業|契約金額|入札|公告|調達|公募|採択|補助金)(推移)?$/);
     if (!parts) return [word];
     // 「国の宇宙予算」は国名の条件に当たらない。
     return [parts[1] === "国" ? "" : parts[1], parts[2], parts[3]].filter(Boolean);
@@ -202,7 +270,7 @@
     const gloss = filters.map(t=>t.replace(/(?:トハ何ノ略|ハ何ノ略|トハ|ノ意味|ッテ何|ノ略)[?。]?$/,"")).filter(Boolean);
     for (const row of rows) {
       if (row.expires && row.expires <= at) continue;
-      const legal = row.type === "企業" && company && company !== query && row.title.flat === company;
+      const legal = row.type === "企業" && company && (row.title.flat === company || row.english === company);
       const searchTerms = includeVariants && row.path==="/nyusatsu/contracts/" && filters.includes("随意契約以外")
         ? filters.map(w=>w==="随意契約以外" ? "競争入札" : w) : filters;
       if (!legal && !match(row.key, searchTerms, includeVariants)
@@ -264,6 +332,22 @@
         links.append(b);
       }
       list.append(links);
+      return;
+    }
+    const flights = expand && !additions && flightLink(words);
+    if (flights) {
+      // 一覧を開くための操作。予定が存在するかは一覧側で判定し、検索件数には含めない。
+      report.textContent = flights.path.includes("#day=") ? "日付を指定して一覧を開けます" : "打ち上げ一覧を開けます";
+      const section = el("section"), link = el("a","","search-hit");
+      link.href = flights.path;
+      link.append(el("strong",flights.name),el("span",flights.detail));
+      link.addEventListener("click", () => {
+        hideSearch();
+        if (link.hash && location.pathname===link.pathname && location.hash===link.hash)
+          window.dispatchEvent(new Event("hashchange"));
+      });
+      section.append(el("h3","打ち上げの日程"),link);
+      list.append(section);
       return;
     }
     report.textContent = "検索中…";
@@ -440,5 +524,5 @@
     setInterval(refreshDates, 30000);
     window.addEventListener("pageshow",refreshDates);
   }
-  window.Uchu = {one, all, el, norm, searchKey, terms, match, showSearch, track, loadIndex, groupLinks, menu, hideSearch};
+  window.Uchu = {one, all, el, norm, searchKey, terms, match, showSearch, track, loadIndex, groupLinks, menu, hideSearch, flightScopes};
 })();

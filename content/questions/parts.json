@@ -194,6 +194,10 @@
           "industry/parts/#qualified"
         ],
         [
+          "熱制御フィルムの部品番号を比べる",
+          "industry/materials/#film-code"
+        ],
+        [
           "仕入先登録と問い合わせの違い",
           "industry/sourcing/#supplier-registration"
         ],
