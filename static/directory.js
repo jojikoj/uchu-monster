@@ -154,10 +154,16 @@
     }
   });
   let bounced = false;
+  let sheetHash = null;
   query.addEventListener("change", () => {
     if (query.value.trim()) track(event + "filter", {has_results: lastCount ? "yes" : "no"});
   });
   function reveal() {
+    // 同じタブで別の共有リンクに移るときは、close で元の選択を復元してから開き直す。
+    if (sheetHash !== null) {
+      if (sheet.open && sheetHash !== location.hash) sheet.close();
+      return;
+    }
     const id = location.hash.slice(1);
     const request = productMode && id.startsWith("request-p-");
     const item = cards.find(c => c.card.id === (request ? id.slice(8) : id));
@@ -170,6 +176,7 @@
       option.checked = true;
       render();
       requestAnimationFrame(() => {
+        if (location.hash.slice(1) !== id) return;
         option.closest("fieldset").scrollIntoView({block:"start",behavior:"instant"});
         option.focus({preventScroll:true});
       });
@@ -183,6 +190,7 @@
       }
       if (compact) showDetails(item,true);
       requestAnimationFrame(() => {
+        if (location.hash.slice(1) !== id) return;
         item.card.scrollIntoView({block: item.card.clientHeight > innerHeight * .8 ? "start" : "center", behavior:"instant"});
         item.card.focus({preventScroll:true});
         if (request && !sheet.open) one("[data-ask-product]", item.card).click();
@@ -405,6 +413,7 @@
     stack.checked = chosen.size > 2 && matchMedia("(max-width: 710px)").matches;
     comparison();
     sheet._returnTo = trigger;
+    sheetHash = location.hash;
     sheet.showModal();
     one(".sheet-body", sheet).scrollTop = 0;
     if (inquiry) one("[data-rfq-start]").click();
@@ -430,6 +439,9 @@
       previous = null;
       setPicked();
     }
+    const navigated = sheetHash !== location.hash;
+    sheetHash = null;
+    if (navigated) return reveal();
     if (/^#(compare=|request-p-)/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
   });
   all("[data-example]").forEach(button => button.addEventListener("click", () =>
