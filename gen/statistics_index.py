@@ -4,7 +4,7 @@ from __future__ import annotations
 import csv
 from collections import defaultdict
 
-from . import config, contract_stats, fiscal, market, opportunities
+from . import config, contract_stats, fiscal, fund_periods, market, opportunities
 
 TOPICS = "industry/fund/themes.csv"
 HOLDERS = "industry/fund/organizations.csv"
@@ -63,6 +63,7 @@ def aggregate(fund, calls):
 
 
 def write_fund(fund):
+    fund_periods.write(fund)
     out = config.DIST_DIR / TOPICS
     out.parent.mkdir(parents=True, exist_ok=True)
     url = BASE + fund["path"]
@@ -123,6 +124,11 @@ def prepare(hub, stats, needs):
                fund["path"]+"#distribution",[("公募テーマ別",TOPICS),("代表機関別",HOLDERS)],
                ["https://fund.jaxa.jp/jigyou/","https://fund.jaxa.jp/kobo/"],
                ["採択課題数","代表機関の名義数","分野","期"])]
+    fund["datasets"].append(schema("宇宙戦略基金の採択課題と実施機関が示した予定",
+        "第一期と第二期のPRシート集で照合した開始・終了の予定。紹介がない課題は採択結果と掲載状況だけを記載。",
+        fund["path"]+"#periods",[("採択結果と実施予定",fund_periods.FILE)],
+        fund["schedule"]["sources"] + ["https://fund.jaxa.jp/jigyou/"],
+        ["代表機関","採択結果の公表日","開始予定","終了予定","資料の版"]))
     write_fund(fund)
     work = stats["work"]["spans"]
     # 一覧に掲載する数値は、CSV生成時の集計から取る。単位と重複の有無を読者が選べるようにする。
@@ -135,6 +141,8 @@ def prepare(hub, stats, needs):
             ("府省別の概算要求", "2027年度の要求と前年度欄。金額のない事項要求は別記。",budget["file"],budget["path"]+"#ministries",len(src["agencies"])),
             ("当初予算案等の推移", "2022〜2026年度。当初案・補正・基金の集計範囲は注記を参照。",budget["archive"],budget["path"]+"#history",len(src["history"]))]),
         ("技術開発・商談", [
+            ("基金の採択と実施予定", "採択時の名義、結果公表日、実施期間の予定とPRシートのページ。未確認の期間は空欄。",
+             fund_periods.FILE,fund["path"]+"#periods",len(fund["rows"])),
             ("基金の公募テーマ", "再公募・追加公募を区別。結果が未公表なら件数は空欄。",TOPICS,fund["path"]+"#distribution",len(fund["topics"])),
             ("基金の代表機関", "期別・分野別の採択課題数と、各機関の課題を開くリンク。",HOLDERS,fund["path"]+"#distribution",len(fund["holders"])),
             ("公開ニーズの工程と条件", "16工程を全6分野と宇宙関連4分野に分けて集計。複数の条件に重複あり。",needs["cross_csv"],needs["path"]+"#requirements",len(needs["cross"])*len(needs["tags"])),
@@ -155,6 +163,16 @@ def prepare(hub, stats, needs):
             ("資金調達企業の年表", "企業ごとの調達発表、基金の採択課題、競争入札の契約日と原資料。",
              info["compare"]["file"],info["path"]+"#compare",len(info["compare"]["events"])),
             ("上場時の公表資料", "連結決算を掲載した会社の上場日・証券コードと発表資料。",info["list_file"],info["path"]+"#listings",len(info["listings"]))]))
+    if "deals" in hub:
+        deals = hub["deals"]
+        hub["downloads"].insert(1,("企業間の取引と協業", [
+            ("取引・協業の事例", "両社の役割、発表ごとの経緯と契約後の続報。資料が複数ある場合も1案件1行。",
+             deals["file"],deals["path"]+"#method",len(deals["rows"]))]))
+    if "timeline" in hub:
+        log = hub["timeline"]
+        hub["downloads"].insert(1,("企業ごとの動き", [
+            ("宇宙企業の事業年表", "採択、契約、資金調達と決算など。企業別の記録で、関係する2社の年表に載る取引があります。",
+             log["file"],log["path"]+"#method",log["total"])]))
     if "japan_results" in hub:
         results = hub["japan_results"]
         hub["downloads"].append(("国内ロケットの実績", [

@@ -1,0 +1,562 @@
+{
+  "key": "materials",
+  "label": "衛星の材料と試験",
+  "title": "宇宙機器の材料選びと試験データ",
+  "meta": "衛星材料・宇宙用材料の調べ方｜CFRPの比較表、アウトガス試験、調達の実例",
+  "tag": "SPACE MATERIALS",
+  "lead": "同じ材料名でも、繊維の向きや接着剤の固め方で試験結果が変わります。JAXAやNASAの実測例を並べて、設計や見積りの前に何を確かめるかを整理できます。",
+  "image": "japan-manufacturing-strengths",
+  "pick": "衛星の材料はどこまで比べられる？",
+  "checked": "2027-01-01",
+  "rows": [
+    {
+      "id": "material-database",
+      "topic": "材料データベース",
+      "title": "人工衛星やロケットの材料は、どの資料で調べる？",
+      "lead": "真空中で放出されるガスはJAXAの材料データベース、金属の強度は物質・材料研究機構（NIMS）、炭素繊維強化プラスチック（CFRP）の力学特性はJAXAの研究資料から探せます。",
+      "check": "必要なのが材料の特性、部品の認定、実際の搭載例のどれかを決めます。試験表が見つかっても、対象の機器に採用されたとは限りません。",
+      "keywords": "宇宙機器材料 衛星材料 宇宙用材料 材料選定 人工衛星 材質 ロケット 材料データベース 強度試験 複合材 物性 材料リスト NASA 構造材料 参入",
+      "links": [
+        [
+          "衛星部品の認定とメーカー",
+          "industry/parts/#by-maker"
+        ],
+        [
+          "搭載や実証の公表例",
+          "industry/deals/"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "真空中の放出ガス",
+          "text": "JAXAの「試験データ」で、アウトガス、アウトガスレート、材料評価に分かれます。材料名のほか、製造者や用途からも検索できます。安全性実証試験と宇宙実証のデータ公開は2018年4月24日に終了しました。",
+          "refs": [
+            [
+              "JAXA 材料データベースの公開範囲",
+              "https://matdb.jaxa.jp/outline_j.html"
+            ],
+            [
+              "アウトガスの検索画面",
+              "https://matdb.jaxa.jp/Outgas/OG_search_j.html"
+            ]
+          ]
+        },
+        {
+          "item": "金属の強度",
+          "text": "NIMSの宇宙関連材料強度データシート（SDS）では、材料、特性、試験温度から該当する資料を探します。2023年1月にURLが変わりました。初回はDICEのアカウント、メールのドメイン登録、MatNaviの利用申請を確認します。",
+          "refs": [
+            [
+              "NIMS 宇宙関連材料強度データシート",
+              "https://sds.nims.go.jp/"
+            ],
+            [
+              "NIMS 移転のお知らせ",
+              "https://dice.nims.go.jp/notification/2023/01/20230117-3.html"
+            ],
+            [
+              "DICE 利用開始の手順",
+              "https://dice.nims.go.jp/usage.html"
+            ]
+          ]
+        },
+        {
+          "item": "複合材料の強度",
+          "text": "JAXAの研究資料「先進複合材料力学特性データベース」改訂版には、材料ごとの試験表があります。まず本文19ページからの一覧表を見て、積層構成と温度を選びます。",
+          "refs": [
+            [
+              "JAXA-RM-17-004 書誌と全文",
+              "https://jaxa.repo.nii.ac.jp/records/2443"
+            ],
+            [
+              "表1 掲載データ一覧（PDF 21ページ）",
+              "https://jaxa.repo.nii.ac.jp/record/2443/files/AA1730022000.pdf#page=21"
+            ]
+          ]
+        },
+        {
+          "item": "有人宇宙分野の材料",
+          "text": "JAXAの材料選定リスト（MSLDB）は、有人部門の旧SPADEシステムにあった材料特性を表計算ファイルで案内しています。利用条件は配布ページで確認できます。",
+          "refs": [
+            [
+              "JAXA 材料選定リスト",
+              "https://stage.tksc.jaxa.jp/msldb/index.html"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cfrp-test",
+      "topic": "CFRPの引張試験",
+      "title": "同じT800H/#3633の引張強度が、なぜ資料の中で違う？",
+      "lead": "表3は0°方向材、表4は繻子織物（しゅすおりもの）の縦糸方向です。25℃で試験した6本ずつの平均は2,700 MPaと867 MPa。試験片の作りが違うため、品名と室温だけを合わせても同じ条件にはなりません。",
+      "check": "まず図面や仕様書から織り方、積層構成、荷重方向、温度を拾います。ここでの値は試験片の平均です。製品の保証値や設計に使える許容値は発注者の要求文書で別に確認します。",
+      "keywords": "CFRP 炭素繊維 複合材 CFRP引張強度 積層 JAXA ACDB T800H 3633 材料試験 引張強さ 衛星材料 試験規格 しゅす織り 成形 強度データ MPa",
+      "links": [
+        [
+          "代替材の提案で先に確かめること",
+          "guide/space-parts-materials/"
+        ],
+        [
+          "衛星の構造部材を製品から探す",
+          "products/body/"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "0°方向材",
+          "text": "表3-1-1の［0］₈で、25℃の列は2,700 MPa。同じ表で温度を82℃に変えた列の平均は2,518 MPaです。",
+          "refs": [
+            [
+              "森本ほか・JAXA 表3-1-1（本文69ページ）",
+              "https://jaxa.repo.nii.ac.jp/record/2443/files/AA1730022000.pdf#page=71"
+            ]
+          ]
+        },
+        {
+          "item": "繻子織物",
+          "text": "表4-1-1の［0］₂ₛで、25℃の列は867 MPa、82℃の列は857 MPa。26℃の列もあり、つかみ部について注記があります。",
+          "refs": [
+            [
+              "森本ほか・JAXA 表4-1-1（本文101ページ）",
+              "https://jaxa.repo.nii.ac.jp/record/2443/files/AA1730022000.pdf#page=103"
+            ]
+          ]
+        }
+      ],
+      "comparison": {
+        "title": "引張強度を試験条件と比べる",
+        "entries": [
+          "表3-1-1",
+          "表4-1-1"
+        ],
+        "sources": [
+          "https://jaxa.repo.nii.ac.jp/record/2443/files/AA1730022000.pdf#page=71",
+          "https://jaxa.repo.nii.ac.jp/record/2443/files/AA1730022000.pdf#page=103"
+        ],
+        "rows": [
+          [
+            "材料",
+            "T800H/#3633",
+            "T800H/#3633"
+          ],
+          [
+            "試験片",
+            "0°方向材",
+            "繻子織物・縦糸方向"
+          ],
+          [
+            "積層構成",
+            "[0]₈",
+            "[0]₂ₛ"
+          ],
+          [
+            "各温度の試験本数",
+            "6本",
+            "6本"
+          ],
+          [
+            "25℃の平均",
+            "2,700 MPa",
+            "867 MPa"
+          ],
+          [
+            "82℃の平均",
+            "2,518 MPa",
+            "857 MPa"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "resin-cure",
+      "topic": "接着剤の硬化条件",
+      "title": "同じ接着剤なら、真空中で出るガスの量も同じ？",
+      "lead": "NASAの「EA 934」には、配合が同じで硬化条件が違う記録があります。試験で減った質量の割合（TML）は0.79％と1.07％です。両方とも用途欄が塗装を示すCOATINGの記録で、接着した部品の結果とは区別します。",
+      "check": "材料名、配合、固めた温度と時間、用途を照らします。試験時に125℃で24時間熱する工程と、その前に材料を固める工程を分けて記録します。",
+      "keywords": "宇宙用接着剤 アウトガスデータ エポキシ樹脂 放出ガス 硬化条件 配合比 TML CVCM NASA GSFC EA934 脱ガス アウトガスレート",
+      "links": [
+        [
+          "3つの測定記録と判定の考え方",
+          "guide/outgas-data/"
+        ],
+        [
+          "熱真空の試験先と公表料金",
+          "kigyo/test/thermal-vacuum/"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "配合が同じ2件",
+          "text": "1979年の記録で、いずれも重量比は100対33。GSFC10592は25℃で7日、その後60℃で24時間です。GSFC10601は25℃で30日です。TMLの差は0.28ポイントでした。",
+          "refs": [
+            [
+              "NASA アウトガスの検索（材料名にEA 934）",
+              "https://etd.gsfc.nasa.gov/capabilities/outgassing-database/"
+            ]
+          ]
+        },
+        {
+          "item": "硬化条件が同じ2件",
+          "text": "GSFC10595はGSFC10592と同じ2段階で固めています。配合は100対73、TMLは2.20％。この例だけで、配合の違いが差のすべてを生んだとは言えません。",
+          "refs": [
+            [
+              "NASA 公開測定記録",
+              "https://etd.gsfc.nasa.gov/capabilities/outgassing-database/"
+            ],
+            [
+              "NASA 測定方法と項目の意味",
+              "https://etd.gsfc.nasa.gov/capabilities/outgassing-database/user-guide"
+            ]
+          ]
+        }
+      ],
+      "comparison": {
+        "title": "配合が同じ2件を比べる",
+        "entries": [
+          "GSFC10592",
+          "GSFC10601"
+        ],
+        "sources": [
+          "https://etd.gsfc.nasa.gov/capabilities/outgassing-database/",
+          "https://etd.gsfc.nasa.gov/capabilities/outgassing-database/"
+        ],
+        "rows": [
+          [
+            "材料",
+            "EA 934",
+            "EA 934"
+          ],
+          [
+            "用途",
+            "COATING",
+            "COATING"
+          ],
+          [
+            "配合（重量比）",
+            "100対33",
+            "100対33"
+          ],
+          [
+            "硬化の1段階目",
+            "25℃・7日",
+            "25℃・30日"
+          ],
+          [
+            "硬化の2段階目",
+            "60℃・24時間",
+            "記載なし"
+          ],
+          [
+            "質量が減った割合（TML）",
+            "0.79％",
+            "1.07％"
+          ],
+          [
+            "捕集板に付いた割合（CVCM）",
+            "0.01％",
+            "0.01％"
+          ],
+          [
+            "水分再吸収率（WVR）",
+            "0.49％",
+            "0.46％"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "film-code",
+      "topic": "熱制御フィルム",
+      "title": "JAXAの認定一覧で、同じ名前の熱制御フィルムをどう見分ける？",
+      "lead": "カネカの汎用熱制御フィルムは、一覧の名称も認定の有効期限も同じですが、部品番号が2つあります。照会するときは番号の途中にあるNANNとAANNまで書きます。",
+      "check": "要求元に部品番号と必要な仕様書の改訂を確認します。メーカーには、その番号で注文できるか、最小数量、納期、試験成績書の有無を尋ねます。",
+      "keywords": "宇宙機器材料 宇宙用フィルム 熱制御材料 カネカ 汎用熱制御フィルム 熱制御材 NASDA-1048 2190 A101A 部品番号 宇宙用材料 断熱材 認定品",
+      "links": [
+        [
+          "認定一覧で熱制御材料を見る",
+          "industry/parts/#cert-thermal"
+        ],
+        [
+          "認定が残っていても注文できない例",
+          "industry/parts/#qualified"
+        ],
+        [
+          "見積りに使う型番の読み方",
+          "guide/jaxa-certified-parts/"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "番号の違い",
+          "text": "NASDA-1048/101-025R-NANN-II と NASDA-1048/101-025R-AANN-II です。ウェブ一覧は2行、2026年9月30日版のPDFは同じ欄に2つの部品番号を掲載しています。",
+          "refs": [
+            [
+              "JAXA 認定部品一覧の熱制御材料",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/parts_db/html/jp/parts_list.html"
+            ],
+            [
+              "JAXA 認定部品リスト（PDF 7ページ）",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/jp/parts/JAXA_Parts_List.pdf#page=7"
+            ]
+          ]
+        },
+        {
+          "item": "共通する文書",
+          "text": "個別仕様書はJAXA-QTS-2190/A101A、適用データシートはJAXA-ADS-2190/A101Aです。2行とも認定の有効期限は2028年11月19日です。",
+          "refs": [
+            [
+              "JAXA 部品番号と仕様書の一覧",
+              "https://ssl.tksc.jaxa.jp/eeepitnl/parts_db/html/jp/parts_list.html"
+            ]
+          ]
+        }
+      ],
+      "comparison": {
+        "title": "部品番号と文書番号を照合する",
+        "entries": [
+          "NANN",
+          "AANN"
+        ],
+        "sources": [
+          "https://ssl.tksc.jaxa.jp/eeepitnl/jp/parts/JAXA_Parts_List.pdf#page=7",
+          "https://ssl.tksc.jaxa.jp/eeepitnl/jp/parts/JAXA_Parts_List.pdf#page=7"
+        ],
+        "rows": [
+          [
+            "メーカー",
+            "カネカ",
+            "カネカ"
+          ],
+          [
+            "名称",
+            "汎用熱制御フィルム",
+            "汎用熱制御フィルム"
+          ],
+          [
+            "部品番号",
+            "NASDA-1048/101-025R-NANN-II",
+            "NASDA-1048/101-025R-AANN-II"
+          ],
+          [
+            "個別仕様書",
+            "JAXA-QTS-2190/A101A",
+            "JAXA-QTS-2190/A101A"
+          ],
+          [
+            "適用データシート",
+            "JAXA-ADS-2190/A101A",
+            "JAXA-ADS-2190/A101A"
+          ],
+          [
+            "認定の有効期限",
+            "2028-11-19",
+            "2028-11-19"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "composite-maker",
+      "topic": "材料・加工の相談先",
+      "title": "CFRPを扱う企業には、材料、パネル、成形品のどの段階で相談できる？",
+      "lead": "東レは衛星向け複合材料の種類、スーパーレジン工業は太陽電池を貼る基板の製作例、日機装はロケット用の成形品を公表しています。欲しいものが材料か、加工を終えた部品かで窓口を選びます。",
+      "check": "図面の有無、試作品か搭載品か、必要な寸法と数、検査や接着まで任せたいかを整理します。紹介した用途での新規受注や価格は、各社に確認が必要です。",
+      "keywords": "宇宙機器材料 メーカー CFRP 複合材料 成形委託 ハニカム サブストレート 日機装 SPEXA 2026 宇宙ビジネス展 スーパーレジン工業 東レ 衛星材料 仕入れ先",
+      "links": [
+        [
+          "東レの衛星構造材",
+          "products/#p-toray-satellite"
+        ],
+        [
+          "太陽電池パドル用の基板",
+          "products/#p-solar-substrate"
+        ],
+        [
+          "日機装の事業と窓口",
+          "kigyo/#nikkiso"
+        ],
+        [
+          "YAOKIのカーボン部品を製作した会社",
+          "industry/deals/#yaoki-parts"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "東レの材料",
+          "text": "衛星向けの炭素繊維や織物に加え、熱硬化性と熱可塑性の複合材料を紹介しています。成形方法が決まっていれば、対応する材料のデータシートを探せます。",
+          "refs": [
+            [
+              "東レ 衛星向け複合材料",
+              "https://www.cf-composites.toray/ja/markets/mobility/space/satellite.html"
+            ]
+          ]
+        },
+        {
+          "item": "スーパーレジン工業の基板",
+          "text": "表面にCFRP、内側にアルミのハニカムを使った板を製作しています。太陽電池セルを貼る基板で、「はやぶさ2」や「あすなろ」の製作例があります。",
+          "refs": [
+            [
+              "スーパーレジン工業 航空宇宙の製作例",
+              "https://www.super-resin.co.jp/manufacturing/aerospace/"
+            ]
+          ]
+        },
+        {
+          "item": "日機装の成形品",
+          "text": "2026年5月21日のSPEXA出展案内で、実物大のCFRP製ロケット結合リングや構体用ハニカムパネルを展示予定としました。この案内だけでは納入先や販売条件は分かりません。",
+          "refs": [
+            [
+              "日機装 SPEXA出展案内（PDF）",
+              "https://www.nikkiso.co.jp/news/files/20260521_SPEXA%E5%87%BA%E5%B1%95%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B_1.pdf"
+            ],
+            [
+              "日機装 航空宇宙向け製品の窓口",
+              "https://www.nikkiso.co.jp/company/location/sales.html?c=3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "material-quote",
+      "topic": "試験費と日数",
+      "title": "アウトガス試験を4種類から5種類に増やすと、費用はどれだけ変わる？",
+      "lead": "九州工業大学の一般企業向け料金で、1種類につき3検体を測る場合は30万円から45万円へ、15万円の増加です。1回に測れるのは4種類までで、5種類目にもう1回分の機器使用料がかかります。",
+      "check": "配合や硬化工程の違いを何種類と数えるかを窓口で確認します。公表納期は測定1回につき1か月以上です。複数回を同時に進められるかで全体の日数が変わります。",
+      "keywords": "アウトガス試験 費用 値段 試験料 測定 納期 九州工業大学 九工大 ASTM E595 E-595 材料試験 試験設備 材料評価 料金表 価格",
+      "links": [
+        [
+          "種類数を変えて費用を試算",
+          "guide/outgas-data/#gas-cost"
+        ],
+        [
+          "熱真空と振動試験の料金も調べる",
+          "industry/entry/#test-cost"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "標準の料金",
+          "text": "機器使用料は1回10万円、測定は1種類5万円です。4種類なら12検体で1回、5種類なら15検体で2回に分かれます。",
+          "refs": [
+            [
+              "九工大 一般企業向け料金表（PDF）",
+              "https://kyutech-cent.net/pdf/ryokin01_2025.pdf"
+            ]
+          ]
+        },
+        {
+          "item": "料金が変わる条件",
+          "text": "1種類あたりの検体数が3以外なら、算定式が変わります。特殊な試料や試料の情報を開示できない場合などは単価が2倍になるため、上の計算は使えません。",
+          "refs": [
+            [
+              "九工大 料金表のアウトガス試験欄（PDF）",
+              "https://kyutech-cent.net/pdf/ryokin01_2025.pdf"
+            ],
+            [
+              "九工大 試験利用の窓口",
+              "https://kyutech-cent.net/guidance_j.html"
+            ]
+          ]
+        },
+        {
+          "item": "既存のデータを使うとき",
+          "text": "JAXAの材料データベースの値を使って公開・発表する場合、出典の明記と、公開・発表後1か月以内に原稿を添えて届け出る手続きが案内されています。",
+          "refs": [
+            [
+              "JAXA 材料データベースの利用上の注意",
+              "https://matdb.jaxa.jp/notice_j.html"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "material-orders",
+      "topic": "材料の契約実績",
+      "title": "JAXAは材料の購入・製造・試験にいくらで契約した？",
+      "lead": "接着剤の購入、材料の製造、試験や工程の開発に分け、JAXAと企業・大学の契約6件を挙げます。日付は契約日、金額は各契約の総額です。試験片1個あたりの価格には換算できません。",
+      "check": "見積りでは、材料の支給、試験片の作製、測定、データ整理、報告書の作成のどこまでを依頼するか決めます。契約先が材料メーカーとは限りません。",
+      "keywords": "材料調達 断熱材 MLI ブランケット 接着剤 複合材料 CFRP 層間破壊靱性 層間剥離 き裂 プリプレグ 樹脂 浸漬試験 アウトガス 契約金額 単価 試験費 購入 実績",
+      "links": [
+        [
+          "物品・役務の競争入札を探す",
+          "nyusatsu/contracts/"
+        ],
+        [
+          "企画競争・技術提案の契約も調べる",
+          "nyusatsu/routes/"
+        ]
+      ],
+      "evidence": [
+        {
+          "item": "接着剤を買う",
+          "text": "2026/07/17　株式会社トードインターナショナルと3,414,400円で契約。力学試験に使う試験片用の接着剤を購入しました。品名・数量や、衛星の飛行品に使用したかどうかはこの原表からは分かりません。",
+          "record": "nyusatsu/contracts/#contract-2026-678",
+          "refs": [
+            [
+              "JAXA 2026年度・43ページ",
+              "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2026nendo.pdf#page=43"
+            ]
+          ]
+        },
+        {
+          "item": "断熱材を作る",
+          "text": "2024/04/19　有限会社オービタルエンジニアリングと1,650,000円で契約。「きぼう」の光衛星間通信システムで、船外に取り付ける部分の多層断熱材（MLI）を製作する契約です。「その2」の契約分です。",
+          "record": "nyusatsu/contracts/#contract-2024-452",
+          "refs": [
+            [
+              "JAXA 2024年度・35ページ",
+              "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2024nendo.pdf#page=35"
+            ]
+          ]
+        },
+        {
+          "item": "成形前の材料を作る",
+          "text": "2024/11/15　株式会社ミツヤと2,915,000円で契約。繊維を一方向に並べ、イミド樹脂を含ませた薄いシート（プリプレグ）を製造する契約です。成形後の構造部材の価格とは区別します。",
+          "record": "nyusatsu/contracts/#contract-2024-1386",
+          "refs": [
+            [
+              "JAXA 2024年度・90ページ",
+              "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2024nendo.pdf#page=90"
+            ]
+          ]
+        },
+        {
+          "item": "CFRPを試験する",
+          "text": "2024/12/02　株式会社キグチテクニクスと5,379,880円で契約。炭素繊維強化プラスチックの層と層の間で、き裂が広がりにくいかを調べる層間破壊靱性試験です。データの整理も含み、上の引張試験とは評価項目が違います。",
+          "record": "nyusatsu/contracts/#contract-2024-1536",
+          "refs": [
+            [
+              "JAXA 2024年度・99ページ",
+              "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2024nendo.pdf#page=99"
+            ]
+          ]
+        },
+        {
+          "item": "樹脂を液に浸す",
+          "text": "2023/11/10　ダイナックス株式会社と2,223,100円で契約。衛星の推進系で使うプラスチック材料の浸漬試験です。液の種類、温度、浸す時間などは契約一覧からは判断できません。",
+          "record": "nyusatsu/contracts/#contract-2023-1192",
+          "refs": [
+            [
+              "JAXA 2023年度・68ページ",
+              "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2023nendo.pdf#page=68"
+            ]
+          ]
+        },
+        {
+          "item": "製造工程を開発する",
+          "text": "2026/06/10　国立大学法人東京大学と2,399,760円で契約。高真空で使う軽量の観測機筐体を、放出ガスを抑えて作るための工程を確立する仕事です。企画競争での契約で、筐体を量産したときの単価は分かりません。",
+          "record": "nyusatsu/routes/#proposal-933",
+          "refs": [
+            [
+              "JAXA 2026年度・112ページ",
+              "https://stage.tksc.jaxa.jp/compe/zui/nendo/zui2026nendo.pdf#page=112"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

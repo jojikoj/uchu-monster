@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from gen import agenda, answers, awards, bids, budget, build, config, earth, financing, fiscal, industry, japan_results, labs, market, occupations, opportunities, qualified, regions, research, routes, sales, startups, statistics_index, terms, trade, vendors, work_stats
+from gen import agenda, answers, awards, bids, budget, build, config, deals, earth, financing, fiscal, fund_periods, industry, japan_results, labs, market, occupations, opportunities, qualified, regions, research, routes, sales, startups, statistics_index, terms, timeline, trade, vendors, work_stats
 
 
 def fixtures():
@@ -286,6 +286,117 @@ class ResearchTest(unittest.TestCase):
     def setUp(self):
         self.firms,self.sectors,self.guides = fixtures()
 
+    def company_timeline(self):
+        firms, sectors, guides = self.firms, self.sectors, self.guides
+        catalog = industry.catalog(list(firms.values()))
+        hub = dict(history=trade.history(firms,awards.load(list(firms.values())),guides),
+                   fund=research.fund(firms,sectors,guides), routes=routes.prepare(firms,guides),
+                   sales=sales.prepare(firms,sectors,guides), updates=research.updates(firms,sectors,guides),
+                   deals=deals.prepare(firms,sectors,catalog["rows"],guides))
+        companies = startups.prepare(hub,firms,sectors,guides)
+        hub["financing"] = financing.prepare(firms,sectors,guides,companies,hub["sales"],hub["fund"],hub["history"])
+        return hub
+
+    def test_log_semantics(self):
+        page = timeline.prepare(self.company_timeline(),self.firms,self.guides)
+        firms = {r["firm"]: r for r in page["rows"]}
+        self.assertEqual((len(firms),page["total"],page["undated"],page["merged"]), (34,449,2,3))
+        for key, log in firms.items():
+            self.assertGreaterEqual(len(log["counts"]), 2)
+            self.assertEqual(self.firms[key]["timeline"], len(log["events"]))
+            self.assertEqual(sum(log["counts"].values()), len(log["events"]))
+            days = [e["day"] for e in log["events"]]
+            self.assertEqual(sorted(days,reverse=True), days)
+        self.assertEqual(firms["yukiseimitsu"]["events"][-1]["day"], "")
+        for key in ("qps","axelspace"):
+            sale = next(e for e in firms[key]["events"] if e["kind"]=="sales")
+            self.assertIn("持株会社",sale["detail"])
+            self.assertIn("ホールディングス",sale["name"])
+            self.assertEqual("決算発表",sale["meaning"])
+        launches = [e for e in firms["ispace"]["events"] if e["kind"]=="deals"]
+        self.assertFalse(any(e["key"]=="alpine-transport" for e in launches))
+        merger = [e["extra_url"] for e in firms["skyperfect-jsat"]["events"]
+                  if e["kind"]=="deals" and e["day"]<"2026-04-01"]
+        self.assertEqual(merger, [timeline.MERGER]*3)
+        self.assertEqual(firms["arkedge"]["needs"]["count"], 24)
+
+    def test_log_examples_have_the_promised_records(self):
+        page = timeline.prepare(self.company_timeline(), self.firms, self.guides)
+        by_firm = {r["firm"]: r["events"] for r in page["rows"]}
+
+        def matching(firm):
+            phrase = page["focus"][firm][1]
+            return [e for e in by_firm[firm] if phrase in e["title"] or phrase in e["detail"]]
+
+        self.assertEqual([(e["kind"], e["day"]) for e in matching("arkedge")],
+                         [("routes", "2026-10-26"), ("history", "2026-09-04")])
+        self.assertEqual([e["day"] for e in matching("pale-blue") if e["kind"] == "deals"],
+                         ["2026-12-18", "2026-10-06", "2025-12-17"])
+        self.assertIn("納入準備", next(e["detail"] for e in matching("pale-blue") if e["day"] == "2026-12-16"))
+
+    def test_log_numbers_and_termination(self):
+        logs = timeline.collect(self.company_timeline(),self.firms)
+        lanes = {e["kind"]:e["amount"] for e in logs["arkedge"]}
+        self.assertEqual((lanes["history"],lanes["routes"],lanes["financing"],lanes["fund"]),
+                         ("386,540,000円","9,999,000円","30億円",""))
+        for firm in ("pale-blue","axelspace"):
+            records = [e for e in logs[firm] if e["key"]=="al-lab-pbh"]
+            self.assertEqual(len(records),3)
+            self.assertTrue(all("解約" in e["detail"] for e in records))
+        self.assertEqual(len([e for e in logs["pale-blue"] if e["day"]=="2026-12-18"]),1)
+        self.assertTrue(any("termination" in e["extra_link"] for e in logs["pale-blue"]))
+
+    def test_log_claiming_same_release_needs_matching_date(self):
+        hub = self.company_timeline()
+        r = next(x for x in hub["updates"]["rows"] if x["id"]=="ispace-bridgestone-rover-tire")
+        r["date"] = "2026-12-16"
+        with self.assertRaisesRegex(ValueError,"同じ出来事"):
+            timeline.collect(hub,self.firms)
+
+    def test_log_file(self):
+        page = timeline.prepare(self.company_timeline(),self.firms,self.guides)
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            timeline.write(page)
+            with (Path(tmp)/timeline.FILE).open(encoding="utf-8-sig", newline="") as f:
+                result = list(csv.DictReader(f))
+        self.assertEqual(len(result),len({r["年表"] for r in result}))
+        self.assertEqual(len(result),page["total"])
+        for row in result:
+            self.assertEqual(list(row),page["columns"])
+            self.assertNotIn(None,row.values())
+            self.assertTrue(row["出典"].startswith("https://"))
+            self.assertTrue(row["詳しく読む"].startswith(config.SITE_BASE_URL+"/"))
+            self.assertEqual(bool(row["公表金額・単位"]),bool(row["金額の意味"]))
+
+    def test_material_work_agrees_with_each_award_and_pdf(self):
+        src = industry.read("questions/materials")
+        samples = [e for r in src["rows"] for e in r["evidence"] if "record" in e]
+        self.assertEqual(len({e["record"] for e in samples}), 6)
+        hub = self.company_timeline()
+        pages = {"materials": src}
+        answers.check_awards(pages, hub)
+        for sample in samples:
+            original = sample.copy()
+            for key, wrong in (("text", "100円"), ("record", "missing"), ("refs", [])):
+                sample[key] = wrong
+                with self.assertRaisesRegex(ValueError, "契約例"):
+                    answers.check_awards(pages, hub)
+                sample.update(original)
+
+    def test_material_examples_and_sources(self):
+        src = industry.read("questions/materials")
+        samples = {r["id"]:r for r in src["rows"] if "comparison" in r}
+        self.assertEqual(set(samples),{"film-code","resin-cure","cfrp-test"})
+        for row in samples.values():
+            answers.validate_comparison(row)
+        film = samples["film-code"]["comparison"]
+        listing = industry.read("qualified_suppliers")
+        thermal = next(m for m in listing["groups"] if m["id"]=="thermal")
+        self.assertEqual(film["rows"][-1][1:], [thermal["rows"][0]["expiry"]]*2)
+        samples["cfrp-test"]["comparison"]["sources"][1]="https://example.org/"
+        with self.assertRaisesRegex(ValueError,"比較表"):
+            answers.validate_comparison(samples["cfrp-test"])
+
     def test_glossary(self):
         page=terms.prepare(self.guides)
         self.assertEqual([g["n"] for g in page["groups"].values()],[6]*6)
@@ -352,6 +463,51 @@ class ResearchTest(unittest.TestCase):
         for k in ("国立大学法人京都大学","国立大学法人横浜国立大学"):
             self.assertEqual(who[k],2)
         self.assertEqual(len({x["pdf"] for x in data["rows"]}),len(data["rows"]))
+
+    def test_schedules_count_projects_not_booklet_pages(self):
+        fund = research.fund(self.firms,self.sectors,self.guides)
+        schedule = fund["schedule"]
+        self.assertEqual((schedule["count"],schedule["sheets"],schedule["waiting"],schedule["other"]),(160,159,7,21))
+        self.assertEqual((schedule["peak"],schedule["max"]),("2029",51))
+        self.assertEqual(sum(v for _,v in schedule["years"]),160)
+        rows = {r["id"]:r for r in fund["rows"]}
+        links = [r["plan"]["url"] for r in rows.values() if "stop" in r["plan"]]
+        self.assertEqual(len(set(links)),159)
+        self.assertEqual(rows["fund-46"]["plan"],rows["fund-47"]["plan"])
+        self.assertTrue(rows["fund-46"]["plan"]["url"].endswith("#page=35"))
+        self.assertNotEqual(rows["fund-46"]["pdf"],rows["fund-47"]["pdf"])
+        self.assertEqual(rows["fund-142"]["plan"]["start"],"補助金交付決定日")
+        self.assertTrue(rows["fund-59"]["plan"]["annotated"])
+        self.assertIn("8年間", rows["fund-59"]["plan"]["status"])
+        self.assertEqual(rows["fund-59"]["plan"]["stop"], "2033年3月")
+        self.assertEqual(rows["fund-85"]["plan"]["start"],"2026年")
+        self.assertEqual(rows["fund-152"]["plan"]["stop"],"2028年2月29日")
+        self.assertIn("TWC",rows["fund-51"]["search"])
+        self.assertEqual(rows["fund-51"]["org"],"太陽金網株式会社")
+        with TemporaryDirectory() as tmp, patch.object(config,"DIST_DIR",Path(tmp)):
+            fund_periods.write(fund)
+            with (Path(tmp)/fund_periods.FILE).open(encoding="utf-8-sig", newline="") as stream:
+                result=list(csv.DictReader(stream))
+        self.assertEqual(len(result),188)
+        self.assertEqual(sum("8年間" in x["冊子の掲載状況"] for x in result), 1)
+        self.assertEqual(sum(bool(x["終了予定"]) for x in result),160)
+        self.assertTrue(all(bool(x["採択結果"]) and bool(x["課題ページ"]) for x in result))
+        self.assertEqual(sum(not x["開始予定"] and bool(x["PR資料または目次"]) for x in result),7)
+
+    def test_schedule_rejects_missing_page_or_inconsistent_organization(self):
+        project = research.fund(self.firms,self.sectors,self.guides)
+        raw = industry.read("fund_schedules")
+        rows = raw["books"]["2"]["rows"]
+        with patch.object(industry,"read",return_value=raw):
+            rows[0][2] = "未確認の機関"
+            with self.assertRaisesRegex(ValueError,"代表機関"):
+                fund_periods.attach(project["rows"],project["checked"])
+            rows.pop(0)
+            with self.assertRaisesRegex(ValueError,"版とページ"):
+                fund_periods.attach(project["rows"],project["checked"])
+        for date_str in ("2027-02-29","2027-13","2035","grant"):
+            with self.assertRaises(ValueError):
+                fund_periods.format_period(date_str,end=True)
 
     def test_fund_aggregation(self):
         data = research.fund(self.firms,self.sectors,self.guides)

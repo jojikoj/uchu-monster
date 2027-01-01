@@ -64,6 +64,7 @@
       one("b", b).textContent = count(date) + "件";
       b.setAttribute("aria-pressed", String(one("[data-flight-date]").value === date));
     });
+    panel.dispatchEvent(new Event("flight-day-change"));
   }
   function checkTime() {
     const today = shifted();

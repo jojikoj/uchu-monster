@@ -6,7 +6,7 @@ from datetime import date
 import re
 from urllib.parse import urlparse
 
-from . import industry
+from . import fund_periods, industry
 
 MAP = ("宇宙産業マップ", "industry/")
 BUY = ("入札・公募", "nyusatsu/")
@@ -136,6 +136,7 @@ def fund(players, sectors, articles):
         r["search"] = " ".join([r["org"], who, r["field"], r["period"], r["words"], r["theme"], r.get("firm", ""),
                                 " ".join(n for _,n in r["categories"]), "採択 宇宙戦略基金 研究開発 JAXA"])
     by_id = {r["id"]: r for r in rows}
+    schedule = fund_periods.attach(rows, data["checked"])
     for key, picks in READING.items():
         examples = [by_id["fund-" + k] for k in picks]
         if not all(key in r["sectors"] for r in examples):
@@ -145,10 +146,10 @@ def fund(players, sectors, articles):
     for period in periods.values():
         counts = Counter(r["field"] for r in rows if r["period"] == period)
         table.append(dict(period=period, counts=[counts[f] for f in fields], total=sum(counts.values())))
-    return dict(key="fund", title="宇宙戦略基金の採択課題", rows=rows, path=FUND, checked=data["checked"],
+    return dict(key="fund", title="宇宙戦略基金の採択課題", rows=rows, path=FUND, checked=data["checked"], schedule=schedule,
                 meta="宇宙戦略基金の採択一覧｜企業・大学・開発分野から検索｜UCHU",
                 description=f"JAXAが公表した宇宙戦略基金の採択課題{len(rows)}件を、第一期から第三期まで、代表機関・分野・技術で検索。"
-                            "採択結果のPDF該当ページ、企業情報、評価資料、結果公表を待つテーマの確認先を掲載しています。",
+                            f'実施予定のある{schedule["count"]}件は終了予定の年で絞り込み、JAXAのPRシート集の該当ページを開けます。',
                 image=articles["space-startup-approach"]["img"], fields=fields,
                 counts=Counter(r["field"] for r in rows), periods=periods.values(), table=table,
                 names=sorted(names.items()), pending=pending, none=none, calls=len(calls), source_calls=calls, adopted=len(known),
@@ -214,7 +215,7 @@ def connect(players):
     attach_registry(players, industry.read("company_registry"))
     for c in players.values():
         labels = {"projects":"宇宙戦略基金 採択", "trade_count":"JAXA 競争入札 契約実績", "route_count":"企画競争 技術提案方式", "needs":"公開ニーズ",
-                  "cases":"活用事例", "updates":"企業発表", "sales":"決算 売上高 事業収益","financing":"資金調達",
+                  "cases":"活用事例", "deals":"取引先 企業間の取引と協業", "updates":"企業発表", "sales":"決算 売上高 事業収益","financing":"資金調達",
                   "roles":"採用情報 求人 職種", "startup":"J-Startup 航空 宇宙スタートアップ 宇宙ベンチャー"}
         c["proof"] = [k for k in labels if c.get(k)]
         c["background"] = " ".join([*(labels[k] for k in c["proof"]),

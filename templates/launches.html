@@ -36,7 +36,7 @@
       <button type="button" data-layout="list" aria-pressed="false">一覧</button>
     </div>
   </div>
-  <div class="empty-panel" data-flight-empty hidden>該当する打ち上げはありません。<button type="button" class="reset-link" data-flight-reset>条件をクリア</button></div>
+  <div class="empty-panel" data-flight-empty hidden>取得した情報に、この条件に合う予定・結果はありません。<button type="button" class="reset-link" data-flight-reset>条件をクリア</button></div>
 {% for group,label,flights in [('dated','日付が出ている予定',dated), ('undated','日付がまだ決まっていない予定',undated), ('result','最近の打ち上げ結果',results)] %}
   {% if flights %}
   <section class="sec flight-section" data-flight-section="{{ group }}">

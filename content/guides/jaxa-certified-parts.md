@@ -9,7 +9,7 @@ publish: 2026-12-29
 order: -20261229
 priority: 3
 heading_break: JAXA認定部品は|どこで探す？
-keywords: 電子部品 QPL データベース 購入 入手 調達 認定メーカー 日本電波工業 ワカ製作所 SMA コネクタ JAXA認定品 衛星 部品
+keywords: 電子部品 QPL データベース 宇宙用部品データベース 購入 入手 調達 認定メーカー 日本電波工業 ワカ製作所 SMA コネクタ JAXA認定品 衛星 部品
 teaser: 同じ品番の末尾で変わる取付板の厚さ
 ---
 

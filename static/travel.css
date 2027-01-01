@@ -334,6 +334,14 @@
 .date-steps button:hover { background:var(--accent-soft); }
 .date-steps [aria-pressed="true"], .date-steps [aria-pressed="true"]:hover { background:var(--accent-ink); color:white; border-color:var(--accent-ink); }
 .date-steps [aria-pressed="true"] b { color:white; }
+.flight-next {
+  max-width:100%; min-height:44px; padding:8px 12px; border-radius:9px; border:1px solid var(--accent);
+  color:var(--accent-ink); background:white; font-size:.86rem; line-height:1.6;
+  font-weight:700; text-align:left; overflow-wrap:anywhere; cursor:pointer;
+}
+.flight-next:not([hidden]) { display:flex; flex-wrap:wrap; column-gap:18px; }
+.flight-next b { color:var(--text); }
+.flight-next:hover { background:var(--accent-soft); }
 .flight-board .date-caption { margin:7px 0; font-size:.81rem; line-height:1.6; color:var(--text-2); }
 .flight-history { color:var(--text-2); border-top:1px solid var(--line); margin-top:4px; padding-top:4px; font-size:.8rem; }
 .flight-history summary { padding:4px 0; font-weight:650; cursor:pointer; }

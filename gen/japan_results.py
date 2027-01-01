@@ -135,7 +135,13 @@ def write(page):
 def index(page,add):
     add("打ち上げ",page["title"],PATH,page["description"],
         "国内ロケット 過去の打ち上げ 実績 成功 失敗 打上げ結果 成否 回数 推移 号機別 年別 一覧 国産 日本 国内 射場 比較 "+ " ".join(SLUG))
+    for y in page["years"]:
+        year = y["year"]
+        sites = dict.fromkeys(r["site"] for r in page["rows"] if r["year"] == year)
+        add("打ち上げ", year+"年の国内ロケット打ち上げ結果", PATH+"#year-"+year,
+            f'国内3射場での実施分{y["total"]}回 ・ 予定日と実施日は異なります',
+            "日本 日程 過去の予定 実績 実施日 JAXAの資料 " + " ".join(sites))
     for row in page["rows"]:
         add("打ち上げ",row["title"]+"の打ち上げ結果",PATH+"#"+row["id"],
             row["date"]+" ・ "+row["result"]+" ・ "+row["site"],
-            row["search"]+" 実績 成否 日本 国内ロケット")
+            row["search"]+f' 実績 成否 日本 国内ロケット 日程 {int(row["date"][5:7])}月')

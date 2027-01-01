@@ -198,6 +198,9 @@
   {% if x.office %}<a class="office" href="{{ x.office.source }}"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-6 6-10A6 6 0 0 0 4 8c0 4 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg><span>{{ x.office.area }}</span><small>{{ x.office.label }} ↗</small></a>{% endif %}
   <div class="card-meta">{% for c in x.categories %}<a class="pill{% if not loop.first %} ghost{% endif %}" href="{{ base }}/kigyo/{{ c }}/">{{ cat_name[c] }}</a>{% endfor %}</div>
   <p class="company-what">{{ x.what }}</p>
+  {% if x.timeline %}<div class="related-products">
+    <a href="{{ base }}/industry/timeline/#firm-{{ x.id }}">{{ x.name }}の事業年表を見る（{{ x.timeline }}行） →</a>
+  </div>{% endif %}
   {% if x.locations %}<div class="region-backlinks">{% for name,slug in x.locations %}<a href="{{ base }}/industry/regions/#{{ slug }}">{{ name }}の試験・契約 →</a>{% endfor %}</div>{% endif %}
   {% if x.products %}<ul class="company-products">{% for p in x.products %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
   {% if x.catalog %}
@@ -232,6 +235,9 @@
   </div>{% endif %}
   {% if x.cases %}<div class="related-products" data-proof-section="cases"><b>関係する活用事例</b>
     {% for r in x.cases %}<a href="{{ base }}/industry/cases/#{{ r.id }}">{{ r.title }} →</a>{% endfor %}
+  </div>{% endif %}
+  {% if x.deals %}<div class="related-products" data-proof-section="deals"><b>取引と協業</b>
+    <a href="{{ base }}/industry/deals/#by-{{ x.id }}">{{ x.deals[0].partner }}{% if x.deals|length>1 %}など{% endif %}との{{ x.deals|length }}件 →</a>
   </div>{% endif %}
   {% if x.trade_count %}<div class="related-products" data-proof-section="trade_count"><b>JAXAの競争入札</b>
     <a href="{{ base }}/nyusatsu/contracts/#by-{{ x.id }}">同社との契約 {{ x.trade_count }}行を見る →</a>
