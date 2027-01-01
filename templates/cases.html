@@ -34,6 +34,8 @@
       <p class="sector-ask"><b>導入前の問い</b><span data-col="編集部の問い">{{ x.question }}</span></p>
       <div class="work-links">
         {% for c in x.firms %}<a href="{{ base }}/kigyo/#{{ c.id }}">{{ c.name }}の企業情報 →</a>{% endfor %}
+        {% set route={"aomori-rice-navi":"farm-growth","iwamizawa-snow-guidance":"positioning","shimizu-tunnel-starlink":"remote-site","kddi-noto-starlink":"remote-site","nilim-dam-sar":"subsidence","gsi-noto-uplift":"subsidence"}.get(x.id) %}
+        {% if route %}<a href="{{ base }}/industry/field/#{{ route }}">現場で試す方法と注意点 →</a>{% endif %}
         <a href="{{ base }}/industry/#{{ x.use }}">{{ x.sector }}の商流 →</a>
         {% if x.sample %}<a href="{{ base }}/industry/data/#{{ x.sample.id }}">参考に見る別データ・{{ x.sample.short }} →</a>{% endif %}
       </div>

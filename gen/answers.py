@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from . import config, industry, research, statistics_index
 
-GROUPS = ("entry", "sourcing", "research", "local", "business")
+GROUPS = ("entry", "sourcing", "research", "local", "business", "field")
 PREFIX = "industry/"
 
 
@@ -74,6 +74,12 @@ def prepare(articles, testing, now):
             timeline(row, now)
             if row.get("calculator")=="lab":
                 row["lab"] = lab_example(testing)
+            if row.get("calculator")=="satcom":
+                p=row["plan"]
+                if not (p["support"]>0 and p["fees"] and p["terminals"] and p["terminals"][0][1]==0
+                        and all(n and type(y) is int and y>=0 for n,y in p["fees"]+p["terminals"])):
+                    raise ValueError("衛星通信の料金表")
+                p["total"]=p["support"]+p["fees"][0][1]
             for text, href in row["links"]:
                 if not text or not re.fullmatch(r"(?:[a-z0-9-]+/)+(?:#[a-z0-9_-]+)?", href):
                     raise ValueError("関連記事へのリンク " + href)

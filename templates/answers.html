@@ -33,7 +33,22 @@
         <output><span>掲載項目の小計</span><b>{{ '{:,}'.format(fee.total) }}円</b></output>
         <p data-steps></p>
       </div>
-      <p>各試験の準備は各1回、成果譲渡料を含みます。操作を頼む日は1日8時間を基本とします。消耗品などは別途。設備予約や見積依頼は送信されません。</p>
+      <p>各試験の準備は各1回、成果譲渡料を含みます。操作を頼む日は1日8時間を基本とします。事前打ち合わせ、クリーンブース、治具や消耗品は別途。設備予約や見積依頼は送信されません。</p>
+    </form>{% endif %}
+    {% if r.calculator=="satcom" %}{% set plan=r.plan %}
+    <form class="lab-quote js-only" data-satcom="{{ plan.support }}" aria-label="国内法人向け衛星通信の費用を試算" autocomplete="off">
+      <h3>1回線、1拠点でいくらかかる？</h3>
+      <p>国内陸上用の月額基本料金と必須サポート、端末1台の購入代金を選べます。{{ r.checked|replace('-', '/') }}時点の料金を使います。</p>
+      <div class="qa-inputs">
+        <label>月のデータ容量<select name="volume">{% for label,fee in plan.fees %}<option value="{{ fee }}">{{ label }}</option>{% endfor %}</select></label>
+        <label>利用する月数<select name="months">{% for n in range(1,25) %}<option value="{{ n }}">{{ n }}か月</option>{% endfor %}</select></label>
+        <label>端末代<select name="device">{% for label,price in plan.terminals %}<option value="{{ price }}">{{ label }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="qa-sum">
+        <output><span>掲載項目の小計</span><b>{{ '{:,}'.format(plan.total) }}円</b></output>
+        <p data-steps></p>
+      </div>
+      <p>料金が変わらないと仮定した試算です。使用契約料、工事費、容量超過分の追加費用などは含みません。端末代を除いた場合も、サービスの利用に専用端末が必要です。</p>
     </form>{% endif %}
     <div class="qa-facts">
       {% for ex in r.evidence %}

@@ -419,6 +419,11 @@ class ResearchTest(unittest.TestCase):
         self.assertTrue(all(len(p["rows"])>=6 for p in pages.values()))
         self.assertTrue(all(r["refs"]>=2 for r in rows))
         self.assertEqual(next(r for r in rows if r["id"]=="test-cost")["lab"]["total"],240000)
+        plan = next(r for r in rows if r["id"]=="remote-site")["plan"]
+        self.assertEqual(plan["total"], 42000)
+        self.assertEqual(plan["support"], 33000)
+        self.assertEqual(plan["terminals"][0][1], 0)
+        self.assertEqual([r[1] for r in plan["fees"]], [9000,23000,39000,73000,173000,207000])
         for u in ("http://example.org","https://a@b.jp/","https://uchu.monster/"):
             with self.assertRaises(ValueError):
                 answers.validate_source("資料",u)
