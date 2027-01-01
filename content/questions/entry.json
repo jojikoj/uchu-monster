@@ -105,6 +105,12 @@
           "ジェグテックの提案期限",
           "2027-01-22"
         ]
+      ],
+      "calendars": [
+        "match-hokkaido-apply",
+        "match-nagano-apply",
+        "match-nagano-sheet",
+        "match-jgoodtech-apply"
       ]
     },
     {

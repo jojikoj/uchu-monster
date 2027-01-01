@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from . import config, industry, research, statistics_index
 
-GROUPS = ("entry", "sourcing", "research", "local", "business", "field")
+GROUPS = ("entry", "sourcing", "research", "local", "business", "field", "mission")
 PREFIX = "industry/"
 
 
@@ -43,6 +43,24 @@ def timeline(row, now):
                 (f" {moment:%H:%M}" if len(raw)>10 else "")))
 
 
+def attach_calendars(pages, agenda, matching):
+    """日付や時刻未定の扱いが同じ予定だけを再利用する。"""
+    by_id = {r["id"]: (r["expires"], r.get("calendar")) for r in agenda["rows"]}
+    for event in matching["events"]:
+        for item in event["times"]:
+            by_id["match-"+event["id"]+"-"+item["id"]] = (
+                item["stop"].isoformat(), item.get("calendar"))
+    for page in pages.values():
+        for row in page["rows"]:
+            if "calendars" not in row:
+                continue
+            for deadline, key in zip(row["deadlines"], row["calendars"], strict=True):
+                expires, path = by_id[key]
+                if deadline["expires"] != expires or bool(path) == deadline["past"]:
+                    raise ValueError("締切と予定を照合 " + key)
+                deadline["calendar"] = path
+
+
 def validate_source(label, url):
     parsed = urlsplit(url)
     if (not label or parsed.scheme != "https" or not parsed.hostname
@@ -72,6 +90,9 @@ def prepare(articles, testing, now):
             if date.fromisoformat(row["checked"])>checked:
                 raise ValueError("確認日 " + row["id"])
             timeline(row, now)
+            if row.get("calculator")=="launch":
+                row["plan_year"] = now.year
+                row["plan_month"] = now.month
             if row.get("calculator")=="lab":
                 row["lab"] = lab_example(testing)
             if row.get("calculator")=="satcom":

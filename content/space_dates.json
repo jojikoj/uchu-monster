@@ -327,7 +327,8 @@
       "more": "https://www.pref.fukushima.lg.jp/uploaded/attachment/745499.pdf",
       "more_label": "公募要領と補助率（PDF）",
       "rule": "https://www.pref.fukushima.lg.jp/uploaded/attachment/745510.pdf",
-      "rule_label": "交付決定に要する期間（PDF）"
+      "rule_label": "交付決定に要する期間（PDF）",
+      "related": "industry/mission/#satellite-grants"
     },
     {
       "id": "kyoto-metlab-urgent-fy2026",
@@ -360,7 +361,8 @@
       "period": "2027年4月〜2028年3月",
       "period_label": "研究期間",
       "more": "https://www.isas.jaxa.jp/researchers/application/chamber/files/chamber_2027.pdf",
-      "more_label": "共同利用の公募要項（PDF）"
+      "more_label": "共同利用の公募要項（PDF）",
+      "related": "industry/research/#lunar-water"
     },
     {
       "id": "kddi-mugenlabo-universe-fy2026",
@@ -374,6 +376,86 @@
       "audience": "設立10年以内の未上場スタートアップ。サービス・技術の商用提供や外部資金の調達状況・可能性などの条件があります。",
       "action": "宇宙を使って解決したい課題を整理し、相談用のひな形を記入して、公式ページのフォームから応募します。",
       "caveat": "2026年度の募集期間の最終日です。支援の内容や実験の実施条件は個別に確認してください。"
+    },
+    {
+      "id": "nedo-nep-draft-2027",
+      "title": "NEDOのNEP躍進コース　提案書の添削",
+      "organizer": "NEDO",
+      "field": "補助金",
+      "area": "全国",
+      "url": "https://www.nedo.go.jp/koubo/CA2_100549.html",
+      "label": "希望者の添削依頼",
+      "deadline": "2027-01-08T12:00:00+09:00",
+      "audience": "研究開発型スタートアップ向けのNEP躍進コースへの応募を予定する方。",
+      "action": "NEDOの案内に沿って提案書などを添削の委託先に送ります。",
+      "caveat": "先着50件程度で、早期終了あり。正式な応募には、別にJグランツから提出が必要です。",
+      "more": "https://www.nedo.go.jp/content/800079046.pdf#page=1",
+      "more_label": "躍進500・3000の公募要領（PDF）",
+      "related": "industry/mission/#satellite-grants"
+    },
+    {
+      "id": "tottori-future-2027",
+      "title": "鳥取県　宇宙分野などの試作・技術開発と実証",
+      "organizer": "鳥取県 産業未来創造課",
+      "field": "補助金",
+      "area": "鳥取県",
+      "url": "https://www.pref.tottori.lg.jp/99774.htm",
+      "label": "未来産業創出枠 第3回",
+      "deadline": "2027-01-15",
+      "audience": "県内で主体的に研究を行う中小企業者等。宇宙などは事業終了までに県内事業所を設ける計画でも応募できる場合があります。",
+      "action": "産業未来共創研究開発補助金のうち、研究開発支援型の「未来産業創出枠」の様式を確認し、事業計画・予算書などを提出します。",
+      "caveat": "補助率3分の2で、上限500万円、任意グループは1,000万円。事業期間は最長24か月。外部に委託する業務の発注先にも条件があります。",
+      "more": "https://www.pref.tottori.lg.jp/secure/1443167/miraisangyousousyutsuwaku202611.pdf",
+      "more_label": "研究開発支援型・未来産業創出枠（PDF）",
+      "related": "industry/mission/#satellite-grants"
+    },
+    {
+      "id": "nedo-nep-2027",
+      "title": "NEDOのNEP躍進コース　起業初期の試作・実証",
+      "organizer": "NEDO",
+      "field": "補助金",
+      "area": "全国",
+      "url": "https://www.nedo.go.jp/koubo/CA2_100549.html",
+      "label": "Jグランツでの提案提出",
+      "deadline": "2027-01-26T12:00:00+09:00",
+      "audience": "研究開発を伴う技術を生かし、国内での事業化を目指す法人。宇宙専用ではありません。",
+      "action": "GビズIDを用意し、Jグランツで期限までにアップロードを完了します。",
+      "caveat": "躍進500・3000では、既に受けた出資・融資や投資家からの確認書などに条件があります。提案書の添削受付と日程が異なります。",
+      "more": "https://www.nedo.go.jp/content/800079046.pdf#page=1",
+      "more_label": "躍進500・3000の公募要領（PDF）",
+      "related": "industry/mission/#satellite-grants"
+    },
+    {
+      "id": "fukui-aist-r8",
+      "title": "福井県　産総研の拠点への技術相談を支援",
+      "organizer": "福井県",
+      "field": "補助金",
+      "area": "福井県",
+      "url": "https://www.pref.fukui.lg.jp/doc/chisangi/sangakukan/kachidukuri_r8.html",
+      "label": "産総研拠点活用枠の申請",
+      "deadline": "2027-01-15T17:00:00+09:00",
+      "audience": "県内で研究開発を行う企業。申請時までにFOIPの会員登録が必要です。",
+      "action": "産総研の拠点への相談で対象になる経費を確認し、県の様式を使って申請します。",
+      "caveat": "先着順で、予算に達すると早期終了。補助率は3分の2以内で上限20万円。宇宙専用ではなく、事業期間も2027年2月5日までです。",
+      "more": "https://www.pref.fukui.lg.jp/doc/chisangi/sangakukan/kachidukuri_r8_d/fil/2-2_guidelines_R8aist.pdf#page=2",
+      "more_label": "申請条件と期間（PDF）",
+      "related": "industry/local/#grants"
+    },
+    {
+      "id": "jst-forest-2027",
+      "title": "JST創発的研究支援事業　2027年度の研究提案",
+      "organizer": "科学技術振興機構（JST）",
+      "field": "研究公募",
+      "area": "全国",
+      "url": "https://www.jst.go.jp/souhatsu/call/",
+      "label": "e-Radでの研究提案",
+      "deadline": "2027-01-28T12:00:00+09:00",
+      "audience": "博士号の取得時期や競争的研究費の受給歴などの条件を満たす研究者。宇宙専用の募集ではありません。",
+      "action": "公募要領で分野や応募資格を確認し、所属機関の手続きとe-Radによる提出を済ませます。",
+      "caveat": "原則、2027年4月1日時点で博士号取得後15年以内です。育児・介護などに伴う扱いは公募要領を確認してください。",
+      "more": "https://www.jst.go.jp/souhatsu/document/call2027.pdf#page=19",
+      "more_label": "応募資格（PDF）",
+      "related": "industry/research/#lunar-water"
     }
   ]
 }

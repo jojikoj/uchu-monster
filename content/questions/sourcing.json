@@ -316,6 +316,10 @@
       "check": "寸法・質量と電池や推進剤の有無、最低限必要な軌道、希望時期を1枚にまとめます。分離機構、試験、輸送、延期時の保管料は、打上げ代と分けて見積もりを頼みます。",
       "links": [
         [
+          "打ち上げ月から準備を逆算",
+          "industry/mission/#launch-window"
+        ],
+        [
           "Space BDの会社情報",
           "kigyo/#space-bd"
         ],
@@ -404,6 +408,10 @@
         [
           "周波数の手続きをいつ始めるか",
           "industry/research/#frequency"
+        ],
+        [
+          "衛星を運用するときの許可",
+          "industry/mission/#management-permit"
         ]
       ]
     },

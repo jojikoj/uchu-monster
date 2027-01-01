@@ -434,6 +434,18 @@ class ResearchTest(unittest.TestCase):
             answers.timeline({"id":"q","dates":[["時刻","2027-01-03T12:00:00"]]},now)
 
 
+    def test_answer_calendars_use_matching_deadlines(self):
+        now = datetime(2027, 1, 1, tzinfo=config.JST)
+        row = dict(id="call", dates=[["県の募集","2027-01-15"]], calendars=["local"])
+        answers.timeline(row, now)
+        pages = {"guide":{"rows":[row]}}
+        record = dict(id="local", expires="2027-01-16T00:00:00+09:00", calendar="calendar/local.ics")
+        answers.attach_calendars(pages, {"rows":[record]}, {"events":[]})
+        self.assertEqual(row["deadlines"][0]["calendar"], record["calendar"])
+        for key,value in [("expires","2027-01-15T12:00:00+09:00"), ("calendar","")]:
+            with self.assertRaises(ValueError):
+                answers.attach_calendars(pages, {"rows":[{**record,key:value}]}, {"events":[]})
+
     def test_budgets_keep_different_scopes_apart(self):
         data = budget.prepare(self.guides,self.sectors)
         baseline = data["views"]["base"]

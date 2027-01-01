@@ -1,17 +1,41 @@
-/* 日数・操作の分担は端末内の計算のみに使う。 */
+/* 試算や日程の入力内容は端末内だけで扱う。 */
 (() => {
   "use strict";
   const {one, all} = Uchu;
   const times=all("time[data-close-time]");
   function deadlines() {
     const now=Date.now();
-    times.forEach(t=>{t.nextElementSibling.hidden=now<Date.parse(t.dataset.closeTime);});
+    times.forEach(t=>{
+      const expired=now>=Date.parse(t.dataset.closeTime);
+      t.nextElementSibling.hidden=!expired;
+      const save=one(".qa-ics",t.parentElement);
+      if(save) save.hidden=expired;
+    });
   }
   if (times.length) {
     deadlines();
     window.addEventListener("pageshow",deadlines);
     document.addEventListener("visibilitychange",()=>{if (!document.hidden) deadlines();});
     setInterval(deadlines,60000);
+  }
+  for (const schedule of all("[data-launch-plan]")) {
+    const {year,month}=schedule.elements;
+    const marks=all("[data-earlier]",schedule);
+    function plan() {
+      const target=12*Number(year.value)+Number(month.value)-1;
+      const now=new Date(Date.now()+9*60*60*1000);
+      const current=now.getUTCFullYear()*12+now.getUTCMonth();
+      for (const t of marks) {
+        const when=target-Number(t.dataset.earlier), y=Math.floor(when/12), m=when%12+1;
+        t.dateTime=y+"-"+String(m).padStart(2,"0");
+        t.textContent=y+"年"+m+"月"+(when<current?"（経過）":when===current?"（今月）":"");
+      }
+    }
+    schedule.addEventListener("change",plan);
+    schedule.addEventListener("submit",event=>event.preventDefault());
+    window.addEventListener("pageshow",plan);
+    document.addEventListener("visibilitychange",()=>{if (!document.hidden) plan();});
+    plan();
   }
   const yen=n=>n.toLocaleString("ja-JP")+"円";
   for (const quote of all("[data-satcom]")) {

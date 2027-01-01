@@ -53,6 +53,7 @@
           <a href="{{ x.url }}">{{ '調達の原文' if x.category=='bid' else '主催者の案内' }}{{ '（PDF）' if '.pdf' in x.url else '' }} ↗</a>
           {% if x.more %}<a href="{{ x.more }}">{{ x.more_label }} ↗</a>{% endif %}
           {% if x.rule %}<a href="{{ x.rule }}">{{ x.rule_label }} ↗</a>{% endif %}
+          {% if x.related %}<a href="{{ base }}/{{ x.related }}">応募条件を比べる →</a>{% endif %}
           {% if x.calendar %}<a data-save-before="{{ x.expires }}" href="{{ base }}/{{ x.calendar }}" download>{{ '関連期限' if x.category=='bid' else '締切' if x.deadline_kind else '開催日' }}を保存（ICS）↓</a>{% endif %}
         </div>
       </div>

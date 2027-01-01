@@ -498,6 +498,7 @@ class Site:
         research.render(self, hub["history"], research.BUY)
         statistics_index.aggregate(hub["fund"], hub["fund"]["source_calls"])
         hub["answers"] = answers.prepare(articles, testing, self.now)
+        answers.attach_calendars(hub["answers"], hub["agenda"], business["matching"])
         for group in hub["answers"].values():
             research.render(self, group)
             answers.write(group)

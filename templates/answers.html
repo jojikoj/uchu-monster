@@ -18,6 +18,7 @@
     {% if r.deadlines %}<ul class="qa-cutoff">{% for d in r.deadlines %}<li>
       <b>{{ d.label }}</b><time data-close-time="{{ d.expires }}" datetime="{{ d.date }}">{{ d.day }}</time>
       <strong {% if not d.past %}hidden{% endif %}>記載期限を経過</strong>
+      {% if d.calendar %}<a class="qa-ics" href="{{ base }}/{{ d.calendar }}" download aria-label="{{ d.label }}の期限をカレンダーに保存">期限を保存（ICS）↓</a>{% endif %}
     </li>{% endfor %}</ul>{% endif %}
     {% if r.lab %}{% set fee=r.lab %}
     <form class="lab-quote js-only" data-price-model='{{ fee|tojson }}' aria-label="熱真空と振動試験の費用を試算" autocomplete="off">
@@ -49,6 +50,21 @@
         <p data-steps></p>
       </div>
       <p>料金が変わらないと仮定した試算です。使用契約料、工事費、容量超過分の追加費用などは含みません。端末代を除いた場合も、サービスの利用に専用端末が必要です。</p>
+    </form>{% endif %}
+    {% if r.calculator=="launch" %}
+    <form class="lab-quote js-only" data-launch-plan aria-label="打ち上げの希望月から準備時期を逆算" autocomplete="off">
+      <h3>希望する打ち上げ月から準備を逆算</h3>
+      <p>日本で周波数調整を行い、SpaceXの相乗り便を使うと仮定した例です。</p>
+      <div class="qa-inputs qa-month">
+        <label>打ち上げ年<select name="year">{% for n in range(r.plan_year,r.plan_year+16) %}<option value="{{ n }}"{% if n==r.plan_year+3 %} selected{% endif %}>{{ n }}年</option>{% endfor %}</select></label>
+        <label>打ち上げ月<select name="month">{% for n in range(1,13) %}<option value="{{ n }}"{% if n==r.plan_month %} selected{% endif %}>{{ n }}月</option>{% endfor %}</select></label>
+      </div>
+      <ol class="qa-schedule" aria-live="polite" aria-atomic="true">
+        <li><time data-earlier="24"></time><div><b>周波数の資料を国際機関に提出</b><span>約2年前。総務省への相談はさらに前から。</span></div></li>
+        <li><time data-earlier="8"></time><div><b>最初の解析用データを提出</b><span>8か月前。希望便の照会や契約はその前に。</span></div></li>
+        <li><time data-earlier="6"></time><div><b>射場の安全と現地作業を計画</b><span>約6か月前。輸送・引渡しの条件を確認。</span></div></li>
+      </ol>
+      <p>各月は準備の目安です。予約や申請は行いません。許認可や個別契約で別に期限が定まる場合は、その日程を優先してください。</p>
     </form>{% endif %}
     <div class="qa-facts">
       {% for ex in r.evidence %}

@@ -39,6 +39,8 @@
 .qa-cutoff {padding:0;margin:0 0 20px;list-style:none;font-size:.96rem}
 .qa-cutoff li {display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;padding:10px 15px;background:var(--surface-2);border-bottom:1px solid var(--line)}
 .qa-cutoff strong {color:var(--muted)}
+.qa-cutoff a.qa-ics {font-size:.9rem;font-weight:700;color:var(--accent-ink);padding:6px 0;margin-left:auto}
+.qa-cutoff a.qa-ics:hover {text-decoration:underline}
 .lab-quote {border:1px solid var(--line-strong);background:var(--surface-2);padding:20px 24px;margin:20px 0;border-radius:10px}
 .lab-quote p {font-size:.92rem;color:var(--muted);line-height:1.75;margin:6px 0}
 .qa-inputs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;margin:14px 0}
@@ -49,6 +51,13 @@
 .qa-sum {padding:13px 20px;background:var(--surface);margin-top:18px;border-radius:6px}
 .qa-sum b {display:block;font-size:1.65rem;font-weight:900;font-variant-numeric:tabular-nums}
 .qa-sum p {white-space:pre-line;color:inherit}
+.qa-inputs.qa-month {grid-template-columns:repeat(2,minmax(0,1fr));max-width:470px}
+.qa-inputs.qa-month label:last-child {grid-column:auto}
+.qa-schedule {margin:12px 0;padding:0 15px;list-style:none;border-radius:6px;background:var(--surface)}
+.qa-schedule li {display:grid;grid-template-columns:minmax(130px,23%) 1fr;align-items:baseline;padding:14px 0;gap:2px 14px}
+.qa-schedule li+li {border-top:1px solid var(--line)}
+.qa-schedule time {color:var(--accent-ink);font-weight:900}
+.qa-schedule span {display:block;font-size:.92rem;color:var(--muted)}
 @media(max-width:1250px) {
  .purpose-links {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -58,6 +67,11 @@
  .purpose-links a+a {border-top:1px solid var(--line);border-left:0}
  .purpose-links small {margin-bottom:3px}
  .qa-topics {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qa-cutoff li {display:grid;grid-template-columns:repeat(2,max-content);gap:2px 10px;justify-content:space-between;padding-inline:10px}
+ .qa-cutoff li b {grid-column:1/-1}
+ .qa-cutoff a.qa-ics {margin-left:0;font-size:.83rem}
+ .qa-cutoff time,.qa-cutoff strong {font-size:.88rem}
+ .qa-schedule li {grid-template-columns:1fr}
  .qa-topics a {font-size:.9rem;padding:12px 8px;gap:6px}
  .qa-case {padding-top:14px;margin:30px 0 34px}
  .qa-conclusion {font-size:1.01rem}
@@ -68,8 +82,11 @@
  .qa-sum {padding:12px}
  .qa-sum p {font-size:.89rem}
 }
+@media(max-width:360px) {
+ .qa-cutoff li {grid-template-columns:1fr}
+}
 @media print {
- .qa-up,.qa-topics,.qa-case [data-pin-target] {display:none!important}
+ .qa-up,.qa-topics,.qa-ics,.qa-case [data-pin-target] {display:none!important}
  .qa-facts>section,.qa-check,.lab-quote {break-inside:avoid}
  .qa-case h2,.qa-facts h3 {break-after:avoid}
 }
