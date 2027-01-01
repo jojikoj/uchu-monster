@@ -226,6 +226,8 @@ def search_data(companies, guides, proc, jnext, sites, launches, products, contr
             updates = hub["updates"]
             add("発表", updates["title"], updates["path"], "企業発表・政策とその後の進み具合",
                 "ニュース 宇宙産業 宇宙ニュース 産業ニュース 宇宙開発 宇宙政策 最新ニュース 時事 動向 プレスリリース")
+            add("発表","海外の宇宙産業のニュース",updates["path"]+"#overseas","企業・機関の発表から探す",
+                "世界 国際 海外の動き 宇宙ビジネス 海外 ニュース 契約 打ち上げ 政策 記事")
             for row in updates["rows"]:
                 add("発表", row["title"], updates["path"]+"#"+row["id"],
                     " ・ ".join([row["date"], row["tag"], row["org"]]), row["search"])

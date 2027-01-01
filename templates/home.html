@@ -52,7 +52,7 @@
   <div class="industry-brief">
     <section aria-labelledby="brief-news">
       <div class="brief-top"><h3 id="brief-news">企業発表と政策</h3><a href="{{ base }}/industry/updates/">発表と続報を見る →</a></div>
-      {% for r in portal.updates.rows[:3] %}
+      {% for r in portal.updates.digest %}
       <a class="brief-item" href="{{ base }}/industry/updates/#{{ r.id }}"><time datetime="{{ r.date }}">{{ r.date|replace('-','/') }}</time><span>{{ r.tag }}</span><strong>{{ r.title }}</strong></a>
       {% endfor %}
     </section>

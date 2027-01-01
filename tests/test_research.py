@@ -371,6 +371,15 @@ class ResearchTest(unittest.TestCase):
                 self.assertEqual(len(lines),n+1)
                 self.assertTrue(all("https://fund.jaxa.jp/" in x for x in lines[1:]))
 
+    def test_brief_keeps_a_domestic_announcement(self):
+        news=research.updates(self.firms,self.sectors,self.guides)
+        self.assertEqual(news["origins"],{"国内":16,"海外":5})
+        self.assertEqual(len(news["digest"]),3)
+        self.assertIn("国内",{x["origin"] for x in news["digest"]})
+        self.assertEqual([r["date"] for r in news["rows"]],sorted((r["date"] for r in news["rows"]),reverse=True))
+        self.assertEqual(len(set(r["url"] for r in news["rows"])),len(news["rows"]))
+        self.assertEqual([r["id"] for r in news["rows"][:2]],[r["id"] for r in news["digest"][:2]])
+
     def test_joins_are_evidenced(self):
         cases = research.cases(self.firms,self.sectors,self.guides)
         news = research.updates(self.firms,self.sectors,self.guides)

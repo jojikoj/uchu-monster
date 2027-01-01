@@ -13,18 +13,25 @@
       {% for key,n in hub.stages.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
     </select></label>
   {% endcall %}
+  <div class="work-topics js-only" role="group" aria-label="発表元を絞る">
+    {% for key,label in [('japan','国内'),('overseas','海外')] %}
+    <button type="button" class="chip" id="{{ key }}" data-filter="origin" data-value="{{ label }}" data-jump="origin" data-choice="{{ label }}" aria-pressed="false">{{ label }}の発表 {{ hub.origins[label] }}件</button>
+    {% endfor %}
+  </div>
   <p class="hub-fine">資料確認 {{ hub.checked|replace('-', '/') }}。合意の時期と発表日は異なる場合があります。確認日までに公表された資料から編集部が選んでいます。</p>
+  {{ tool.filter_summary() }}
   {{ tool.count() }}
   <div class="bulletin">
     {% for x in hub.rows %}
-    <article id="{{ x.id }}" tabindex="-1" class="research-hit bulletin-row" data-research-item data-stage="{{ x.stage }}" data-field="{{ x.field }}">
+    <article id="{{ x.id }}" tabindex="-1" class="research-hit bulletin-row" data-research-item data-stage="{{ x.stage }}" data-origin="{{ x.origin }}" data-field="{{ x.field }}">
       <div>
-        <div class="work-labels"><b data-col="公表の内容">{{ x.tag }}</b><time data-col="公表日" datetime="{{ x.date }}">{{ x.date|replace('-', '/') }}</time><span data-col="発表元">{{ x.org }}</span></div>
+        <div class="work-labels"><b data-col="公表の内容">{{ x.tag }}</b><time data-col="公表日" datetime="{{ x.date }}">{{ x.date|replace('-', '/') }}</time><span data-col="発表元の区分">{{ x.origin }}</span><span data-col="発表元">{{ x.org }}</span></div>
         <h3><a href="#{{ x.id }}" data-col="見出し">{{ x.title }}</a></h3>
         <p data-col="発表の要点">{{ x.fact }}</p>
         <div class="work-links">
           <a data-col="一次資料" data-href href="{{ x.url }}">発表を読む{{ '（PDF）' if '.pdf' in x.url else '' }} ↗</a>
           {% if x.more %}<a data-col="関連資料" data-href href="{{ x.more }}">{{ x.extra }} ↗</a>{% endif %}
+          {% if x.supplement %}<a data-col="補足資料" data-href href="{{ x.supplement }}">{{ x.supplement_label }} ↗</a>{% endif %}
           {% if x.schedule %}<a data-col="開業時期" data-href href="{{ x.schedule }}">開業予定（決算説明資料 p.27）↗</a>{% endif %}
           {% if x.company %}<a href="{{ base }}/kigyo/#{{ x.company }}">{{ 'グループ企業' if x.group else x.name }}の情報 →</a>{% endif %}
           {% if x.sector %}<a href="{{ base }}/industry/#{{ x.sector }}" data-col="産業分野">{{ x.field }} →</a>{% endif %}

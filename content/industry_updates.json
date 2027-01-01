@@ -16,7 +16,8 @@
       "related": [
         "guide/artemis-iii-tanking-test-countdown/",
         "試験中に見るべき時刻と、その理由"
-      ]
+      ],
+      "overseas": true
     },
     {
       "id": "iride-nimbus-sar",
@@ -33,6 +34,29 @@
       "related": [
         "industry/cases/#nilim-dam-sar",
         "日本での別の事例（ダムの変位の監視）"
+      ],
+      "overseas": true
+    },
+    {
+      "id": "electron-2026",
+      "date": "2026-12-28",
+      "sector": "launch",
+      "org": "Rocket Lab",
+      "company": "",
+      "overseas": true,
+      "stage": "打ち上げ・運用",
+      "tag": "年間実績",
+      "url": "https://rocketlabcorp.com/updates/mission-success-rocket-lab-closes-out-record-breaking-2026-with-105th-electron-launch-and-nbsp/",
+      "more": "https://i-qps.net/news/3883/",
+      "extra": "QPS研究所の追加契約",
+      "supplement": "https://rocketlabcorp.com/launch/haste/",
+      "supplement_label": "試験機HASTEの用途",
+      "title": "Rocket Labが年内の打ち上げを完了、試験機を含め26回",
+      "fact": "ニュージーランドで地球観測衛星1機を打ち上げた。会社がまとめた2026年の26回には、衛星を軌道に運ぶElectronと、軌道を周回しない飛行試験用のHASTEが含まれる。日本ではQPS研究所が7月、小型レーダー衛星3機分の追加契約を公表している。",
+      "next": "今回の打ち上げは顧客名が非公表です。契約済みの衛星が実際にいつ打ち上がるかは顧客の発表でも確かめます。国内の打ち上げ回数と比べるときは、軌道投入を目指す便に範囲をそろえます。",
+      "related": [
+        "launches/japan/results/#method",
+        "日本のロケット年表で数えた範囲"
       ]
     },
     {
@@ -74,6 +98,26 @@
       "extra": "公募テーマのページ"
     },
     {
+      "id": "nisar-sar-2026",
+      "date": "2026-12-25",
+      "sector": "data",
+      "org": "インド宇宙研究機関（ISRO）",
+      "company": "",
+      "overseas": true,
+      "stage": "打ち上げ・運用",
+      "tag": "データ公開",
+      "url": "https://www.isro.gov.in/Achievements_of_Department_of_Space_2026.html",
+      "more": "https://www.isro.gov.in/NISARS_Band_SAR_Data_Products_Release.html",
+      "extra": "公開範囲と入手方法",
+      "title": "米印の地球観測衛星NISAR、Sバンドの公開データが23万ダウンロードを突破",
+      "fact": "ISROは2026年の活動報告で、米国と共同運用する衛星NISARの利用状況を公表した。23万を超えたのは、地表に向けて電波を放ち反射を捉えるSバンドのレーダーのデータ。利用者数や衛星が撮影した回数を示す数字ではない。",
+      "next": "7月8日に始まった第25周期以降のSバンドは、インド側の配布サイトで地域や期間を指定して探せます。それ以前のデータは順次処理されるため、過去と比較するときは両方の画像がそろうかを確認します。",
+      "related": [
+        "industry/research/#sar-data",
+        "周波数帯ごとの配布元と登録方法"
+      ]
+    },
+    {
       "id": "nttdata-xam-izumo-factory",
       "date": "2026-12-24",
       "org": "NTTデータ ザムテクノロジーズ",
@@ -102,6 +146,26 @@
       "next": "同社は実現できるかどうかを確かめる段階としています。砂から釉薬の原料を作る試験と、金属表面に焼き付ける試験の結果に注目します。",
       "url": "https://www.takara-standard.co.jp/files/news/press_release/RELEASE_20261224.pdf",
       "stage": "提携・計画"
+    },
+    {
+      "id": "china-missions-2027",
+      "date": "2026-12-24",
+      "sector": "moon",
+      "org": "中国有人宇宙プロジェクト弁公室",
+      "company": "",
+      "overseas": true,
+      "stage": "提携・計画",
+      "tag": "飛行計画",
+      "url": "https://www.cmse.gov.cn/xwzx/202612/t20261224_58017.html",
+      "more": "https://english.www.gov.cn/news/202612/25/content_WS6b2dbf5ac6d00ca5f9a0f187.html",
+      "extra": "中国政府の英語版記事",
+      "title": "中国、2027年に月探査機「嫦娥7号」や月着陸船の飛行試験を計画",
+      "fact": "中国の有人宇宙計画を担う機関が2027年の飛行計画を公表した。宇宙ステーションへの有人飛行2回、物資輸送1回、月探査機の飛行1回に加え、宇宙船「夢舟1号」や月着陸船「攬月1号」など4件の試験飛行を予定している。",
+      "next": "月面の観測と、人を月へ運ぶための機体の試験は別の計画です。試験の発表を読むときは、飛行させた機体と、実際に月面まで運ぶ搭載物を分けて確認します。",
+      "related": [
+        "industry/#moon",
+        "月探査の仕事と国内企業"
+      ]
     },
     {
       "id": "mitsubishi-electric-starlab",

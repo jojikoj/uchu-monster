@@ -352,7 +352,7 @@
       "topic": "SAR画像",
       "title": "研究利用できる無償のSARデータは、どこから取得する？",
       "lead": "広い範囲を繰り返し観測したデータなら欧州のSentinel-1、LバンドならNISAR、登録せずに商用衛星の公開例を見たいならUmbraがあります。論文で画像を示す場合と、元データを配る場合の条件を確認してください。",
-      "keywords": "SARデータ 研究利用 無償 衛星画像 合成開口レーダー SAR画像 無料 配布 再配布 商用 加工 ライセンス 出所表示 利用規約 大学 研究者 登録 ダウンロード",
+      "keywords": "SARデータ 研究利用 無償 衛星画像 合成開口レーダー SAR画像 無料 配布 再配布 商用 加工 ライセンス 出所表示 利用規約 大学 研究者 登録 ダウンロード NISAR Lバンド Sバンド インド ISRO Bhoonidhi",
       "evidence": [
         {
           "item": "Sentinel-1　利用登録をして取得",
@@ -401,6 +401,24 @@
             [
               "NASAのデータ利用案内（英語）",
               "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance"
+            ]
+          ]
+        },
+        {
+          "item": "NISAR　Sバンドの観測",
+          "text": "Sバンドはインドの配布サイトBhoonidhiで探せます。登録後、対象地域と観測期間、データの種類を指定します。2026年7月8日に始まった第25周期より前の観測分は段階的に再処理されます。入手できる時期と、公開区分ごとの利用料金や出典の表記を確認してください。",
+          "refs": [
+            [
+              "ISROの公開案内（英語）",
+              "https://www.isro.gov.in/NISARS_Band_SAR_Data_Products_Release.html"
+            ],
+            [
+              "BhoonidhiのNISAR専用ページ（英語）",
+              "https://bhoonidhi.nrsc.gov.in/NISAR/"
+            ],
+            [
+              "Bhoonidhiの利用条件（英語）",
+              "https://bhoonidhi.nrsc.gov.in/bhoonidhi/htmls/TnC.html"
             ]
           ]
         },

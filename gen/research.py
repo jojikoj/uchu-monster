@@ -30,7 +30,7 @@ def validate(rows, checked):
         if not re.fullmatch(r"[a-z0-9-]+", r["id"]) or r["id"] in ids:
             raise ValueError("資料IDの形式・重複 " + r["id"])
         ids.add(r["id"])
-        for field in ("url", "more", "schedule", "pdf", "theme_url", "sheet", "rule"):
+        for field in ("url", "more", "schedule", "pdf", "theme_url", "sheet", "rule", "supplement"):
             if r.get(field):
                 parsed = urlparse(r[field])
                 if parsed.scheme != "https" or not parsed.hostname:
@@ -176,11 +176,21 @@ def updates(players, sectors, articles):
             s.setdefault("updates",[]).append(r)
         else:
             r["field"] = "分野横断"
-        r["search"] = " ".join([r["title"],r["org"],r["field"],r["tag"],r["fact"],"宇宙産業 企業発表 ニュース"])
+        if bool(r.get("supplement"))!=bool(r.get("supplement_label")):
+            raise ValueError(r["id"]+" 補足資料")
+        r["origin"]="海外" if r.get("overseas") else "国内"
+        r["search"] = " ".join([r["title"],r["org"],r["field"],r["tag"],r["fact"],r["origin"],"宇宙産業 企業発表 ニュース"])
     latest = sorted([g for g in articles.values() if g.get("publish")],key=lambda g:g["publish"],reverse=True)
-    return dict(key="updates", title="宇宙産業の動き", path=UPDATES, rows=rows, checked=doc["checked"],
+    # トップは直近3件に国内の発表がなければ3枠目を直近の国内発表にする。
+    digest=rows[:3]
+    if digest and all(r.get("overseas") for r in digest):
+        domestic=next((r for r in rows if not r.get("overseas")),None)
+        if domestic:
+            digest[-1]=domestic
+    return dict(key="updates", title="宇宙産業の動き", path=UPDATES, rows=rows, checked=doc["checked"],digest=digest,
+                origins=Counter(r["origin"] for r in rows),
                 meta="宇宙産業のニュースと事業の進捗｜契約・実証・運用を追う｜UCHU",
-                description="日本の宇宙企業やJAXA、国内外の公的機関の発表から、合意・出資・実証・サービス開始・契約変更を区別して整理。"
+                description="国内外の宇宙企業や公的機関の発表から、合意・出資・実証・サービス開始・契約変更を区別して整理。"
                             "続報、関係企業、技術開発、次に確かめたい点を分野別に調べられます。",
                 image=articles["uchu-buhin-hinshitsu"]["img"], features=latest[:4],
                 fields=Counter(x["field"] for x in rows),stages=Counter(x["stage"] for x in rows))
