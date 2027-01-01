@@ -59,6 +59,8 @@
     ["3Dプリンタ","3Dプリンター","3Dプリント","積層造形","3D造形"], ["MLI","多層断熱材"],
     ["CFRP","炭素繊維強化プラスチック","炭素繊維強化樹脂"], ["RW","リアクションホイール"],
     ["太陽電池パドル","太陽電池パネル","ソーラーパネル"], ["スター・トラッカー","スタートラッカ","恒星センサ"],
+    ["はんだ付け","半田付け","はんだ付"], ["申し込み先","申込先","申込み先"], ["問い合わせ先","問合せ先","お問合せ先"],
+    ["申し込み","申込","申込み"], ["ものづくり","モノづくり","製造業"],
     ["コネクタ","コネクター"], ["スラスタ","スラスター"], ["アクチュエータ","アクチュエーター"],
     ["ワイヤハーネス","ワイヤーハーネス"], ["CubeSat","キューブサット"], ["IMU","慣性計測装置"],
     ["GNSS","衛星測位","衛星航法"], ["SAR","合成開口レーダ"], ["QZSS","みちびき","準天頂衛星"],
@@ -234,6 +236,7 @@
     if (row.type==="試験設備" && !row.path.includes("#") && /料金|費用|価格|設備|施設|試験場/.test(query)) return 18;
     if (row.type==="日程" && /商談会|マッチング|申込|締切/.test(query)) return 17;
     if (row.type==="決算" && /補助金|受注残|営業損益|決算|利益|赤字/.test(query)) return 13;
+    if (row.type==="活用事例" && /事例|導入実績|導入先/.test(query)) return 16;
     if (row.type==="仕事の疑問" && row.path.includes("#")) return query.length>=6 ? 5 : 0;
     if (row.type==="用語") {
       if (row.path.includes("#compare-")) return /違イ|比較/.test(query) ? 40 : -4;
@@ -295,10 +298,12 @@
     const text = raw.normalize("NFKC").trim();
     if (text.length<5 || text.length>120 || !/[ぁ-ゖ]/.test(text) ||
         !/(?:[?。]|です|ます|たい|とは|には|から|できる|教えて|知りたい|探して|ほしい|の[一-龯ァ-ヶ])/u.test(text)) return none;
-    const preserved = /^(?:きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり)$/;
+    const preserved = /^(?:きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり|ものづくり)$/;
     // 用言の一部分だけが「受」「調」などの独立した検索語になるのを避ける。
+    if (/以外|を除(?:い|く)|に限らず|を含ま(?:ず|ない)|ではない|使えない|できない/.test(text)) return none;
     const query=text.replace(/沈(?:んで|み|む)/g," 沈下 ")
       .replace(/大きく(?:する|したい|な[るっ])/g," 拡大 ")
+      .replace(/(?:活|生)か(?:し|せ|す)|(?:に関|に対)(?:する|して|した)|(?:を|に|で)使(?:う|い|っ|え|わ)/g," ")
       .replace(/(?:使え|受け|調べ|始め|出て|就け|少し|終わ|終え|動き|取りたい|探し|知りた|教え|考え|まとめて|思っ)/g," ");
     const useful = w => preserved.test(w) || (/[\p{Script=Han}\p{Script=Katakana}A-Za-z0-9]/u.test(w)
       && !/^(?:何|今|所|時|事|方|者|物|知|知る|教|教え|探|探す|探し|調べ|調べる|見|見る|見つけ|聞|分か|分かる|思|始|始め|始める|取|取る|出来|欲し|必要な)$/u.test(w));
@@ -310,11 +315,17 @@
       return sections.length ? {labels,sections} : none;
     }
     // ひらがなを含む固有名詞と英数字の型番を保ち、まず複合語のまま照合する。
-    const chunks=query.replace(/打ち?上げ|見積も?り/g," $& ").match(/きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり|打ち?上げ|見積も?り|[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*|[\p{Script=Han}\p{Script=Katakana}ー々]+/gu)||[];
+    // 「はんだ付け」を「付」、「申し込み先」を「申」「込」「先」に切らない。
+    const phrases=/打ち?上げ|見積も?り|相乗り|申(?:し)?込(?:み)?(?:先|方法|期限)?|問(?:い)?合(?:わ)?せ(?:先)?|取(?:り)?引き?先|仕入れ?先|(?:はんだ|ハンダ|半田)付け?|ものづくり|太陽電池パネル|(?:19|20)\d{2}年度?/g;
+    const chunks=query.replace(phrases," $& ").split(/\s+/).flatMap(part=>{
+      if (preserved.test(part)) return [part];
+      if (part && part.match(phrases)?.[0]===part) return [part];
+      return part.match(/きぼう|みちびき|はやぶさ|ひまわり|だいち|しずく|いぶき|かぐや|あかつき|ひので|あらせ|はくと|こうのとり|[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*|[\p{Script=Han}\p{Script=Katakana}ー々]+/gu)||[];
+    });
     const result=attempt(chunks);
     if (result.sections.length || typeof Intl.Segmenter !== "function" || /[A-Za-z0-9][.-][A-Za-z0-9]/.test(text)) return result;
     segmenter ||= new Intl.Segmenter("ja",{granularity:"word"});
-    const split=chunks.flatMap(t=>preserved.test(t) ? [t] : Array.from(segmenter.segment(t),x=>x.segment));
+    const split=chunks.flatMap(t=>/[ぁ-ゖA-Za-z0-9]/.test(t) ? [t] : Array.from(segmenter.segment(t),x=>x.segment));
     return split.length===chunks.length ? none : attempt(split);
   }
   async function search() {

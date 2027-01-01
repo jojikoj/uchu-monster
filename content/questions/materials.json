@@ -557,6 +557,54 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kibo-elf",
+      "topic": "宇宙での材料実験",
+      "title": "「きぼう」の静電浮遊炉で材料を試すと、いくらかかる？",
+      "lead": "JAXAの民間利用促進コースでは、試料1種類、3サンプルの実験の標準価格は57万6,000円です。通年で受け付けています。宇宙実験までの目安は契約から約1年で、試料の準備や選定にかかる時間も見込みます。",
+      "keywords": "きぼう ISS JAXA 静電浮遊炉 ELF 宇宙実験 材料実験 材料研究 金属 熱物性 測定 料金 費用 利用料 民間利用 企業 通年 公募 実験機会 微小重力",
+      "evidence": [
+        {
+          "item": "申し込む試料と予算",
+          "text": "約2mmの球を1種類につき3個搭載するのが基本です。標準価格はJAXAの所定の作業範囲に対するもので、支払いは全額前払い。範囲を超える費用や価格の変更は、契約前に確認します。",
+          "refs": [
+            [
+              "試料の単位と標準価格（PDF p.6）",
+              "https://humans-in-space.jaxa.jp/kibouser/library/item/68551_elf_guide_fee.pdf#page=6"
+            ],
+            [
+              "支払いと返金条件（PDF p.7）",
+              "https://humans-in-space.jaxa.jp/kibouser/library/item/68551_elf_guide_fee.pdf#page=7"
+            ]
+          ]
+        },
+        {
+          "item": "企業側が準備すること",
+          "text": "応募者は試料を準備して筑波宇宙センターに届け、試料の加工に必要な情報を提供します。契約後は適合性の確認や搭載準備などがあり、実験の時期は打ち上げの状況などによって変わります。",
+          "refs": [
+            [
+              "日程と作業分担（PDF p.8）",
+              "https://humans-in-space.jaxa.jp/kibouser/library/item/68551_elf_guide_fee.pdf#page=8"
+            ],
+            [
+              "募集の対象と申込書・データシート",
+              "https://humans-in-space.jaxa.jp/kibouser/subject/invitation/elf/68551.html"
+            ]
+          ]
+        }
+      ],
+      "check": "測りたい物性、必要な試料の種類、いつまでに結果が必要かを整理します。地上の設備で済む工程と、微小重力の環境で確かめる工程を分けて予算を組みます。",
+      "links": [
+        [
+          "「きぼう」の有償利用の入口",
+          "nyusatsu/calendar/#kibo-materials"
+        ],
+        [
+          "試験や研究に利用できる国内の設備",
+          "industry/mission/#research-fy2027"
+        ]
+      ]
     }
   ]
 }

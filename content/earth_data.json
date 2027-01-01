@@ -140,16 +140,16 @@
       "satellite": "だいち2号（ALOS-2）、だいち4号（ALOS-4）",
       "product": "全国変動分布図（衛星SAR地盤変動測量成果）／災害別のSAR解析結果",
       "observes": "地表が動いた速さと向き（準上下・準東西・衛星視線方向）",
-      "resolution": "全国の変位速度を色で表示。地図上の1画素の幅は公表資料に明記なし",
+      "resolution": "1画素は約90m四方。数百m四方より狭い範囲の変動は捉えにくい",
       "time": {
         "observation": "だいち2号が同じ軌道に戻る間隔は14日",
         "delivery": "全国図の更新は1年に1回、3月末の予定",
-        "shown": "2026年3月31日公開の図。2025年11月23日までの観測データを解析"
+        "shown": "2026年3月31日公開。2014年8月〜2025年11月23日の観測に基づく暫定値"
       },
       "url": "https://maps.gsi.go.jp/#8/36.2/140.0/&base=std&base_grayscale=1&ls=std%7Cmerge_sbas_regular_japan_20260331_qu_u16&blend=0&disp=11&lcd=merge_sbas_regular_japan_20260331_qu_u16&vs=c0g1j0h0k0l0u0t0z0r0s0m0f1&d=m",
       "steps": [
         "リンクを開き、色の付いた変位速度の図が表示されるまで待つ（関東周辺。表示に数十秒かかる場合があります）",
-        "「変位速度（準上下方向）」の横の i を押して色の意味を読む",
+        "「変位速度（準上下方向）」の横の i で凡例を開く。青は沈降、赤は隆起で、年あたりの変位をcmで示す",
         "能登の例は「近年の災害」→「地震」→「令和6年(2024年)能登半島地震」→「SAR解析結果(ALOS-2)」→「2.5次元解析結果」の順に開く"
       ],
       "login": {
@@ -174,11 +174,15 @@
           "url": "https://sarprod.gsi.go.jp/termsOfService"
         },
         {
+          "label": "準上下方向の凡例（国土地理院）",
+          "url": "https://maps.gsi.go.jp/sar/cyberjapan/tsa_bcyr2_qu_-3_3cm.png"
+        },
+        {
           "label": "SAR解析結果の注意事項",
           "url": "https://www.gsi.go.jp/uchusokuchi/gsi_sar_seika.html"
         }
       ],
-      "cannot": "地下の水道管の漏水箇所は示さない。水蒸気や地表の状態による誤差も含む。",
+      "cannot": "地下の水道管の漏水箇所は示しません。大規模地震やプレート運動に伴う変動は推定して除去しています。水蒸気や地表の状態による誤差も含みます。",
       "field": "地形・地盤・災害",
       "short": "地盤の動き",
       "access": "登録なしで取得",

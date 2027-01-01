@@ -705,11 +705,12 @@ class ResearchTest(unittest.TestCase):
         now = datetime(2027,1,1,tzinfo=config.JST)
         sample = occupations.prepare(companies,guides,now)
         items = sample["rows"]
-        self.assertEqual(len(items),25)
-        self.assertEqual(len({r["url"] for r in items}),25)
-        self.assertEqual(len(sample["employers"]),9)
+        self.assertEqual(len(items),26)
+        self.assertEqual(len({r["url"] for r in items}),26)
+        self.assertEqual(len(sample["employers"]),10)
         self.assertEqual(sample["transfer"],8)
-        self.assertEqual(sum(bool(c.get("roles")) for c in companies.values()),8)
+        self.assertEqual(sum(bool(c.get("roles")) for c in companies.values()),9)
+        self.assertIn("アストロスケール", companies["astroscale"]["roles"][0][0])
         self.assertNotIn("本文の",sample["image"]["caption"])
         self.assertIn("本文の",guides["space-order-cycle-cashflow"]["img"]["caption"])
         record = next(x for x in items if x["id"]=="jaxa-graduate")
@@ -718,7 +719,7 @@ class ResearchTest(unittest.TestCase):
             occupations.write(sample)
             with (Path(tmp)/sample["file"]).open(encoding="utf-8-sig") as f:
                 content=list(csv.reader(f))
-            self.assertEqual(len(content),26)
+            self.assertEqual(len(content),27)
             self.assertTrue(all(len(r)==len(occupations.HEAD) for r in content))
 
     def test_answer_calendars_use_matching_deadlines(self):

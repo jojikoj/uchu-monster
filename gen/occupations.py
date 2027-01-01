@@ -29,7 +29,8 @@ def prepare(firms, articles, now):
         if organizations.setdefault(key,ref) != ref or (not ref and key != "JAXA"):
             raise ValueError("会社と採用情報の対応 " + key)
         if ref:
-            firms[ref].setdefault("roles", []).append((r["title"], r["id"]))
+            caption = key+"　"+r["title"] if r.get("group") else r["title"]
+            firms[ref].setdefault("roles", []).append((caption, r["id"]))
         if r.get("date"):
             if date.fromisoformat(r["date"]) > date.fromisoformat(checked) or not r.get("date_kind"):
                 raise ValueError("募集要項の出典日 " + key)
