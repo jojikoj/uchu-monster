@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "research_tools.html" as tool with context %}
+{% import "macros.html" as m with context %}
 {% block main %}
 {% call tool.header("CONTRACT SEARCH", "物品・役務の競争入札から、誰が、いつ、どんな仕事をいくらで受けたかを調べられます。2022〜2025年度は通年、2026年度は4月1日から10月30日までの公表分です。") %}
   <a href="#find" class="js-only">条件で探す ↓</a><a href="{{ base }}/nyusatsu/vendors/">契約先の一覧 →</a><a href="{{ base }}/industry/regions/">都道府県別に見る →</a><a href="{{ base }}/nyusatsu/statistics/#full-years">通年の月別比較 →</a><a href="{{ base }}/nyusatsu/routes/">企画競争・技術提案方式 →</a><a href="#by-work">仕事別の比較 ↓</a><a href="#method">集計範囲と出典 ↓</a>
@@ -36,9 +37,9 @@
   {% endcall %}
   <div class="work-topics js-only" role="group" aria-label="対象を選ぶ">
     <button type="button" class="chip" data-filter="size" data-value="small" aria-pressed="false">1,000万円未満</button>
-    <button type="button" class="chip" id="first-day" data-filter="timing" data-value="first" data-jump="timing" data-choice="first" aria-pressed="false">4月1日</button>
-    <button type="button" class="chip" id="april" data-filter="timing" data-value="april" data-jump="timing" data-choice="april" aria-pressed="false">4月</button>
-    <button type="button" class="chip" id="later" data-filter="timing" data-value="late" data-jump="timing" data-choice="late" aria-pressed="false">5月1日〜10月30日</button>
+    <button type="button" class="chip" data-filter="timing" data-value="first" aria-pressed="false">4月1日</button>
+    <button type="button" class="chip" data-filter="timing" data-value="april" aria-pressed="false">4月</button>
+    <button type="button" class="chip" data-filter="timing" data-value="late" aria-pressed="false">5月1日〜10月30日</button>
     <button type="button" class="chip" id="omit-multi" data-filter="period" data-value="rest" data-jump="period" data-choice="rest" aria-pressed="false">複数年度の記載分を除く</button>
     <button type="button" class="chip" data-filter="period" data-value="multi" aria-pressed="false">複数年度の記載分のみ</button>
     <button type="button" class="chip" data-filter="maker" data-value="yes" aria-pressed="false">原件名に「製作」（通年4年度）</button>
@@ -61,6 +62,10 @@
       {% for x in [v.all]+v.monthly %}<span id="{{ x.jump }}" data-jump="span" data-choice="fiscal"{% if k!='all' %} data-jump-year="{{ k }}"{% endif %}{% if x.month %} data-jump-month="{{ x.month }}"{% endif %}></span>{% endfor %}
     {% endfor %}
   </div>
+  {% set here = base ~ '/nyusatsu/contracts/' %}
+  {{ m.jump('first-day', '.history-list [data-research-item]:not([data-md="04-01"])', '4月1日の契約', here, 'timing', 'first') }}
+  {{ m.jump('april', '.history-list [data-research-item]:not([data-md^="04-"])', '4月の契約', here, 'timing', 'april') }}
+  {{ m.jump('later', '.history-list [data-research-item]:is(:not([data-span*="common"]),[data-md^="04-"])', '5月1日〜10月30日の契約', here, 'timing', 'late') }}
   {{ tool.filter_summary() }}
   <div class="vendor-picked" tabindex="-1" hidden><span data-vendor-name></span><a class="sub-link" href="{{ base }}/nyusatsu/vendors/" data-vendor-table>年度別の行数 →</a><button type="button" data-release-vendor class="reset-link">契約先の指定を解除</button></div>
   <div class="history-summary">
@@ -79,7 +84,7 @@
   <div class="history-label" aria-hidden="true"><span>契約日</span><span>仕事の要約・分類</span><span>原表の契約先</span><span>金額・評価方式</span><span>原表PDF</span></div>
   <div class="history-list">
     {% for x in hub.rows %}
-    <article id="{{ x.id }}" class="research-hit deal" tabindex="-1" data-research-item data-area="{{ x.area or 'unassigned' }}" data-kind="{{ x.kind }}" data-year="{{ x.year }}" data-month="{{ x.month }}" data-span="{{ x.span }}"{% if x.maker %} data-maker="yes"{% endif %} data-method="{{ x.method }}" data-band="{{ x.band }}" data-price="{{ x.price }}" data-period="{{ 'multi' if x.multi else 'rest' }}"{% if x.vendor_id %} data-party="{{ x.vendor_id }}"{% endif %}{% if x.same or x.other_title %} data-words="{{ x.same }} {{ x.other_title }}"{% endif %}{% if x.company %} data-vendor="{{ x.company }}"{% endif %}{% if x.plan %} data-link="plan"{% endif %}>
+    <article id="{{ x.id }}" class="research-hit deal" tabindex="-1" data-research-item data-area="{{ x.area or 'unassigned' }}" data-kind="{{ x.kind }}" data-year="{{ x.year }}" data-month="{{ x.month }}" data-md="{{ x.date[5:] }}" data-span="{{ x.span }}"{% if x.maker %} data-maker="yes"{% endif %} data-method="{{ x.method }}" data-band="{{ x.band }}" data-price="{{ x.price }}" data-period="{{ 'multi' if x.multi else 'rest' }}"{% if x.vendor_id %} data-party="{{ x.vendor_id }}"{% endif %}{% if x.same or x.other_title %} data-words="{{ x.same }} {{ x.other_title }}"{% endif %}{% if x.company %} data-vendor="{{ x.company }}"{% endif %}{% if x.plan %} data-link="plan"{% endif %}>
       {% if x.anchor %}<span class="jump-anchor" id="{{ x.anchor }}" data-jump="vendor" data-choice="{{ x.company }}"></span>{% endif %}
       <time datetime="{{ x.date }}">{{ x.date|replace('-', '/') }}</time>
       <h3><a href="#{{ x.id }}">{{ x.title }}</a><small>{{ x.kind }}{% if x.scope %}　<span data-scope>{{ x.scope }}</span>{% endif %}</small></h3>

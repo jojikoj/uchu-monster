@@ -163,6 +163,16 @@ def prepare(hub, stats, needs):
             ("資金調達企業の年表", "企業ごとの調達発表、基金の採択課題、競争入札の契約日と原資料。",
              info["compare"]["file"],info["path"]+"#compare",len(info["compare"]["events"])),
             ("上場時の公表資料", "連結決算を掲載した会社の上場日・証券コードと発表資料。",info["list_file"],info["path"]+"#listings",len(info["listings"]))]))
+    if "projects" in hub:
+        cases = hub["projects"]
+        hub["downloads"].insert(1,("内閣府の事業とJAXAの契約", [
+            ("みちびき11機体制の開発契約", "JAXAの契約表の記載額と変更契約の区別。合算しないでください。",
+             cases["file"],cases["path"]+"#qzss",len(cases["events"]))]))
+    if "cabinet" in hub:
+        coa = hub["cabinet"]
+        hub["downloads"].insert(1,("内閣府の契約", [
+            ("内閣府の宇宙関連契約", "契約日と年度、分野、契約金額、入札方法または随意契約の理由。単価契約の金額は空欄。",
+             coa["file"],coa["path"]+"#method",len(coa["rows"]))]))
     if "fleet" in hub:
         fleet = hub["fleet"]
         hub["downloads"].insert(1,("地球観測衛星", [

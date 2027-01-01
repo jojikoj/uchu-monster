@@ -51,3 +51,6 @@
  .job-take,.job-swap,.job-choices,.job-gates {display:none!important}
  .job-card,.job-diff {break-inside:avoid}
 }
+/* JavaScriptが無効なときは開いても比較できないので、見出しとして表示し、下の説明につなぐ。 */
+.no-js .job-compare.nojs-stub summary {pointer-events:none;list-style:none}
+.no-js .job-compare.nojs-stub summary::-webkit-details-marker {display:none}

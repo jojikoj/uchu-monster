@@ -31,7 +31,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import agenda, answers, awards, bids, budget, config, contract_stats, deals, earth, feed, financing, fiscal, fleet, flight_board, industry, japan_results, labs, market, occupations, opportunities, regions, research, routes, sales, sbir, selection, startups, statistics_index, tender_sources, terms, timeline, trade, vendors, visits, work_stats
+from . import agenda, answers, awards, bids, budget, cabinet, config, contract_stats, deals, earth, feed, financing, fiscal, fleet, flight_board, industry, japan_results, labs, market, occupations, opportunities, projects, regions, research, routes, sales, sbir, selection, startups, statistics_index, tender_sources, terms, timeline, trade, vendors, visits, work_stats
 from .images import Images
 from .launch_data import FINAL, unique_launches
 from .names import MISSION_TYPE_JA, PROVIDERS_JA, SITES_JA
@@ -462,6 +462,9 @@ class Site:
         research.render(self, hub["earth"])
         hub["history"] = trade.history(firms, contracts, articles)
         hub["history"]["work"] = work_stats.prepare(hub["history"])
+        hub["cabinet"] = cabinet.prepare(firms, articles)
+        research.render(self, hub["cabinet"], research.BUY)
+        cabinet.write(hub["cabinet"])
         hub["routes"] = routes.prepare(firms, articles)
         research.render(self, hub["routes"], research.BUY)
         routes.write(hub["routes"])
@@ -519,6 +522,9 @@ class Site:
             research.render(self, group)
             answers.write(group)
         research.connect(firms)
+        hub["projects"] = projects.prepare(hub, articles)
+        research.render(self, hub["projects"])
+        projects.write(hub["projects"])
         hub["timeline"] = timeline.prepare(hub, firms, articles)
         research.render(self, hub["timeline"])
         timeline.write(hub["timeline"])

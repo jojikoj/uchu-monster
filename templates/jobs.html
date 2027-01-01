@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "research_tools.html" as tool with context %}
+{% import "macros.html" as m with context %}
 {% block main %}
 {% call tool.header("SPACE CAREERS",hub.description) %}
   <a href="#find" class="js-only">職種と社名で探す ↓</a><a href="#compare" class="js-only">2件を比較 ↓</a>
@@ -7,12 +8,12 @@
 {% endcall %}
 <div class="section hub" data-research="jobs" data-page-size="10" data-checked="{{ hub.checked }}">
   <p class="hub-fine job-notice"><b>{{ hub.checked|replace('-', '/') }}に募集要項の掲載を確認。</b>受付中の件数ではありません。ここでは仕事内容と要件の一部を紹介します。応募の可否や最新の勤務条件は各社・機関の公式採用ページでお確かめください。</p>
-  <nav class="job-gates js-only" aria-label="仕事の例を選ぶ">
-    <a href="#transfer" id="transfer" data-jump="entry" data-choice="異業種経験">異業種の経験を生かす <b>{{ hub.transfer }}件 ↓</b></a>
-    <a href="#software" id="software" data-jump="field" data-choice="搭載ソフト・検証">搭載ソフトと検証 <b>{{ hub.fields["搭載ソフト・検証"] }}件 ↓</b></a>
-    <a href="#graduate" id="graduate" data-jump="entry" data-choice="新卒を含む">新卒を含む採用 <b>{{ hub.fields["新卒の技術職など"] }}件 ↓</b></a>
+  <nav class="job-gates" aria-label="仕事の例を選ぶ">
+    <a href="#transfer">異業種の経験を生かす <b>{{ hub.transfer }}件 ↓</b></a>
+    <a href="#software">搭載ソフトと検証 <b>{{ hub.fields["搭載ソフト・検証"] }}件 ↓</b></a>
+    <a href="#graduate">新卒を含む採用 <b>{{ hub.fields["新卒の技術職など"] }}件 ↓</b></a>
   </nav>
-  <details id="compare" class="job-compare js-only">
+  <details id="compare" class="job-compare js-only nojs-stub">
     <summary>職種を2件選んで比較する</summary>
     <p class="hub-fine">選んだ2件を表示します。下の一覧の絞り込みとは別に変更できます。</p>
     <div class="job-choices">
@@ -33,6 +34,7 @@
     <p class="hub-fine" role="status" data-job-reply></p>
     <input type="text" readonly aria-label="比較のリンク" hidden data-job-url>
   </details>
+  <noscript><p class="hub-fine">職種を並べた比較にはJavaScriptが必要です。下の一覧で各職種の仕事と応募条件を読み比べられます。</p></noscript>
   {% call tool.controls("仕事内容・経験・勤務地","3D CAD、C++、福岡、官公庁") %}
     <label>職種の分野<select data-facet="field">
       <option value="">すべての分野</option>{% for key,n in hub.fields.items() %}<option value="{{ key }}">{{ key }}（{{ n }}）</option>{% endfor %}
@@ -45,6 +47,10 @@
     </select></label>
   {% endcall %}
   {{ tool.filter_summary() }}
+  {% set here = base ~ '/' ~ hub.path %}
+  {{ m.jump('transfer', '.role-list .job-card:not([data-entry*="異業種経験"])', '異業種の経験を生かす例', here, 'entry', '異業種経験') }}
+  {{ m.jump('software', '.role-list .job-card:not([data-field="搭載ソフト・検証"])', '搭載ソフトと検証の例', here, 'field', '搭載ソフト・検証') }}
+  {{ m.jump('graduate', '.role-list .job-card:not([data-entry*="新卒を含む"])', '新卒を含む採用の例', here, 'entry', '新卒を含む') }}
   {{ tool.count() }}
   <p class="visually-hidden" role="status" data-pair-status></p>
   <div class="role-list">

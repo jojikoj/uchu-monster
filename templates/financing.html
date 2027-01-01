@@ -9,7 +9,7 @@
 <div class="section hub" data-research="financing" data-page-size="12" data-checked="{{ hub.checked }}">
   <section class="finance-lead">
     <div class="hub-line"><h2>{{ hub.year }}年の調達発表</h2><a class="sub-link" href="{{ base }}/{{ hub.file }}" download>発表一覧のCSV ↓</a></div>
-    <p class="hub-blurb">同じ会社の発表が続いたときは、前の資金を含むかに注目してください。Space BDが6月に発表した35億円超には1月の24億円が入っています。</p>
+    <p class="hub-blurb"><a href="#space-bd-20260617">Space BDの35億円超</a>には、1月に発表した24億円が含まれます。<a href="#ale-20260421">ALEの約3億円</a>には、借金を株式に替えた分も含まれます。新たに入った現金の額を知るには、内訳の確認が必要です。</p>
     <div class="startup-numbers" aria-label="公表額の範囲">
       <a href="#list"><b>{{ hub.firms }}社</b>発表 {{ hub.rows|length }}件 ↓</a>
       <a href="#previous" id="previous" data-jump="prior" data-choice="yes"><b>{{ hub.previous }}件</b>過去の発表を含む ↓</a>
@@ -31,6 +31,7 @@
   <div class="work-topics js-only" role="group" aria-label="金額の範囲・企業情報で絞る">
     <button type="button" class="chip" data-filter="prior" data-value="yes" aria-pressed="false">過去の発表を含む</button>
     <button type="button" class="chip" data-filter="private" data-value="yes" aria-pressed="false">金額非公表</button>
+    <button type="button" class="chip" data-filter="mixed" data-value="yes" aria-pressed="false">宇宙以外の事業も含む例</button>
     <button type="button" class="chip" data-filter="profile" data-value="yes" aria-pressed="false">企業情報あり</button>
   </div>
   {{ tool.filter_summary() }}
@@ -39,10 +40,11 @@
     {% for r in hub.rows %}
     <article class="research-hit financing-row" id="{{ r.id }}" data-research-item tabindex="-1"
       data-words="{{ r.search }}" data-method="{{ r.method }}" data-sector="{{ r.section }}" data-quarter="{{ r.quarter }}"
-      data-prior="{{ 'yes' if r.aggregate=='prior' }}" data-private="{{ 'yes' if r.unknown }}" data-profile="{{ 'yes' if r.firm }}">
+      data-prior="{{ 'yes' if r.aggregate=='prior' }}" data-private="{{ 'yes' if r.unknown }}" data-mixed="{{ 'yes' if r.mixed }}" data-profile="{{ 'yes' if r.firm }}">
       <div class="work-labels">
         <time datetime="{{ r.date }}" data-col="公表日" data-raw="{{ r.date }}">{{ r.date|replace('-', '/') }} 公表</time>
         <b data-col="分野">{{ r.section }}</b><span data-col="調達の方法">{{ r.method }}</span>
+        {% if r.mixed %}<span data-col="宇宙以外の事業を含む例" data-raw="該当">宇宙以外の事業も含む</span>{% endif %}
       </div>
       <div class="funding-amount">
         <h3><a href="#{{ r.id }}"><span data-col="会社名">{{ r.title }}</span><small data-col="段階">{{ r.stage }}</small></a></h3>
@@ -56,6 +58,10 @@
       <div class="work-links">
         <a href="{{ r.url }}" data-col="発表" data-href>{{ "会社発表（PR TIMES）" if r.syndicated else "会社の発表" }} ↗</a>
         {% if r.more %}<a href="{{ r.more }}" data-col="補足資料" data-href>{{ r.more_label }} ↗</a>{% endif %}
+        {% if r.decision %}<a href="{{ r.decision }}">1月16日の決定発表（PR TIMES） ↗</a>{% endif %}
+        {% if r.id=='sds-20260302' %}<a href="{{ base }}/industry/projects/#charter">社名変更前後の防災関連の契約 →</a>{% endif %}
+        {% if r.id=='beam-20260624' %}<a href="#jleo-20260126">実験を支える日本低軌道社中の出資者 →</a>{% endif %}
+        {% if r.id=='jleo-20260126' %}<a href="#beam-20260624">結晶成長実験のBEAMの調達 →</a>{% endif %}
         {% if r.track %}<a href="#{{ r.track }}">採択と契約の年表 ↓</a>{% endif %}
         {% for key,day,name in r.related %}<a href="#{{ key }}" data-col="同社の別の発表{{ loop.index }}" data-href>{{ day[5:]|replace('-','/') }}の{{ name }} →</a>{% endfor %}
         {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}" data-col="企業情報" data-href>企業情報 →</a>{% endif %}
@@ -113,6 +119,8 @@
   <section class="hub-block" id="method">
     <h2>掲載対象と数字の読み方</h2>
     <p class="hub-blurb">対象は宇宙関連事業を手がける国内の未上場企業が{{ hub.year }}年に公表した調達のうち、金額の扱いや手段を会社の発表で確認した事例です。投資家側の発表があっても同じ調達は1件にまとめ、調達を受けた会社の発表日を使いました。</p>
+    <p class="hub-blurb">スタートアップと大手企業の出資で設立された会社を含みます。件数は発表の数です。スペースデータの11月の2件は出資者が異なり、同じラウンドかは不明です。</p>
+    <p class="hub-blurb">「宇宙以外の事業も含む例」は海洋事業や核融合、都市開発など、宇宙向けの調達額を切り出せない例です。印のない発表も、全額が宇宙向けとは限りません。</p>
     <p class="hub-blurb">第三者割当増資では特定の引受先に株式を発行します。新株予約権は将来株式を取得する権利です。融資は借り入れで、融資枠は借りられる限度です。金額が非公表のものを0円として扱っていません。</p>
     <p class="hub-blurb">年表では発表企業の法人名を照合し、全角・半角、大文字・小文字、空白の違いをまとめました。宇宙戦略基金は第一期から第三期の公表課題のうち、代表機関だけを掲載。連携機関や子会社の採択は含みません。契約はJAXAの物品・役務の競争入札のうち、2022〜2025年度と2026年4月1日〜10月30日の分です。該当行の法人番号も照合しました。随意契約やほかの発注者からの受注は含みません。</p>
     <p class="hub-fine">引受先や貸し手は一部を抜粋。事業と資金の使い道は発表を要約しました。事業分野は編集部による分類です。</p>

@@ -8,7 +8,7 @@
     <p class="page-sub">{% if cat %}{{ cat.desc }}{% else %}技術や所在地から取引先を検索。最大3社の製品・実績・窓口を並べて比較できます。{% endif %}</p>
     {% if cat and cat.id == 'test' %}
     <div class="directory-jumps">
-      <a href="#find-companies">試験・評価の企業を探す ↓</a>
+      <a class="js-only" href="#find-companies">試験・評価の企業を探す ↓</a>
       <a href="{{ base }}/guide/satellite-test-facilities/">依頼する前に確認する費用 →</a>
     </div>
     {% else %}
@@ -33,6 +33,7 @@
   </section>
   <h2 class="grp">試験・評価の企業一覧</h2>
   {% endif %}
+  {% if not cat %}{{ m.jump('j-startup', '.company-grid .company-card:not([data-proof~="startup"])', 'J-Startupに選ばれた企業', base~'/kigyo/') }}{% endif %}
   <div class="finder js-only" role="search" aria-label="企業の絞り込み" id="find-companies">
     <div class="finder-fields company-fields">
       <label class="finder-text">会社名・製品・技術
@@ -62,7 +63,7 @@
       {% for c in cats if c.members %}<button type="button" class="chip" data-cf-cat="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
     </div>
     {% endif %}
-    <fieldset class="proof-filters"{% if not cat %} id="j-startup"{% endif %}>
+    <fieldset class="proof-filters">
       <legend>関連資料で絞る<span>（複数選ぶと全条件に一致）</span></legend>
       {% for code,label in [('projects','基金採択'), ('deals','取引と協業'), ('trade_count','JAXA競争入札'), ('route_count','企画・技術提案'), ('needs','公開ニーズ'), ('updates','企業発表'), ('cases','活用事例'), ('sales','通期決算'), ('financing','資金調達'), ('roles','職種・採用例'), ('startup','J-Startup')] %}
       {% set n = comps|selectattr(code,'defined')|selectattr(code)|list|length %}

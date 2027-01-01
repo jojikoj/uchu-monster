@@ -2061,6 +2061,155 @@
      "url": "https://www.jsicorp.jp/product/satellite.html"
     }
    ]
+  },
+  {
+   "id": "sds",
+   "name": "衛星データサービス",
+   "name_en": "Satellite Data Services",
+   "aliases": "衛星データサービス企画 SDS 日本版災害チャータ SOBO-WEB",
+   "categories": [
+    "service"
+   ],
+   "what": "災害が起きたとき、複数の事業者が撮影した衛星画像を防災機関に届ける仕組みを支えます。旧社名は衛星データサービス企画。2026年8月には内閣府と災害時の画像提供に関する契約を結びました。",
+   "products": [
+    "日本版災害チャータ",
+    "インフラ管理への衛星データの活用支援"
+   ],
+   "url": "https://www.sd-services.co.jp/",
+   "checked": "2027-01-01",
+   "sources": [
+    {
+     "title": "衛星データサービスの事業",
+     "url": "https://www.sd-services.co.jp/service/"
+    },
+    {
+     "title": "資本増強と社名変更",
+     "url": "https://www.sd-services.co.jp/wp/wp-content/uploads/2026/03/20260302_JP.pdf#page=1"
+    },
+    {
+     "title": "内閣府の公表資料 No.327",
+     "url": "https://www.cao.go.jp/chotatsu/kohyo/tekiseika/8nendo/20261211_kohyo_zuikei.pdf#page=17"
+    }
+   ]
+  },
+  {
+   "id": "japan-leo-shachu",
+   "name": "日本低軌道社中",
+   "name_en": "Japan LEO Shachu",
+   "aliases": "株式会社日本低軌道社中 きぼう 日本モジュール HTV-XC ポストISS 商業宇宙ステーション",
+   "categories": [
+    "exploration",
+    "service"
+   ],
+   "what": "国際宇宙ステーションの「きぼう」を使う実験を受け付け、商業宇宙ステーションにつなぐ日本モジュールと物資補給船を開発しています。三井物産の100%子会社として2024年に設立し、2026年1月に三菱重工業と三菱電機の出資が加わりました。",
+   "products": [
+    "「きぼう」利用サービス",
+    "日本モジュール（開発中）",
+    "商用物資補給船HTV-XC（開発中）"
+   ],
+   "url": "https://japan-leo-shachu.com/",
+   "checked": "2027-01-01",
+   "sources": [
+    {
+     "title": "日本低軌道社中の事業",
+     "url": "https://japan-leo-shachu.com/business/"
+    },
+    {
+     "title": "会社概要",
+     "url": "https://japan-leo-shachu.com/company/"
+    },
+    {
+     "title": "三菱重工と三菱電機の出資（4社の発表）",
+     "url": "https://www.mitsubishielectric.co.jp/ja/pr/2026/pdf/0126.pdf#page=1"
+    }
+   ]
+  },
+  {
+   "id": "beam-technologies",
+   "name": "BEAM Technologies",
+   "name_en": "BEAM Technologies",
+   "aliases": "ビームテクノロジーズ 宇宙製造 半導体 GaSb アンチモン化ガリウム 微小重力",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "理化学研究所発の会社で、次世代半導体を研究開発しています。重力の影響が小さい宇宙で結晶を作る事業を目指し、2027年春頃に「きぼう」で実験する準備を進めています。",
+   "products": [
+    "化合物半導体の結晶成長（宇宙実験を準備中）"
+   ],
+   "url": "https://beam-tec.co.jp/",
+   "checked": "2027-01-01",
+   "sources": [
+    {
+     "title": "BEAM Technologiesの会社概要",
+     "url": "https://beam-tec.co.jp/about/"
+    },
+    {
+     "title": "軌道上実証の準備（会社発表）",
+     "url": "https://prtimes.jp/main/html/rd/p/000000009.000147216.html"
+    }
+   ]
+  },
+  {
+   "id": "power-laser",
+   "name": "パワーレーザー",
+   "name_en": "POWER LASER",
+   "aliases": "株式会社パワーレーザー レーザー 宇宙ごみ デブリ 宇宙状況把握 大阪大学発",
+   "categories": [
+    "component",
+    "exploration"
+   ],
+   "what": "大阪大学レーザー科学研究所発の会社で、高出力レーザーを開発しています。宇宙ごみの追跡と軌道を変える技術の2件が、2025年に宇宙戦略基金へ採択されました。",
+   "products": [
+    "パワーレーザーの開発",
+    "宇宙ごみの監視技術（開発中）"
+   ],
+   "url": "https://powerlaser.co.jp/",
+   "checked": "2027-01-01",
+   "sources": [
+    {
+     "title": "会社概要",
+     "url": "https://powerlaser.co.jp/company/"
+    },
+    {
+     "title": "事業内容",
+     "url": "https://powerlaser.co.jp/business/"
+    },
+    {
+     "title": "宇宙戦略基金の採択（会社発表）",
+     "url": "https://powerlaser.co.jp/info/395/"
+    }
+   ]
+  },
+  {
+   "id": "industrial-x",
+   "name": "INDUSTRIAL-X",
+   "name_en": "INDUSTRIAL-X",
+   "aliases": "株式会社INDUSTRIAL-X インダストリアルエックス 衛星開発 標準化 宇宙参入支援 DX",
+   "categories": [
+    "service"
+   ],
+   "what": "企業のデジタル化とAI活用を支援する会社です。宇宙分野では衛星の開発手順や設計データの標準づくりに取り組み、2026年5月に企業の宇宙参入を支えるサービスを始めました。",
+   "products": [
+    "宇宙事業展開支援サービス",
+    "衛星開発の標準化（研究開発）"
+   ],
+   "url": "https://industrial-x.jp/",
+   "checked": "2027-01-01",
+   "sources": [
+    {
+     "title": "会社概要",
+     "url": "https://industrial-x.jp/company/about/"
+    },
+    {
+     "title": "宇宙事業展開支援サービス（会社発表）",
+     "url": "https://prtimes.jp/main/html/rd/p/000000171.000051016.html"
+    },
+    {
+     "title": "衛星開発の標準化の採択（JAXA）",
+     "url": "https://fund.jaxa.jp/selectedcompany/theme197/"
+    }
+   ]
   }
  ]
 }

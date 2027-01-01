@@ -749,6 +749,36 @@
    "label": "所在地",
    "source": "https://npm-ht.co.jp/company",
    "checked": "2026-12-30"
+  },
+  "sds": {
+   "area": "東京都千代田区",
+   "label": "本店",
+   "checked": "2027-01-01",
+   "source": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=6010001219079"
+  },
+  "japan-leo-shachu": {
+   "area": "東京都中央区",
+   "label": "本社",
+   "checked": "2027-01-01",
+   "source": "https://japan-leo-shachu.com/company/"
+  },
+  "beam-technologies": {
+   "area": "東京都千代田区",
+   "label": "本社",
+   "checked": "2027-01-01",
+   "source": "https://beam-tec.co.jp/about/"
+  },
+  "power-laser": {
+   "area": "大阪府吹田市",
+   "label": "所在地",
+   "checked": "2027-01-01",
+   "source": "https://powerlaser.co.jp/company/"
+  },
+  "industrial-x": {
+   "area": "東京都港区",
+   "label": "所在地",
+   "checked": "2027-01-01",
+   "source": "https://industrial-x.jp/company/about/"
   }
  }
 }

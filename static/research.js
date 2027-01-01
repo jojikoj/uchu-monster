@@ -19,8 +19,9 @@
     const d = {...card.dataset};
     if (root.dataset.research==="fleet") d.satellite=Uchu.norm(one("[data-col=衛星]",card).textContent);
     if (routeList) {
-      d.price=Number(d.price);
-      d.size=d.price<10000000 ? "small" : "large";
+      // 単価契約だけの欄を0円として扱わない。
+      d.price=d.price==="" ? null : Number(d.price);
+      d.size=d.price===null ? "unit" : d.price<10000000 ? "small" : "large";
     }
     if (historyList) {
       d.price = Number(d.price);
@@ -39,11 +40,13 @@
     // 分類ラベルや操作リンクを含めると「清掃」に輸送契約まで混ざり、金額の集計が変わる。
     const text = historyList
       ? [one("h3 a",card).textContent, one(".party",card).textContent, one("time",card).dateTime].join(" ")
-      : ["fund","forecast","earth","startups","financing","jobs","flights","terms","routes","deals","fleet"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
+      : ["fund","forecast","earth","startups","financing","jobs","flights","terms","routes","deals","fleet","cabinet"].includes(root.dataset.research) ? one("h3",card).textContent : card.textContent;
     return {card, index, d, key:searchKey(text+" "+(d.words||""))};
   });
   function summary() {
-    const byPrice=hits.map(x=>x.d.price).sort((a,b)=>a-b), n=hits.length;
+    const byPrice=hits.map(x=>x.d.price).filter(Number.isFinite).sort((a,b)=>a-b), n=byPrice.length;
+    const units=one("[data-summary=unit]",root);
+    if (units) units.textContent=(hits.length-n).toLocaleString("ja-JP")+"行";
     const mid=n?(byPrice[Math.floor((n-1)/2)] + byPrice[Math.floor(n/2)]) / 2 : null;
     one("[data-summary=count]").textContent=n.toLocaleString("ja-JP")+"行";
     one("[data-summary=median]").textContent=n?mid.toLocaleString("ja-JP")+"円":"該当なし";
@@ -58,7 +61,8 @@
     if (order.value==="older") hits.reverse();
     if (["large","small"].includes(order.value)) {
       const dir=order.value==="large"?-1:1;
-      hits.sort((a,b)=>dir*(a.d.price-b.d.price) || a.index-b.index);
+      hits.sort((a,b)=>Number(a.d.price===null)-Number(b.d.price===null) ||
+        dir*(a.d.price-b.d.price) || a.index-b.index);
     }
   }
   function dealRow(card) {

@@ -14,6 +14,7 @@ KINDS = {
     "fund": ("基金採択", "結果公表"),
     "history": ("競争入札", "契約"),
     "routes": ("企画・技術提案", "契約"),
+    "cabinet": ("内閣府の契約", "契約"),
     "financing": ("資金調達", "発表"),
     "deals": ("取引・協業", "発表"),
     "sales": ("通期決算", "決算発表"),
@@ -34,6 +35,7 @@ COLUMNS = ["年表の企業", "日付", "日付の意味", "種類", "関係す�
 def collect(hub, firms):
     logs = defaultdict(list)
     seen = set()
+    notes = hub.get("projects", {}).get("timeline_notes", {})
 
     def add(kind, source, firm, name, title, detail, metric="", amount="", ref=None, seq=0):
         if not firm:
@@ -46,7 +48,7 @@ def collect(hub, firms):
         url = (ref or source)["url"]
         link = hub[kind]["path"] + "#" + key
         stamp = hub[kind]["checked"]
-        extra_url = extra_link = ""
+        extra_url = extra_link = extra_label = ""
         if kind == "fund" and source["plan"].get("stop"):
             plan = source["plan"]
             detail += "　実施予定 " + plan["start"] + "〜" + plan["stop"] + "（" + plan["version"] + "の資料）。"
@@ -54,6 +56,11 @@ def collect(hub, firms):
         if firm == "skyperfect-jsat" and day and day < "2026-04-01":
             detail += "　2026年4月1日の合併前の旧法人の案件です。"
             extra_url = MERGER
+        note = notes.get(key) if kind == "history" else None
+        if note:
+            stamp = max(stamp, note["checked"])
+            detail += note["text"]
+            extra_url, extra_label = note["url"], note["label"]
         uid = firm + "-" + key + ("-s" + str(seq) if seq else "")
         if (uid in seen or not name or not title or (day and date.fromisoformat(day) > date.fromisoformat(stamp))
                 or not url.startswith("https://") or not urlparse(url).hostname or bool(metric) != bool(amount)):
@@ -62,7 +69,7 @@ def collect(hub, firms):
         logs[firm].append(dict(
             id=uid, key=key, kind=kind, label=label, day=day, meaning=meaning if day else "発表日不明",
             name=name, title=title, metric=metric, amount=amount, detail=detail, url=url, link=link,
-            extra_url=extra_url, extra_link=extra_link, checked=stamp))
+            extra_url=extra_url, extra_link=extra_link, extra_label=extra_label, checked=stamp))
 
     for r in hub["fund"]["rows"]:
         text = "代表機関として採択。交付額や受注の確定を示すものではありません。"
@@ -77,6 +84,12 @@ def collect(hub, firms):
         detail = "JAXA・" + r["label"] + " ／ " + r["category"]
         add("routes", r, r["firm"], r["name"], r["title"], detail,
             "契約金額", f'{r["price"]:,}円')
+    for r in hub.get("cabinet", {}).get("rows", []):
+        detail = " ／ ".join([r["kind"], r["basis"], r["section"]])
+        if r.get("note") and r.get("firm")!="skyperfect-jsat":
+            detail += "　"+r["note"]
+        add("cabinet", r, r.get("firm"), r["party"], r["title"], detail,
+            "契約金額" if r["amount"] is not None else "金額記載なし", r["text"])
     for r in hub["financing"]["rows"]:
         note = "　".join(filter(None, [r["flag"], r["note"]]))
         add("financing", r, r.get("firm"), r["title"], r["stage"], note, r["method"], r["amount"])
@@ -130,6 +143,7 @@ def prepare(hub, firms, articles):
         events.sort(key=lambda e:e["day"], reverse=True)
         company = firms[firm]
         company["timeline"] = len(events)
+        project = hub.get("projects", {}).get("by_firm", {}).get(firm)
         title = company["name"] + "の事業年表"
         key = "firm-" + firm
         years = sorted({e["day"][:4] for e in events if e["day"]}, reverse=True)
@@ -142,7 +156,7 @@ def prepare(hub, firms, articles):
         totals.update(counts)
         rows.append(dict(id=key, title=title, firm=firm, name=company["name"], english=company["name_en"],
                          what=company["what"], areas=company["fields"], registry=company.get("registry"),
-                         needs=company.get("needs"), products=bool(company.get("catalog")), years=years,
+                         needs=company.get("needs"), project=project, products=bool(company.get("catalog")), years=years,
                          counts=counts, events=events, latest=events[0]["day"], unknown=sum(not e["day"] for e in events)))
     # 紹介例以外の掲載順は名前順。行数や金額を企業の評価に使わない。
     rows.sort(key=lambda x:x["name"].casefold())
@@ -156,7 +170,7 @@ def prepare(hub, firms, articles):
     total = sum(totals.values())
     undated = sum(r["unknown"] for r in rows)
     title = "宇宙企業の事業年表"
-    desc = (f"{len(rows)}社の基金採択、JAXAとの契約、企業同士の取引、資金調達や決算を会社別にまとめました。"
+    desc = (f"{len(rows)}社の基金採択、JAXAや内閣府との契約、企業同士の取引、資金調達や決算を会社別にまとめました。"
             "契約日と発表日を区別して、原資料に戻れます。")
     stats = statistics_index.schema(title, desc, PATH+"#method", [(title, FILE)], sorted(sources),
                                     ["企業","日付","日付の意味","種類","関係する会社・名義","公表金額の意味","資料確認日"])
@@ -164,7 +178,7 @@ def prepare(hub, firms, articles):
                 description=desc, path=PATH, key="timeline", file=FILE, rows=rows,
                 image=research.cover(articles,"jaxa-contract-timing"), kinds=KINDS, examples=examples, focus=focus,
                 total=total, undated=undated, merged=merged, columns=COLUMNS, totals=totals,
-                merger=MERGER, datasets=[stats], checked=max(hub[k]["checked"] for k in KINDS))
+                merger=MERGER, datasets=[stats], checked=max(e["checked"] for r in rows for e in r["events"]))
 
 
 def index(page, add):

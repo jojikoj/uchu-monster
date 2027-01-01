@@ -61,6 +61,7 @@
       <p class="fund-name" data-col="原表の契約先">{{ r.name }}</p>
       <div class="work-links">
         {% if r.firm %}<a href="{{ base }}/kigyo/#{{ r.firm }}" data-col="企業情報" data-href>企業情報 →</a>{% endif %}
+        {% if r.no == 832 %}<a href="{{ base }}/industry/projects/#amplifier">増幅器の変更契約を見る →</a>{% endif %}
         {% if r.no == 1878 %}<a href="{{ base }}/industry/startups/#lans">実証受信機の開発契約と比べる →</a>{% endif %}
         {% for n in r.related %}<a href="#proposal-{{ n }}" data-col="関連する例{{ loop.index if not loop.first else '' }}" data-href>{{ 'もう一つの中継' if r.no in (695,1840) else '同じ件名の別の契約' }}　No.{{ n }} →</a>{% endfor %}
         {% if r.no == 103 %}<a href="{{ hub.advisory }}" data-col="社名変更" data-href>合併の発表 ↗</a>{% endif %}

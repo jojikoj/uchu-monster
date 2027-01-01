@@ -40,6 +40,16 @@
     <a href="{{ base }}/nyusatsu/contracts/"><span class="quick-label">契約金額</span><small>{{ '{:,}'.format(portal.history.rows|length) }}行</small><span aria-hidden="true">↗</span></a>
     <a href="{{ base }}/industry/cases/"><span class="quick-label">活用事例</span><small>{{ portal.cases.rows|length }}件</small><span aria-hidden="true">↗</span></a>
   </nav>
+  <nav class="portal-topics" aria-label="分野から探す">
+    <a href="{{ base }}/industry/deals/">企業の取引</a>
+    <a href="{{ base }}/industry/projects/">発注と受注</a>
+    <a href="{{ base }}/industry/financing/">資金調達</a>
+    <a href="{{ base }}/industry/budget/">国の予算</a>
+    <a href="{{ base }}/industry/fleet/">衛星の運用</a>
+    <a href="{{ base }}/industry/regions/">都道府県別</a>
+    <a href="{{ base }}/industry/jobs/">求人・職種</a>
+    <a href="{{ base }}/industry/terms/">用語集</a>
+  </nav>
 </section>
 {# 今日の宇宙：次の日本の打ち上げ・今日と今週の本数・最近の結果を1画面に（旧サイトの盤面と同じ形） #}
 <section class="today-board" aria-labelledby="today-h">
@@ -119,9 +129,17 @@
   <div class="action-row">
     <a class="action-link" href="{{ base }}/nyusatsu/forecast/">JAXAの公告予定と過去の契約を照合 →</a>
     <a class="sub-link" href="{{ base }}/nyusatsu/contracts/">契約先・金額を調べる →</a>
+    <a class="sub-link" href="{{ base }}/nyusatsu/cabinet/">内閣府の宇宙関連契約から{{ portal.cabinet.rows|length }}件を調べる →</a>
     <a class="sub-link" href="{{ base }}/nyusatsu/vendors/">契約先別の年度集計 →</a>
     <a class="sub-link" href="{{ base }}/nyusatsu/statistics/">契約額の5年比較とCSV →</a>
     <a class="sub-link" href="{{ base }}/guide/jaxa-nyusatsu/">JAXAの入札に参加するには？</a>
+  </div>
+  <h3 class="home-sub">発注元から受注企業までをたどる</h3>
+  {% set case_field = {'qzss': '衛星測位', 'sar': '地球観測', 'charter': '防災'} %}
+  <div class="purpose-links home-cases">
+    {% for r in portal.projects.rows %}
+    <a href="{{ base }}/{{ portal.projects.path }}#{{ r.id }}"><small>{{ case_field.get(r.id, '宇宙事業') }} →</small><b>{{ r.title }}</b></a>
+    {% endfor %}
   </div>
 </section>
 
@@ -149,9 +167,6 @@
   <div class="action-row">
     <a class="action-link" href="{{ base }}/kigyo/">地域・技術で企業を探す →</a>
     <a class="sub-link" href="{{ base }}/industry/timeline/">{{ portal.timeline.rows|length }}社の採択・契約・決算を年表で見る →</a>
-    <a class="sub-link" href="{{ base }}/industry/deals/">取引と協業の{{ portal.deals.rows|length }}件から相手先を調べる →</a>
-    <a class="sub-link" href="{{ base }}/industry/jobs/">職種ごとの応募条件を比べる →</a>
-    <a class="sub-link" href="{{ base }}/industry/financing/">資金調達と上場 →</a>
     <a class="sub-link" href="{{ base }}/industry/sbir/">宇宙SBIR採択{{ portal.sbir.rows|length }}社の交付上限を比べる →</a>
     <a class="sub-link" href="{{ base }}/industry/startups/">スタートアップと仕事の例 →</a>
     <a class="sub-link" href="{{ base }}/products/">製品・加工{{ catalog.total }}件を比較する →</a>

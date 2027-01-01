@@ -5,6 +5,7 @@
   <a href="#companies">収録{{ hub.rows|length }}社と資料の種類 ↓</a>
   <a href="#method">対象期間と全社のCSV ↓</a>
   <a href="{{ base }}/kigyo/">企業を比較 →</a>
+  <a href="{{ base }}/industry/projects/">事業ごとの発注元と受注企業 →</a>
 {% endcall %}
 <div class="section hub timeline" data-log-book data-columns='{{ hub.columns|tojson }}'>
   <nav class="timeline-examples" aria-label="年表の見どころ">
@@ -32,6 +33,7 @@
         <div data-pin-target></div>
       </div>
       <h2{% if row.firm in hub.focus %} id="{{ hub.focus[row.firm][0] }}" data-log-sample="{{ hub.focus[row.firm][1] }}"{% endif %}><a href="#{{ row.id }}">{{ row.title }}</a></h2>
+      {% if row.project %}<div class="directory-jumps"><a href="{{ base }}/industry/projects/#{{ row.project[0] }}">{{ row.project[1] }}を読む →</a></div>{% endif %}
       <details class="log-about">
         <summary>事業内容と関連資料{% if row.needs %}・公表した技術ニーズ{{ row.needs.count }}件{% endif %}</summary>
         <p>{{ row.what }}</p>
@@ -102,7 +104,7 @@
             <a data-link href="{{ base }}/{{ e.link }}" aria-label="詳しく見る　{{ e.title }}">詳しく見る →</a>
             {% if e.extra_link %}<a data-other href="{{ base }}/{{ e.extra_link }}">ニュースでも読む →</a>{% endif %}
             <a data-source href="{{ e.url }}" aria-label="一次資料　{{ e.title }}　{{ e.day }}">一次資料 ↗</a>
-            {% if e.extra_url %}<a data-extra href="{{ e.extra_url }}">{{ '合併のお知らせ' if e.extra_url == hub.merger else '実施予定の資料' if e.kind == 'fund' else '関連資料' }} ↗</a>{% endif %}
+            {% if e.extra_url %}<a data-extra href="{{ e.extra_url }}">{{ e.extra_label if e.extra_label else '合併のお知らせ' if e.extra_url == hub.merger else '実施予定の資料' if e.kind == 'fund' else '関連資料' }} ↗</a>{% endif %}
             <small>確認 {{ e.checked|replace('-', '/') }}</small>
           </div>
         </div>
@@ -144,7 +146,7 @@
     <p class="hub-blurb">{{ hub.checked|replace('-', '/') }}確認。UCHUが扱う{{ hub.kinds|length }}種類のうち2種類以上に記録がある{{ hub.rows|length }}社を掲載しています。企業の全活動を網羅するものではありません。</p>
     <p class="hub-blurb">1社につき契約や公表のたびに1行を使います。同じ取引を両社から引ける場合はそれぞれの年表に載ります。取引とニュースで同じ発表を扱った{{ hub.merged }}件は1行にまとめ、日付が分からない{{ hub.undated }}行は各年表の末尾に載せました。全{{ hub.total }}行を案件数には換算できません。</p>
     <div class="log-guide">
-      <p><b>採択と公的契約</b><a href="{{ base }}/industry/fund/">宇宙戦略基金</a>は代表機関と結果公表日を記載。JAXAの物品・役務は、<a href="{{ base }}/nyusatsu/contracts/">競争入札</a>が2022年4月から2026年10月30日、<a href="{{ base }}/nyusatsu/routes/">企画競争と技術提案方式</a>が2026年4月から10月30日までです。変更・単価契約と0円以下の行は除きました。</p>
+      <p><b>採択と公的契約</b><a href="{{ base }}/industry/fund/">宇宙戦略基金</a>は代表機関と結果公表日を記載。<a href="{{ base }}/nyusatsu/cabinet/">内閣府の公表分</a>は物品・役務の競争入札と随意契約から宇宙に関わる事例を選定しています。JAXAの物品・役務は、<a href="{{ base }}/nyusatsu/contracts/">競争入札</a>が2022年4月から2026年10月30日、<a href="{{ base }}/nyusatsu/routes/">企画競争と技術提案方式</a>が2026年4月から10月30日までです。変更・単価契約と0円以下の行は除きました。</p>
       <p><b>資金と事業の規模</b><a href="{{ base }}/industry/financing/">資金調達</a>は2026年に企業が発表した事例です。融資枠や過去の調達を含む場合があります。<a href="{{ base }}/industry/sales/">通期決算</a>は発表日で並べ、対象期間と連結・事業別の範囲を各行で示します。</p>
       <p><b>企業間の仕事と進み具合</b><a href="{{ base }}/industry/deals/">取引・協業</a>は初回の発表と続報を分けました。<a href="{{ base }}/industry/updates/">企業の動き</a>は公式発表からの抜粋です。採択、契約、製造、実証で相手が同じでも、別々の案件が含まれます。</p>
     </div>
