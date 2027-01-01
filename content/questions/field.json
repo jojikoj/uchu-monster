@@ -628,6 +628,10 @@
         [
           "衛星画像の販売と取扱認定",
           "industry/field/#sensing-records"
+        ],
+        [
+          "QPS-SARの号機別の運用状況",
+          "industry/fleet/#qps"
         ]
       ],
       "evidence": [

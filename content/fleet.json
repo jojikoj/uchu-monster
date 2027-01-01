@@ -1,0 +1,773 @@
+{
+  "checked": "2027-01-01",
+  "sources": {
+    "d02": "https://www2.jpx.co.jp/disc/290A0/140120261113580200.pdf#page=17",
+    "s03": "https://www2.jpx.co.jp/disc/290A0/140120261113580200.pdf#page=14",
+    "s01": "https://www2.jpx.co.jp/disc/290A0/140120261127587842.pdf#page=1",
+    "e02": "https://www2.jpx.co.jp/disc/290A0/140120261113580200.pdf#page=47",
+    "e01": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUO9.pdf#page=19",
+    "i03": "https://docs.up42.com/data/strix",
+    "h04": "https://ssl4.eir-parts.net/doc/402A/tdnet/2929859/00.pdf#page=4",
+    "h05": "https://www.axelspace.com/ja/news/grus3a_image/",
+    "j03": "https://ssl4.eir-parts.net/doc/402A/tdnet/2895820/00.pdf#page=12",
+    "j01": "https://ssl4.eir-parts.net/doc/402A/tdnet/2856370/00.pdf#page=1",
+    "k01": "https://ssl4.eir-parts.net/doc/402A/tdnet/2895820/00.pdf#page=29",
+    "m01": "https://www.axelglobe.com/ja",
+    "g03": "https://www.axelspace.com/ja/news/grus-3a-launch/",
+    "g04": "https://www.axelspace.com/ja/news/grus-3_successful_launch/",
+    "t03": "https://prtimes.com/main/html/rd/p/000000095.000052943.html",
+    "q1221": "https://ssl4.eir-parts.net/doc/464A/tdnet/2932123/00.pdf#page=3",
+    "qk1q": "https://ssl4.eir-parts.net/doc/464A/tdnet/2895002/00.pdf#page=9",
+    "qplan714": "https://ssl4.eir-parts.net/doc/464A/tdnet/2851803/00.pdf#page=18",
+    "qproj": "https://i-qps.net/project/#report",
+    "qsar5": "https://ssl4.eir-parts.net/doc/464A/tdnet/2758413/00.pdf#page=1",
+    "qfl19": "https://i-qps.net/news/4208/",
+    "qfl20": "https://i-qps.net/news/4179/",
+    "qdata": "https://ssl4.eir-parts.net/doc/464A/tdnet/2932123/00.pdf#page=2",
+    "h3acd": "https://ssl4.eir-parts.net/doc/402A/tdnet/2929859/00.pdf#page=2",
+    "g01": "https://www.axelspace.com/ja/news/press_20181227/",
+    "g02": "https://www.axelspace.com/ja/news/press_20220114-8/",
+    "qps-19": "https://ssl4.eir-parts.net/doc/464A/tdnet/2918633/00.pdf#page=1",
+    "qps-20": "https://ssl4.eir-parts.net/doc/464A/tdnet/2903977/00.pdf#page=1",
+    "strix-alpha": "https://prtimes.com/main/html/rd/p/000000008.000052943.html",
+    "strix-beta": "https://prtimes.com/main/html/rd/p/000000027.000052943.html",
+    "strix-1": "https://prtimes.com/main/html/rd/p/000000042.000052943.html",
+    "strix-3": "https://prtimes.com/main/html/rd/p/000000054.000052943.html",
+    "strix-no-5": "https://prtimes.com/main/html/rd/p/000000064.000052943.html",
+    "strix-no-6": "https://prtimes.com/main/html/rd/p/000000069.000052943.html",
+    "strix-no-7": "https://prtimes.com/main/html/rd/p/000000084.000052943.html",
+    "strix-no-8": "https://prtimes.com/main/html/rd/p/000000091.000052943.html",
+    "strix-no-9": "https://prtimes.com/main/html/rd/p/000000096.000052943.html",
+    "strix-no-10": "https://prtimes.com/main/html/rd/p/000000100.000052943.html",
+    "strix-no-11": "https://prtimes.com/main/html/rd/p/000000105.000052943.html",
+    "strix-no-12": "https://prtimes.com/main/html/rd/p/000000108.000052943.html",
+    "strix-no-13": "https://prtimes.com/main/html/rd/p/000000109.000052943.html"
+  },
+  "firms": [
+    {
+      "id": "qps",
+      "family": "QPS-SAR",
+      "sensor": "SAR",
+      "label": "軌道上で運用",
+      "on": "2026-12-21",
+      "released": "2026-12-21",
+      "count": 13,
+      "source": "q1221",
+      "definition": "11月に打ち上げた19・20号機は、商用運用に向けて調整中。この2機も13機に含みます。",
+      "detail": "8月打ち上げの13・18号機は、12月21日の発表までに防衛省向けのデータ提供を始めました。",
+      "extra": [
+        "13・18号機の提供先",
+        "qdata"
+      ],
+      "ask": "希望する場所で過去の画像を買えるか、新しく撮影を頼む場合にいつ納品できるか。",
+      "more": [
+        "QPSの撮像依頼と過去画像",
+        "industry/field/#qps-imagery"
+      ],
+      "units": [
+        {
+          "id": "qps-1",
+          "title": "QPS-SAR 1号機",
+          "alias": "イザナギ",
+          "date": "2019-12-11",
+          "launch": "qproj",
+          "included": false,
+          "stage": "実証機",
+          "asof": "2026-07-14",
+          "note": "実証機。提供できる画像の取得には至りませんでした。",
+          "status": "qplan714"
+        },
+        {
+          "id": "qps-2",
+          "title": "QPS-SAR 2号機",
+          "alias": "イザナミ",
+          "date": "2021-01-25",
+          "launch": "qproj",
+          "included": false,
+          "stage": "運用終了",
+          "asof": "2026-07-14",
+          "note": "実証機。2024年4月に大気圏へ再突入。",
+          "status": "qplan714"
+        },
+        {
+          "id": "qps-3",
+          "title": "QPS-SAR 3号機",
+          "alias": "アマテル-Ⅰ",
+          "date": "2022-10-12",
+          "launch": "qproj",
+          "included": false,
+          "stage": "軌道投入できず",
+          "asof": "2026-07-14",
+          "note": "3・4号機を載せたイプシロンロケットの打ち上げに失敗。",
+          "status": "qplan714"
+        },
+        {
+          "id": "qps-4",
+          "title": "QPS-SAR 4号機",
+          "alias": "アマテル-Ⅱ",
+          "date": "2022-10-12",
+          "launch": "qproj",
+          "included": false,
+          "stage": "軌道投入できず",
+          "asof": "2026-07-14",
+          "note": "3・4号機を載せたイプシロンロケットの打ち上げに失敗。",
+          "status": "qplan714"
+        },
+        {
+          "id": "qps-5",
+          "title": "QPS-SAR 5号機",
+          "alias": "ツクヨミ-Ⅰ",
+          "date": "2023-12-15",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "2026年2月に商用運用を再開。10月の資料でも商用運用を確認。",
+          "status": "qk1q",
+          "ref": [
+            "運用再開の発表",
+            "qsar5"
+          ]
+        },
+        {
+          "id": "qps-6",
+          "title": "QPS-SAR 6号機",
+          "alias": "アマテル-Ⅲ",
+          "date": "2023-06-13",
+          "launch": "qproj",
+          "included": false,
+          "stage": "運用終了",
+          "asof": "2026-07-14",
+          "note": "スラスターの不具合で2024年11月に運用を終了。",
+          "status": "qplan714"
+        },
+        {
+          "id": "qps-7",
+          "title": "QPS-SAR 7号機",
+          "alias": "ツクヨミ-Ⅱ",
+          "date": "2024-04-08",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "10月14日の号機別資料で商用運用を確認。",
+          "status": "qk1q"
+        },
+        {
+          "id": "qps-8",
+          "title": "QPS-SAR 8号機",
+          "alias": "アマテル-Ⅳ",
+          "date": "2024-08-17",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "10月14日の号機別資料で商用運用を確認。",
+          "status": "qk1q"
+        },
+        {
+          "id": "qps-9",
+          "title": "QPS-SAR 9号機",
+          "alias": "スサノオ-Ⅰ",
+          "date": "2025-03-15",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "10月14日の号機別資料で商用運用を確認。",
+          "status": "qk1q"
+        },
+        {
+          "id": "qps-10",
+          "title": "QPS-SAR 10号機",
+          "alias": "ワダツミ-Ⅰ",
+          "date": "2025-05-17",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "10月14日の号機別資料で商用運用を確認。",
+          "status": "qk1q"
+        },
+        {
+          "id": "qps-11",
+          "title": "QPS-SAR 11号機",
+          "alias": "ヤマツミ-Ⅰ",
+          "date": "2025-06-12",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "10月14日の号機別資料で商用運用を確認。",
+          "status": "qk1q"
+        },
+        {
+          "id": "qps-12",
+          "title": "QPS-SAR 12号機",
+          "alias": "クシナダ-Ⅰ",
+          "date": "2025-08-05",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "10月14日の号機別資料で商用運用を確認。",
+          "status": "qk1q"
+        },
+        {
+          "id": "qps-13",
+          "title": "QPS-SAR 13号機",
+          "alias": "ミクラ-Ⅰ",
+          "date": "2026-08-06",
+          "launch": "qproj",
+          "included": true,
+          "stage": "データ提供",
+          "asof": "2026-12-21",
+          "note": "10月14日は初期運用の段階。12月21日までに防衛省向けのデータ提供を開始。",
+          "status": "qdata",
+          "ref": [
+            "10月の機体別一覧",
+            "qk1q"
+          ]
+        },
+        {
+          "id": "qps-14",
+          "title": "QPS-SAR 14号機",
+          "alias": "ヤチホコ-Ⅰ",
+          "date": "2025-11-06",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "10月14日の号機別資料で商用運用を確認。",
+          "status": "qk1q"
+        },
+        {
+          "id": "qps-15",
+          "title": "QPS-SAR 15号機",
+          "alias": "スクナミ-Ⅰ",
+          "date": "2025-12-21",
+          "launch": "qproj",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-14",
+          "note": "10月14日の号機別資料で商用運用を確認。",
+          "status": "qk1q"
+        },
+        {
+          "id": "qps-18",
+          "title": "QPS-SAR 18号機",
+          "alias": "スサノオ-Ⅱ",
+          "date": "2026-08-20",
+          "launch": "qproj",
+          "included": true,
+          "stage": "データ提供",
+          "asof": "2026-12-21",
+          "note": "10月14日は初期運用の段階。12月21日までに防衛省向けのデータ提供を開始。",
+          "status": "qdata",
+          "ref": [
+            "10月の機体別一覧",
+            "qk1q"
+          ]
+        },
+        {
+          "id": "qps-19",
+          "title": "QPS-SAR 19号機",
+          "alias": "ヤマツミ-Ⅱ",
+          "date": "2026-11-14",
+          "launch": "qps-19",
+          "included": true,
+          "stage": "初期運用・検証",
+          "asof": "2026-12-21",
+          "note": "11月に初画像を公開。12月21日時点では商用運用に向けた初期運用の段階です。",
+          "status": "q1221",
+          "ref": [
+            "初画像を見る",
+            "qfl19"
+          ]
+        },
+        {
+          "id": "qps-20",
+          "title": "QPS-SAR 20号機",
+          "alias": "ワダツミ-Ⅱ",
+          "date": "2026-11-03",
+          "launch": "qps-20",
+          "included": true,
+          "stage": "初期運用・検証",
+          "asof": "2026-12-21",
+          "note": "11月に初画像を公開。12月21日時点では商用運用に向けた初期運用の段階です。",
+          "status": "q1221",
+          "ref": [
+            "初画像を見る",
+            "qfl20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synspective",
+      "family": "StriX",
+      "sensor": "SAR",
+      "label": "商用目的で軌道上にある衛星",
+      "on": "2026-09-30",
+      "released": "2026-11-13",
+      "count": 10,
+      "source": "d02",
+      "definition": "画像提供の準備中でも、打ち上げ直後から商用目的の衛星を含めます。",
+      "detail": "11月27日には14機目を軌道に投入。9月末の公表値とは別に、1機分の履歴を掲載しています。",
+      "extra": [
+        "14機目の発表",
+        "s01"
+      ],
+      "ask": "過去の浸水範囲を調べる場合、災害の前後で同じ地域を撮った画像があるか。",
+      "product": [
+        "UP42で撮影依頼と過去画像の条件を見る",
+        "i03"
+      ],
+      "more": [
+        "千葉の大雨をSAR画像で比べる",
+        "industry/local/#sar-flood"
+      ],
+      "units": [
+        {
+          "id": "strix-alpha",
+          "title": "StriX-α",
+          "alias": "1機目",
+          "date": "2020-12-15",
+          "launch": "strix-alpha",
+          "included": false,
+          "stage": "商用運用終了",
+          "asof": "2026-03-26",
+          "note": "実証機。3月26日の報告書で商用運用の終了を確認。終了日は記載されていません。",
+          "status": "e01"
+        },
+        {
+          "id": "strix-beta",
+          "title": "StriX-β",
+          "alias": "2機目",
+          "date": "2022-03-01",
+          "launch": "strix-beta",
+          "included": false,
+          "stage": "商用運用終了",
+          "asof": "2026-03-26",
+          "note": "実証機。3月26日の報告書で商用運用の終了を確認。終了日は記載されていません。",
+          "status": "e01"
+        },
+        {
+          "id": "strix-1",
+          "title": "StriX-1",
+          "alias": "3機目",
+          "date": "2022-09-16",
+          "launch": "strix-1",
+          "included": false,
+          "stage": "商用運用終了",
+          "asof": "2026-03-26",
+          "note": "量産試作機。3月26日の報告書で商用運用の終了を確認。終了日は記載されていません。",
+          "status": "e01"
+        },
+        {
+          "id": "strix-3",
+          "title": "StriX-3",
+          "alias": "4機目",
+          "date": "2024-03-13",
+          "launch": "strix-3",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "発電性能の低下に伴い償却期間を短縮。2027年1月は償却を終える見込みの時期で、運用の終了日は未確定です。",
+          "status": "d02",
+          "ref": [
+            "償却期間の説明",
+            "e02"
+          ]
+        },
+        {
+          "id": "strix-no-5",
+          "title": "StriX 5機目",
+          "alias": "",
+          "date": "2024-08-03",
+          "launch": "strix-no-5",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "9月末の商用目的の機数に含まれます。画像の提供開始日はこの数値からは分かりません。",
+          "status": "d02",
+          "ref": [
+            "打ち上げ一覧",
+            "s03"
+          ]
+        },
+        {
+          "id": "strix-no-6",
+          "title": "StriX 6機目",
+          "alias": "",
+          "date": "2024-12-21",
+          "launch": "strix-no-6",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "9月末の商用目的の機数に含まれます。画像の提供開始日はこの数値からは分かりません。",
+          "status": "d02",
+          "ref": [
+            "打ち上げ一覧",
+            "s03"
+          ]
+        },
+        {
+          "id": "strix-no-7",
+          "title": "StriX 7機目",
+          "alias": "",
+          "date": "2025-10-15",
+          "launch": "strix-no-7",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "9月末の商用目的の機数に含まれます。画像の提供開始日はこの数値からは分かりません。",
+          "status": "d02",
+          "ref": [
+            "打ち上げ一覧",
+            "s03"
+          ]
+        },
+        {
+          "id": "strix-no-8",
+          "title": "StriX 8機目",
+          "alias": "",
+          "date": "2026-03-21",
+          "launch": "strix-no-8",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "4月30日観測の試験画像を5月に公開。打ち上げ日は当日の会社発表を採用。",
+          "status": "d02",
+          "ref": [
+            "初画像を見る",
+            "t03"
+          ]
+        },
+        {
+          "id": "strix-no-9",
+          "title": "StriX 9機目",
+          "alias": "",
+          "date": "2026-05-22",
+          "launch": "strix-no-9",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "9月末の商用目的の機数に含まれます。画像の提供開始日はこの数値からは分かりません。",
+          "status": "d02",
+          "ref": [
+            "打ち上げ一覧",
+            "s03"
+          ]
+        },
+        {
+          "id": "strix-no-10",
+          "title": "StriX 10機目",
+          "alias": "",
+          "date": "2026-06-27",
+          "launch": "strix-no-10",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "9月末の商用目的の機数に含まれます。画像の提供開始日はこの数値からは分かりません。",
+          "status": "d02",
+          "ref": [
+            "打ち上げ一覧",
+            "s03"
+          ]
+        },
+        {
+          "id": "strix-no-11",
+          "title": "StriX 11機目",
+          "alias": "",
+          "date": "2026-09-02",
+          "launch": "strix-no-11",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "10月に初画像を取得。9月末の公表機数には、画像取得前から含まれていました。",
+          "status": "d02",
+          "ref": [
+            "打ち上げ一覧",
+            "s03"
+          ]
+        },
+        {
+          "id": "strix-no-12",
+          "title": "StriX 12機目",
+          "alias": "",
+          "date": "2026-09-19",
+          "launch": "strix-no-12",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "11月に初画像を取得。9月末の公表機数には、画像取得前から含まれていました。",
+          "status": "d02",
+          "ref": [
+            "打ち上げ一覧",
+            "s03"
+          ]
+        },
+        {
+          "id": "strix-no-13",
+          "title": "StriX 13機目",
+          "alias": "",
+          "date": "2026-09-26",
+          "launch": "strix-no-13",
+          "included": true,
+          "stage": "商用目的で軌道上",
+          "asof": "2026-11-13",
+          "note": "9月末の商用目的の機数に含まれます。画像の提供開始日はこの数値からは分かりません。",
+          "status": "d02",
+          "ref": [
+            "打ち上げ一覧",
+            "s03"
+          ]
+        },
+        {
+          "id": "strix-no-14",
+          "title": "StriX 14機目",
+          "alias": "",
+          "date": "2026-11-27",
+          "launch": "s01",
+          "included": false,
+          "stage": "初期運用・検証",
+          "asof": "2026-11-27",
+          "note": "軌道投入後、アンテナの展開と試験通信を確認。機能検証を予定。9月末の公表値より後の打ち上げです。",
+          "status": "s01"
+        }
+      ]
+    },
+    {
+      "id": "axelspace",
+      "family": "GRUS",
+      "sensor": "光学",
+      "label": "商用運用中",
+      "on": "2026-08-31",
+      "released": "2026-10-15",
+      "count": 4,
+      "source": "j03",
+      "definition": "GRUS-1のうち1Eを除く4機。実証機を除き、GRUS-3は商用運用を始めた後で数えます。",
+      "detail": "7月に打ち上げた7機のうち3機は2027年2月の商用運用開始が目標。残る4機は低速通信で得た画像の活用を検証中です。",
+      "extra": [
+        "GRUS-3の続報",
+        "h04"
+      ],
+      "basis": [
+        "算入条件",
+        "k01"
+      ],
+      "ask": "雲に隠れる日が多い場所で、必要な時期の過去画像や雲のない合成画像を選べるか。",
+      "product": [
+        "AxelGlobeで画像の提供方法を見る",
+        "m01"
+      ],
+      "more": [
+        "無料で試せる地球観測データ",
+        "industry/data/"
+      ],
+      "units": [
+        {
+          "id": "grus-1a",
+          "title": "GRUS-1A",
+          "alias": "",
+          "date": "2018-12-27",
+          "launch": "g01",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-15",
+          "note": "1Eの運用終了後も画像を提供。7月の発表と、8月末の商用運用4機を照合しました。",
+          "status": "j03",
+          "ref": [
+            "1Eを除く4機の発表",
+            "j01"
+          ]
+        },
+        {
+          "id": "grus-1b",
+          "title": "GRUS-1B",
+          "alias": "",
+          "date": "2021-03-22",
+          "launch": "g02",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-15",
+          "note": "1Eの運用終了後も画像を提供。7月の発表と、8月末の商用運用4機を照合しました。",
+          "status": "j03",
+          "ref": [
+            "1Eを除く4機の発表",
+            "j01"
+          ]
+        },
+        {
+          "id": "grus-1c",
+          "title": "GRUS-1C",
+          "alias": "",
+          "date": "2021-03-22",
+          "launch": "g02",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-15",
+          "note": "1Eの運用終了後も画像を提供。7月の発表と、8月末の商用運用4機を照合しました。",
+          "status": "j03",
+          "ref": [
+            "1Eを除く4機の発表",
+            "j01"
+          ]
+        },
+        {
+          "id": "grus-1d",
+          "title": "GRUS-1D",
+          "alias": "",
+          "date": "2021-03-22",
+          "launch": "g02",
+          "included": true,
+          "stage": "商用運用",
+          "asof": "2026-10-15",
+          "note": "1Eの運用終了後も画像を提供。7月の発表と、8月末の商用運用4機を照合しました。",
+          "status": "j03",
+          "ref": [
+            "1Eを除く4機の発表",
+            "j01"
+          ]
+        },
+        {
+          "id": "grus-1e",
+          "title": "GRUS-1E",
+          "alias": "",
+          "date": "2021-03-22",
+          "launch": "g02",
+          "included": false,
+          "stage": "商用運用終了",
+          "asof": "2026-07-27",
+          "note": "姿勢制御の不具合で安定した運用の継続が難しくなり、商用運用を終了。",
+          "status": "j01"
+        },
+        {
+          "id": "grus-3alpha",
+          "title": "GRUS-3α",
+          "alias": "グルーススリーアルファ",
+          "date": "2025-06-24",
+          "launch": "g03",
+          "included": false,
+          "stage": "実証機",
+          "asof": "2026-10-15",
+          "note": "GRUS-3の実証衛星。2026年に打ち上げた商用向けの3Aとは別の機体です。",
+          "status": "k01"
+        },
+        {
+          "id": "grus-3a",
+          "title": "GRUS-3A",
+          "alias": "",
+          "date": "2026-07-07",
+          "launch": "g04",
+          "included": false,
+          "stage": "初期運用・検証",
+          "asof": "2026-12-15",
+          "note": "高速通信による画像の地上受信を確認。2027年2月の商用運用開始を目指しています。",
+          "status": "h3acd",
+          "ref": [
+            "3機の受信と検証画像",
+            "h05"
+          ]
+        },
+        {
+          "id": "grus-3b",
+          "title": "GRUS-3B",
+          "alias": "",
+          "date": "2026-07-07",
+          "launch": "g04",
+          "included": false,
+          "stage": "通信に不具合",
+          "asof": "2026-12-15",
+          "note": "高速通信に不具合。撮像機能は正常で、低速通信を使った画像の活用を検証しています。",
+          "status": "h04",
+          "ref": [
+            "機体ごとの状況",
+            "h05"
+          ]
+        },
+        {
+          "id": "grus-3c",
+          "title": "GRUS-3C",
+          "alias": "",
+          "date": "2026-07-07",
+          "launch": "g04",
+          "included": false,
+          "stage": "初期運用・検証",
+          "asof": "2026-12-15",
+          "note": "高速通信による画像の地上受信を確認。2027年2月の商用運用開始を目指しています。",
+          "status": "h3acd",
+          "ref": [
+            "3機の受信と検証画像",
+            "h05"
+          ]
+        },
+        {
+          "id": "grus-3d",
+          "title": "GRUS-3D",
+          "alias": "",
+          "date": "2026-07-07",
+          "launch": "g04",
+          "included": false,
+          "stage": "初期運用・検証",
+          "asof": "2026-12-15",
+          "note": "高速通信による画像の地上受信を確認。2027年2月の商用運用開始を目指しています。",
+          "status": "h3acd",
+          "ref": [
+            "3機の受信と検証画像",
+            "h05"
+          ]
+        },
+        {
+          "id": "grus-3e",
+          "title": "GRUS-3E",
+          "alias": "",
+          "date": "2026-07-07",
+          "launch": "g04",
+          "included": false,
+          "stage": "通信に不具合",
+          "asof": "2026-12-15",
+          "note": "高速通信に不具合。撮像機能は正常で、低速通信を使った画像の活用を検証しています。",
+          "status": "h04",
+          "ref": [
+            "機体ごとの状況",
+            "h05"
+          ]
+        },
+        {
+          "id": "grus-3f",
+          "title": "GRUS-3F",
+          "alias": "",
+          "date": "2026-07-07",
+          "launch": "g04",
+          "included": false,
+          "stage": "通信に不具合",
+          "asof": "2026-12-15",
+          "note": "高速通信に不具合。撮像機能は正常で、低速通信を使った画像の活用を検証しています。",
+          "status": "h04",
+          "ref": [
+            "機体ごとの状況",
+            "h05"
+          ]
+        },
+        {
+          "id": "grus-3g",
+          "title": "GRUS-3G",
+          "alias": "",
+          "date": "2026-07-07",
+          "launch": "g04",
+          "included": false,
+          "stage": "通信に不具合",
+          "asof": "2026-12-15",
+          "note": "高速通信に不具合。撮像機能は正常で、低速通信を使った画像の活用を検証しています。",
+          "status": "h04",
+          "ref": [
+            "機体ごとの状況",
+            "h05"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% import "research_tools.html" as tool with context %}
+{% macro day(d) %}{{ d|replace('-', '/') }}{% endmacro %}
+{% macro tally(key, value, label, year, firm='') %}
+  <td id="{{ key }}" data-jump="{{ 'firm' if firm else 'year' }}" data-choice="{{ firm or year }}"{% if firm %} data-jump-year="{{ year }}"{% endif %}>
+  {% if value %}<a class="js-only" href="#{{ key }}" aria-label="{{ value }} 機の内訳　{{ year }}年の{{ label }}">{{ value }}</a><noscript>{{ value }}</noscript>{% else %}0{% endif %}
+  </td>
+{% endmacro %}
+{% block main %}
+{% call tool.header("EARTH OBSERVATION", hub.description) %}
+  <a href="#counts">各社の運用機数 ↓</a><a href="#annual">年ごとの打ち上げ ↓</a>
+  <a href="#find" class="js-only">衛星名で絞る ↓</a><a href="#list">号機別に見る ↓</a>
+  <a href="#order">画像の入手先 ↓</a><a href="#method">収録条件とCSV ↓</a>
+{% endcall %}
+<div class="section hub fleet" data-research="fleet" data-csv-fields='{{ hub.headers|tojson }}' data-page-size="10" data-checked="{{ hub.checked }}">
+  <section id="counts">
+    <h2>「運用中」に画像の提供前も含む？</h2>
+    <p class="hub-blurb">運用機数に含める条件と、集計した日が会社ごとに違います。<span class="js-only">数字を押すと内訳が分かります。</span></p>
+    <div class="fleet-counts">
+    {% for g in hub.groups %}
+      <article id="{{ g.id }}">
+        <div class="fleet-company"><a href="{{ base }}/kigyo/#{{ g.id }}">{{ g.name }}</a><span>{{ g.sensor }}</span></div>
+        <h3>{{ g.family }}</h3>
+        <div class="fleet-stat" id="count-{{ g.id }}" data-jump="firm" data-choice="{{ g.id }}" data-jump-included="算入">
+          <a class="js-only" href="#count-{{ g.id }}" aria-label="{{ g.count }}機　{{ g.family }}の公表機数の内訳"><b>{{ g.count }}</b>機 ↓</a>
+          <noscript><b>{{ g.count }}</b>機</noscript><span>{{ day(g.on) }} 時点</span></div>
+        <strong>{{ g.label }}</strong>
+        <p>{{ g.definition }}</p>
+        <div class="fleet-refs">
+          <a href="{{ g.metric }}">{{ day(g.released) }} 公表資料 ↗</a>
+          {% if g.basis %}<a href="{{ hub.sources[g.basis[1]] }}">{{ g.basis[0] }} ↗</a>{% endif %}
+        </div>
+        <p class="fleet-note">{{ g.detail }}</p>
+        <div class="fleet-refs"><a href="{{ hub.sources[g.extra[1]] }}">{{ g.extra[0] }} ↗</a></div>
+        <div class="fleet-go" id="all-{{ g.id }}" data-jump="firm" data-choice="{{ g.id }}">
+          <a href="#all-{{ g.id }}" class="js-only">打ち上げた全{{ g.units|length }}機を見る ↓</a>
+          <noscript>{% for u in g.units %}<a href="#{{ u.id }}">{{ u.title }}</a> {% endfor %}</noscript>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+    <p class="hub-fine">SARは電波を使い、夜間や雲の多い日も撮影できる合成開口レーダーです。光学衛星の可視光画像は、地表の色や形を見分けるのに向きます。</p>
+  </section>
+  <section id="annual" class="hub-block">
+    <h2>年ごとの打ち上げ機数</h2>
+    <p class="hub-blurb">一度に7機を載せた便は7機と数えます。軌道に届かなかった2機を含み、運用終了後も記録を残しています。<span class="js-only">数字を押すと該当する衛星を表示します。</span></p>
+    <table class="fleet-matrix">
+      <caption>3社の打ち上げ機数（日本時間・単位は機）</caption>
+      <thead><tr><th scope="col">年</th>{% for g in hub.groups %}<th scope="col">{{ g.family }}</th>{% endfor %}<th scope="col">計</th></tr></thead>
+      <tbody>
+      {% for line in hub.annual %}
+        <tr><th scope="row">{{ line.year }}</th>
+          {% for g in hub.groups %}{{ tally(g.id~'-'~line.year, line.numbers[loop.index0], g.family, line.year, g.id) }}{% endfor %}
+          {{ tally('year-'~line.year, line.count, '3社計', line.year) }}
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tfoot><tr><th scope="row">合計</th>{% for g in hub.groups %}<td>{{ g.units|length }}</td>{% endfor %}<td>{{ hub.rows|length }}</td></tr></tfoot>
+    </table>
+  </section>
+  {% call tool.controls("衛星名・愛称・企業名","GRUS-3A、StriX、ツクヨミ") %}
+    <label>運用会社<select data-facet="firm"><option value="">3社すべて</option>
+      {% for g in hub.groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}
+    </select></label>
+    <label>打ち上げ年<select data-facet="year"><option value="">すべての年</option>
+      {% for line in hub.annual %}<option value="{{ line.year }}">{{ line.year }}年</option>{% endfor %}
+    </select></label>
+    <label>各社の公表機数<select data-facet="included"><option value="">条件なし</option>
+      <option value="算入">公表機数に含む</option><option value="対象外">公表機数の対象外</option>
+      <option value="基準日後の打ち上げ">基準日後の打ち上げ</option>
+    </select></label>
+    <label>号機別の公表状況<select data-facet="stage"><option value="">すべての状況</option>
+      {% for stage,n in hub.stages.items() %}<option value="{{ stage }}">{{ stage }}（{{ n }}機）</option>{% endfor %}
+    </select></label>
+  {% endcall %}
+  {{ tool.filter_summary() }}
+  {{ tool.count("機") }}
+  <p class="hub-fine">打ち上げ日の新しい順。運用機数の基準日より後に発表された情報も、状況欄に掲載しています。</p>
+  <div class="fleet-list">
+  {% for r in hub.rows %}{% set g = r.firm %}
+    <article class="research-hit fleet-unit" id="{{ r.id }}" data-research-item data-report-item tabindex="-1"
+      data-firm="{{ g.id }}" data-year="{{ r.year }}" data-included="{{ r.inside }}" data-stage="{{ r.stage }}"
+      data-words="{{ r.keywords }} {{ r.stage }} {{ r.date }} {{ r.note }}">
+      <div class="work-labels">
+        <b data-col="観測方式">{{ g.sensor }}</b>
+        <a href="#{{ g.id }}" data-col="企業">{{ g.name }}</a>
+        <span>打ち上げ <time datetime="{{ r.date }}" data-col="打ち上げ日（日本時間）" data-raw="{{ r.date }}">{{ day(r.date) }}</time></span>
+        <div data-pin-target></div>
+      </div>
+      <h3><a href="#{{ r.id }}"><span data-col="衛星">{{ r.title }}</span>{% if r.alias %} <small data-col="愛称・補足">{{ r.alias }}</small>{% endif %}</a></h3>
+      <div class="fleet-status">
+        <div><span>{{ day(g.on) }}時点の機数</span><b data-col="公表機数への算入">{{ r.inside }}</b></div>
+        <div><span>{{ day(r.asof) }}の発表</span><b data-col="公表状況">{{ r.stage }}</b></div>
+      </div>
+      <p data-col="補足">{{ r.note }}</p>
+      <div class="work-links">
+        <a href="{{ r.launch_url }}" data-col="打ち上げ資料" data-href>{{ '打ち上げと状況' if r.launch_url == r.status_url else '打ち上げ資料' }} ↗</a>
+        {% if r.launch_url != r.status_url %}<a href="{{ r.status_url }}" data-col="状況の資料" data-href>状況の発表 ↗</a>
+        {% else %}<span hidden data-col="状況の資料" data-raw="{{ r.status_url }}"></span>{% endif %}
+        {% if r.ref %}<a href="{{ r.extra_url }}" data-col="補足資料" data-href>{{ r.ref[0] }} ↗</a>{% endif %}
+        <a href="#{{ g.id }}">算入条件 ↑</a>
+      </div>
+      {% for k,v in [('シリーズ',g.family), ('軌道投入',r.reached), ('各社の指標',g.label), ('指標の基準日',g.on),
+                     ('指標の公表日',g.released), ('各社の算入条件',g.definition), ('状況の公表日',r.asof),
+                     ('機数の資料',g.metric), ('算入条件の資料',g.rule)] %}
+        <span hidden data-col="{{ k }}" data-raw="{{ v }}"></span>
+      {% endfor %}
+    </article>
+  {% endfor %}
+  </div>
+  {{ tool.more() }}
+  <section id="order" class="hub-block">
+    <h2>画像を注文する前に確かめること</h2>
+    <p class="hub-blurb">衛星の機数だけでは、必要な場所を撮れる日や納期は分かりません。対象の場所と広さ、撮影を希望する期間、使い道を伝え、提供条件を確認します。</p>
+    {% for g in hub.groups %}
+    <div class="fleet-order">
+      <h3>{{ g.family }}</h3>
+      <div><p>{{ g.ask }}</p><div class="work-links">
+        {% if g.product %}<a href="{{ hub.sources[g.product[1]] }}">{{ g.product[0] }} ↗</a>{% endif %}
+        <a href="{{ base }}/{{ g.more[1] }}">{{ g.more[0] }} →</a>
+        <a href="{{ base }}/kigyo/#{{ g.id }}">{{ g.name }}の窓口 →</a>
+      </div></div>
+    </div>
+    {% endfor %}
+    <div class="directory-jumps"><a href="{{ base }}/industry/data/#size">見たい区画が何画素分か計算する →</a>
+      <a href="{{ base }}/industry/business/#qps-fleet">QPSの事業と運用機数を見る →</a></div>
+  </section>
+  <section id="method" class="hub-block">
+    <h2>資料と数え方</h2>
+    <p class="hub-blurb">資料確認日 {{ day(hub.checked) }}。国内3社が自社で展開する地球観測衛星のうち、上の3シリーズを対象にしました。打ち上げの予定は含みません。掲載資料の公表時点の情報で、現在の稼働を示すものではありません。</p>
+    <p class="hub-blurb">各社の決算資料、適時開示や打ち上げ発表から、編集部が号機を照合しました。上の比較は各社の公表値です。号機ごとの「算入」は、公表された定義と打ち上げ・運用終了の履歴を照らし合わせた内訳です。</p>
+    <p class="hub-blurb">QPS-SARの番号は打ち上げ順と異なります。StriXの「何機目」は打ち上げ順です。8機目は<a href="{{ hub.sources.s03 }}">決算資料</a>では3月18日と記載されています。ここでは<a href="{{ hub.sources['strix-no-8'] }}">当日の発表</a>と<a href="{{ hub.sources.t03 }}">初画像の発表</a>に合わせ、日本時間の2026年3月21日としました。</p>
+    <div class="directory-jumps">
+      <a href="{{ base }}/{{ hub.file }}" download>全{{ hub.rows|length }}機の履歴と出典をCSVで保存 ↓</a>
+      <a href="{{ base }}/industry/">宇宙産業の分野から探す →</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

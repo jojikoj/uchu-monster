@@ -1,0 +1,67 @@
+/* 公表機数と、打ち上げた機体の単純集計を分ける。 */
+.fleet-counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin:18px 0 12px; }
+.fleet-counts article { display:flex; flex-direction:column; padding:17px 20px 15px; border:1px solid var(--line); border-radius:var(--r-md); }
+.fleet-company,.fleet-stat,.fleet-refs { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; }
+.fleet-company { justify-content:space-between; font-size:.87rem; font-weight:700; }
+.fleet-company span { color:var(--text-2); }
+.fleet-counts :is(h3,p) { margin:4px 0 8px; }
+.fleet-counts h3 { font-size:1.25rem; }
+.fleet-counts p,.fleet-unit p { font-size:.93rem; line-height:1.77; color:var(--text-2); }
+.fleet-counts a,.fleet .work-labels a { color:var(--accent-ink); font-weight:700; }
+.fleet-counts a:hover,.fleet .work-labels a:hover { text-decoration:underline; }
+.fleet-stat { margin-bottom:10px; }
+.fleet-stat b { font-size:2.1rem; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.22; }
+.fleet-stat span,.fleet-refs { font-size:.81rem; font-weight:600; color:var(--text-2); }
+.fleet-stat+strong { font-size:.99rem; line-height:1.55; }
+.fleet-counts .fleet-note { margin-top:13px; padding-top:12px; border-top:1px solid var(--line); }
+.fleet-go { padding-top:17px; margin-top:auto; }
+.fleet-go a { font-size:.9rem; }
+.fleet-matrix { width:100%; text-align:center; font-size:1rem; font-variant-numeric:tabular-nums; border-collapse:collapse; margin:20px 0; }
+.fleet-matrix caption { text-align:left; color:var(--text-2); font-size:.86rem; padding-bottom:9px; }
+.fleet-matrix :is(th,td) { padding:0; text-align:center; vertical-align:middle; border-bottom:1px solid var(--line); }
+.fleet-matrix :is(thead,tfoot) { background:var(--surface); font-size:.95rem; font-weight:800; }
+.fleet-matrix :is(thead,tfoot) :is(th,td) { padding:9px 4px; color:var(--ink); }
+.fleet-matrix th { font-weight:700; }
+.fleet-matrix tr>:last-child { background:var(--accent-soft); }
+.fleet-matrix td { color:var(--muted); }
+.fleet-matrix td a { display:block; padding:6px 0; min-height:40px; color:var(--accent-ink); font-weight:800; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.fleet-matrix td a:is(:focus-visible,:hover) { background:var(--accent-ink); color:#fff; }
+.fleet .finder-fields { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.fleet .finder-text { grid-column:1/-1; }
+.fleet-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3%; }
+.fleet-unit { padding:19px 0; border-bottom:1px solid var(--line); }
+.fleet-unit .work-labels [data-pin-target] { margin-left:auto; }
+.fleet-unit .work-labels { gap:4px 10px; }
+.fleet-unit h3 { font-size:1.25rem; margin:6px 0 10px; }
+.fleet-unit h3 small { font-size:.93rem; font-weight:600; color:var(--text-2); margin-left:5px; }
+.fleet-status { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 10px; padding:10px 13px; border-radius:8px; background:var(--surface); }
+.fleet-status span { display:block; color:var(--text-2); font-size:.8rem; }
+.fleet-status b { font-size:.91rem; }
+.fleet-unit p { margin:8px 0; }
+.fleet-order { display:grid; grid-template-columns:120px 1fr; margin:14px 0; padding-top:16px; border-top:1px solid var(--line); }
+.fleet-order p { margin:0 0 4px; }
+.fleet :is(article,td,div)[id] { scroll-margin-top:18px; }
+@media (max-width:1170px) {
+  .fleet-counts { gap:10px; }
+  .fleet-counts article { padding:14px; }
+  .fleet .finder-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:1000px) {
+  .fleet-list,.fleet-counts { grid-template-columns:1fr; }
+  .fleet-counts article { padding:16px; }
+  .fleet-counts .fleet-go { padding-top:10px; }
+}
+@media (max-width:760px) {
+  .fleet :is(article,td,div)[id] { scroll-margin-top:80px; }
+  .fleet-order { display:block; }
+  .fleet-matrix { font-size:.92rem; }
+  .fleet-matrix thead { font-size:.78rem; }
+  .fleet-matrix :is(thead,tfoot) :is(th,td) { padding:9px 2px; }
+  .fleet-matrix td a { padding:9px 0; min-width:38px; }
+}
+@media (max-width:540px) {
+  .fleet .finder-fields,.fleet-status { grid-template-columns:1fr; }
+  .fleet-status>div { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 9px; justify-content:space-between; }
+  .fleet-status { padding:9px 11px; }
+  .fleet-unit .work-links { gap:3px 13px; }
+}

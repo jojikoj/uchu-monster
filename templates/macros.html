@@ -198,6 +198,9 @@
   {% if x.office %}<a class="office" href="{{ x.office.source }}"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-6 6-10A6 6 0 0 0 4 8c0 4 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg><span>{{ x.office.area }}</span><small>{{ x.office.label }} ↗</small></a>{% endif %}
   <div class="card-meta">{% for c in x.categories %}<a class="pill{% if not loop.first %} ghost{% endif %}" href="{{ base }}/kigyo/{{ c }}/">{{ cat_name[c] }}</a>{% endfor %}</div>
   <p class="company-what">{{ x.what }}</p>
+  {% if x.fleet %}<div class="related-products">
+    <a href="{{ base }}/industry/fleet/#{{ x.id }}">{{ x.fleet }}の打ち上げと運用状況を号機別に見る →</a>
+  </div>{% endif %}
   {% if x.timeline %}<div class="related-products">
     <a href="{{ base }}/industry/timeline/#firm-{{ x.id }}">{{ x.name }}の事業年表を見る（{{ x.timeline }}行） →</a>
   </div>{% endif %}
