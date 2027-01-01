@@ -1,7 +1,7 @@
 {
  "https://uchu.monster/": {
   "date": "2027-01-01",
-  "hash": "bdea0834a5120e20b69373a9e48123d4d3498c95"
+  "hash": "4344eec899a0534d782d55eb8a4412bc024950bb"
  },
  "https://uchu.monster/about/": {
   "date": "2027-01-01",
@@ -9,7 +9,7 @@
  },
  "https://uchu.monster/guide/": {
   "date": "2027-01-01",
-  "hash": "71adbde5e432c8a64ef035b39fbd5b552deb8da3"
+  "hash": "3a64d1ba659531812e90a2c312716e47930c1a1b"
  },
  "https://uchu.monster/guide/apex-ocean-glint/": {
   "date": "2027-01-01",
@@ -141,7 +141,7 @@
  },
  "https://uchu.monster/industry/": {
   "date": "2027-01-01",
-  "hash": "a90bf2046ab6c1e84aa315f40bd8fb1310030216"
+  "hash": "06f46bbe8654aa71a424c49231ca71f817de9360"
  },
  "https://uchu.monster/industry/budget/": {
   "date": "2027-01-01",
@@ -153,7 +153,7 @@
  },
  "https://uchu.monster/industry/careers/": {
   "date": "2027-01-01",
-  "hash": "2a198259deb465b6eff1534d12f683c3d48f552e"
+  "hash": "9021b59947215ea46cce19b1d8c6954815464eaf"
  },
  "https://uchu.monster/industry/cases/": {
   "date": "2027-01-01",
@@ -161,7 +161,7 @@
  },
  "https://uchu.monster/industry/data/": {
   "date": "2027-01-01",
-  "hash": "0cc0d04a8aa93ed5aeaae4d402b48a60d819c1a4"
+  "hash": "358f9974537b2ee9ee01f79a503f4a2eeabb29e3"
  },
  "https://uchu.monster/industry/deals/": {
   "date": "2027-01-01",
@@ -169,11 +169,11 @@
  },
  "https://uchu.monster/industry/entry/": {
   "date": "2027-01-01",
-  "hash": "c15b11fb6be4d7420bbc18c9199d17b530f69ccf"
+  "hash": "6e0cc3bc8cff0bdee2270d64f203f4e31165091e"
  },
  "https://uchu.monster/industry/field/": {
   "date": "2027-01-01",
-  "hash": "ea633fd0bc9189e7215a081621d24a02567d6671"
+  "hash": "98ab3bf6862e450f61bbb5228ebc3ce167bec6ea"
  },
  "https://uchu.monster/industry/financing/": {
   "date": "2027-01-01",
@@ -185,23 +185,23 @@
  },
  "https://uchu.monster/industry/jobs/": {
   "date": "2027-01-01",
-  "hash": "ed0e83fa4689a9bed0df4521f52d962b25692299"
+  "hash": "5238f109411342e5b3445d053809a1447b2482d7"
  },
  "https://uchu.monster/industry/local/": {
   "date": "2027-01-01",
-  "hash": "a8f40f6c68dac41cf6784c22d2a491f39654febe"
+  "hash": "6fe8ebf1f89ad88a8cc9bfda9c59ef94ba784607"
  },
  "https://uchu.monster/industry/materials/": {
   "date": "2027-01-01",
-  "hash": "4bf7360cd22d54082fb25e01185190575e75bd95"
+  "hash": "c32c0a1d8761e13d00f0d0fc8f71877136adf714"
  },
  "https://uchu.monster/industry/mission/": {
   "date": "2027-01-01",
-  "hash": "f370c085c51921df841724f0bb522411b713d6b2"
+  "hash": "63417dc5f29aa1b2797e21b6fb867d8eb7e0e385"
  },
  "https://uchu.monster/industry/parts/": {
   "date": "2027-01-01",
-  "hash": "8adfbc802f8c5304ef6062a25639f6e0cedfca8d"
+  "hash": "f47c58d0f02021bc031e420ae33689fab0a1decf"
  },
  "https://uchu.monster/industry/regions/": {
   "date": "2027-01-01",
@@ -209,7 +209,7 @@
  },
  "https://uchu.monster/industry/research/": {
   "date": "2027-01-01",
-  "hash": "6656be5bd072c154fcf7baf4bd3890535450b0c3"
+  "hash": "cb531307de4159bb32520ee28f4d74f8c5123f12"
  },
  "https://uchu.monster/industry/sales/": {
   "date": "2027-01-01",
@@ -217,7 +217,7 @@
  },
  "https://uchu.monster/industry/sourcing/": {
   "date": "2027-01-01",
-  "hash": "78cda00af51670f51955d0db0c7c11381bb4e9d3"
+  "hash": "dca9b660d65529a7ad72446916b4291acc85e3de"
  },
  "https://uchu.monster/industry/startups/": {
   "date": "2027-01-01",
@@ -253,15 +253,15 @@
  },
  "https://uchu.monster/kigyo/": {
   "date": "2027-01-01",
-  "hash": "a78803c4533fe83a2e434858ebc5a50457c9da58"
+  "hash": "cc51374c3728e2c2be1a81b6ab24214a9ee6e9f5"
  },
  "https://uchu.monster/kigyo/component/": {
   "date": "2027-01-01",
-  "hash": "94b0740982ae66744b8b0d89683c5b2be4905d37"
+  "hash": "932102d695ed57daace3263319c7d4220ce89bc0"
  },
  "https://uchu.monster/kigyo/exploration/": {
   "date": "2027-01-01",
-  "hash": "1f96f06679503dfc15540711c4a23ebf3b992d41"
+  "hash": "aaa826ac18cda218800ac8769b8e208539265b6e"
  },
  "https://uchu.monster/kigyo/ground/": {
   "date": "2027-01-01",
@@ -273,7 +273,7 @@
  },
  "https://uchu.monster/kigyo/satellite/": {
   "date": "2027-01-01",
-  "hash": "e83261f6700d0475406d20ca05daa4b41156fd89"
+  "hash": "2c87e3d2a4287ed391e765ebd13015147eca16c8"
  },
  "https://uchu.monster/kigyo/service/": {
   "date": "2027-01-01",
@@ -325,7 +325,7 @@
  },
  "https://uchu.monster/nyusatsu/calendar/": {
   "date": "2027-01-01",
-  "hash": "8def0ba334b3c8d8f505a611203d0a83aaa3f840"
+  "hash": "8672cd604d8d87d7ec23b522dc325a8f8bac5e9c"
  },
  "https://uchu.monster/nyusatsu/contracts/": {
   "date": "2027-01-01",
@@ -361,7 +361,7 @@
  },
  "https://uchu.monster/products/": {
   "date": "2027-01-01",
-  "hash": "9edacaa0a11813895be2463d5db4c5dd358b081d"
+  "hash": "abcbd18116d578ab3931a502bdc5c38744666fac"
  },
  "https://uchu.monster/products/body/": {
   "date": "2027-01-01",
@@ -393,7 +393,7 @@
  },
  "https://uchu.monster/products/power/": {
   "date": "2027-01-01",
-  "hash": "ae59abd6781701f30ada6088338361ef5df11eb4"
+  "hash": "55080291ee83b0ac125a3efe89435d35bf4e2803"
  },
  "https://uchu.monster/products/process/": {
   "date": "2027-01-01",
