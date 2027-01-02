@@ -1,13 +1,13 @@
 {
  "launches": {
-  "checked_at": "2027-01-02T06:22:17+00:00",
+  "checked_at": "2027-01-02T16:18:07+00:00",
   "errors": [],
-  "last_success": "2027-01-02T06:22:17+00:00",
+  "last_success": "2027-01-02T16:18:07+00:00",
   "ok": true
  },
  "procurement": {
   "added": 0,
-  "checked_at": "2027-01-02T06:22:17+00:00",
+  "checked_at": "2027-01-02T16:18:08+00:00",
   "errors": [
    "kkj[人工衛星]: ValueError（検索結果XMLの取得を中断）"
   ],
@@ -16,7 +16,7 @@
   "ok": false,
   "sources": {
    "jaxa": {
-    "last_success": "2027-01-02T06:22:17+00:00",
+    "last_success": "2027-01-02T16:18:08+00:00",
     "ok": true
    },
    "kkj": {
